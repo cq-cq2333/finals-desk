@@ -85,5 +85,5 @@ const courses = [
 ] },
   { code: "IS5413", name: "数据库管理系统", english: "Database Management Systems", day: 14, time: "18:30–20:30", room: "LT-13", venue: lecture13, building: "Yeung Kin Man Acad Building", seat: "0021", art: "database", lessons: [] },
   { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", room: "4307", venue: "4307 Teaching Studio (Computer Lab)", building: "Li Dak Sum Yip Yio Chin A Bldg", seat: "0050", art: "analysis", lessons: [] },
-  { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "", art: "finance", lessons: [] }
+  { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "0179", art: "finance", lessons: [] }
 ];
