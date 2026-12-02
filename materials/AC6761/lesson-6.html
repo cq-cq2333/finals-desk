@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扩展 REA 模型 × Access 查询｜课堂复习页</title>
+<style>
+  :root{
+    --ink:#16243a; --sub:#5b6b82; --line:#dde4ee; --bg:#f5f7fb; --card:#fff;
+    --blue:#2563eb; --navy:#1f3a5f;
+    --inst:#64748b; --commit:#ea8c2b; --inc:#16a34a; --dec:#7c3aed;
+    --rev:#dc2626; --res:#0891b2; --agent:#0f766e;
+    --soft-blue:#eef4ff; --soft-orange:#fff5e8; --soft-red:#fef0ef; --soft-green:#edfaf1;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",-apple-system,Segoe UI,sans-serif;
+    line-height:1.75;font-size:15px;}
+  header.hero{
+    background:linear-gradient(135deg,#1f3a5f 0%,#2563eb 62%,#0891b2 100%);
+    color:#fff;padding:44px 28px 38px;}
+  .hero-in{max-width:1080px;margin:0 auto}
+  .kicker{font-size:12px;letter-spacing:.18em;opacity:.82;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:30px;margin:0 0 10px;line-height:1.35;font-weight:700}
+  .hero p{margin:0;opacity:.9;font-size:14px;max-width:760px}
+  .hero-meta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;font-size:12px}
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 20px;overflow-x:auto}
+  .toc-in{max-width:1080px;margin:0 auto;display:flex;gap:3px;white-space:nowrap}
+  .toc a{color:var(--sub);text-decoration:none;font-size:12.5px;padding:5px 8px;border-radius:7px}
+  .toc a:hover{background:var(--soft-blue);color:var(--blue)}
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin-bottom:22px;box-shadow:0 2px 10px rgba(31,58,95,.04)}
+  h2{font-size:21px;margin:0 0 6px;color:var(--navy);display:flex;align-items:center;gap:10px}
+  h2 .num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;
+    background:var(--navy);color:#fff;border-radius:8px;font-size:13px;flex:none}
+  .lead{color:var(--sub);margin:0 0 18px;font-size:14px}
+  h3{font-size:16px;margin:24px 0 8px;color:var(--navy);border-left:3px solid var(--blue);padding-left:10px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 0;padding-left:22px}
+  li{margin:5px 0}
+  code{background:#eff3f9;border:1px solid #e0e7f1;border-radius:5px;padding:1px 6px;
+    font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:13px;color:#0b3b75}
+  pre{background:#0f2038;color:#e8f0fb;border-radius:10px;padding:14px 16px;overflow-x:auto;
+    font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:13px;line-height:1.7}
+  pre code{background:none;border:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f1f5fb;color:var(--navy);font-weight:600}
+  tbody tr:nth-child(even){background:#fafbfe}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:5px;
+    background:var(--soft-blue);color:var(--blue);border:1px solid #d6e4ff;margin-right:4px}
+  .tag.warn{background:var(--soft-orange);color:#b45309;border-color:#fbd9a5}
+  .tag.red{background:var(--soft-red);color:#b91c1c;border-color:#f7cdc9}
+  .tag.green{background:var(--soft-green);color:#15803d;border-color:#c7ecd4}
+  .callout{border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14px;border:1px solid}
+  .callout.key{background:var(--soft-blue);border-color:#d6e4ff}
+  .callout.warn{background:var(--soft-orange);border-color:#fbd9a5}
+  .callout.red{background:var(--soft-red);border-color:#f7cdc9}
+  .callout .t{font-weight:700;display:block;margin-bottom:4px}
+  .quote{border-left:3px solid #c7d5ea;padding:2px 0 2px 14px;color:var(--sub);
+    font-style:normal;font-size:14px;margin:10px 0}
+  figure{margin:18px 0 6px;background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--sub);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+  figcaption b{color:var(--navy)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mini{background:#fbfcff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .mini h4{margin:0 0 6px;font-size:14px;color:var(--navy)}
+  .mini p,.mini ul{font-size:13.5px;margin:4px 0}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:28px;position:relative;margin:8px 0}
+  .checklist li::before{content:"☐";position:absolute;left:2px;top:0;color:var(--blue);font-size:17px}
+  footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:var(--sub);font-size:12.5px;text-align:center}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin-top:8px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}section{padding:20px 16px}h1{font-size:24px}}
+  @media print{
+    nav.toc{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}
+    header.hero{background:#1f3a5f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    figure,pre,.callout,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">Lecture Recap · Accounting Information Systems</div>
+    <h1>扩展 REA 模型 × Microsoft Access 查询</h1>
+    <p>由课堂录音转写整理。口语、重复与识别错字已归并为规范术语；所有示意图均为本页内嵌 SVG 代码绘制，可离线打开、可直接打印。</p>
+    <div class="hero-meta">
+      <span class="chip">两条循环：Revenue / Acquisition</span>
+      <span class="chip">重点：关联举例 + SQL 读码</span>
+      <span class="chip">Access：建表 · 关系 · QBE</span>
+      <span class="chip">期末为纸笔考试</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="toc-in">
+  <a href="#s0">① 先读考试口径</a>
+  <a href="#s1">② 两条循环事件链</a>
+  <a href="#s2">③ 关联速查（必背举例）</a>
+  <a href="#s3">④ Access 建库</a>
+  <a href="#s4">⑤ 三种查询语言</a>
+  <a href="#s5">⑥ SQL 重点</a>
+  <a href="#s6">⑦ QBE 窗口</a>
+  <a href="#s7">⑧ Join 对比</a>
+  <a href="#s8">⑨ 转写黑话对照</a>
+  <a href="#s9">⑩ 考前清单</a>
+</div></nav>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="num">0</span>先读：老师反复划的考试口径</h2>
+  <p class="lead">这一节决定你该把时间花在哪。录音里老师至少四次回到同一句话。</p>
+
+  <div class="callout key">
+    <span class="t">扩展模型「不要求会画」，只要求会「说出关联 + 举一个例子」</span>
+    原话口径整理：<i>"I'm not requesting you to be able to construct or draw such expanded model… the only knowledge I hope you can grasp would be those additional associations… name a few associations with the examples."</i>
+    答题模板：<b>关联名称 → 连的是哪两类东西 → 给一个具体例子 → 一句话解释这个 link 是什么意思</b>。只写名词不够，至少要"explain a little bit"。
+  </div>
+
+  <div class="grid2">
+    <div class="mini">
+      <h4>✅ 要掌握</h4>
+      <ul>
+        <li><b>Core pattern</b>：两个循环的 duality（Sale↔Cash Receipt；Purchase↔Cash Disbursement）仍是主轴</li>
+        <li>扩展模型里的<b>特殊关联</b>及例子（见第 ② ③ 节）</li>
+        <li><b>SQL</b>：给代码 + 给表，能写出 query result；以后只用 SQL</li>
+        <li>Access 建表、主键 / 外键、关系、QBE 操作（今天 quiz 考）</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h4>⛔ 可忽略 / 只理解</h4>
+      <ul>
+        <li>亲手绘制扩展 IE 模型</li>
+        <li>各事件的细节属性、typification、resource↔resource linkage、reciprocal</li>
+        <li>Revenue cycle 里的 <b>reservation two</b>（只记 reservation one：sale order ↔ inventory）</li>
+        <li>Outer join 的写法："understand it enough, don't worry"——但要能读懂结果</li>
+        <li>关系窗口的 Section 2（字段大小、格式、索引、验证规则等）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="t">两个实务提醒</span>
+    Quiz 2 基于 Canvas 上的 <code>Example Table 1</code> 数据库，需先下载到本机；<b>期末考试是纸笔、不考 Access 上机</b>，所以这部分只在课堂 quiz 测。另外老师提到：把 REA 数据放进 Access 后，配合 AI 能取到传统财务报告系统没有覆盖的信息——这是整门课的目的。
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span>两条循环的事件链（Extended REA 骨架）</h2>
+  <p class="lead">只聚焦 <b>Revenue / Sale cycle</b> 与 <b>Acquisition / Purchase cycle</b>，其余循环全部忽略。扩展模型习惯把事件按「上 → 下」排：启动 → 承诺 → 经济事件 → 反转事件放最底部。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 580" role="img" aria-label="收入循环与采购循环的事件链及关联示意图">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#5b6b82"/></marker>
+        <marker id="arRed" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#dc2626"/></marker>
+        <marker id="arGreen" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#16a34a"/></marker>
+      </defs>
+
+      <!-- column headers -->
+      <rect x="40" y="18" width="390" height="34" rx="8" fill="#1f3a5f"/>
+      <text x="235" y="40" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Revenue Cycle（销售 / 收入循环）</text>
+      <rect x="470" y="18" width="390" height="34" rx="8" fill="#0f766e"/>
+      <text x="665" y="40" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Acquisition Cycle（采购 / 取得循环）</text>
+
+      <!-- side labels -->
+      <text x="18" y="86" fill="#94a3b8" font-size="11">TOP</text>
+      <text x="12" y="486" fill="#94a3b8" font-size="11">BOTTOM</text>
+      <line x1="32" y1="66" x2="32" y2="500" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- REVENUE boxes -->
+      <g>
+        <rect x="90" y="66" width="290" height="52" rx="9" fill="#eef1f6" stroke="#64748b"/>
+        <text x="235" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">Instigation · Sales call</text>
+        <text x="235" y="106" text-anchor="middle" font-size="11.5" fill="#64748b">启动：销售电话（内部或外部发起）</text>
+
+        <rect x="90" y="156" width="290" height="52" rx="9" fill="#fff5e8" stroke="#ea8c2b"/>
+        <text x="235" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a4f06">Commitment · Sale order</text>
+        <text x="235" y="196" text-anchor="middle" font-size="11.5" fill="#b45309"> mutual commitment：签合同/订单</text>
+
+        <rect x="90" y="246" width="290" height="52" rx="9" fill="#f3edff" stroke="#7c3aed"/>
+        <text x="235" y="268" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">Economic decrement · Sale</text>
+        <text x="235" y="286" text-anchor="middle" font-size="11.5" fill="#6d28d9">资源流出：交货给客户</text>
+
+        <rect x="90" y="336" width="290" height="52" rx="9" fill="#edfaf1" stroke="#16a34a"/>
+        <text x="235" y="358" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">Economic increment · Cash receipt</text>
+        <text x="235" y="376" text-anchor="middle" font-size="11.5" fill="#15803d">资源流入：收到货款</text>
+
+        <rect x="90" y="436" width="290" height="52" rx="9" fill="#fef0ef" stroke="#dc2626"/>
+        <text x="235" y="458" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Reversal · Sale return</text>
+        <text x="235" y="476" text-anchor="middle" font-size="11.5" fill="#b91c1c">economic decrement reversal（冲销 Sale）</text>
+      </g>
+
+      <!-- ACQUISITION boxes -->
+      <g>
+        <rect x="520" y="66" width="290" height="52" rx="9" fill="#eef1f6" stroke="#64748b"/>
+        <text x="665" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">Instigation · Purchase requisition</text>
+        <text x="665" y="106" text-anchor="middle" font-size="11.5" fill="#64748b">启动：请购单</text>
+
+        <rect x="520" y="156" width="290" height="52" rx="9" fill="#fff5e8" stroke="#ea8c2b"/>
+        <text x="665" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a4f06">Commitment · Purchase order</text>
+        <text x="665" y="196" text-anchor="middle" font-size="11.5" fill="#b45309">mutual commitment：供应商同意供货</text>
+
+        <rect x="520" y="246" width="290" height="52" rx="9" fill="#edfaf1" stroke="#16a34a"/>
+        <text x="665" y="268" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">Economic increment · Purchase</text>
+        <text x="665" y="286" text-anchor="middle" font-size="11.5" fill="#15803d">资源流入：购入商品</text>
+
+        <rect x="520" y="336" width="290" height="52" rx="9" fill="#f3edff" stroke="#7c3aed"/>
+        <text x="665" y="358" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">Economic decrement · Cash disbursement</text>
+        <text x="665" y="376" text-anchor="middle" font-size="11.5" fill="#6d28d9">资源流出：付款给供应商</text>
+
+        <rect x="520" y="436" width="290" height="52" rx="9" fill="#fef0ef" stroke="#dc2626"/>
+        <text x="665" y="458" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">Reversal · Purchase return</text>
+        <text x="665" y="476" text-anchor="middle" font-size="11.5" fill="#b91c1c">economic increment reversal（冲销 Purchase）</text>
+      </g>
+
+      <!-- vertical fulfillment arrows revenue -->
+      <line x1="235" y1="118" x2="235" y2="152" stroke="#5b6b82" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="243" y="124" width="112" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/>
+      <text x="299" y="137" text-anchor="middle" font-size="10.5" fill="#475569">fulfillment 1</text>
+      <line x1="235" y1="208" x2="235" y2="242" stroke="#5b6b82" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="243" y="214" width="112" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/>
+      <text x="299" y="227" text-anchor="middle" font-size="10.5" fill="#475569">fulfillment 2</text>
+
+      <!-- vertical fulfillment arrows acquisition -->
+      <line x1="665" y1="118" x2="665" y2="152" stroke="#5b6b82" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="673" y="124" width="112" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/>
+      <text x="729" y="137" text-anchor="middle" font-size="10.5" fill="#475569">fulfillment 1</text>
+      <line x1="665" y1="208" x2="665" y2="242" stroke="#5b6b82" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="673" y="214" width="112" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/>
+      <text x="729" y="227" text-anchor="middle" font-size="10.5" fill="#475569">fulfillment 2</text>
+
+      <!-- duality double arrow between economic events -->
+      <line x1="235" y1="300" x2="235" y2="332" stroke="#16a34a" stroke-width="2" marker-end="url(#arGreen)"/>
+      <line x1="252" y1="332" x2="252" y2="300" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+      <rect x="262" y="306" width="88" height="19" rx="4" fill="#fff" stroke="#a7d8b8"/>
+      <text x="306" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">duality ★</text>
+
+      <line x1="665" y1="300" x2="665" y2="332" stroke="#16a34a" stroke-width="2" marker-end="url(#arGreen)"/>
+      <line x1="682" y1="332" x2="682" y2="300" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+      <rect x="692" y="306" width="88" height="19" rx="4" fill="#fff" stroke="#a7d8b8"/>
+      <text x="736" y="319" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">duality ★</text>
+
+      <!-- reversal dashed arrows back to the economic event -->
+      <path d="M100 436 C 60 410, 60 300, 88 272" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arRed)"/>
+      <rect x="40" y="352" width="66" height="19" rx="4" fill="#fef0ef" stroke="#f7cdc9"/>
+      <text x="73" y="365" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">reversal</text>
+      <path d="M810 436 C 850 410, 850 300, 812 272" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arRed)"/>
+      <rect x="806" y="352" width="66" height="19" rx="4" fill="#fef0ef" stroke="#f7cdc9"/>
+      <text x="839" y="365" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">reversal</text>
+
+      <!-- core pattern strip -->
+      <rect x="90" y="512" width="720" height="46" rx="9" fill="#eef4ff" stroke="#c7dcff"/>
+      <text x="450" y="531" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">CORE PATTERN（务必记牢）：只保留中间两个经济事件 + duality</text>
+      <text x="450" y="549" text-anchor="middle" font-size="11.5" fill="#3b5b8c">Revenue：Sale ↔ Cash receipt　｜　Acquisition：Purchase ↔ Cash disbursement　｜　其余都是"扩展"出来的</text>
+    </svg>
+    <figcaption><b>怎么读：</b>从上往下走一遍就是业务发生顺序。绿色 = 资源流入（increment），紫色 = 资源流出（decrement），两条经济事件之间的双向箭头就是 <b>duality</b>。红色虚线是 <b>reversal</b>：它冲销的是"同方向"的那个经济事件，所以两条循环的反转事件都指回上面第 3 格。考试若问 core pattern，把图缩成中间两格 + duality 即可。</figcaption>
+    <div class="legend">
+      <span><i style="background:#64748b"></i>启动事件</span>
+      <span><i style="background:#ea8c2b"></i>承诺事件</span>
+      <span><i style="background:#16a34a"></i>经济增量（资源流入）</span>
+      <span><i style="background:#7c3aed"></i>经济减量（资源流出）</span>
+      <span><i style="background:#dc2626"></i>反转事件</span>
+    </div>
+  </figure>
+
+  <h3>为什么「增量 / 减量」这样分</h3>
+  <p>一律<b>站在本公司视角</b>判断资源方向：买货进来是 inflow → Purchase 为 increment；卖货出去是 outflow → Sale 为 decrement；收钱是 inflow，付钱是 outflow。反转事件的名字跟着被冲销的那个事件走，所以 <code>Sale return</code> 叫 economic <b>decrement</b> reversal，<code>Purchase return</code> 叫 economic <b>increment</b> reversal。</p>
+  <div class="quote">老师举的直觉例子：客户对质量不满意要求退货、公司同意 → Sale return；公司对进货质量不满意、供应商同意 → Purchase return。"Since we are talking about the purchase, then the reversal terminology would be so called purchase return."</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span>关联速查：名称 → 连接对象 → 一个例子</h2>
+  <p class="lead">这就是老师说的 "the only request related to the expanded model"。<b>能举例 = 得分点</b>。下图把关联挂在事件轴上，先建立空间感，再背表。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 430" role="img" aria-label="扩展REA各类关联挂接位置示意图">
+      <defs>
+        <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0891b2"/></marker>
+        <marker id="a2g" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f766e"/></marker>
+        <marker id="a2r" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#dc2626"/></marker>
+      </defs>
+
+      <text x="24" y="28" font-size="12" font-weight="700" fill="#1f3a5f">上方：Resource / Resource type（资源或资源类型）</text>
+      <rect x="24" y="42" width="210" height="52" rx="9" fill="#e6f7fb" stroke="#0891b2"/>
+      <text x="129" y="63" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e5f75">Inventory / Inventory type</text>
+      <text x="129" y="81" text-anchor="middle" font-size="11" fill="#0e7490">存货、商品、钻石等</text>
+
+      <rect x="576" y="42" width="300" height="52" rx="9" fill="#effbf8" stroke="#0f766e"/>
+      <text x="726" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Agent / Custody 类关联</text>
+      <text x="726" y="81" text-anchor="middle" font-size="11" fill="#0f766e">不挂事件轴 → 见本图下方卡片</text>
+
+      <!-- event axis -->
+      <rect x="24" y="182" width="210" height="58" rx="9" fill="#eef1f6" stroke="#64748b"/>
+      <text x="129" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Instigation</text>
+      <text x="129" y="226" text-anchor="middle" font-size="11" fill="#64748b">Sales call / Purchase requisition</text>
+
+      <rect x="300" y="182" width="210" height="58" rx="9" fill="#fff5e8" stroke="#ea8c2b"/>
+      <text x="405" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#9a4f06">Commitment</text>
+      <text x="405" y="226" text-anchor="middle" font-size="11" fill="#b45309">Sale order / Purchase order</text>
+
+      <rect x="576" y="182" width="210" height="58" rx="9" fill="#edfaf1" stroke="#16a34a"/>
+      <text x="681" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Economic event</text>
+      <text x="681" y="226" text-anchor="middle" font-size="11" fill="#15803d">Sale / Purchase / Cash…</text>
+
+      <line x1="234" y1="211" x2="296" y2="211" stroke="#5b6b82" stroke-width="2" marker-end="url(#a2)"/>
+      <text x="265" y="201" text-anchor="middle" font-size="10" fill="#475569">fulfill.1</text>
+      <line x1="510" y1="211" x2="572" y2="211" stroke="#5b6b82" stroke-width="2" marker-end="url(#a2)"/>
+      <text x="541" y="201" text-anchor="middle" font-size="10" fill="#475569">fulfill.2</text>
+
+      <!-- proposition / reservation -->
+      <path d="M129 182 L129 96" fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a2)"/>
+      <rect x="140" y="120" width="118" height="20" rx="4" fill="#fff" stroke="#a5e0ed"/>
+      <text x="199" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">proposition 提议</text>
+      <text x="140" y="152" font-size="10.5" fill="#0e7490">"拟"买 / 拟卖，还没发生</text>
+
+      <path d="M405 182 L405 68 L236 68" fill="none" stroke="#0891b2" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a2)"/>
+      <rect x="262" y="124" width="130" height="20" rx="4" fill="#fff" stroke="#a5e0ed"/>
+      <text x="327" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">reservation 预留</text>
+      <text x="262" y="176" font-size="10.5" fill="#0e7490">合同里已承诺 / 预留的某存货</text>
+
+      <!-- reversal -->
+      <rect x="576" y="300" width="210" height="50" rx="9" fill="#fef0ef" stroke="#dc2626"/>
+      <text x="681" y="321" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Reversal event</text>
+      <text x="681" y="338" text-anchor="middle" font-size="11" fill="#b91c1c">Sale return / Purchase return</text>
+      <path d="M681 300 C 681 270, 740 262, 770 240" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a2r)"/>
+      <text x="700" y="272" font-size="10.5" font-weight="700" fill="#b91c1c">reversal（冲销）</text>
+
+      <!-- agent group -->
+      <!-- Agent / Custody 三条关联不挂事件轴，改以图后卡片呈现 -->
+
+      <!-- ignore strip -->
+      <rect x="24" y="300" width="500" height="86" rx="9" fill="#fafbfe" stroke="#dde4ee" stroke-dasharray="4 3"/>
+      <text x="40" y="322" font-size="12" font-weight="700" fill="#64748b">可忽略（老师明说 too complicated / not in our processes）</text>
+      <text x="40" y="343" font-size="11.5" fill="#64748b">typification　·　linkage（resource ↔ resource）　·　reciprocal</text>
+      <text x="40" y="362" font-size="11.5" fill="#64748b">reservation two（收入循环只看 sale order ↔ inventory）</text>
+      <text x="40" y="378" font-size="11" fill="#94a3b8">不同教材版本步骤数可能不同，不必纠结</text>
+
+      <rect x="24" y="396" width="852" height="26" rx="6" fill="#eef4ff"/>
+      <text x="450" y="413" text-anchor="middle" font-size="11.5" fill="#1d4ed8">记忆锚点：proposition 挂「启动」，reservation 挂「承诺」，fulfillment 连「事件」，reversal 挂「底部」，duality 连「两个经济事件」</text>
+    </svg>
+    <figcaption><b>怎么读：</b>青色虚线是"事件 ↔ 资源"的两条关联，区别只在<b>时态</b>——proposition 是"打算"，reservation 是"已经写进合同"。参与者 / 保管类关联不挂事件轴，单列在下方卡片。红色是底部反转，灰色虚线框里的不用背。</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="mini">
+      <h4>不挂事件轴的三条（Agent / Custody）</h4>
+      <ul>
+        <li><b>assignment</b>：内部 ↔ 外部，salesperson ↔ customer（Page 32）</li>
+        <li><b>responsibility</b>：内部 ↔ 内部，junior salesperson ↔ senior manager（Page 33）</li>
+        <li><b>custody</b>：Resource ↔ 内部 agent，贵重钻石指派专人保管</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h4>为什么单独放</h4>
+      <p>这三条连的是「参与者 / 资源与参与者」，不参与"启动 → 承诺 → 经济事件"的时间轴，画图时别往事件链上硬挂。转写里 assignment 偶有口误，按 PPT 页码区分即可。</p>
+    </div>
+  </div>
+
+  <h3>必背举例表</h3>
+  <table>
+    <thead><tr><th style="width:15%">关联</th><th style="width:27%">连接什么</th><th style="width:38%">课堂给的例子（可直接写进答卷）</th><th style="width:20%">一句话解释</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fulfillment 1</b></td><td>Instigation → Commitment</td><td>Sales call 被 <b>Sale order</b> 履行；Purchase requisition 被 <b>Purchase order</b> 履行</td><td>电话/请购谈成了才签单</td></tr>
+      <tr><td><b>Fulfillment 2</b></td><td>Commitment → Economic event</td><td>Sale order 被 <b>Sale</b> 履行；Purchase order 被 <b>Purchase</b> 履行</td><td>"Only contract is not enough"：签约不算完成，还要交货/收货</td></tr>
+      <tr><td><b>Duality</b> ★</td><td>Economic increment ↔ decrement</td><td>Sale ↔ Cash receipt；Purchase ↔ Cash disbursement</td><td>核心模式，早已学过</td></tr>
+      <tr><td><b>Reversal</b></td><td>Reversal event ↔ 被冲销的经济事件</td><td>Revenue 里最简答案就是 <b>Sale ↔ Sale return</b>；采购里是 Purchase ↔ Purchase return</td><td>客户/公司不满意 → 退货，冲回原事件</td></tr>
+      <tr><td><b>Proposition</b></td><td>Instigation ↔ Resource / Resource type</td><td><b>Inventory type ↔ Purchase requisition</b>：该存货类型被提议将来采购；Sales call ↔ Inventory：销售电话里提议卖某产品</td><td>proposed，<b>还没真卖/真买</b></td></tr>
+      <tr><td><b>Reservation</b></td><td>Commitment ↔ Resource / Resource type</td><td><b>Inventory type ↔ Purchase order</b>：已预留将来采购；<b>Sale order ↔ Inventory</b>：合同约定把某存货卖给该客户。比喻：餐厅 dinner reservation</td><td>合同里 committed / reserved 的具体标的</td></tr>
+      <tr><td><b>Assignment</b></td><td>Internal agent ↔ External agent</td><td>Salesperson ↔ Customer（Page 32）</td><td>谁被指派去对接谁</td></tr>
+      <tr><td><b>Responsibility</b></td><td>Internal agent ↔ Internal agent</td><td>Junior salesperson ↔ Senior manager，经理为新人担责（Page 33）</td><td>内部上下级责任</td></tr>
+      <tr><td><b>Custody</b></td><td>Resource ↔ Internal agent</td><td>每颗钻石都独一无二且昂贵，公司指派专人保管</td><td>贵重资产的保管关系</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <span class="t">两处容易踩坑</span>
+    ① 转写里 assignment 一度被说成 "internal agent to internal agent"，紧接着又用 salesperson ↔ customer 举例；按 PPT <b>Page 32 / Page 33</b> 区分：<b>assignment = 内部↔外部，responsibility = 内部↔内部</b>。<br>
+    ② 老师让在 PPT 上做笔记：<b>ignore reservation two</b>，收入循环说 reservation 时一律指 sale order ↔ inventory（reservation one）。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span>Access 建库：从 Blank Database 到关系图</h2>
+  <p class="lead">流程：<code>Blank Database</code> → 选保存位置（Desktop，默认名 Database1）→ 建表 → 设主键 → 建关系 → 关表 → 做查询。<b>每做完一步记得关表</b>，否则后续操作会被卡住。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 430" role="img" aria-label="数据类型判定流程与Access表关系示意图">
+      <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker></defs>
+      <text x="24" y="26" font-size="13" font-weight="700" fill="#1f3a5f">A. 数据类型判定（Design View 的 Section 1 只填 Field Name + Data Type）</text>
+
+      <rect x="24" y="42" width="180" height="46" rx="8" fill="#eef4ff" stroke="#2563eb"/>
+      <text x="114" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">这个字段是什么？</text>
+
+      <line x1="204" y1="65" x2="248" y2="65" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a3)"/>
+      <rect x="250" y="42" width="180" height="46" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="340" y="62" text-anchor="middle" font-size="11.5" fill="#334155">是日期吗？</text>
+      <text x="340" y="79" text-anchor="middle" font-size="11" fill="#94a3b8">Yes → Date/Time</text>
+
+      <line x1="430" y1="65" x2="474" y2="65" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a3)"/>
+      <rect x="476" y="42" width="190" height="46" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="571" y="62" text-anchor="middle" font-size="11.5" fill="#334155">需要参与计算吗？</text>
+      <text x="571" y="79" text-anchor="middle" font-size="11" fill="#94a3b8">No → Short Text</text>
+
+      <line x1="666" y1="65" x2="710" y2="65" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a3)"/>
+      <rect x="712" y="42" width="164" height="46" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="794" y="62" text-anchor="middle" font-size="11.5" fill="#334155">带货币单位吗？</text>
+      <text x="794" y="79" text-anchor="middle" font-size="11" fill="#94a3b8">Yes → Currency</text>
+
+      <!-- four result chips -->
+      <g>
+        <rect x="24" y="106" width="200" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+        <text x="124" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Short Text</text>
+        <text x="124" y="145" text-anchor="middle" font-size="10.5" fill="#64748b">StudentID / 电话号码 / 各类 ID</text>
+
+        <rect x="238" y="106" width="200" height="52" rx="8" fill="#f3edff" stroke="#7c3aed"/>
+        <text x="338" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Date / Time</text>
+        <text x="338" y="145" text-anchor="middle" font-size="10.5" fill="#6d28d9">SaleDate（别用保留字 date）</text>
+
+        <rect x="452" y="106" width="200" height="52" rx="8" fill="#edfaf1" stroke="#16a34a"/>
+        <text x="552" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Number</text>
+        <text x="552" y="145" text-anchor="middle" font-size="10.5" fill="#15803d">可计算的数量（今天+明天销量）</text>
+
+        <rect x="666" y="106" width="210" height="52" rx="8" fill="#fff5e8" stroke="#ea8c2b"/>
+        <text x="771" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#9a4f06">Currency</text>
+        <text x="771" y="145" text-anchor="middle" font-size="10.5" fill="#b45309">SaleAmount（HKD / USD）</text>
+      </g>
+      <text x="24" y="180" font-size="11" fill="#94a3b8">规则原话：不是日期、又不需要计算 → Text；ID 看着像数字但算它没意义，仍是 Text；金额一律想到港币/美元 → Currency。Section 2 全部忽略。</text>
+
+      <line x1="24" y1="196" x2="876" y2="196" stroke="#e2e8f0"/>
+      <text x="24" y="220" font-size="13" font-weight="700" fill="#1f3a5f">B. 关系窗口：1 与 ∞ 的含义 ＋ 多对多要拆出中间表</text>
+
+      <!-- one to many -->
+      <rect x="24" y="236" width="186" height="76" rx="8" fill="#fff" stroke="#2563eb"/>
+      <text x="117" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Salesperson 表</text>
+      <text x="117" y="276" text-anchor="middle" font-size="11" fill="#475569">PK: SalespersonID</text>
+      <text x="117" y="294" text-anchor="middle" font-size="11" fill="#475569">Name / Telephone</text>
+
+      <rect x="330" y="236" width="186" height="76" rx="8" fill="#fff" stroke="#2563eb"/>
+      <text x="423" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Table1（销售表）</text>
+      <text x="423" y="276" text-anchor="middle" font-size="11" fill="#475569">SaleID / SaleDate / Amount</text>
+      <text x="423" y="294" text-anchor="middle" font-size="11" fill="#475569">SalesPerson (posted FK)</text>
+
+      <line x1="210" y1="274" x2="326" y2="274" stroke="#2563eb" stroke-width="2"/>
+      <text x="230" y="266" font-size="14" font-weight="700" fill="#1d4ed8">1</text>
+      <text x="306" y="266" font-size="15" font-weight="700" fill="#1d4ed8">∞</text>
+      <text x="268" y="294" text-anchor="middle" font-size="10.5" fill="#475569">拖拽建立</text>
+      <rect x="534" y="238" width="342" height="72" rx="8" fill="#eef4ff" stroke="#c7dcff"/>
+      <text x="548" y="257" font-size="11.5" font-weight="700" fill="#1d4ed8">1 / ∞ 不是 multiplicity！</text>
+      <text x="548" y="276" font-size="11" fill="#3b5b8c">它表示"同一数据值在 connected 表该字段能存几次"：</text>
+      <text x="548" y="294" font-size="11" fill="#3b5b8c">SalespersonID 在人员表只出现 1 次，在销售表可无限次。</text>
+
+      <!-- many to many -->
+      <rect x="24" y="330" width="150" height="62" rx="8" fill="#fff" stroke="#0f766e"/>
+      <text x="99" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Student</text>
+      <text x="99" y="371" text-anchor="middle" font-size="10.5" fill="#0f766e">PK: StudentID</text>
+      <rect x="270" y="330" width="180" height="62" rx="8" fill="#effbf8" stroke="#0f766e"/>
+      <text x="360" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Takes（中间表）</text>
+      <text x="360" y="371" text-anchor="middle" font-size="10.5" fill="#0f766e">PK:StudentID + PK:CourseID, Grade</text>
+      <rect x="546" y="330" width="150" height="62" rx="8" fill="#fff" stroke="#0f766e"/>
+      <text x="621" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Course</text>
+      <text x="621" y="371" text-anchor="middle" font-size="10.5" fill="#0f766e">PK: CourseID</text>
+      <line x1="174" y1="361" x2="266" y2="361" stroke="#0f766e" stroke-width="1.8"/>
+      <line x1="450" y1="361" x2="542" y2="361" stroke="#0f766e" stroke-width="1.8"/>
+      <rect x="712" y="330" width="164" height="62" rx="8" fill="#fafbfe" stroke="#dde4ee"/>
+      <text x="726" y="349" font-size="11" font-weight="700" fill="#475569">Composite /</text>
+      <text x="726" y="365" font-size="11" font-weight="700" fill="#475569">Concatenated PK</text>
+      <text x="726" y="382" font-size="10.5" fill="#64748b">Shift 选两行 → 钥匙</text>
+
+      <text x="24" y="414" font-size="11" fill="#94a3b8">建关系：Database Tools → Relationships → 添加表 → 从主键拖到匹配外键 → 勾 Enforce Referential Integrity + Cascade Update Related Fields → Create。</text>
+    </svg>
+    <figcaption><b>怎么读：</b>上半是"看到字段怎么选类型"的决策链；下半左是 1–∞ 的真实含义（别和"多对多"混为一谈），下半右是 many-to-many 必须用第三张表 <code>Takes</code> 落地，两个 FK 合起来做复合主键。</figcaption>
+  </figure>
+
+  <h3>操作要点速记</h3>
+  <div class="grid2">
+    <div class="mini">
+      <h4>视图与字段</h4>
+      <ul>
+        <li>双击表默认进 <b>Datasheet View</b>；点左上 <b>View</b> 图标切到 <b>Design View</b> 才能改结构</li>
+        <li>新建走 <code>Create → Table Design</code>；弹窗命名 Table1 → 保存 → <b>关闭</b></li>
+        <li>Section 1 只填 <b>Field Name</b> 与 <b>Data Type</b>；Section 2（Field Size / Format / Caption / Index / Validation Rule…）全部忽略</li>
+        <li>避开保留字：<code>date</code> → <code>SaleDate</code>，<code>amount</code> → <code>SaleAmount</code>；有些版本不允许用 date 作字段名</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h4>主键与关系</h4>
+      <ul>
+        <li>主键：右键首行 → <b>Primary Key</b>（灰色框左侧出现钥匙）</li>
+        <li><b>删掉首行再 Insert Rows 补回来，钥匙会消失</b>，右键重设一次即可；主键位置不能随便改</li>
+        <li>外键靠"建关系"告诉 Access：勾 <b>Enforce Referential Integrity</b> + <b>Cascade Update Related Fields</b>（改了主键，外键值自动跟着改）</li>
+        <li>两个字段的 Data Type 不同，即使内容一样也会被判为不同值 → 参照完整性报错</li>
+        <li>版本差异：有的版本没有弹窗，直接把表拖进关系窗口；Page 20 可跳过</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span>三种查询语言：别把两个 select 搞混</h2>
+  <p class="lead">目的都是"从已建好的关系表里取出想要的信息"：隔离行、隔离列、连接表、做计算。三种语言依次是 <b>Relational Algebra → SQL → QBE</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 268" role="img" aria-label="三种查询语言对比与select含义陷阱">
+      <rect x="24" y="20" width="852" height="56" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="44" y="43" font-size="13" font-weight="700" fill="#334155">① Relational Algebra（基础语言，了解即可）</text>
+      <text x="44" y="63" font-size="11.5" fill="#64748b">select = 隔离「行」　·　project = 隔离「列」　·　join = 连接两张表（inner / outer）</text>
+      <rect x="732" y="34" width="126" height="26" rx="6" fill="#fff" stroke="#cbd5e1"/>
+      <text x="795" y="51" text-anchor="middle" font-size="11" fill="#64748b">为后两者打底</text>
+
+      <rect x="24" y="88" width="852" height="56" rx="9" fill="#eef4ff" stroke="#2563eb"/>
+      <text x="44" y="111" font-size="13" font-weight="700" fill="#1d4ed8">② SQL · Structured Query Language（★ 重点，以后只用这个）</text>
+      <text x="44" y="131" font-size="11.5" fill="#3b5b8c">按预定义语法写命令取数：SELECT … FROM … WHERE …；要能读代码并写出 query result</text>
+      <rect x="732" y="102" width="126" height="26" rx="6" fill="#2563eb"/>
+      <text x="795" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">考试重心</text>
+
+      <rect x="24" y="156" width="852" height="56" rx="9" fill="#effbf8" stroke="#0f766e"/>
+      <text x="44" y="179" font-size="13" font-weight="700" fill="#115e59">③ QBE · Query By Example（窗口化，最省事）</text>
+      <text x="44" y="199" font-size="11.5" fill="#0f766e">在 Access 里拖表、勾列、在 Criteria 行填条件 → 点 Run，软件直接给答案</text>
+      <rect x="732" y="170" width="126" height="26" rx="6" fill="#fff" stroke="#a7d8c8"/>
+      <text x="795" y="187" text-anchor="middle" font-size="11" fill="#115e59">Quiz 上机用</text>
+
+      <rect x="24" y="224" width="852" height="36" rx="8" fill="#fff5e8" stroke="#ea8c2b"/>
+      <text x="450" y="247" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a4f06">⚠ 老师专门提醒：RA 的 select 取「行」，SQL 的 SELECT 取「列」——两个码不要混、不要 confuse</text>
+    </svg>
+    <figcaption><b>怎么读：</b>蓝色那条是复习投入产出比最高的一行。橙色条是录音里被强调的易错点：<code>SELECT</code> 在 SQL 里是"收集列"，而 relational algebra 的 <code>select</code> 是"筛行"（对应 SQL 的 WHERE）。</figcaption>
+  </figure>
+
+  <div class="callout key">
+    <span class="t">RA 两个最小例子（对着理解即可）</span>
+    「找 customer number 2 的 cash receipt」→ 在 CashReceipt 表上 <b>select</b> 出 C2 的第 1、2、5 行；「找所有客户的 number / name / salesperson」→ 对 Customer 表 <b>project</b> 出 3 列、保留全部 5 行。
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span>SQL：给代码 + 给表，写出结果</h2>
+  <p class="lead">每条语句同一副骨架。<code>*</code> = 所有列；单表查询没有条件时 <code>WHERE</code> 可整段留空。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="SQL语句结构与查询结果示意">
+      <defs><marker id="a5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker></defs>
+      <text x="24" y="26" font-size="12.5" font-weight="700" fill="#1f3a5f">语句骨架拆解（以课堂例：找 C2 的收款记录为例）</text>
+
+      <rect x="24" y="42" width="108" height="42" rx="7" fill="#2563eb"/>
+      <text x="78" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SELECT</text>
+      <rect x="140" y="42" width="96" height="42" rx="7" fill="#dbeafe"/>
+      <text x="188" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">*</text>
+      <rect x="244" y="42" width="92" height="42" rx="7" fill="#0f766e"/>
+      <text x="290" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">FROM</text>
+      <rect x="344" y="42" width="164" height="42" rx="7" fill="#d5f5ee"/>
+      <text x="426" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">CashReceipt</text>
+      <rect x="516" y="42" width="104" height="42" rx="7" fill="#ea8c2b"/>
+      <text x="568" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">WHERE</text>
+      <rect x="628" y="42" width="248" height="42" rx="7" fill="#fff5e8"/>
+      <text x="752" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#9a4f06">CustomerNumber = 'C2'</text>
+
+      <text x="24" y="104" font-size="11" fill="#64748b">取哪些列</text>
+      <text x="252" y="104" font-size="11" fill="#64748b">从哪张表</text>
+      <text x="524" y="104" font-size="11" fill="#64748b">留哪些行（可省略）</text>
+
+      <line x1="450" y1="112" x2="450" y2="136" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a5)"/>
+
+      <!-- result grid -->
+      <text x="24" y="152" font-size="12" font-weight="700" fill="#1f3a5f">Query result：CashReceipt 全列中，只有 CustomerNumber = C2 的行被留下</text>
+      <g font-size="11">
+        <rect x="24" y="162" width="852" height="26" fill="#e8eef8"/>
+        <text x="40" y="180" fill="#1f3a5f" font-weight="700">CRID</text>
+        <text x="200" y="180" fill="#1f3a5f" font-weight="700">Amount</text>
+        <text x="370" y="180" fill="#1f3a5f" font-weight="700">BankAccount</text>
+        <text x="560" y="180" fill="#1f3a5f" font-weight="700">Date</text>
+        <text x="740" y="180" fill="#1f3a5f" font-weight="700">CustomerNumber</text>
+        <rect x="24" y="188" width="852" height="25" fill="#edfaf1"/>
+        <text x="40" y="205" fill="#166534">RA1</text><text x="200" y="205" fill="#166534">…</text><text x="370" y="205" fill="#166534">…</text><text x="560" y="205" fill="#166534">…</text><text x="740" y="205" fill="#166534" font-weight="700">C2 ✔</text>
+        <rect x="24" y="213" width="852" height="25" fill="#fff"/>
+        <text x="40" y="230" fill="#94a3b8">RA2</text><text x="200" y="230" fill="#94a3b8">…</text><text x="370" y="230" fill="#94a3b8">…</text><text x="560" y="230" fill="#94a3b8">…</text><text x="740" y="230" fill="#94a3b8">C5 ✗</text>
+        <rect x="24" y="238" width="852" height="25" fill="#edfaf1"/>
+        <text x="40" y="255" fill="#166534">RA5</text><text x="200" y="255" fill="#166534">…</text><text x="370" y="255" fill="#166534">…</text><text x="560" y="255" fill="#166534">…</text><text x="740" y="255" fill="#166534" font-weight="700">C2 ✔</text>
+        <rect x="24" y="263" width="852" height="25" fill="#fff"/>
+        <text x="40" y="280" fill="#94a3b8">RA6</text><text x="200" y="280" fill="#94a3b8">…</text><text x="370" y="280" fill="#94a3b8">…</text><text x="560" y="280" fill="#94a3b8">…</text><text x="740" y="280" fill="#94a3b8">C1 ✗</text>
+      </g>
+      <rect x="24" y="298" width="852" height="24" rx="6" fill="#eef4ff"/>
+      <text x="450" y="314" text-anchor="middle" font-size="11.5" fill="#1d4ed8">课堂结论：C2 命中第 1、2、5 行；换成 = 'C5' 时只有 1 行。星号 = 全部列，条件只筛行。</text>
+    </svg>
+    <figcaption><b>怎么读：</b>SELECT/FROM/WHERE 三段各管一件事。绿色行是结果集；注意 <code>SELECT *</code> 不会减少列，<code>WHERE</code> 才减少行。</figcaption>
+  </figure>
+
+  <h3>课堂出现过的语句（照着读结果）</h3>
+  <pre><code>-- 单表、无 WHERE：取 3 列、全部 5 行
+SELECT CustomerNumber, Name, SalespersonID FROM Customer;
+
+-- 比较运算符：Balance >= 50000，只 1 行命中
+SELECT AccountNumber, Balance FROM Cash WHERE Balance &gt;= 50000;
+
+-- 不等于：留下 E2、E99 两行（E10 被排除）
+SELECT SaleID, Amount FROM Sale WHERE SalesRepNumber &lt;&gt; 10;
+
+-- BETWEEN 含端点：7/1 与 7/31 两行都要算进去
+SELECT SaleID, Amount, SaleDate FROM Sale
+WHERE SaleDate BETWEEN #7/1# AND #7/31#;
+
+-- IS NULL（老师口语 "is Nar / is missing"）：两行；EXISTS 反之，也两行
+SELECT * FROM Cash WHERE Balance IS NULL;
+
+-- Inner join：逗号 + WHERE 等值；E78 只存在于 Salesperson 表 → 结果中消失
+SELECT * FROM Customer, Salesperson
+WHERE Customer.SpNumber = Salesperson.EmployeeNumber;</code></pre>
+
+  <h3>运算符与函数清单</h3>
+  <table>
+    <thead><tr><th style="width:22%">类别</th><th style="width:38%">写法</th><th>课堂强调的点</th></tr></thead>
+    <tbody>
+      <tr><td>数学比较</td><td><code>= &lt; &lt;= &gt; &gt;= &lt;&gt;</code></td><td>日期：越早越小（1999 &lt; 2022）；文本：A &lt; B &lt; C（Apple &lt; Cat）</td></tr>
+      <tr><td>逻辑</td><td><code>AND / OR / NOT</code></td><td>AND 两个条件都满足；OR 满足其一；NOT 排除该条件</td></tr>
+      <tr><td>范围</td><td><code>BETWEEN … AND …</code></td><td><b>起点终点都包含</b>，7/1 与 7/31 的答案里都有</td></tr>
+      <tr><td>缺失值</td><td><code>IS NULL</code> / <code>EXISTS</code></td><td>⚠ <b>0 不是 missing</b>：Balance = 0 的那行要留在 EXISTS 的结果里</td></tr>
+      <tr><td>聚合</td><td><code>COUNT / AVG / SUM / MIN / MAX</code></td><td>COUNT 数行数，AVG 均值，MIN/MAX 最小/最大属性值</td></tr>
+      <tr><td>横向计算</td><td>字段 × 字段 → 新列</td><td>如两个变量相乘生成新变量值（calculated field）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout red">
+    <span class="t">最容易丢分的一句</span>
+    录音里同学问"是不是忘打分号了"——Access 里分号可省，但<b>别把 SQL 的符号和 relational algebra 的符号混用</b>；另外 <code>SELECT</code> 在两种语言里含义相反，答题前先看清题目问的是哪一套。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">6</span>QBE：窗口里点一点就出答案</h2>
+  <p class="lead">路径永远是 <code>Create → Query Design</code>（<b>不是 Table Design</b>）→ 把表拖到上半区 → 下半区选列 → <b>Criteria</b> 行填条件 → <code>Run(!)</code> → 保存为 Query1/2/3 → 关闭。答错就切回 Design View 检查原始输入。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 322" role="img" aria-label="Access查询设计QBE网格示意图">
+      <text x="24" y="24" font-size="12.5" font-weight="700" fill="#1f3a5f">Query Design 窗口（示意，对应 PPT Page 56–58 / 61 / 64–68）</text>
+      <rect x="24" y="34" width="852" height="112" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="38" y="52" font-size="11" fill="#94a3b8">上半区：拖进来的表</text>
+      <rect x="48" y="60" width="210" height="74" rx="6" fill="#fff" stroke="#2563eb"/>
+      <text x="153" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">CashReceipt</text>
+      <text x="60" y="96" font-size="10.5" fill="#475569">CRID · Amount · BankAccount</text>
+      <text x="60" y="112" font-size="10.5" fill="#475569">Date · CustomerNumber</text>
+      <rect x="286" y="60" width="180" height="74" rx="6" fill="#fff" stroke="#0f766e"/>
+      <text x="376" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Cash</text>
+      <text x="298" y="96" font-size="10.5" fill="#475569">AccountNumber · Balance</text>
+      <rect x="704" y="66" width="150" height="40" rx="8" fill="#2563eb"/>
+      <text x="779" y="91" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">▶ Run (!)</text>
+      <text x="704" y="124" font-size="10.5" fill="#64748b">点完直接出结果表</text>
+
+      <!-- QBE grid -->
+      <text x="24" y="168" font-size="12" font-weight="700" fill="#1f3a5f">下半区：QBE 网格</text>
+      <g font-size="11">
+        <rect x="24" y="178" width="112" height="112" fill="#e8eef8"/>
+        <rect x="136" y="178" width="185" height="112" fill="#fff" stroke="#dde4ee"/>
+        <rect x="321" y="178" width="185" height="112" fill="#fff" stroke="#dde4ee"/>
+        <rect x="506" y="178" width="185" height="112" fill="#fff" stroke="#dde4ee"/>
+        <rect x="691" y="178" width="185" height="112" fill="#fff" stroke="#dde4ee"/>
+        <!-- row labels -->
+        <text x="34" y="196" font-weight="700" fill="#1f3a5f">Field</text>
+        <text x="34" y="224" font-weight="700" fill="#1f3a5f">Table</text>
+        <text x="34" y="252" font-weight="700" fill="#1f3a5f">Show</text>
+        <text x="34" y="280" font-weight="700" fill="#b45309">Criteria</text>
+        <!-- row separators -->
+        <line x1="24" y1="206" x2="876" y2="206" stroke="#e2e8f0"/>
+        <line x1="24" y1="234" x2="876" y2="234" stroke="#e2e8f0"/>
+        <line x1="24" y1="262" x2="876" y2="262" stroke="#e2e8f0"/>
+        <!-- cells -->
+        <text x="146" y="196" fill="#334155">CustomerNumber</text>
+        <text x="331" y="196" fill="#334155">CRID</text>
+        <text x="516" y="196" fill="#334155">Amount</text>
+        <text x="701" y="196" fill="#334155">Balance</text>
+        <text x="146" y="224" fill="#64748b">CashReceipt</text>
+        <text x="331" y="224" fill="#64748b">CashReceipt</text>
+        <text x="516" y="224" fill="#64748b">CashReceipt</text>
+        <text x="701" y="224" fill="#64748b">Cash</text>
+        <text x="146" y="252" fill="#16a34a">✓</text><text x="331" y="252" fill="#16a34a">✓</text>
+        <text x="516" y="252" fill="#16a34a">✓</text><text x="701" y="252" fill="#16a34a">✓</text>
+        <rect x="140" y="266" width="176" height="20" rx="4" fill="#fff5e8" stroke="#fbd9a5"/>
+        <text x="150" y="280" font-weight="700" fill="#9a4f06">C2</text>
+        <rect x="695" y="266" width="176" height="20" rx="4" fill="#fff5e8" stroke="#fbd9a5"/>
+        <text x="705" y="280" font-weight="700" fill="#9a4f06">&gt;= 50000</text>
+      </g>
+      <text x="24" y="308" font-size="11" fill="#94a3b8">选列时 Table 行与 Show 勾选会自动填好；条件直接写 C2、&gt;=50000 即可，引号由软件自动补。只要全列无筛选，可用 表名.* 一次选完。</text>
+    </svg>
+    <figcaption><b>怎么读：</b>橙色格就是 <b>Criteria</b> 行——这是 QBE 唯一需要你动脑的地方。左例找 C2 的收款记录；右例是 Cash 表 <code>AccountNumber + Balance</code> 且 <code>Balance >= 50000</code>（PPT Page 68）。</figcaption>
+  </figure>
+
+  <h3>课堂做过的几个 query</h3>
+  <table>
+    <thead><tr><th style="width:8%">保存名</th><th style="width:44%">需求</th><th>要点 / PPT 页</th></tr></thead>
+    <tbody>
+      <tr><td>Query1</td><td>CashReceipt 表里 customer number = C2 的记录</td><td>拖 CashReceipt → 6 列 → Criteria 写 C2 → 结果 6 列 3 行（Page 56–58）</td></tr>
+      <tr><td>Query2</td><td>所有客户的 CustomerNumber / Name / SalespersonID</td><td>只选 3 列、无 Criteria → 直接 Run → 5 行（Page 61）</td></tr>
+      <tr><td>Query3</td><td>Customer 与 Salesperson 两表 inner join 的全部列</td><td>拖两张表，用 <code>Customer.*</code> + <code>Salesperson.*</code> 偷懒；也可按 Page 65–66 逐列点（结果 6 列）</td></tr>
+      <tr><td>另例</td><td>Cash 表 AccountNumber + Balance，且 Balance ≥ 50000</td><td>Page 68；输入错时切回 Design View 逐项检查</td></tr>
+      <tr><td>另例</td><td>sales not made by E10</td><td>条件用 <code>&lt;&gt; "E10"</code> / NOT</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <span class="t">版本差异 &amp; 保存</span>
+    新版本可能<b>不弹"选择表"窗口</b>，直接把表从左侧拖到中间即可；老师也提到"每次操作完要关表，否则下一步做不了"。保存不是必须（"if you do not save, it's also ok"），但存成 Query1/2/3 不亏，存完记得 Close。
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">7</span>Join：Inner / Left Outer 的行级差别</h2>
+  <p class="lead">INNER JOIN 只留<b>两表键值完全相等</b>的行；OUTER JOIN 保留一侧全部行，另一侧只补匹配得上的。老师说 outer join "understand it enough, don't worry"，但<b>给结果要能看懂</b>——尤其是 S2 为什么会重复。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="inner join与left outer join结果行对比">
+      <defs><marker id="a7" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker></defs>
+
+      <text x="24" y="24" font-size="12.5" font-weight="700" fill="#1f3a5f">输入：左表 Sale（主）／右表 Duality（收款关联，含 Remittance Advice No.）</text>
+      <g font-size="11">
+        <rect x="24" y="36" width="180" height="88" fill="#fff" stroke="#2563eb"/>
+        <rect x="24" y="36" width="180" height="24" fill="#dbeafe"/>
+        <text x="36" y="52" font-weight="700" fill="#1d4ed8">Sale</text>
+        <text x="36" y="76" fill="#334155">S1</text><text x="36" y="94" fill="#334155">S2</text><text x="36" y="114" fill="#334155">S3</text>
+
+        <rect x="232" y="36" width="220" height="88" fill="#fff" stroke="#0f766e"/>
+        <rect x="232" y="36" width="220" height="24" fill="#d5f5ee"/>
+        <text x="244" y="52" font-weight="700" fill="#115e59">Duality / CashReceipt</text>
+        <text x="244" y="76" fill="#334155">S2 — RA1</text>
+        <text x="244" y="94" fill="#334155">S2 — RA5</text>
+        <text x="244" y="114" fill="#334155">S3 — RA2</text>
+        <text x="244" y="132" fill="#94a3b8">（S1 无对应）</text>
+      </g>
+      <text x="470" y="60" font-size="11" fill="#475569">等值条件：</text>
+      <text x="470" y="80" font-size="11.5" font-weight="700" fill="#1d4ed8">Sale.SaleID = Duality.SaleID</text>
+      <text x="470" y="104" font-size="11" fill="#64748b">S2 在右表有两条不同汇款通知（RA1 / RA5），</text>
+      <text x="470" y="122" font-size="11" fill="#64748b">所以连接后 S2 必然出现两行 —— 这不是错误。</text>
+
+      <line x1="450" y1="140" x2="450" y2="162" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a7)"/>
+
+      <!-- inner -->
+      <rect x="24" y="170" width="400" height="112" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="40" y="190" font-size="12" font-weight="700" fill="#334155">INNER JOIN：只留完全匹配</text>
+      <g font-size="11">
+        <rect x="40" y="198" width="368" height="22" fill="#e8eef8"/>
+        <text x="52" y="213" font-weight="700" fill="#1f3a5f">Sale.*</text><text x="230" y="213" font-weight="700" fill="#1f3a5f">RA No.</text>
+        <text x="52" y="235" fill="#334155">S2</text><text x="230" y="235" fill="#334155">RA1</text>
+        <text x="52" y="255" fill="#334155">S2</text><text x="230" y="255" fill="#334155">RA5</text>
+        <text x="52" y="275" fill="#334155">S3</text><text x="230" y="275" fill="#334155">RA2</text>
+      </g>
+
+      <!-- left outer -->
+      <rect x="452" y="170" width="424" height="124" rx="9" fill="#eef4ff" stroke="#2563eb"/>
+      <text x="468" y="190" font-size="12" font-weight="700" fill="#1d4ed8">LEFT OUTER JOIN：左表全留，右表补匹配</text>
+      <g font-size="11">
+        <rect x="468" y="198" width="392" height="22" fill="#dbeafe"/>
+        <text x="480" y="213" font-weight="700" fill="#1f3a5f">Sale.*</text><text x="660" y="213" font-weight="700" fill="#1f3a5f">RA No.</text>
+        <rect x="468" y="220" width="392" height="20" fill="#fff5e8"/>
+        <text x="480" y="234" fill="#9a4f06" font-weight="700">S1</text><text x="660" y="234" fill="#b45309">（空 / 缺失）</text>
+        <text x="480" y="252" fill="#334155">S2</text><text x="660" y="252" fill="#334155">RA1</text>
+        <text x="480" y="270" fill="#334155">S2</text><text x="660" y="270" fill="#334155">RA5</text>
+        <text x="480" y="286" fill="#334155">S3</text><text x="660" y="286" fill="#334155">RA2</text>
+      </g>
+      <text x="468" y="310" font-size="10.5" fill="#3b5b8c">橙色行 = inner join 会丢、left join 会保留的那一笔</text>
+
+      <rect x="24" y="294" width="400" height="26" rx="6" fill="#f1f5f9"/>
+      <text x="224" y="311" text-anchor="middle" font-size="11" fill="#475569">E78 只在 Salesperson 表 → inner join 结果中消失</text>
+
+      <text x="24" y="326" font-size="10.5" fill="#94a3b8">Right outer join 与 left 相反；本页只需能读结果，不要求默写 outer join 语法。</text>
+    </svg>
+    <figcaption><b>怎么读：</b>左右两张结果表只差 <b>S1 那一行</b>。课堂例子里 "S2 出现两次" 的疑问，答案就是右表有 RA1 与 RA5 两笔不同汇款，连接时必须逐笔配上去。另记：inner join 里 E78 因为只在人员表存在而被过滤掉。</figcaption>
+  </figure>
+
+  <div class="callout key">
+    <span class="t">两种 join 的定义（可直接抄进笔记）</span>
+    <b>Inner join</b>：includes only the records from both tables that have exactly the same values in the joined fields。<br>
+    <b>Left outer join</b>：keep all existing information on the left side table, then keep those from the right side table which are equal。右连接反之。圆图记法：两个圆重叠部分 = inner；整个左圆 = left outer。
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">8</span>转写黑话对照：把老师口音 / 识别错字还原成术语</h2>
+  <p class="lead">录音转写里有不少拆字、同音错字和中英夹杂。复习时若对着原始转写看不懂，查这张表。</p>
+  <table>
+    <thead><tr><th style="width:34%">转写里出现的写法</th><th style="width:30%">实际术语</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>reality / name duality</td><td><b>duality</b></td><td>"We already know that is a link between sell and cash receipt, name duality"</td></tr>
+      <tr><td>cash disburt / disbursement</td><td><b>Cash disbursement</b></td><td>采购循环的经济减量事件</td></tr>
+      <tr><td>fulfill ment / fulfilment L / fulfill the one</td><td><b>fulfillment 1 / 2</b></td><td>1 = 启动→承诺；2 = 承诺→经济事件</td></tr>
+      <tr><td>In Sti Ga tion / insti gation / in Ti Ga Ata event</td><td><b>Instigation event</b></td><td>启动事件</td></tr>
+      <tr><td>comm it ment / mutual commitment</td><td><b>Commitment event</b></td><td>承诺事件（mutual commitment = 双方互有义务）</td></tr>
+      <tr><td>economic development（与 increment 并列时）</td><td><b>economic decrement</b></td><td>资源流出事件，识别错误</td></tr>
+      <tr><td>proposition / "proposed to be purchased"</td><td><b>Proposition</b></td><td>拟采购 / 拟销售，尚未发生</td></tr>
+      <tr><td>is Nar / is missing / exist</td><td><b>IS NULL / EXISTS</b></td><td>"balance is nar" = 值为缺失；0 仍算 exist</td></tr>
+      <tr><td>cell table / C table / there table / their Id</td><td><b>Sale 表 / SaleID</b></td><td>口语连读 + 识别错误，结合上下文是销售表</td></tr>
+      <tr><td>share date / fair amount / share amount</td><td><b>SaleDate / SaleAmount</b></td><td>为避开保留字 date、amount 而改的字段名</td></tr>
+      <tr><td>Cid / CR d / Ra one / Ra five</td><td><b>SaleID / CRID / RA1 / RA5</b></td><td>Remittance Advice No.（汇款通知号）</td></tr>
+      <tr><td>takes / takes 表 / Great Earth</td><td><b>Takes 表 / Grade</b></td><td>Student–Course 多对多中间表，字段 Grade</td></tr>
+      <tr><td>qbe Language / "window based something"</td><td><b>Query By Example</b></td><td>Access 查询设计窗口</td></tr>
+      <tr><td>Cere process / acquisition process</td><td><b>sale / acquisition process</b></td><td>两个业务循环</td></tr>
+      <tr><td>restaurant agree / dinner reservation</td><td><b>Reservation 的比喻</b></td><td>订位 = 承诺事件与资源之间的预留关联</td></tr>
+      <tr><td>at my city优点优点 hk / 救命 / 我要怎么保存</td><td>课堂闲聊 / 中文插话</td><td>与知识点无关，可跳过</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <span class="t">关于 "分号"</span>
+    转写里同学问 "你是不是忘打了一个分号要打分号？"——那是边操作边嘀咕，不是知识点；SQL 语句在 Access 查询里以不写分号也能 Run。真正要记的是别混用两套语言的符号。
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="num">9</span>考前 14 条自测清单</h2>
+  <p class="lead">盖住右边，能说出答案就过。</p>
+  <ul class="checklist">
+    <li>扩展模型要考到什么程度？—— <b>不画模型，只要能命名关联并各举一例 + 解释 link</b></li>
+    <li>Core pattern 两条 duality 分别是什么？—— Sale↔Cash receipt、Purchase↔Cash disbursement</li>
+    <li>两个循环的 Instigation / Commitment 各叫什么？—— Sales call / Sale order；Purchase requisition / Purchase order</li>
+    <li>Fulfillment 1 与 2 分别连哪两段？—— 启动→承诺；承诺→经济事件</li>
+    <li>Proposition 与 Reservation 的区别？—— 挂启动=拟议、挂承诺=已写入合同；前者未发生</li>
+    <li>Revenue cycle 的 reversal 例子？—— Sale ↔ Sale return（采购侧：Purchase ↔ Purchase return）</li>
+    <li>Assignment / Responsibility / Custody 各连谁？—— 内外 / 内内 / 资源与内部人</li>
+    <li>哪些关联可忽略？—— typification、resource↔resource linkage、reciprocal、reservation two</li>
+    <li>Design View 的 Section 1 填什么？ID、电话、金额、日期分别选什么类型？—— Field Name + Data Type；Text / Text / Currency / Date-Time</li>
+    <li>关系窗口的 1 和 ∞ 表示什么？为什么多对多要第三张表？—— 同值可存次数；Student–Takes–Course，复合主键</li>
+    <li>RA 的 select 与 SQL 的 SELECT 差在哪？—— 筛行 vs 取列</li>
+    <li><code>BETWEEN</code> 含不含端点？<code>Balance = 0</code> 算不算 <code>IS NULL</code>？—— 含；不算</li>
+    <li>QBE 条件写在哪一行？—— Criteria；Run 之后保存并 Close</li>
+    <li>Left outer join 结果里 S2 为什么两行？—— 右表有 RA1 / RA5 两笔不同汇款</li>
+  </ul>
+  <div class="callout key">
+    <span class="t">最后一句话</span>
+    老师收尾原话整理：<i>"In the final, even if we have such model related questions here, we focus on the core pattern… don't worry about this very complicated expanded model. But in the expanded model, the only knowledge I hope you can grasp would be those associations."</i> 把第 ②③ 节的例子表背熟，把第 ⑤ 节的代码读懂，这堂课就稳了。
+  </div>
+</section>
+
+</main>
+
+<footer>
+  本页依据课堂录音转写整理，术语与字段名已规范化；示意图为内嵌 SVG 代码绘制，无外部图片依赖。<br>
+  若与授课 PPT 页码或 Canvas 上的 <code>Example Table 1</code> 有出入，以课件与教师现场说明为准。
+</footer>
+
+</body>
+</html>

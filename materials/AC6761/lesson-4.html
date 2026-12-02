@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复式记账复习资料 · 图文版</title>
+<style>
+  :root{
+    --bg:#eef1f8; --panel:#ffffff; --ink:#1f2937; --sub:#6b7280; --line:#e5e9f2;
+    --shadow:0 8px 30px rgba(20,35,70,.09);
+    --b1:#1e40af; --b2:#0e7490; --b3:#15803d; --b4:#c2410c; --b5:#7e22ce; --b6:#be185d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  /* 头部 */
+  header{background:linear-gradient(135deg,#0f2f6b 0%,#1e40af 55%,#2563eb 100%);color:#fff;padding:38px 22px 30px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
+  header h1{font-size:24px;font-weight:800;letter-spacing:.5px;position:relative;z-index:1}
+  header .sub{font-size:14px;opacity:.9;margin-top:7px;position:relative;z-index:1}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .meta span{font-size:12px;background:rgba(255,255,255,.16);padding:4px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+  /* 布局 */
+  .layout{display:flex;gap:20px;padding:20px;align-items:flex-start}
+  nav.toc{position:sticky;top:18px;flex:0 0 200px;background:var(--panel);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  nav.toc h3{font-size:12px;color:var(--sub);letter-spacing:1px;margin-bottom:10px}
+  nav.toc a{display:block;font-size:13.5px;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;margin-bottom:3px;transition:.15s;border-left:3px solid transparent}
+  nav.toc a:hover{background:#eef2ff;border-left-color:var(--b1)}
+  main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+  /* 板块 */
+  section{background:var(--panel);border-radius:16px;padding:22px 22px 18px;box-shadow:var(--shadow);scroll-margin-top:14px}
+  .sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .num{flex:0 0 34px;height:34px;border-radius:9px;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .n1{background:var(--b1)} .n2{background:var(--b2)} .n3{background:var(--b3)} .n4{background:var(--b4)} .n5{background:var(--b5)} .n6{background:var(--b6)}
+  .sec-h h2{font-size:18px}
+  .sec-h p{font-size:12.5px;color:var(--sub)}
+  /* 三栏要点 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:#fbfcfe}
+  .card .t{font-size:13.5px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+  .card .d{font-size:12.8px;color:#4b5563}
+  .tag{font-size:10.5px;padding:1px 7px;border-radius:999px;font-weight:700;flex:0 0 auto}
+  .tag.dr{background:#fee2e2;color:#b91c1c} .tag.cr{background:#dcfce7;color:#166534} .tag.warn{background:#fef3c7;color:#a16207} .tag.tip{background:#dbeafe;color:#1d4ed8} .tag.good{background:#d1fae5;color:#065f46}
+  /* 图片位 */
+  figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fafc}
+  figure img{width:100%;display:block}
+  figcaption{font-size:12px;color:var(--sub);padding:8px 12px;background:#fff}
+  .fig-row{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch}
+  .fig-row figure{height:100%}
+  @media(max-width:820px){ .fig-row{grid-template-columns:1fr} nav.toc{display:none} }
+  /* 分录表 */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#f1f5fb;font-size:12.5px;color:#374151;font-weight:700;white-space:nowrap}
+  tbody tr:hover{background:#fafbff}
+  td.dr{color:#b91c1c;font-weight:600} td.cr{color:#166534;font-weight:600}
+  .pill{font-size:11px;padding:1px 7px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:600;white-space:nowrap}
+  /* 提示块 */
+  .note{display:flex;gap:11px;padding:12px 14px;border-radius:11px;font-size:13px;background:#fef3c7;border:1px solid #fde68a;color:#78350f;margin-top:12px}
+  .note.blu{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+  .note.grn{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+  .note .ic{flex:0 0 22px;font-size:15px}
+  /* 流程时间轴 */
+  .steps{display:flex;gap:10px;flex-wrap:wrap}
+  .step{flex:1;min-width:150px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+  .step .i{width:30px;height:30px;border-radius:50%;background:var(--b1);color:#fff;font-weight:800;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .step .st{font-size:13.5px;font-weight:700}
+  .step .sd{font-size:12px;color:var(--sub);margin-top:4px}
+  /* 汇总卡 */
+  .big{display:flex;gap:12px;flex-wrap:wrap}
+  .big .b{flex:1;min-width:130px;text-align:center;background:#f1f5fb;border-radius:12px;padding:14px}
+  .big .bv{font-size:22px;font-weight:800;color:var(--b1)}
+  .big .bl{font-size:12px;color:var(--sub);margin-top:3px}
+  footer{text-align:center;font-size:12px;color:var(--sub);padding:26px}
+  .back{position:fixed;right:18px;bottom:18px;background:var(--b1);color:#fff;font-size:12.5px;padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:var(--shadow);z-index:30}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>复式记账与财务报表分析 · 复习资料</h1>
+  <div class="sub">从逐笔交易过账到四张报表分析，一张图 + 一张表理清整节课</div>
+  <div class="meta">
+    <span>主题：销售与收款循环</span><span>核心方法：借贷复式记账</span>
+    <span>期末：T 字账结账与试算平衡</span><span>延伸：共同规模分析 / REA / AI</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <h3>本页目录</h3>
+    <a href="#s1">① 过账三步骤</a>
+    <a href="#s2">② 借贷规则速记</a>
+    <a href="#s3">③ 14 笔交易分录</a>
+    <a href="#s4">④ 期末结账算余额</a>
+    <a href="#s5">⑤ 四张报表怎么读</a>
+    <a href="#s6">⑥ REA 与 AI 边界</a>
+  </nav>
+
+  <main>
+    <!-- 1 -->
+    <section id="s1">
+      <div class="sec-h"><span class="num n1">1</span><div><h2>过账的三个步骤</h2><p>任何一笔交易都按同一套流程走，不跳步就不会错</p></div></div>
+      <div class="steps">
+        <div class="step"><div class="i">1</div><div class="st">识别影响</div><div class="sd">判断这笔事动了哪两个账户</div></div>
+        <div class="step"><div class="i">2</div><div class="st">按规则过账</div><div class="sd">写进对应 T 字账的借方或贷方</div></div>
+        <div class="step"><div class="i">3</div><div class="st">加总算余额</div><div class="sd">大栏减小栏，差额回填正常余额侧</div></div>
+      </div>
+      <div class="fig-row" style="margin-top:14px">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&auto=format&fit=crop&q=70" alt="会计账本与笔">
+          <figcaption>图 1 · 每笔交易都是「一借一贷」的成对记录，永远保持借贷相等。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d3b5c5d1e3?w=700&auto=format&fit=crop&q=70" alt="财务分析桌面">
+          <figcaption>图 2 · 过账的价值：把零散交易沉淀成可核对、可分析的账户余额。</figcaption>
+        </figure>
+      </div>
+      <div class="note blu"><span class="ic">💡</span><span>老师强调的做题顺序：先读清交易性质 → 再定借贷方向 → 最后才填数。反着来最容易把方向记反。</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <div class="sec-h"><span class="num n2">2</span><div><h2>账户分类与借贷规则</h2><p>资产＝负债＋所有者权益，收入费用挂在权益侧</p></div></div>
+      <div class="grid">
+        <div class="card"><div class="t"><span class="tag dr">借增</span>资产类</div><div class="d">现金、设备、预付租金、物料、应收账款——都在借方记增加。</div></div>
+        <div class="card"><div class="t"><span class="tag cr">贷增</span>负债类</div><div class="d">应付账款：欠供应商的钱增加记贷方，清偿记借方。</div></div>
+        <div class="card"><div class="t"><span class="tag cr">贷增</span>所有者权益</div><div class="d">资本（Capital）增加记贷方；业主提款记借方，是权益的减少。</div></div>
+        <div class="card"><div class="t"><span class="tag cr">贷增</span>收入</div><div class="d">提供服务取得的收入记贷方，因为它会增加权益。</div></div>
+        <div class="card"><div class="t"><span class="tag dr">借增</span>费用</div><div class="d">广告费、租金费、物料费记借方，因为它会减少权益。</div></div>
+        <div class="card"><div class="t"><span class="tag warn">易错</span>收入费用</div><div class="d">方向和资产相反，考试失分最集中，务必单独背。</div></div>
+      </div>
+      <figure style="margin-top:14px">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=70" alt="等式与图表">
+        <figcaption>图 3 · 恒等式是一切分录的锚：每一笔借贷都只是把等号两边同时改动，等式始终成立。</figcaption>
+      </figure>
+      <div class="note"><span class="ic">⚠️</span><span>「on account / on credit」= 没有现金发生。看到这两个词就知道该动应付账款或应收账款，而不是现金。</span></div>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <div class="sec-h"><span class="num n3">3</span><div><h2>14 笔交易分录（核心案例）</h2><p>业主注资 → 付租购设备购物料 → 服务收现与赊销 → 付广告费 → 清偿旧欠 → 提款 → 收回应收款 → 月末摊销</p></div></div>
+      <figure style="margin-bottom:14px">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&auto=format&fit=crop&q=70" alt="记账与数据">
+        <figcaption>图 4 · 一笔交易对应一条分录，一条分录必然同时出现借方账户与贷方账户。</figcaption>
+      </figure>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>交易</th><th>借方（Dr）</th><th>贷方（Cr）</th><th>金额</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>业主投入资本</td><td class="dr">现金</td><td class="cr">资本</td><td>8 000</td></tr>
+            <tr><td>2</td><td>预付 3 个月租金</td><td class="dr">预付租金</td><td class="cr">现金 / 应付账款</td><td>1 000</td></tr>
+            <tr><td>3</td><td>购笔记本电脑（经营用）</td><td class="dr">设备</td><td class="cr">现金</td><td>1 200</td></tr>
+            <tr><td>4</td><td>赊购物料</td><td class="dr">物料</td><td class="cr">应付账款</td><td>150</td></tr>
+            <tr><td>5</td><td>提供服务收现</td><td class="dr">现金</td><td class="cr">服务收入</td><td>1 050</td></tr>
+            <tr><td>6</td><td>赊销服务（学生下周付）</td><td class="dr">应收账款</td><td class="cr">服务收入</td><td>700</td></tr>
+            <tr><td>7</td><td>付广告费</td><td class="dr">广告费</td><td class="cr">现金</td><td>150</td></tr>
+            <tr><td>8</td><td>清偿第 4 笔欠物料款</td><td class="dr">应付账款</td><td class="cr">现金</td><td>350</td></tr>
+            <tr><td>9</td><td>业主提款自用</td><td class="dr">业主提款</td><td class="cr">现金</td><td>400</td></tr>
+            <tr><td>10</td><td>收第 6 笔学生欠款</td><td class="dr">现金</td><td class="cr">应收账款</td><td>700</td></tr>
+            <tr><td>11</td><td>摊销本月租金</td><td class="dr">租金费用</td><td class="cr">预付租金</td><td>600</td></tr>
+            <tr><td>12</td><td>耗用物料</td><td class="dr">物料费用</td><td class="cr">物料</td><td>230</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note blu"><span class="ic">📌</span><span>第 8 笔、第 10 笔是「关联交易」：必须先认出它们对应第 4 笔、第 6 笔，才能做对分录。</span></div>
+      <div class="note grn"><span class="ic">✅</span><span>各类费用要分开建账：租金费用、广告费用、物料费用各占一个账户，不能合并成一个「费用」。</span></div>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <div class="sec-h"><span class="num n4">4</span><div><h2>期末结账：算余额与试算</h2><p>每栏相加、大减小，差额写进正常余额所在一侧</p></div></div>
+      <div class="big">
+        <div class="b"><div class="bv">9 300</div><div class="bl">现金借方合计</div></div>
+        <div class="b"><div class="bv">6 300</div><div class="bl">现金贷方合计</div></div>
+        <div class="b"><div class="bv">3 000</div><div class="bl">现金期末余额（借方）</div></div>
+        <div class="b"><div class="bv">0</div><div class="bl">应收账款 / 应付账款</div></div>
+      </div>
+      <div class="fig-row" style="margin-top:14px">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=700&auto=format&fit=crop&q=70" alt="计算器与表格">
+          <figcaption>图 5 · 差额永远写进较大那一栏，方向与账户正常余额一致。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1603796846097-bee99e4a601f?w=700&auto=format&fit=crop&q=70" alt="平衡与核对">
+          <figcaption>图 6 · 全部账户借贷合计相等即试算平衡，是结账的验收标准。</figcaption>
+        </figure>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><div class="t"><span class="tag tip">规则</span>正常余额</div><div class="d">增加额落在哪一侧，余额就写哪侧：资产在借方，负债在贷方。</div></div>
+        <div class="card"><div class="t"><span class="tag warn">难点</span>零也要写</div><div class="d">应收借贷各 350，零写<b>借方</b>；应付为零，零写<b>贷方</b>。</div></div>
+        <div class="card"><div class="t"><span class="tag tip">验证</span>试算平衡</div><div class="d">全部账户借方余额合计＝贷方余额合计，说明过账无遗漏。</div></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <div class="sec-h"><span class="num n5">5</span><div><h2>四张报表怎么读</h2><p>共同规模分析统一成百分比，跨公司跨期间都能比</p></div></div>
+      <figure style="margin-bottom:14px">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=70" alt="数据看板">
+        <figcaption>图 7 · 共同规模分析把绝对金额转成结构百分比，消除规模差异，才谈得上横向比较。</figcaption>
+      </figure>
+      <div class="grid">
+        <div class="card"><div class="t"><span class="pill">资产负债表</span></div><div class="d">各项目 ÷ 总资产（或总负债＋权益），看资产结构与融资结构。</div></div>
+        <div class="card"><div class="t"><span class="pill">利润表</span></div><div class="d">各项目 ÷ 营业收入，看成本与费用的占比与趋势。</div></div>
+        <div class="card"><div class="t"><span class="pill">利润表结构</span></div><div class="d">收入 − 销售成本 = 毛利；毛利 + 其他收入与利得 − 费用 = 净利。</div></div>
+        <div class="card"><div class="t"><span class="pill">净利口径</span></div><div class="d">总收入 − 总费用 + 利得 − 损失；利得与损失多来自核心业务外的活动。</div></div>
+        <div class="card"><div class="t"><span class="tag warn">重点</span>盈利质量</div><div class="d">不只看当期数额，还要判断利润是否可持续、是否真实反映经营表现。</div></div>
+        <div class="card"><div class="t"><span class="tag tip">现金流</span>三大块</div><div class="d">经营、投资、筹资；作用是验证账面与现实经济是否一致。</div></div>
+      </div>
+      <div class="note"><span class="ic">⚠️</span><span>摊销与耗用物料（第 11、12 笔）是「费用化」而不是现金支出——这类分录里不出现现金，是理解权责发生制的关键。</span></div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <div class="sec-h"><span class="num n6">6</span><div><h2>前沿：REA 模型与 AI 边界</h2><p>会计的数字化不只是把账搬上电脑</p></div></div>
+      <div class="fig-row">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&auto=format&fit=crop&q=70" alt="芯片与电路">
+          <figcaption>图 8 · REA 用「资源—事件—主体」重构会计记录，摆脱借贷框架。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1633412802994-5c058f8e1c12?w=700&auto=format&fit=crop&q=70" alt="AI 与机器人">
+          <figcaption>图 9 · AI 负责录入、核对与分析，但判断与责任仍落在人身上。</figcaption>
+        </figure>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><div class="t"><span class="tag good">优势</span>承载非财务数据</div><div class="d">REA 可同时记录财务与非财务信息，从事件序列中识别流程浪费。</div></div>
+        <div class="card"><div class="t"><span class="tag warn">局限</span>落地成本</div><div class="d">需重做数据库设计，目前尚无统一行业标准与审计规范。</div></div>
+        <div class="card"><div class="t"><span class="tag tip">AI 场景</span></div><div class="d">发票 OCR 录入、数据核对、预测分析、决策支持。</div></div>
+        <div class="card"><div class="t"><span class="tag warn">风险</span></div><div class="d">数据安全、合规成本、员工技能转型，是绕不开的代价。</div></div>
+        <div class="card"><div class="t"><span class="tag dr">考试</span>计算器规则</div><div class="d">期末只准带无记忆、无 AI 功能的计算器。</div></div>
+        <div class="card"><div class="t"><span class="tag good">建议</span>基础打牢</div><div class="d">借贷规则与报表逻辑是 AI 无法替代的判断底座，先把本节练熟。</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<a class="back" href="#">↑ 回到顶部</a>
+<footer>复式记账与财务报表分析 · 图文复习资料｜由课程录音整理，配图为示意图，具体数字以课堂材料为准</footer>
+</body>
+</html>

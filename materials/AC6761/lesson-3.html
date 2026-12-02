@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三节课 · 全课图文复习页（00:26–1:42:52 完整版）</title>
+<style>
+:root{
+  --paper:#f6f3ea; --sheet:#fffdf8; --ink:#22292e; --ink2:#3c474e; --mute:#77838a;
+  --rule:#ded8c9; --rule2:#ebe6da;
+  --navy:#2f4f63; --navy-l:#e8eff2; --clay:#b45b32; --clay-l:#faece3;
+  --green:#3f7a5e; --green-l:#e7f2eb; --gold:#a8842c; --gold-l:#f7f0dc;
+  --side:#1c2f3a; --side-l:#2b4452;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+/* ---------- 侧栏 ---------- */
+#side{position:fixed;left:0;top:0;bottom:0;width:252px;background:var(--side);color:#dbe6ea;
+  overflow-y:auto;z-index:30;border-right:1px solid #0f2029}
+#side .brand{padding:26px 22px 18px;border-bottom:1px solid #33505e}
+#side .brand .k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8fb0bd;margin-bottom:8px}
+#side .brand h1{font-size:17px;line-height:1.5;margin:0;color:#fff;font-weight:700}
+#side .brand p{font-size:11.5px;color:#9db6c0;margin:10px 0 0;line-height:1.6}
+#side nav{padding:14px 0 30px}
+#side .grp{font-size:10px;letter-spacing:.18em;color:#7fa0ae;padding:14px 22px 6px;text-transform:uppercase}
+#side a{display:block;padding:7px 22px;color:#c6d6dc;text-decoration:none;font-size:12.5px;border-left:3px solid transparent}
+#side a:hover{background:var(--side-l);color:#fff;border-left-color:var(--clay)}
+#side a .t{color:#7c9aa7;font-variant-numeric:tabular-nums;font-size:10.5px;margin-left:4px}
+/* ---------- 主区 ---------- */
+#main{margin-left:252px;padding:0 46px 90px;max-width:1240px}
+header.top{padding:52px 0 34px;border-bottom:2px solid var(--ink)}
+header.top .k{font-size:11px;letter-spacing:.2em;color:var(--clay);text-transform:uppercase;margin-bottom:12px}
+header.top h2{font-size:34px;line-height:1.35;margin:0 0 14px;letter-spacing:.5px}
+header.top .sub{font-size:15px;color:var(--ink2);max-width:760px;margin:0}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border:1px solid var(--rule);background:var(--sheet)}
+.meter{padding:16px 18px;border-right:1px solid var(--rule)}
+.meter:last-child{border-right:0}
+.meter b{display:block;font-size:21px;line-height:1.25;color:var(--navy);font-variant-numeric:tabular-nums}
+.meter span{font-size:11.5px;color:var(--mute)}
+/* ---------- 章节 ---------- */
+.part{margin-top:56px;border-top:1px solid var(--rule);padding-top:18px}
+.part-label{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);font-weight:700}
+.part-label .bar{height:1px;flex:1;background:var(--rule)}
+section{scroll-margin-top:24px;padding-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sec-n{font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:2px 9px;border-radius:3px;font-variant-numeric:tabular-nums}
+.sec-h h3{font-size:22px;margin:0;letter-spacing:.3px}
+.time{font-size:11.5px;color:var(--clay);font-variant-numeric:tabular-nums;font-weight:600}
+.lede{font-size:13.5px;color:var(--mute);margin:8px 0 20px;max-width:820px}
+h4{font-size:15px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--clay)}
+p{margin:0 0 12px;font-size:14px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:20px 22px;margin-bottom:16px}
+.sheet.tight{padding:14px 16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.note{background:var(--gold-l);border-left:4px solid var(--gold);padding:13px 17px;font-size:13px;margin:0 0 16px}
+.note b{display:block;margin-bottom:4px;color:#7a611c}
+.note.blue{background:var(--navy-l);border-left-color:var(--navy)}
+.note.blue b{color:var(--navy)}
+.note.green{background:var(--green-l);border-left-color:var(--green)}
+.note.green b{color:var(--green)}
+.note.red{background:var(--clay-l);border-left-color:var(--clay)}
+.note.red b{color:var(--clay)}
+/* ---------- 图 ---------- */
+figure{margin:0 0 16px;background:var(--sheet);border:1px solid var(--rule);padding:14px 14px 9px}
+.svgbox svg{width:100%;height:auto;display:block}
+figure .svgbox svg{width:100%;height:auto;display:block}
+figure figcaption{font-size:11.5px;color:var(--mute);border-top:1px dashed var(--rule);padding-top:8px;margin-top:7px;line-height:1.6}
+figure.flat{padding:8px 8px 4px}
+/* ---------- 表 ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;border-bottom:1px solid var(--rule2);text-align:left}
+th{font-size:11px;letter-spacing:.06em;color:var(--mute);background:#f2eee4;font-weight:700;text-transform:uppercase}
+td.n,th.n{text-align:right}
+tbody tr:hover{background:#faf7ef}
+tr.sum td{font-weight:700;background:var(--green-l);border-top:2px solid var(--green);color:#265540}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#efe9da;padding:1px 5px;border-radius:3px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border:1px solid var(--rule);color:var(--mute);background:#faf7ef;border-radius:2px;margin-left:5px}
+.tag.src{background:var(--green-l);border-color:#b9d8c5;color:var(--green)}
+.tag.warn{background:var(--gold-l);border-color:#e2d09c;color:#7a611c}
+.tag.hard{background:var(--clay-l);border-color:#e8c3ae;color:var(--clay)}
+/* ---------- 分录卡 ---------- */
+.tx{background:var(--sheet);border:1px solid var(--rule);padding:11px 12px 7px}
+.tx .h{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.tx .d{font-size:11.5px;color:var(--mute);min-height:30px;line-height:1.55}
+.tx .d.red{color:var(--clay)}
+.chip{font:inherit;font-size:10.5px;border:1px solid var(--rule);background:#faf7ef;color:var(--mute);border-radius:2px;padding:1px 6px;cursor:pointer}
+.chip:hover{border-color:var(--navy);color:var(--navy);background:var(--navy-l)}
+.acct{background:var(--sheet);border:1px solid var(--rule);padding:8px 8px 4px;transition:.25s}
+.acct.flash{box-shadow:0 0 0 3px rgba(180,91,50,.28);border-color:var(--clay)}
+.acct figcaption{font-size:10.5px;color:var(--mute);text-align:center;padding:5px 0 2px}
+/* ---------- 自测 ---------- */
+details{background:var(--sheet);border:1px solid var(--rule);padding:11px 15px;margin-bottom:8px}
+summary{cursor:pointer;font-size:13.5px;font-weight:600}
+details[open] summary{color:var(--navy);margin-bottom:7px}
+details p{font-size:13px;color:var(--ink2);margin:0}
+ul.t{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+ul.t li{margin-bottom:6px}
+.quote{border-left:2px solid var(--rule);padding-left:14px;color:var(--ink2);font-size:13px;font-style:italic;margin:10px 0}
+footer{margin-top:64px;border-top:2px solid var(--ink);padding-top:18px;font-size:12px;color:var(--mute)}
+@media(max-width:1000px){
+  #side{position:static;width:auto;height:auto;border-right:0}
+  #side nav{display:flex;flex-wrap:wrap;padding:8px 12px 14px}
+  #side .grp{width:100%;padding:8px 10px 2px}
+  #side a{padding:4px 10px;border-left:0}
+  #main{margin-left:0;padding:0 20px 60px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .meters{grid-template-columns:repeat(2,1fr)}
+  .meter:nth-child(2){border-right:0}
+  .meter:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+@media print{#side{display:none}#main{margin:0;max-width:none}header.top{padding-top:10px}}
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <div class="brand">
+    <div class="k">Accounting · Lecture 03</div>
+    <h1>从 T 账户到<br>耐克为什么外包</h1>
+    <p>全课 00:26 – 1:42:52<br>537 行转写 · 独立重制完整版</p>
+  </div>
+  <nav>
+    <div class="grp">课前</div>
+    <a href="#s0">00 阅读说明与材料校准</a>
+    <a href="#s1">01 全课时间轴与逐段索引</a>
+    <div class="grp">Part A · 记录 Record</div>
+    <a href="#s2">02 借贷方向规则 <span class="t">00:26–11:49</span></a>
+    <a href="#s3">03 十二笔业务 <span class="t">01:30–19:30</span></a>
+    <a href="#s4">04 十二个 T 账户 <span class="t">20:09–22:00</span></a>
+    <a href="#s5">05 四个隐性结转 <span class="t">12:15–19:30</span></a>
+    <div class="grp">Part B · 验平与报表</div>
+    <a href="#s6">06 试算表与原文三步 <span class="t">24:27–27:46</span></a>
+    <a href="#s7">07 试算表 vs 资产负债表 <span class="t">28:11–33:45</span></a>
+    <div class="grp">Part C · 沟通 Communicate</div>
+    <a href="#s8">08 财报体系与年报 <span class="t">42:36–51:17</span></a>
+    <a href="#s9">09 AI 能做与不能做 <span class="t">34:11–42:09</span></a>
+    <a href="#s10">10 资产负债表解构 <span class="t">51:17–1:14:16</span></a>
+    <a href="#s11">11 判断、盈余管理与局限 <span class="t">54:15–1:15:31</span></a>
+    <a href="#s12">12 防幻觉提示词 <span class="t">1:16:26–1:27:20</span></a>
+    <div class="grp">Part D · 分析与案例</div>
+    <a href="#s13">13 共同比报表 <span class="t">1:29:45–1:38:34</span></a>
+    <a href="#s14">14 耐克：外包与轻资产 <span class="t">1:39:27–1:42:52</span></a>
+    <div class="grp">课后</div>
+    <a href="#s15">15 易错清单</a>
+    <a href="#s16">16 快速自测</a>
+  </nav>
+</aside>
+
+<div id="main">
+<header class="top">
+  <div class="k">Full-session structured review · 全新独立制作</div>
+  <h2>第三节课 · 全课图文复习页</h2>
+  <p class="sub">从 12 笔业务的复式记账与 T 账户，走到试算表、财务报告体系、资产负债表的解构与局限，最后落到标题主题——耐克为什么 PPE 低、债务也低。全部 46 张示意图由页面代码绘制，覆盖转写文件 537 行、00:26 至 1:42:52 的完整课堂。</p>
+  <div class="meters">
+    <div class="meter"><b>537</b><span>行转写，全文通读</span></div>
+    <div class="meter"><b>1:42:52</b><span>全课时长</span></div>
+    <div class="meter"><b>12 + 12</b><span>笔分录 / 个 T 账户</span></div>
+    <div class="meter"><b id="m-fig">46</b><span>张代码绘制示意图</span></div>
+  </div>
+</header>
+
+<!-- ============ 00 ============ -->
+<div class="part"><div class="part-label">课前 · 校准<span class="bar"></span></div>
+<section id="s0">
+  <div class="sec-h"><span class="sec-n">00</span><h3>阅读说明与材料校准</h3><span class="time">全文 537 行</span></div>
+  <p class="lede">这一节先把口径说清楚，避免把三份不同的数字混在一起。</p>
+  <div class="note blue"><b>本页是独立重新制作，不改动此前任何文件</b>
+    依据原始转写文件 <code>第三节课：耐克资产负债表解读与外包原因.txt</code> 全文整理。文件标题对应的是课程<strong>最后一段（1:39:27 起）</strong>；前面依次是基础会计习题、试算表、财务报告、资产负债表、AI 分析与共同比报表。</div>
+  <div class="note"><b>语音转写中的数字噪声已按上下文校准</b>
+    「1000 500」「8000 800」「1000 100」「a thousand」「6000…2000」等还原为 40,000 / 24,000 / 1,000 / 1,500 / 9,000 / 6,000 / 800 / 1,000 / 2,000 / 4,000 / 2,000 / 1,100。<strong>双重校验：</strong>24,000 ÷ 12 = 2,000，正好对应「确认一个月租金费用」；按此登记后借贷合计<strong>同为 55,500</strong>。老师口述「difference 2000」应为转写丢字，现金实际期末余额为<strong>借 24,200</strong>。</div>
+  <div class="note red"><b>三组数字，务必分清楚</b>
+    ① <strong>本题 12 笔业务</strong>（00:26–22:00）→ 本页第 02–06 节，现金 24,200，借贷合计 55,500。<br>
+    ② <strong>24:50 之后老师展示的另一道试算表例题</strong>（25:53 起）→ 现金 4,275，含 prepaid insurance、unearned consulting revenue、common stock、dividend、salary expense。<br>
+    ③ <strong>28:29 视频里的资产负债表示例</strong> → 现金 68,000、总资产 71,150、权益由 20,000 变 66,150 等。<br>
+    后两组是课堂演示用的独立例题，<strong>不能代入本题</strong>。</div>
+  <div class="note green"><b>标注约定</b>
+    <span class="tag src">原文</span> 表示转写中明确出现的数据或结论；其余为结构化整理。个别百分比（如 2015 年「76.5%」、2016 年「18.5%」）转写未说明是占比还是变动率，<span class="tag warn">口径存疑</span>，按原话保留，不代为推算。</div>
+</section>
+
+<section id="s1">
+  <div class="sec-h"><span class="sec-n">01</span><h3>全课时间轴与逐段索引</h3><span class="time">00:26 – 1:42:52</span></div>
+  <p class="lede">34:11 老师点明课程主线：会计 = <strong>identify 识别 → record 记录 → communicate 沟通</strong>，第三章从沟通开始。下面这张时间轴与索引表覆盖全文，可当目录用。</p>
+  <figure><div class="svgbox" id="g-timeline"></div><figcaption>图 01　全课时间轴（代码绘制）。标题主题「耐克资产负债表与外包原因」出现在最后约 3 分钟。</figcaption></figure>
+  <div class="sheet"><table>
+    <thead><tr><th>时间</th><th>内容</th><th>本页章节</th></tr></thead>
+    <tbody id="idx-table"></tbody>
+  </table></div>
+</section>
+</div>
+
+<!-- ============ PART A ============ -->
+<div class="part"><div class="part-label">Part A · 记录 Record<span class="bar"></span></div>
+
+<section id="s2">
+  <div class="sec-h"><span class="sec-n">02</span><h3>借贷方向规则：从扩展会计等式出发</h3><span class="time">00:26 – 11:49</span></div>
+  <p class="lede">02:11 与 11:36 两次强调：资产在等式左边，所以「借增」；费用会抵减权益，所以<strong>费用的记法与资产相同、与权益相反</strong>。</p>
+  <figure><div class="svgbox" id="g-rule"></div><figcaption>图 02　借贷方向矩阵（代码绘制）：绿色＝借方登记增加，陶土色＝贷方登记增加。</figcaption></figure>
+  <div class="sheet"><table>
+    <thead><tr><th>类别</th><th>增加</th><th>减少</th><th>正常余额</th><th>课堂涉及的账户</th></tr></thead>
+    <tbody>
+      <tr><td>资产 Asset</td><td><strong>借 Debit</strong></td><td>贷</td><td><strong>借</strong></td><td>Cash / Prepaid Rent / Office Supplies / Equipment / A/R</td></tr>
+      <tr><td>费用 Expense</td><td><strong>借 Debit</strong></td><td>贷</td><td><strong>借</strong></td><td>Utilities / Rent / Supplies / Depreciation / Salary Expense</td></tr>
+      <tr><td>提款·股利 Withdrawal / Dividend</td><td><strong>借 Debit</strong></td><td>贷</td><td><strong>借</strong></td><td>Owner's Withdrawal（13:54）、Dividend（26:50）</td></tr>
+      <tr><td>负债 Liability</td><td>贷</td><td><strong>借</strong></td><td><strong>贷</strong></td><td>A/P、Unearned / Deferred Revenue、Notes Payable</td></tr>
+      <tr><td>权益 Equity</td><td>贷</td><td><strong>借</strong></td><td><strong>贷</strong></td><td>Owner's Capital / Paid-in Capital / Common Stock</td></tr>
+      <tr><td>收入 Revenue</td><td>贷</td><td><strong>借</strong></td><td><strong>贷</strong></td><td>Service Revenue</td></tr>
+    </tbody>
+  </table>
+  <p style="margin:12px 0 0;font-size:12.5px;color:var(--mute)">题目只要求「列示关键账户的发生额 + 期末余额」，<strong>不要求写借贷分录</strong>（01:49）；但每笔必须在至少两个 T 账户各记一笔，否则借贷不平（02:11）。账户名考试可能不给出，Owners' Equity 记不住可写 Paid-in Capital / Common Equity（02:46）。</p>
+  </div>
+  <div class="quote">「the treatment of expense is the same as asset … because the expense will be deducted from the equity」（11:36）</div>
+</section>
+
+<section id="s3">
+  <div class="sec-h"><span class="sec-n">03</span><h3>十二笔业务：逐笔资金流向</h3><span class="time">01:30 – 19:30</span></div>
+  <p class="lede">每张小图是一笔业务：左＝借记账户，右＝贷记账户，中间＝金额与方向。点击账户名可跳到第 04 节并高亮对应 T 账户。</p>
+  <div class="grid2" id="tx-grid"></div>
+  <div class="note"><b>三条题干暗语</b>
+    <code>in advance</code> → 预付，先记<strong>资产</strong>不是费用（03:13）；<code>on account / on credit</code> → <strong>没有现金</strong>，采购形成 A/P、赊销形成 A/R（06:05、08:45）；两者都没提且是费用，才默认现付（10:34）。</div>
+</section>
+
+<section id="s4">
+  <div class="sec-h"><span class="sec-n">04</span><h3>十二个 T 账户与期末余额</h3><span class="time">20:09 – 22:00</span></div>
+  <p class="lede">以下 12 张 T 账户由页面脚本从上面 12 笔分录自动登记、自动结出余额，不是手抄。左侧恒为借方、右侧恒为贷方。</p>
+  <div class="grid3" id="acct-grid"></div>
+  <div class="note blue"><b>结余额算法</b>
+    比较左右合计，把差额写在<strong>较大的那一侧</strong>作为期末余额。老师强调「if you put to the credit side you will lose point」（21:03）。26:17 补充：零余额账户也可照常列在正常余额那一侧（范例中 A/R 为 0 仍放借方）。25:25 说明为何非要算余额——<strong>这个数字才会被放进试算表、进而出现在资产负债表</strong>。</div>
+</section>
+
+<section id="s5">
+  <div class="sec-h"><span class="sec-n">05</span><h3>四个「题干没说破」的隐性结转</h3><span class="time">12:15 – 19:30</span></div>
+  <p class="lede">这四笔都是「先记一个存量，再按实际发生结转一部分」：题干不点名账户，必须自己回头查前面对应的业务（13:54、15:44、17:39、19:30）。</p>
+  <div class="grid2" id="split-grid"></div>
+  <div class="sheet"><ul class="t">
+    <li><strong>预付租金</strong>：24,000 是资产；一个月后把 2,000 转成 Rent Expense，无现金流。</li>
+    <li><strong>应收账款</strong>：6,000 赊销时收入已确认；收 4,000 只是 A/R → Cash，<strong>不能再贷一次收入</strong>。</li>
+    <li><strong>应付账款</strong>：付 1,000 是减少负债（借 A/P），题干写 office supplies 是干扰项。</li>
+    <li><strong>办公用品</strong>：买时 1,500 全是资产；本月用掉 1,100 转费用，剩 400 仍为资产。</li>
+  </ul></div>
+</section>
+</div>
+
+<!-- ============ PART B ============ -->
+<div class="part"><div class="part-label">Part B · 验平与报表<span class="bar"></span></div>
+
+<section id="s6">
+  <div class="sec-h"><span class="sec-n">06</span><h3>试算表：课堂原文的三步与本题结果</h3><span class="time">24:27 – 27:46</span></div>
+  <p class="lede">「A sheet which is so called trial balance, <strong>it's not the final balance sheet</strong>」（24:27）。</p>
+  <figure><div class="svgbox" id="g-steps"></div><figcaption>图 03　编制试算表的三步 <span class="tag src">原文</span>（24:27 + 24:50，代码绘制）。</figcaption></figure>
+  <div class="note green"><b>原文三步 <span class="tag src">原文</span></b>
+    ① <strong>List every account title and its amount</strong> in the trial balance，依据各 T 账户的信息；<br>
+    ② 若账户余额为零，可在正常余额列写 0，也可以完全不列；<strong>compute the total debit balances and the total credit balances</strong>；<br>
+    ③ <strong>Prove total debit balance equals total credit balance</strong>——贷方合计永远等于借方合计。</div>
+  <figure><div class="svgbox" id="g-balance"></div><figcaption>图 04　本题 12 个账户的借贷余额合计（代码绘制）：两侧等高，均为 55,500。</figcaption></figure>
+  <div class="sheet"><h4 style="margin-top:0">试算表 · 本题 12 笔业务</h4>
+    <table id="tb-table"><thead><tr><th>账户</th><th>类别</th><th class="n">借方余额</th><th class="n">贷方余额</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="note"><b>26:17–27:46 的另一道例题</b>
+    老师展示的范例含 Cash（借 4,275）、A/R（0，仍放借方）、Supplies、Prepaid Insurance、Equipment、A/P、Unearned Consulting Revenue（负债）、Common Stock（贷）、Dividend（借）、Revenue（贷）、Salary / Rent / Utility Expense（借）。26:50 特别解释：<strong>dividend 是权益的减少，所以余额在借方</strong>；收入增加权益所以在贷方；费用抵减权益所以在借方。</div>
+</section>
+
+<section id="s7">
+  <div class="sec-h"><span class="sec-n">07</span><h3>试算表 vs 资产负债表：视频五问</h3><span class="time">28:11 – 33:45</span></div>
+  <p class="lede">28:29 插入一段视频，用五个问题区分两者；32:54 给出答案，33:45 老师收束到披露流程。</p>
+  <figure><div class="svgbox" id="g-five"></div><figcaption>图 05　视频五问对照（代码绘制）。左＝试算表，右＝资产负债表。</figcaption></figure>
+  <div class="grid2">
+    <div class="sheet tight"><b>Trial Balance 试算表</b><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0">所有总账账户及其借/贷余额的清单；<strong>内部会计报告</strong>；可在流程任意阶段（含调整分录后）反复编制；用来查数学错误、监控记录准确性、验证账户余额；从<strong>最终试算表</strong>才能编制财务报表（29:22–29:42）。</p></div>
+    <div class="sheet tight"><b>Balance Sheet 资产负债表</b><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0">又称 Statement of Financial Position，是<strong>某一时点</strong>「公司拥有什么、欠什么」的总览；只有资产、负债、权益三类账户进入；资产按流动性从高到低；对内对外都可用（30:03–30:37）。</p></div>
+  </div>
+  <figure><div class="svgbox" id="g-flow"></div><figcaption>图 06　从 T 账户到对外披露的流程（代码绘制）。</figcaption></figure>
+  <div class="quote">「Normally when we prepare the trial balance that is for the internal use of the enterprise … we still need some adjusting, then follow the format of the balance sheet, then finally it will be listed in the annual report」（33:45）</div>
+</section>
+</div>
+
+<!-- ============ PART C ============ -->
+<div class="part"><div class="part-label">Part C · 沟通 Communicate<span class="bar"></span></div>
+
+<section id="s8">
+  <div class="sec-h"><span class="sec-n">08</span><h3>财务报告体系与年报组成</h3><span class="time">42:36 – 51:17</span></div>
+  <p class="lede">42:36 进入第三章：把会计信息沟通给资本市场。45:37 起的视频给出财务报告的定义、目标、五类形式与好处。</p>
+  <figure><div class="svgbox" id="g-report"></div><figcaption>图 07　财务报告体系、年报组成与四大报表（代码绘制）。</figcaption></figure>
+  <div class="grid2">
+    <div class="sheet tight"><b>年报常见组成（43:09–44:52）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">公司概况、董事与高管简介、董事会报告、主席声明、<strong>MD&amp;A 管理层讨论与分析</strong>（未来展望、行业趋势、产品市场）、公司治理 / ESG 报告、<strong>独立审计报告</strong>、财务摘要，以及四表与附注。格式由公司自选，但大体相通。</p></div>
+    <div class="sheet tight"><b>四大报表与附注（44:15–44:52）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">利润表 / 损益表、资产负债表（财务状况表）、现金流量表、权益变动表。未决诉讼可能要赔 250,000、所采用的会计准则与金额确定方法等，无法直接进报表，放在 <strong>notes 或补充资料</strong>披露。</p></div>
+    <div class="sheet tight"><b>五类财务报告（47:27–49:04）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">① 财务报表　② 年报　③ MD&amp;A　④ 监管备案（SEC 10-K、季报）　⑤ 可持续发展 / ESG 报告。</p></div>
+    <div class="sheet tight"><b>目标与好处（45:37–50:43）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">向投资者、债权人、员工、监管者提供<strong>相关且可靠</strong>的信息，支持投资 / 信贷决策，沟通盈利性、流动性与偿债能力，建立信任；带来透明度、知情决策、合规、投资者信心与业绩评价。</p></div>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="sec-h"><span class="sec-n">09</span><h3>AI 能做与不能做：从编试算表到诉讼判断</h3><span class="time">34:11 – 42:09</span></div>
+  <p class="lede">老师两次现场演示 AI：先让它编试算表（很容易），再用一个诉讼案例说明它看不到「当下」。</p>
+  <figure><div class="svgbox" id="g-ai"></div><figcaption>图 08　同一桩诉讼，AI 看历史平均 vs 人类读现场（38:05–41:20，代码绘制）。</figcaption></figure>
+  <div class="grid2">
+    <div class="sheet tight"><b>AI 擅长的（34:29–37:21）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">上传交易后，Gemini 逐笔给出 journal entry，再自动归集借贷两侧、算出各账户余额并验平；把要求改成「逐笔分析每个交易影响哪些 T 账户」也能给出。36:06 老师补充：有分录后计算更容易，但<strong>本题并不要求写分录</strong>，直接用 T 账户更省事。</p></div>
+    <div class="sheet tight"><b>AI 看不到的（39:11–41:20）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">AI 看 10,000 宗旧案，8/10 类似诉讼约赔 <strong>100,000</strong>；人类从律师处得知庭审昨天已开始、证人紧张、陪审团不友善、法官对大企业严厉，且对方律师在咖啡间提出 <strong>250,000</strong> 和解。真实成本更接近后者。</p></div>
+  </div>
+  <div class="note red"><b>结论（39:56–42:09）</b>
+    「AI only looks at the past, humans see what is happening right now」。每桩诉讼都是独特的，预测需要人类常识、实时对话与「读房间」的能力；<strong>AI 的分析只能基于你喂给它的、且偏历史视角的信息</strong>。这正是老师在课程开头主张「需要一套能容纳更多信息的系统」的伏笔。</div>
+</section>
+
+<section id="s10">
+  <div class="sec-h"><span class="sec-n">10</span><h3>资产负债表解构：三要素、分类与权益</h3><span class="time">51:17 – 1:14:16</span></div>
+  <p class="lede">51:17 关键定性：资产负债表是<strong>某一时点的快照</strong>，区别于利润表 / 现金流量表的「一段期间」。</p>
+  <figure><div class="svgbox" id="g-bs"></div><figcaption>图 09　资产 = 负债 + 权益：左右等高的结构条（代码绘制）。</figcaption></figure>
+  <figure><div class="svgbox" id="g-class"></div><figcaption>图 10　流动 / 非流动分类（53:04–1:07:13，代码绘制）。划分标准：一年或一个营业周期，<strong>孰长</strong>。</figcaption></figure>
+  <div class="grid2">
+    <div class="sheet tight"><b>三要素定义（51:59–52:43）</b><ul class="t">
+      <li><strong>资产</strong>：企业拥有或控制、能带来 probable future benefits 的资源。</li>
+      <li><strong>负债</strong>：债权人对资产的求偿权；对债权人是<strong>固定回报、较低风险</strong>。</li>
+      <li><strong>权益</strong>：总资产减总负债的剩余求偿权；股东<strong>后于债权人受偿，风险更高</strong>。</li></ul></div>
+    <div class="sheet tight"><b>经营循环与排列（53:04 / 30:37）</b><ul class="t">
+      <li>现金 → 购料 → 生产 → 销售 → 应收 → 收现，完成一个 operating cycle。</li>
+      <li>资产按<strong>流动性从高到低</strong>列示；流动资产含存货、应收账款、现金及等价物。</li>
+      <li>非流动资产含 PPE、长期投资、无形资产；递延收入（unearned revenue）是<strong>负债</strong>。</li></ul></div>
+  </div>
+  <h4>权益各科目的数值来源</h4>
+  <figure><div class="svgbox" id="g-equity"></div><figcaption>图 11　六组权益数字（1:08:07–1:13:26，代码绘制）。</figcaption></figure>
+  <div class="sheet"><ul class="t">
+    <li><strong>股本与溢价</strong>：10,000 股、面值 1；若按每股 5 发行，收现 50,000 ＝ 股本 10,000 + <strong>share premium 40,000</strong>（additional paid-in capital）。</li>
+    <li><strong>库存股</strong>：以每股 6 回购 1,000 股 → Treasury stock 6,000，是<strong>权益的抵减项</strong>，因为这部分股份不再流通于市场。</li>
+    <li><strong>留存收益</strong>：利润 20,000 − 股利 5,000 ＝ <strong>15,000</strong>，累计未分配利润。</li>
+    <li><strong>AOCI</strong>：100 买入的证券年末涨到 150 但未卖出，未实现的 50 计入其他综合收益。</li>
+    <li><strong>商誉</strong>：B 公司资产 10M − 负债 8M ＝ 净资产 2M；A 因竞购实付 5M → <strong>外购商誉 3M</strong>。内部生成的客户关系、员工技能、声誉通常<strong>不确认</strong>。</li>
+    <li><strong>非控制性权益</strong>：A 持 B 80%，B 净资产 100 → 归属母公司 80 / NCI 20；B 净利 10 → NCI 2，合并报表须同时反映。</li>
+  </ul></div>
+  <div class="note"><b>另一种列报形式（1:28:16–1:29:10）</b>
+    范例把格式写成「总资产 − 流动负债 ＝ 非流动负债 + 权益」，并单列 net current assets。老师提醒：与通常的「资产 = 负债 + 权益」<strong>只是形式不同，底层逻辑相同</strong>。</div>
+</section>
+
+<section id="s11">
+  <div class="sec-h"><span class="sec-n">11</span><h3>会计判断、盈余管理与历史成本局限</h3><span class="time">54:15 – 1:15:31</span></div>
+  <div class="grid2">
+    <figure><div class="svgbox" id="g-dep"></div><figcaption>图 12　10,000 设备 / 10 年：直线法 vs 加速法（54:42–1:04:58）。</figcaption></figure>
+    <figure><div class="svgbox" id="g-gw"></div><figcaption>图 13　并购商誉：5M − 2M ＝ 3M（59:21–1:00:52）。</figcaption></figure>
+  </div>
+  <figure><div class="svgbox" id="g-limit"></div><figcaption>图 14　账面价值与当前公允价值、表内与表外的落差（1:14:40–1:15:31，代码绘制）。</figcaption></figure>
+  <div class="grid2">
+    <div class="sheet tight"><b>折旧与政策选择</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">PPE 按历史成本入账并计提折旧；直线法每年 1,000。改用加速法后首年费用可能变成 3,000，净利因此少 2,000——<strong>只换一种会计政策，报表数字就不同</strong>。残值、实际年限、方法选择会同时影响资产负债表与利润表。</p></div>
+    <div class="sheet tight"><b>存货与盈余管理</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">存货按<strong>成本与可变现净值孰低</strong>列报，占用资金，易成为盈余管理甚至舞弊（延迟减值、虚增存货）的抓手。1:05:33 定义：管理层借会计政策选择甚至误导性数字让利润看起来更好，以吸引投资者。</p></div>
+    <div class="sheet tight"><b>资产负债表能回答什么（1:14:16）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">公司规模（总资产 / 净资产）、资产如何融资（债务 / 外部股权 / 内部留存收益）、明年要还多少债、手上有多少现金与速动资产、主要科目的趋势或突变。</p></div>
+    <div class="sheet tight"><b>公认局限（1:14:40–1:15:31）</b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">历史成本 + 折旧可靠，但<strong>不代表当前公允价值</strong>（土地楼宇可能已大幅升值）；R&amp;D 能力、内部生成无形资产、或有诉讼<strong>不确认为资产 / 负债</strong>，只能进附注或补充资料。</p></div>
+  </div>
+</section>
+
+<section id="s12">
+  <div class="sec-h"><span class="sec-n">12</span><h3>用 AI 分析资产负债表：防幻觉提示词</h3><span class="time">1:16:26 – 1:27:20</span></div>
+  <p class="lede">老师现场先后试 Kimi 与 Gemini，并给出一段可直接复制的提示词框架。</p>
+  <figure><div class="svgbox" id="g-prompt"></div><figcaption>图 15　提示词六项检查清单（1:17:37–1:19:08，代码绘制）。</figcaption></figure>
+  <div class="sheet"><ul class="t">
+    <li><strong>角色与任务</strong>：<code>act as a financial statement analyst</code>，明确要 AI 做什么，避免自由发挥。</li>
+    <li><strong>指定来源</strong>：找<strong>最近一期年报 / 10-K</strong>（美股由 SEC 要求提交）；明确财年截止日；用公司 <strong>Investor Relations 官网或 SEC EDGAR</strong>。</li>
+    <li><strong>排除二手信息</strong>：不要依赖 press release、blogs、secondary summaries——AI 会编数字或引用不可靠来源，即 <strong>hallucination</strong>。</li>
+    <li><strong>要求回传元信息</strong>：文档标题、数据来源、币种与单位，便于自行下载核对。</li>
+    <li><strong>课堂演示</strong>：Tesla 10-K、FY 截止 2025-12-31、含 filing date 与 Item 8 / MD&amp;A / Consolidated Balance Sheet（1:22:52–1:24:12）。</li>
+    <li><strong>分析「资产如何融资」</strong>：Gemini 给出债务融资（debt ratio ＝ 负债 / 总资产）、外部股权融资、内部融资（留存收益 / 累计储备）三条路径；1:27:20 老师特别赞许 <strong>AI 自己指出「只用资产负债表存在局限」</strong>，这反过来能帮助改进提示词。</li>
+  </ul></div>
+</section>
+</div>
+
+<!-- ============ PART D ============ -->
+<div class="part"><div class="part-label">Part D · 分析与案例<span class="bar"></span></div>
+
+<section id="s13">
+  <div class="sec-h"><span class="sec-n">13</span><h3>共同比报表 Common-size Statements</h3><span class="time">1:29:45 – 1:38:34</span></div>
+  <p class="lede">把每个项目换算成百分比：<strong>资产负债表一律除以总资产</strong>，利润表除以总收入 / 销售额。这样才能跨公司、跨时间、跨币种、跨规模比较。</p>
+  <figure><div class="svgbox" id="g-common"></div><figcaption>图 16　Company A 的 100% 堆叠条（1:31:17–1:32:52，代码绘制）：总资产 3 M，流动资产 2 M → 66.7%。</figcaption></figure>
+  <div class="note blue"><b>为什么必须换算（1:30:25）</b>
+    2019 年 PPE 的<strong>绝对金额</strong>高于 2018 年，但 PPE 占总资产的<strong>百分比</strong>可能反而下降——只看原值会得出相反结论。B 公司同理，先算自己的总资产（3.5 M）再逐项相除，不能拿 A 的分母去套。</div>
+  <div class="sheet"><h4 style="margin-top:0">Nike 共同比表里的关键百分比 <span class="tag src">原文</span></h4>
+    <table><thead><tr><th>项目</th><th>课堂口述数值</th><th>读法</th></tr></thead><tbody>
+      <tr><td>PPE 固定资产</td><td>约 15%</td><td>相比其他制造业明显偏低</td></tr>
+      <tr><td>Notes payable 应付票据</td><td>0.9% / 0.3% / 0%</td><td>三年，极低</td></tr>
+      <tr><td>Long-term debt 长期债务</td><td>6.4% / 5% / 9.4%</td><td>约 6–7%，不高</td></tr>
+      <tr><td>Cash &amp; equivalents</td><td>约 15–16%</td><td>跨行业比较属偏高</td></tr>
+      <tr><td>现金 2015 / 2016 变动</td><td>76.5% / 18.5% <span class="tag warn">口径存疑</span></td><td>2015 大幅上升、2016 略降；转写未说明是占比还是变动率</td></tr>
+    </tbody></table>
+    <p style="font-size:12px;color:var(--mute);margin:10px 0 0">案例为 Nike 2014 / 2015 / 2016 三年共同比与百分比变动表；所有原值按<strong>当年</strong>总资产缩放（1:36:40–1:37:55）。</p>
+  </div>
+</section>
+
+<section id="s14">
+  <div class="sec-h"><span class="sec-n">14</span><h3>标题主题：耐克为什么 PPE 低、债务也低</h3><span class="time">1:39:27 – 1:42:52</span></div>
+  <p class="lede">课程最后约 3 分钟，从「记账规则」走到「用报表解释商业模式」。这是文件名所指的结论段。</p>
+  <figure><div class="svgbox" id="g-nikebar"></div><figcaption>图 17　耐克共同比关键百分比（代码绘制）。柱高按 0–20% 缩放；PPE 与现金三年逐年数值转写未完整给出，按口述区间示意。</figcaption></figure>
+  <figure><div class="svgbox" id="g-chain"></div><figcaption>图 18　外包 → 轻资产 → 低举债 + 高现金 → 内部融资的因果链（代码绘制）。</figcaption></figure>
+  <div class="grid2">
+    <div class="sheet tight"><b>问题一：PPE 占比为何偏低？<span class="tag src">原文</span></b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">PPE 约 15%，相比其他制造业明显偏低。答案在案例背景：<strong>Nike outsourced its production</strong>——几乎所有鞋类与服饰都在亚洲及美国以外生产，总部不必自建厂房、土地与产线，因此不需要大量固定资产（1:39:27–1:40:33）。</p></div>
+    <div class="sheet tight"><b>问题二：应付票据与长期债务为何也低？<span class="tag src">原文</span></b><p style="font-size:12.5px;margin:6px 0 0;color:var(--ink2)">① 外包使其无需购置高额非流动资产，<strong>没有大额资金需求，也就不必向外举债</strong>；② 现金及等价物占比约 15–16%，明显高于多数行业公司，<strong>可用自有现金内部融资</strong>，无需向债权人借钱或申请长期贷款（1:41:04–1:42:52）。</p></div>
+  </div>
+  <div class="note green"><b>一句话记忆</b>
+    外包生产把「重资产 + 重融资」换成「轻资产 + 高现金」；共同比报表让这个结构差异从百分比里显形。这正是全课的落点：读资产负债表不能只看绝对金额，要把<strong>结构、趋势与公司战略</strong>放在一起解释。</div>
+</section>
+</div>
+
+<!-- ============ 课后 ============ -->
+<div class="part"><div class="part-label">课后 · 巩固<span class="bar"></span></div>
+<section id="s15">
+  <div class="sec-h"><span class="sec-n">15</span><h3>易错清单（按课堂原话整理）</h3></div>
+  <div class="grid2" id="pit-grid"></div>
+</section>
+<section id="s16">
+  <div class="sec-h"><span class="sec-n">16</span><h3>快速自测（点开看答案）</h3></div>
+  <div id="quiz"></div>
+</section>
+</div>
+
+<footer>
+  资料来源：课堂录音转写《第三节课：耐克资产负债表解读与外包原因.txt》<strong>全文 537 行（00:26 – 1:42:52）</strong>。<br>
+  本页为从零独立制作的完整版本，所有示意图均为内联 SVG、由页面脚本依据同一份分录数据与课堂数值生成；无外部图片、字体或网络依赖，可离线打开与打印。<br>
+  前 12 笔业务的借贷合计经脚本校验：55,500 = 55,500。转写含语音识别噪声，个别金额与百分比已按上下文校准并标注；若与课程讲义不一致，请以讲义为准，修改脚本顶部的 TX 数据即可联动更新全部分录图、T 账户与试算表。
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   数据区：本题 12 笔分录（改这里，分录图 / T账户 / 试算表联动）
+   ============================================================ */
+const TX=[
+ {id:1, text:"业主投入现金 40,000 开办企业",dr:"Cash",cr:"Owner's Capital",amt:40000,note:"资产↑ / 权益↑，最基础的一笔",hard:false},
+ {id:2, text:"预付一整年办公室租金 24,000",dr:"Prepaid Rent",cr:"Cash",amt:24000,note:"in advance → 预付费用是资产，不是费用",hard:true},
+ {id:3, text:"付现 1,000 购入办公设备",dr:"Equipment",cr:"Cash",amt:1000,note:"一项资产增、另一项资产减",hard:false},
+ {id:4, text:"赊购办公用品 1,500",dr:"Office Supplies",cr:"Accounts Payable",amt:1500,note:"on account → 未付现金，形成负债",hard:true},
+ {id:5, text:"提供咨询服务，当场收现 9,000",dr:"Cash",cr:"Service Revenue",amt:9000,note:"收入与权益同向：贷方登记增加",hard:false},
+ {id:6, text:"提供服务 6,000，款项暂未收到",dr:"Accounts Receivable",cr:"Service Revenue",amt:6000,note:"on account → 应收账款，仍要确认收入",hard:true},
+ {id:7, text:"支付当月水电费 800",dr:"Utilities Expense",cr:"Cash",amt:800,note:"无 in advance / on account，默认现付",hard:false},
+ {id:8, text:"付现 1,000 偿还部分前欠货款",dr:"Accounts Payable",cr:"Cash",amt:1000,note:"冲减的是应付账款，不是再记办公用品",hard:true},
+ {id:9, text:"业主提取 2,000 现金自用",dr:"Owner's Withdrawal",cr:"Cash",amt:2000,note:"提款减少权益，不是费用",hard:true},
+ {id:10,text:"从客户处收回现金 4,000",dr:"Cash",cr:"Accounts Receivable",amt:4000,note:"应收账款转现金，不再确认收入",hard:true},
+ {id:11,text:"确认本月租金费用 2,000",dr:"Rent Expense",cr:"Prepaid Rent",amt:2000,note:"24,000 ÷ 12；无现金流，纯结转",hard:true},
+ {id:12,text:"确认本月耗用办公用品 1,100",dr:"Supplies Expense",cr:"Office Supplies",amt:1100,note:"用掉的部分由资产转为费用",hard:true}
+];
+const META={
+ "Cash":{cn:"现金",cat:"资产",normal:"Dr"},
+ "Prepaid Rent":{cn:"预付租金",cat:"资产",normal:"Dr"},
+ "Office Supplies":{cn:"办公用品",cat:"资产",normal:"Dr"},
+ "Equipment":{cn:"办公设备",cat:"资产",normal:"Dr"},
+ "Accounts Receivable":{cn:"应收账款",cat:"资产",normal:"Dr"},
+ "Accounts Payable":{cn:"应付账款",cat:"负债",normal:"Cr"},
+ "Owner's Capital":{cn:"业主资本",cat:"权益",normal:"Cr"},
+ "Owner's Withdrawal":{cn:"业主提款",cat:"提款",normal:"Dr"},
+ "Service Revenue":{cn:"服务收入",cat:"收入",normal:"Cr"},
+ "Utilities Expense":{cn:"水电费",cat:"费用",normal:"Dr"},
+ "Rent Expense":{cn:"租金费用",cat:"费用",normal:"Dr"},
+ "Supplies Expense":{cn:"办公用品费用",cat:"费用",normal:"Dr"}
+};
+const ORDER=Object.keys(META),IDX={}; ORDER.forEach((k,i)=>IDX[k]=i);
+const fmt=n=>n.toLocaleString("en-US"),CIR="①②③④⑤⑥⑦⑧⑨⑩⑪⑫";
+const ACC=ORDER.map(k=>({key:k,...META[k],Dr:[],Cr:[],drSum:0,crSum:0,bal:0}));
+TX.forEach(t=>{ACC[IDX[t.dr]].Dr.push({tx:t.id,amt:t.amt});ACC[IDX[t.cr]].Cr.push({tx:t.id,amt:t.amt});});
+ACC.forEach(a=>{a.drSum=a.Dr.reduce((s,x)=>s+x.amt,0);a.crSum=a.Cr.reduce((s,x)=>s+x.amt,0);a.bal=a.drSum-a.crSum;});
+const DR=ACC.reduce((s,a)=>s+(a.bal>0?a.bal:0),0),CR=ACC.reduce((s,a)=>s+(a.bal<0?-a.bal:0),0);
+
+/* ============================================================
+   SVG 基础工具（属性统一加引号、文本统一转义）
+   ============================================================ */
+const P={navy:"#2f4f63",navyL:"#e8eff2",clay:"#b45b32",clayL:"#faece3",
+  green:"#3f7a5e",greenL:"#e7f2eb",gold:"#a8842c",goldL:"#f7f0dc",
+  ink:"#22292e",mute:"#77838a",rule:"#ded8c9",rule2:"#ebe6da",paper:"#fffdf8",grey:"#f2eee4",purple:"#6b5b8a"};
+const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const q=v=>String(v).replace(/"/g,"&quot;");
+function txt(x,y,s,body,extra=""){
+  const ex=extra.replace(/([a-zA-Z-]+)=([^\s"']+)(?=\s|$)/g,'$1="$2"');
+  return `<text x="${x}" y="${y}" font-size="${s}" font-family="-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,WenQuanYi Micro Hei,sans-serif" ${/fill=/.test(ex)?"":`fill="${P.ink}"`} ${ex}>${esc(body)}</text>`;
+}
+function box(x,y,w,h,fill,stroke,rx=6,extra=""){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" ${extra}/>`;}
+function line(x1,y1,x2,y2,col=P.rule,w=1,extra=""){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" ${extra}/>`;}
+function arrow(x1,y1,x2,y2,col=P.mute){return line(x1,y1,x2,y2,col,2)+`<path d="M${x2} ${y2} l-9 -5 l0 10 z" fill="${col}"/>`;}
+function open(W,H,label){return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${q(esc(label))}">${box(0,0,W,H,P.paper,"none",0)}`;}
+const close="</svg>";
+const put=(id,svg)=>document.getElementById(id).innerHTML=svg;
+
+/* ---------- 图 01 全课时间轴 ---------- */
+function gTimeline(){
+ const W=880,H=352,x0=44,x1=836;
+ const seg=[
+  {a:0,b:23,c:P.navy,t:"A · 复式记账 / T账户 / 期末余额",st:"00:26–22:00"},
+  {a:23,b:34,c:P.green,t:"B · 试算表 / 试算表 vs 资产负债表",st:"24:27–33:45"},
+  {a:34,b:42,c:P.clay,t:"AI 编表 + 诉讼案例（人类判断）",st:"34:11–42:09"},
+  {a:42,b:51,c:P.purple,t:"第三章 · 财务报告与年报体系",st:"42:36–51:17"},
+  {a:51,b:75,c:P.gold,t:"资产负债表三要素 / 分类 / 权益",st:"51:17–1:14:16"},
+  {a:75,b:90,c:P.clay,t:"局限 / 盈余管理 / 防幻觉提示词",st:"1:14:16–1:27:20"},
+  {a:90,b:100,c:"#9e2f42",t:"共同比报表 + 耐克外包结论",st:"1:29:45–1:42:52"}];
+ const px=v=>x0+(x1-x0)*v/100;
+ let s=open(W,H,"全课时间轴 00:26 至 1:42:52");
+ s+=txt(x0,26,11.5,"00:26","fill="+P.mute)+txt(x1,26,11.5,"1:42:52","text-anchor=end fill="+P.mute);
+ s+=line(x0,62,x1,62,"#c9c2b1",7,'stroke-linecap="round"');
+ seg.forEach((g,i)=>{const xa=px(g.a),w=px(g.b)-xa;
+  s+=box(xa,55,w,14,g.c,"none",4);
+  const col=i%2,row=Math.floor(i/2),bx=14+col*436,by=94+row*58,cx=bx+218;
+  s+=box(bx,by,424,48,P.paper,P.rule2,5)+box(bx+8,by+10,5,28,g.c,"none",2);
+  s+=txt(cx,by+21,12.5,g.t,"text-anchor=middle font-weight=600")+txt(cx,by+38,10.5,g.st,"text-anchor=middle fill="+P.mute);
+ });
+ s+=txt(440,338,11.5,"标题主题「耐克资产负债表与外包原因」出现在最后约 3 分钟","text-anchor=middle font-weight=600 fill="+P.clay);
+ put("g-timeline",s+close);
+}
+/* ---------- 图 02 借贷方向矩阵 ---------- */
+function gRule(){
+ const W=880,H=330;let s=open(W,H,"借贷方向矩阵");
+ s+=box(20,12,840,36,P.navy,"none",5)+txt(440,36,15,"扩展会计等式　Assets = Liabilities + Capital − Withdrawals + Revenues − Expenses","text-anchor=middle font-weight=700 fill=#ffffff");
+ const left=[["资产 Asset","现金 / 预付租金 / 用品 / 设备 / 应收账款"],
+             ["费用 Expense","水电费 / 租金费用 / 用品费用 / 折旧费用"],
+             ["提款 Withdrawal · 股利 Dividend","权益的抵减账户，不是费用"]];
+ const right=[["负债 Liability","应付账款 / 递延收入 / 应付票据"],
+              ["业主资本 Equity","Common Stock / Paid-in Capital"],
+              ["收入 Revenue","服务收入"]];
+ s+=box(20,62,410,42,P.greenL,"#b9d8c5",6)+txt(225,89,15,"借方 Debit 登记增加 ↑","text-anchor=middle font-weight=700 fill="+P.green);
+ s+=box(450,62,410,42,P.clayL,"#e8c3ae",6)+txt(655,89,15,"贷方 Credit 登记增加 ↑","text-anchor=middle font-weight=700 fill="+P.clay);
+ left.forEach((r,i)=>{const y=112+i*68;s+=box(20,y,410,58,i%2?P.paper:"#fbf9f2",P.rule2,5)
+   +txt(34,y+23,13,r[0],"font-weight=700 fill="+P.green)+txt(34,y+43,11,r[1],"fill="+P.mute);});
+ right.forEach((r,i)=>{const y=112+i*68;s+=box(450,y,410,58,i%2?P.paper:"#fbf9f2",P.rule2,5)
+   +txt(464,y+23,13,r[0],"font-weight=700 fill="+P.clay)+txt(464,y+43,11,r[1],"fill="+P.mute);});
+ s+=txt(440,325,11,"费用与资产同向、与权益相反；余额写错边会扣分（21:03）","text-anchor=middle font-weight=600 fill="+P.gold);
+ put("g-rule",s+close);
+}
+/* ---------- 12 张分录流向 ---------- */
+function mini(t){
+ const W=430,H=96;let s=open(W,H,`第${t.id}笔分录`);
+ s+=box(6,12,160,58,P.greenL,"#b9d8c5",6)+txt(16,34,13,META[t.dr].cn,"font-weight=700 fill="+P.green)+txt(16,53,10,t.dr,"fill="+P.mute);
+ s+=box(264,12,160,58,P.clayL,"#e8c3ae",6)+txt(274,34,13,META[t.cr].cn,"font-weight=700 fill="+P.clay)+txt(274,53,10,t.cr,"fill="+P.mute);
+ s+=arrow(170,41,258,41);
+ s+=box(178,22,74,38,P.paper,P.rule,16)+txt(215,46,13,fmt(t.amt),"text-anchor=middle font-weight=700");
+ s+=txt(10,88,10.5,"借 · Debit","fill="+P.green)+txt(420,88,10.5,"贷 · Credit","text-anchor=end fill="+P.clay);
+ return s+close;
+}
+/* ---------- 12 张 T 账户 ---------- */
+function tacc(a){
+ const W=300,head=76,rh=24,rows=Math.max(a.Dr.length,a.Cr.length,2),body=rows*rh+18,by=head+body,H=by+44;
+ const dr=a.bal>0,bc=dr?P.green:P.clay,bf=dr?P.greenL:P.clayL,bs=dr?"#b9d8c5":"#e8c3ae";
+ let s=open(W,H,`${a.cn} T账户`);
+ s+=box(1,1,W-2,H-2,P.paper,P.rule,6)+box(1,1,W-2,52,bf,"none",6);
+ s+=txt(12,23,14,a.cn,"font-weight=700")+txt(12,42,9.5,a.key+" · "+a.cat+" · 正常"+(a.normal==="Dr"?"借":"贷")+"余","fill="+P.mute);
+ s+=line(10,head,W-10,head,"#9aa6ac",2)+line(W/2,head,W/2,head+body,"#c9c2b1",1.5);
+ s+=txt(12,head-7,10.5,"Dr 借方","font-weight=700 fill="+P.green)+txt(W-12,head-7,10.5,"Cr 贷方","text-anchor=end font-weight=700 fill="+P.clay);
+ a.Dr.forEach((e,i)=>s+=txt(12,head+20+i*rh,11.5,CIR[e.tx-1]+"  "+fmt(e.amt),"fill="+P.green));
+ a.Cr.forEach((e,i)=>s+=txt(W-12,head+20+i*rh,11.5,fmt(e.amt)+"  "+CIR[e.tx-1],"text-anchor=end fill="+P.clay));
+ s+=txt(12,head+body-3,9.5,"合计 "+fmt(a.drSum),"fill="+P.mute)+txt(W-12,head+body-3,9.5,"合计 "+fmt(a.crSum),"text-anchor=end fill="+P.mute);
+ s+=box(9,by+7,W-18,29,bf,bs,5)+txt(18,by+26,11.5,"期末余额","font-weight=600 fill="+bc)
+   +txt(W-18,by+26,12.5,fmt(Math.abs(a.bal))+" ("+(dr?"借 Dr":"贷 Cr")+")","text-anchor=end font-weight=700 fill="+bc);
+ return s+close;
+}
+/* ---------- 4 张结转图 ---------- */
+function split(o){
+ const W=430,H=166,full=402,rest=o.total-o.used,uw=Math.max(30,full*o.used/o.total);
+ let s=open(W,H,`${o.title}：存量 ${fmt(o.total)}，结转 ${fmt(o.used)}，剩余 ${fmt(rest)}`);
+ s+=txt(12,20,13,o.title,"font-weight=700")+txt(W-12,20,10,o.hint,"text-anchor=end fill="+P.mute);
+ s+=txt(12,38,10.5,"原有 "+fmt(o.total)+" · "+o.stock,"fill="+P.mute);
+ s+=box(12,44,full,22,P.greenL,"#b9d8c5",4)+box(12,44,uw,22,P.clayL,"#e8c3ae",4);
+ s+=txt(12,80,10.5,"结转 "+fmt(o.used),"font-weight=600 fill="+P.clay)+txt(W-12,80,10.5,"留存 "+fmt(rest),"text-anchor=end font-weight=600 fill="+P.green);
+ s+=box(12,86,196,40,P.clayL,"#e8c3ae",5)+txt(22,103,11.5,"→ "+o.use,"font-weight=600 fill="+P.clay)+txt(22,119,11,fmt(o.used),"font-weight=700 fill="+P.clay);
+ s+=box(218,86,196,40,P.greenL,"#b9d8c5",5)+txt(228,103,11.5,"→ "+o.rest,"font-weight=600 fill="+P.green)+txt(228,119,11,fmt(rest)+"　期末","font-weight=700 fill="+P.green);
+ s+=box(12,134,W-24,24,P.grey,P.rule2,4)+txt(20,150,10.5,"借 "+o.jDr+"　/　贷 "+o.jCr+"　"+fmt(o.used),"fill="+P.mute);
+ return s+close;
+}
+/* ---------- 图 03 三步 ---------- */
+function gSteps(){
+ const W=880,H=158;let s=open(W,H,"编制试算表三步");
+ const st=[["①","列出账户与余额","list every account title and its amount","依据各 T 账户的信息",P.navy],
+           ["②","加总借贷余额","compute total debit & credit balances","零余额可写 0 或省略",P.green],
+           ["③","验证两侧相等","prove total Dr = total Cr","贷方合计永远等于借方",P.clay]];
+ st.forEach((o,i)=>{const x=14+i*290;
+  s+=box(x,20,272,112,P.paper,P.rule2,6)+box(x,20,272,30,o[4],"none",6)
+   +txt(x+16,40,13,o[0]+"  "+o[1],"font-weight=700 fill=#ffffff")
+   +txt(x+16,70,11.5,o[2],"font-weight=600")+txt(x+16,94,10.5,o[3],"fill="+P.mute);
+  if(i<2)s+=arrow(x+276,76,x+286,76,P.mute);});
+ s+=txt(440,150,10.5,"24:27 + 24:50 课堂原文；第一步与第三步为老师逐字给出的要求","text-anchor=middle fill="+P.mute);
+ put("g-steps",s+close);
+}
+/* ---------- 图 04 平衡条 ---------- */
+function gBalance(){
+ const W=880,H=196;let s=open(W,H,"借贷余额合计对比");
+ const max=Math.max(DR,CR),hh=104;
+ s+=box(80,30,300,hh,P.greenL,"#b9d8c5",6)+box(500,30,300,hh,P.clayL,"#e8c3ae",6);
+ s+=txt(230,26,12,"借方余额合计 Debit","text-anchor=middle font-weight=700 fill="+P.green);
+ s+=txt(650,26,12,"贷方余额合计 Credit","text-anchor=middle font-weight=700 fill="+P.clay);
+ s+=txt(230,92,30,fmt(DR),"text-anchor=middle font-weight=700 fill="+P.green);
+ s+=txt(650,92,30,fmt(CR),"text-anchor=middle font-weight=700 fill="+P.clay);
+ s+=txt(230,120,11,"资产 / 费用 / 提款类 9 个账户","text-anchor=middle fill="+P.mute);
+ s+=txt(650,120,11,"负债 / 权益 / 收入类 3 个账户","text-anchor=middle fill="+P.mute);
+ s+=line(80,142,800,142,P.rule,1);
+ s+=txt(440,168,14,"✓  Dr = Cr　试算平衡（仍不是资产负债表）","text-anchor=middle font-weight=700 fill="+P.green);
+ put("g-balance",s+close);
+}
+/* ---------- 图 05 五问 ---------- */
+function gFive(){
+ const W=880,H=286;let s=open(W,H,"试算表与资产负债表五问");
+ s+=box(20,10,410,36,P.navyL,"#b9d8c5",5)+txt(225,34,14,"Trial Balance 试算表","text-anchor=middle font-weight=700 fill="+P.navy);
+ s+=box(450,10,410,36,P.clayL,"#e8c3ae",5)+txt(655,34,14,"Balance Sheet 资产负债表","text-anchor=middle font-weight=700 fill="+P.clay);
+ const Q=[["哪个是财务报表？","—","✓ 资产负债表"],["哪个列示账户更多？","✓ 试算表","—"],
+          ["哪个在流程中更早？","✓ 试算表","—"],["哪个仅内部使用？","✓ 试算表","—"],
+          ["哪个更适合总括层面？","—","✓ 资产负债表"]];
+ Q.forEach((r,i)=>{const y=54+i*44;s+=box(20,y,840,38,i%2?P.paper:"#fbf9f2",P.rule2,4)
+  +txt(34,y+25,12.5,r[0],"font-weight=600")
+  +txt(225,y+25,12.5,r[1],"text-anchor=middle font-weight=600 fill="+P.navy)
+  +txt(655,y+25,12.5,r[2],"text-anchor=middle font-weight=600 fill="+P.clay);});
+ s+=txt(440,278,10.5,"视频 28:29–32:54；33:45 老师补充对外披露前还需调整与按报表格式列报","text-anchor=middle fill="+P.mute);
+ put("g-five",s+close);
+}
+/* ---------- 图 06 流程 ---------- */
+function gFlow(){
+ const W=880,H=124;let s=open(W,H,"从交易到披露的流程");
+ const f=[["会计交易","identify"],["T 账户登记","record"],["期末余额","balance"],["试算表","internal"],["调整分录","adjust"],["资产负债表","format"],["年报披露","communicate"]];
+ f.forEach((o,i)=>{const x=10+i*125;
+  s+=box(x,30,112,52,i<4?P.navyL:P.greenL,i<4?"#b9d8c5":"#a9cdb8",5)
+   +txt(x+56,52,12.5,o[0],"text-anchor=middle font-weight=700")+txt(x+56,70,10,o[1],"text-anchor=middle fill="+P.mute);
+  if(i<6)s+=arrow(x+114,56,x+123,56,P.mute);});
+ s+=txt(440,106,11,"25:25：期末余额才是进入试算表与资产负债表的那个数","text-anchor=middle font-weight=600 fill="+P.clay);
+ put("g-flow",s+close);
+}
+/* ---------- 图 07 财报体系 ---------- */
+function gReport(){
+ const W=880,H=300;let s=open(W,H,"财务报告体系与年报组成");
+ s+=box(290,10,300,36,P.navy,"none",5)+txt(440,34,15,"Communicate 沟通信息 · 第三章","text-anchor=middle font-weight=700 fill=#ffffff");
+ const cols=[["财务报告五类",["财务报表（四大表）","年报 Annual Report","MD&A 管理层讨论","监管备案 10-K / 季报","可持续发展 / ESG 报告"]],
+             ["四大报表 + 附注",["利润表 / 损益表","资产负债表（时点）","现金流量表","权益变动表","Notes 附注 / 补充资料"]],
+             ["年报常见组成",["公司概况 / 董事高管","董事会报告 / 主席声明","MD&A / 治理 / ESG","独立审计报告","财务摘要 + 四表附注"]]];
+ cols.forEach((c,i)=>{const x=14+i*290;
+  s+=box(x,66,278,32,P.navyL,"#b9d8c5",5)+txt(x+139,87,13,c[0],"text-anchor=middle font-weight=700 fill="+P.navy);
+  s+=line(x+139,46,x+139,66,P.mute,1.5,'stroke-dasharray="3 3"');
+  c[1].forEach((t,j)=>{s+=box(x,102+j*34,278,28,j%2?"#fbf9f2":P.paper,P.rule2,4)+txt(x+10,121+j*34,11.5,t);});});
+ s+=box(14,278,852,16,P.grey,P.rule2,3)+txt(440,290,10.5,"目标：相关且可靠的信息 → 决策 / 沟通业绩 / 建立信任　｜　好处：透明 · 知情决策 · 合规 · 投资者信心 · 业绩评价","text-anchor=middle fill="+P.mute);
+ put("g-report",s+close);
+}
+/* ---------- 图 08 AI vs 人类 ---------- */
+function gAI(){
+ const W=880,H=248;let s=open(W,H,"AI 与人类判断的诉讼案例");
+ s+=box(20,10,840,34,P.navy,"none",5)+txt(440,33,14.5,"公司被起诉：今天要计提多少损失？","text-anchor=middle font-weight=700 fill=#ffffff");
+ s+=box(20,56,400,160,P.navyL,"#b9d8c5",7)+txt(38,82,14,"AI · 看历史平均","font-weight=700 fill="+P.navy)
+  +txt(38,106,11.5,"输入：10,000 宗历史判例","fill="+P.mute)+txt(38,128,11.5,"8/10 类似诉讼约赔 100,000","fill="+P.mute)
+  +box(38,142,364,56,P.paper,"#b9d8c5",5)+txt(220,178,24,"≈ 100,000","text-anchor=middle font-weight=700 fill="+P.navy);
+ s+=box(460,56,400,160,P.clayL,"#e8c3ae",7)+txt(478,82,14,"人类 · 读当下现场","font-weight=700 fill="+P.clay)
+  +txt(478,106,11.5,"律师：庭审已开始、证人紧张","fill="+P.mute)+txt(478,128,11.5,"对方咖啡间提出 250,000 和解","fill="+P.mute)
+  +box(478,142,364,56,P.paper,"#e8c3ae",5)+txt(660,178,24,"≈ 250,000","text-anchor=middle font-weight=700 fill="+P.clay);
+ s+=txt(440,236,12,"AI only looks at the past, humans see what is happening right now","text-anchor=middle font-weight=600 fill="+P.clay);
+ put("g-ai",s+close);
+}
+/* ---------- 图 09 资产负债表结构 ---------- */
+function gBS(){
+ const W=880,H=252;let s=open(W,H,"资产负债表三要素结构");
+ s+=box(20,10,840,34,P.navy,"none",5)+txt(440,33,14.5,"Assets 资产　=　Liabilities 负债　+　Equity 权益　（某一时点快照）","text-anchor=middle font-weight=700 fill=#ffffff");
+ const H0=170,xL=50,xR=470,w=340;
+ const L=[["流动资产",52,P.green],["非流动资产",48,P.navy]];
+ const R=[["流动负债",28,P.clay],["非流动负债",22,"#8a3f24"],["股东权益",50,P.gold]];
+ let y=60;
+ L.forEach(o=>{s+=box(xL,y,w,o[1],P.greenL,"#b9d8c5",3)+txt(xL+w/2,y+o[1]/2+5,12.5,o[0],"text-anchor=middle font-weight=700");y+=o[1];});
+ y=60;
+ R.forEach(o=>{s+=box(xR,y,w,o[1],o[2]==P.clay?P.clayL:(o[2]==P.gold?P.goldL:"#f6e0d4"),"#e8c3ae",3)
+   +txt(xR+w/2,y+o[1]/2+5,12.5,o[0],"text-anchor=middle font-weight=700 fill="+o[2]);y+=o[1];});
+ s+=txt(220,50,11,"资产方 · 按流动性从高到低","text-anchor=middle fill="+P.mute);
+ s+=txt(640,50,11,"求偿权方 · 债权人优先，股东剩余","text-anchor=middle fill="+P.mute);
+ s+=txt(440,244,11.5,"债权人：固定回报、较低风险　｜　股东：后于债权人受偿、风险更高","text-anchor=middle fill="+P.clay);
+ put("g-bs",s+close);
+}
+/* ---------- 图 10 分类 ---------- */
+function gClass(){
+ const W=880,H=236;let s=open(W,H,"流动与非流动分类");
+ s+=box(20,10,840,32,P.grey,P.rule2,5)+txt(440,31,12.5,"划分标准：一年 或 一个营业周期，孰长为准（whichever is longer）","text-anchor=middle font-weight=600");
+ const blocks=[
+  {x:14,t:"流动资产",c:P.green,b:P.greenL,rows:["现金及现金等价物","应收账款 A/R","存货 Inventories","（一年内变现）"]},
+  {x:234,t:"非流动资产",c:P.navy,b:P.navyL,rows:["PPE 厂房物业设备","长期投资","无形资产：专利 / 商标","商誉（外购）"]},
+  {x:454,t:"流动负债",c:P.clay,b:P.clayL,rows:["应付账款 A/P","短期债务","一年内到期长债","应计费用 / 递延收入"]},
+  {x:674,t:"非流动负债",c:P.gold,b:P.goldL,rows:["长期债务","应付票据","（一年以上偿还）",""]}];
+ blocks.forEach(o=>{s+=box(o.x,52,192,30,o.c,"none",5)+txt(o.x+96,72,12.5,o.t,"text-anchor=middle font-weight=700 fill=#ffffff");
+  o.rows.forEach((r,i)=>{s+=box(o.x,86+i*34,192,28,i%2?P.paper:"#fbf9f2",P.rule2,4)+txt(o.x+10,105+i*34,11,r);});});
+ s+=txt(440,230,10.5,"经营循环：现金 → 购料 → 生产 → 销售 → 应收 → 收现；递延收入（unearned revenue）属负债","text-anchor=middle fill="+P.mute);
+ put("g-class",s+close);
+}
+/* ---------- 图 11 权益构成 ---------- */
+function gEquity(){
+ const W=880,H=214;let s=open(W,H,"权益各科目数值来源");
+ const it=[
+  ["发行 10,000 股","面值 1 × 10,000","股本 10,000",P.navy,P.navyL],
+  ["按每股 5 发行","收现 50,000 − 面值","股本溢价 40,000",P.navy,P.navyL],
+  ["回购 1,000 股 @6","1,000 × 6","库存股 −6,000（抵减）",P.clay,P.clayL],
+  ["利润 20,000 派息 5,000","20,000 − 5,000","留存收益 15,000",P.green,P.greenL],
+  ["证券 100 → 150 未卖出","未实现利得 50","AOCI 50",P.green,P.greenL],
+  ["A 持 B 80%","净资产 100 / 净利 10","NCI 20 / 损益 2",P.purple,"#f0ecf6"]];
+ it.forEach((o,i)=>{const x=14+(i%3)*290,y=14+Math.floor(i/3)*98;
+  s+=box(x,y,278,88,o[4],o[3],6)+txt(x+12,y+22,12,o[0],"font-weight=700")
+   +txt(x+12,y+42,10.5,o[1],"fill="+P.mute)+arrow(x+12,y+50,x+262,y+50,o[3])
+   +txt(x+12,y+74,12.5,o[2],"font-weight=700 fill="+o[3]);});
+ put("g-equity",s+close);
+}
+/* ---------- 图 12 折旧 ---------- */
+function gDep(){
+ const W=430,H=222;let s=open(W,H,"直线法与加速折旧法对比");
+ s+=txt(12,20,13,"10,000 设备 · 10 年 · 每年费用","font-weight=700")+txt(W-12,20,10,"54:42–1:04:58","text-anchor=end fill="+P.mute);
+ const base=176,st=[1,1,1,1,1,1,1,1,1,1],ac=[3,2.1,1.6,1.2,0.9,0.6,0.4,0.2,0.1,0];
+ s+=line(26,base,W-14,base,"#9aa6ac",1.2);
+ st.forEach((v,i)=>{const x=30+i*39;s+=box(x,base-v*36,32,v*36,P.greenL,P.green,2)
+   +txt(x+16,base+13,9,"Y"+(i+1),"text-anchor=middle fill="+P.mute);});
+ ac.forEach((v,i)=>{const x=30+i*39;s+=box(x+16,base-v*36,16,v*36,P.clay,P.clay,2,'fill-opacity="0.62"');});
+ s+=box(26,196,12,10,P.greenL,P.green,2)+txt(44,205,10.5,"直线法：每年 1,000","fill="+P.green);
+ s+=box(220,196,12,10,P.clayL,P.clay,2)+txt(238,205,10.5,"加速法首年 3,000 → 净利少 2,000","fill="+P.clay);
+ put("g-dep",s+close);
+}
+/* ---------- 图 13 商誉 ---------- */
+function gGW(){
+ const W=430,H=222;let s=open(W,H,"并购商誉计算");
+ s+=txt(12,20,13,"A 公司收购 B 公司","font-weight=700")+txt(W-12,20,10,"59:21–1:00:52","text-anchor=end fill="+P.mute);
+ s+=box(12,38,180,48,P.navyL,"#b9d8c5",5)+txt(22,58,11,"B 公司总资产","font-weight=600")+txt(22,78,16,"10 M","font-weight=700 fill="+P.navy);
+ s+=box(12,92,180,44,P.clayL,"#e8c3ae",5)+txt(22,111,11,"B 公司总负债","font-weight=600")+txt(22,129,16,"8 M","font-weight=700 fill="+P.clay);
+ s+=box(12,142,180,38,P.grey,P.rule2,5)+txt(22,166,11,"可辨认净资产 = 2 M","font-weight=700");
+ s+=arrow(196,110,224,110);
+ s+=box(228,38,190,48,"#f0ecf6","#cfc2e0",5)+txt(238,58,11,"竞购后实付","font-weight=600")+txt(238,78,16,"5 M","font-weight=700 fill="+P.purple);
+ s+=box(228,92,190,44,P.greenL,"#b9d8c5",5)+txt(238,111,11,"外购商誉 Goodwill","font-weight=600")+txt(238,129,16,"5 − 2 = 3 M","font-weight=700 fill="+P.green);
+ s+=box(228,142,190,38,P.goldL,"#e2d09c",5)+txt(238,166,10.5,"内部生成商誉一般不予确认","font-weight=600 fill="+P.gold);
+ s+=txt(215,204,10.5,"M&A：merger 合并 / acquisition 收购","text-anchor=middle fill="+P.mute);
+ put("g-gw",s+close);
+}
+/* ---------- 图 14 局限 ---------- */
+function gLimit(){
+ const W=880,H=212;let s=open(W,H,"历史成本局限与表外信息");
+ s+=txt(14,20,13,"账面价值 ≠ 当前公允价值；表内确认 ≠ 全部信息","font-weight=700");
+ s+=box(14,36,400,142,P.navyL,"#b9d8c5",6)+txt(28,58,12.5,"按历史成本 + 折旧计量","font-weight=700 fill="+P.navy)
+  +txt(28,82,11,"可靠、可验证","fill="+P.mute)+txt(28,104,11,"但土地 / 楼宇市价可能已大幅上升","fill="+P.mute)
+  +box(28,120,372,42,P.paper,"#b9d8c5",4)+txt(40,146,11.5,"偏差：账面数不代表 fair value","font-weight=600 fill="+P.navy);
+ s+=box(466,36,400,142,P.goldL,"#e2d09c",6)+txt(480,58,12.5,"未进入报表的信息","font-weight=700 fill="+P.gold)
+  +txt(480,82,11,"R&D 能力 / 内部生成无形资产","fill="+P.mute)+txt(480,104,11,"或有诉讼、附注中的会计政策","fill="+P.mute)
+  +box(480,120,372,42,P.paper,"#e2d09c",4)+txt(492,146,11.5,"去处：notes 或补充资料披露","font-weight=600 fill="+P.gold);
+ s+=txt(440,198,11,"→ 老师在课程开头主张：需要一套能容纳更多信息的系统（42:09）","text-anchor=middle font-weight=600 fill="+P.clay);
+ put("g-limit",s+close);
+}
+/* ---------- 图 15 提示词检查表 ---------- */
+function gPrompt(){
+ const W=880,H=210;let s=open(W,H,"防幻觉提示词六项检查清单");
+ const it=[["① 角色设定","act as a financial statement analyst"],
+           ["② 指定文档","最近一期年报 / 10-K"],
+           ["③ 指定财年","例：FY 截止 2025-12-31"],
+           ["④ 指定来源","公司 IR 官网 / SEC EDGAR"],
+           ["⑤ 排除二手","不用 press release / blogs / 摘要"],
+           ["⑥ 回传元信息","标题、来源、币种与单位"]];
+ it.forEach((o,i)=>{const x=14+(i%3)*290,y=14+Math.floor(i/3)*88;
+  s+=box(x,y,278,76,i%2?"#fbf9f2":P.paper,P.rule2,5)+box(x,y,4,76,P.green,"none",2)
+   +txt(x+14,y+25,12.5,o[0],"font-weight=700 fill="+P.green)+txt(x+14,y+50,11,o[1],"fill="+P.ink);});
+ s+=txt(440,200,10.5,"目的：避免 AI hallucination（编造数字或引用不可靠来源）；课堂演示为 Tesla 10-K","text-anchor=middle fill="+P.mute);
+ put("g-prompt",s+close);
+}
+/* ---------- 图 16 共同比 100% 堆叠 ---------- */
+function gCommon(){
+ const W=880,H=222;let s=open(W,H,"共同比报表 Company A 100% 堆叠条");
+ s+=txt(14,20,13,"Company A：每一项 ÷ 总资产 3 M","font-weight=700")+txt(W-14,20,10,"1:31:17–1:32:52","text-anchor=end fill="+P.mute);
+ const items=[["流动资产",2,66.7,P.green],["非流动资产",1,33.3,P.navy],["流动负债",0.5,16.7,P.clay],["非流动负债",1.5,50,"#8a3f24"],["股东权益",1,33.3,P.gold]];
+ items.forEach((o,i)=>{const y=36+i*34;
+  s+=txt(14,y+20,11.5,o[0],"font-weight=600");
+  s+=box(150,y+3,560,22,P.grey,"none",3);
+  const w=560*o[2]/100;s+=box(150,y+3,w,22,o[3],"none",3,'fill-opacity="0.72"');
+  s+=txt(730,y+20,12,o[2].toFixed(1)+" %","font-weight=700 fill="+o[3]);
+  s+=txt(866,y+20,10,fmt(o[1])+" M ÷ 3 M","text-anchor=end fill="+P.mute);});
+ s+=txt(14,212,10.5,"资产负债表一律以总资产为分母；利润表以总收入 / 销售额为分母。B 公司须用自己的总资产 3.5 M。","fill="+P.mute);
+ put("g-common",s+close);
+}
+/* ---------- 图 17 耐克百分比 ---------- */
+function gNikeBar(){
+ const W=880,H=278;let s=open(W,H,"耐克共同比关键百分比");
+ s+=txt(14,20,13,"Nike 2014 / 2015 / 2016 共同比与百分比变动表","font-weight=700")+txt(W-14,20,10,"柱高按 0–20% 缩放","text-anchor=end fill="+P.mute);
+ const G=[{t:"PPE 固定资产",v:[15,15,15],c:P.navy},{t:"Notes payable 应付票据",v:[0.9,0.3,0],c:P.clay},
+          {t:"Long-term debt 长期债务",v:[6.4,5,9.4],c:P.gold},{t:"Cash & equivalents 现金",v:[15,16,15],c:P.green}];
+ G.forEach((g,i)=>{const x=14+(i%2)*436,y=34+Math.floor(i/2)*114;
+  s+=box(x,y,424,104,P.paper,P.rule,6)+txt(x+12,y+20,12,g.t,"font-weight=700")+txt(x+412,y+20,10,"0–20%","text-anchor=end fill="+P.mute);
+  const base=y+82,bx=x+18;
+  s+=line(bx,base,x+300,base,"#c9c2b1",1);
+  g.v.forEach((v,j)=>{const h=Math.max(2,44*v/20),xx=bx+j*90;
+   s+=box(xx,base-h,60,h,g.c,"none",3,'fill-opacity="0.78"')
+    +txt(xx+30,base-h-6,10.5,v+"%","text-anchor=middle font-weight=700 fill="+g.c)
+    +txt(xx+30,base+14,10,"Y"+(2014+j),"text-anchor=middle fill="+P.mute);});});
+ s+=txt(440,270,10,"注：PPE 与现金三年逐年数值转写未完整给出，按老师口述区间示意；其余为原文数值。","text-anchor=middle fill="+P.clay);
+ put("g-nikebar",s+close);
+}
+/* ---------- 图 18 因果链 ---------- */
+function gChain(){
+ const W=880,H=300;let s=open(W,H,"耐克外包与轻资产结构因果链");
+ s+=box(20,10,840,34,P.navy,"none",5)+txt(440,33,14,"为什么 PPE 约 15%、应付票据 0.9/0.3/0%、长期债务 6.4/5/9.4% 都偏低？","text-anchor=middle font-weight=700 fill=#ffffff");
+ const ch=[["外包生产","Nike outsourced its production",P.purple,"#f0ecf6"],
+           ["无需自建厂房产线","鞋服几乎都在亚洲及美国以外生产",P.navy,P.navyL],
+           ["轻资产结构","PPE 约 15%，低于一般制造业",P.navy,P.navyL],
+           ["无大额资金需求","不必购置高额非流动资产",P.clay,P.clayL],
+           ["低对外举债","票据≈0、长债约 6–7%",P.clay,P.clayL],
+           ["高现金 + 内部融资","现金约 15–16%，用自有资金支付",P.green,P.greenL]];
+ ch.forEach((o,i)=>{const col=i%3,row=Math.floor(i/3),x=14+col*290,y=60+row*112;
+  s+=box(x,y,278,86,o[3],o[2],7);
+  s+=`<circle cx="${x+22}" cy="${y+22}" r="11" fill="${o[2]}"/>`+txt(x+22,y+26,11,i+1,"text-anchor=middle font-weight=700 fill=#ffffff");
+  s+=txt(x+146,y+30,13.5,o[0],"text-anchor=middle font-weight=700 fill="+o[2])
+   +txt(x+139,y+56,10.5,o[1],"text-anchor=middle fill="+P.mute);
+  if(col<2)s+=arrow(x+280,y+43,x+288,y+43,o[2]);});
+ s+=txt(440,296,11.5,"共同比报表让「战略 → 资产结构 → 融资结构」的差异从百分比里显形","text-anchor=middle font-weight=600 fill="+P.clay);
+ put("g-chain",s+close);
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+gTimeline();gRule();gSteps();gBalance();gFive();gFlow();gReport();gAI();gBS();gClass();gEquity();gDep();gGW();gLimit();gPrompt();gCommon();gNikeBar();gChain();
+
+/* 逐段索引表 */
+const IDX_ROWS=[
+ ["00:26–11:49","题目要求（列发生额 + 期末余额）、借贷方向、扩展会计等式、费用同资产","02"],
+ ["01:30–19:30","12 笔业务逐笔登记：投资、预付租金、设备、赊购、现销、赊销、水电、还款、提款、收款、租金结转、用品耗用","03 / 05"],
+ ["20:09–22:00","12 个 T 账户结出期末余额；余额放错边扣分；资产借余、负债权益收入贷余","04"],
+ ["23:51–27:46","试算表不是资产负债表；原文三步；零余额处理；25:53 起另一道例题（现金 4,275）","06"],
+ ["28:11–33:45","视频：试算表 vs 资产负债表五问；内部报告 / 财务报表；33:45 对外披露流程","07"],
+ ["34:11–42:09","identify → record → communicate；Gemini 编试算表；诉讼案例与人类判断；需要更多信息系统","09"],
+ ["42:36–51:17","第三章：年报组成、MD&A、审计报告、四表与附注；财务报告视频（定义/目标/五类/好处）","08"],
+ ["51:17–1:07:13","资产负债表时点快照；三要素定义；流动/非流动；PPE、折旧、无形、商誉、存货；负债分类","10 / 11"],
+ ["1:07:13–1:14:16","权益形式：股本、溢价、库存股、留存收益、AOCI、NCI；合并报表另一种列报格式","10"],
+ ["1:14:16–1:15:31","资产负债表能回答的问题；历史成本局限；表外信息进附注","11"],
+ ["1:16:26–1:27:20","Kimi / Gemini 实操；防幻觉提示词；Tesla 10-K；资产如何融资（债务/外部股权/内部）","12"],
+ ["1:28:16–1:29:45","合并资产负债表格式变体；共同比报表定义与用途","10 / 13"],
+ ["1:29:45–1:38:34","共同比计算：A 公司 3 M / B 公司 3.5 M；Case 90 Nike 三年表；PPE、票据、长债、现金占比","13"],
+ ["1:39:27–1:42:52","标题主题：PPE 低因外包生产；票据与长债低因无大额资金需求 + 高现金内部融资","14"]];
+document.getElementById("idx-table").innerHTML=IDX_ROWS.map(r=>`<tr><td style="white-space:nowrap;color:var(--clay);font-weight:600">${r[0]}</td><td>${r[1]}</td><td style="white-space:nowrap">${r[2]}</td></tr>`).join("");
+
+/* 12 笔分录卡 */
+document.getElementById("tx-grid").innerHTML=TX.map(t=>`
+ <div class="tx"><div class="h">${CIR[t.id-1]} 第 ${t.id} 笔　${t.text} <span class="tag ${t.hard?'hard':'src'}">${t.hard?'易错':'基础'}</span></div>
+ <div class="svgbox" style="margin:2px 0">${mini(t)}</div>
+ <div class="d ${t.hard?'red':''}">${t.note}　·　查 T 账：
+   <button class="chip" data-acc="${t.dr}">${META[t.dr].cn}</button>
+   <button class="chip" data-acc="${t.cr}">${META[t.cr].cn}</button></div></div>`).join("");
+
+/* 12 个 T 账户 */
+document.getElementById("acct-grid").innerHTML=ACC.map((a,i)=>`
+ <figure class="acct" id="acct-${i}" style="margin:0;padding:8px 8px 2px"><div class="svgbox">${tacc(a)}</div>
+ <figcaption style="border:0;padding:3px 0 1px">${a.cat}类 · 正常${a.normal==="Dr"?"借":"贷"}余</figcaption></figure>`).join("");
+
+document.querySelectorAll(".chip[data-acc]").forEach(b=>b.addEventListener("click",()=>{
+ const el=document.getElementById("acct-"+IDX[b.dataset.acc]);if(!el)return;
+ el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");
+ setTimeout(()=>el.classList.remove("flash"),1700);}));
+
+/* 4 张结转图 */
+const SPLITS=[
+ {title:"① 预付租金按月结转",hint:"T2 → T11",total:24000,used:2000,stock:"Prepaid Rent 资产",use:"转租金费用",rest:"仍为预付租金",jDr:"Rent Expense",jCr:"Prepaid Rent"},
+ {title:"② 应收账款收回",hint:"T6 → T10",total:6000,used:4000,stock:"A/R 资产",use:"转成现金",rest:"仍为应收账款",jDr:"Cash",jCr:"Accounts Receivable"},
+ {title:"③ 应付账款部分偿还",hint:"T4 → T8",total:1500,used:1000,stock:"A/P 负债",use:"付现清偿",rest:"仍欠余额",jDr:"Accounts Payable",jCr:"Cash"},
+ {title:"④ 办公用品本月耗用",hint:"T4 → T12",total:1500,used:1100,stock:"Office Supplies",use:"转用品费用",rest:"仍为资产",jDr:"Supplies Expense",jCr:"Office Supplies"}];
+document.getElementById("split-grid").innerHTML=SPLITS.map(o=>`
+ <figure class="flat"><div class="svgbox">${split(o)}</div>
+ <figcaption>${o.hint}：${fmt(o.total)} − ${fmt(o.used)} = ${fmt(o.total-o.used)}</figcaption></figure>`).join("");
+
+/* 试算表 */
+document.querySelector("#tb-table tbody").innerHTML=ACC.map(a=>`
+ <tr><td><b>${a.cn}</b> <span style="color:var(--mute);font-size:11px">${a.key}</span></td><td>${a.cat}</td>
+ <td class="n">${a.bal>0?fmt(a.bal):"—"}</td><td class="n">${a.bal<0?fmt(-a.bal):"—"}</td></tr>`).join("")
+ +`<tr class="sum"><td>合计</td><td>${ACC.length} 个账户</td><td class="n">${fmt(DR)}</td><td class="n">${fmt(CR)}</td></tr>`;
+
+/* 易错清单 */
+const PIT=[
+ ["账户标题要自己会写","考试可能不给 T 账户名；Owners' Equity 可写 Paid-in Capital / Common Equity（02:46）。"],
+ ["in advance ≠ 费用","看到 in advance 就是 prepaid expense，属于资产（03:13–04:40）。"],
+ ["on account ≠ 现金","采购形成 A/P、赊销形成 A/R，均无现金收付（06:05、08:45）。"],
+ ["还款别记回用品","第 8 笔题干只提 office supplies，实际应借记应付账款（13:54）。"],
+ ["收款别重复确认收入","第 10 笔要回查 1 月 20 日赊销，冲减 A/R 而非再贷收入（15:44）。"],
+ ["Withdrawal / Dividend 不是费用","权益的抵减，单独设账户、正常余额在借方（13:54、26:50）。"],
+ ["题目要期末余额","只列发生额会丢分；这个余额才进试算表与资产负债表（00:26、25:25）。"],
+ ["试算表 ≠ 资产负债表","前者内部全账户清单、流程更早；后者时点财务状况、可对外（28:29–33:45）。"],
+ ["25:53 之后换了例题","现金 4,275 / prepaid insurance / unearned revenue / common stock / dividend 别与本题混算。"],
+ ["费用方向同资产","回扩展会计等式：费用增加记借方，与权益相反（11:36–11:49）。"],
+ ["递延收入是负债","unearned / deferred revenue 属流动负债；库存股是权益抵减；内部商誉不确认。"],
+ ["绝对金额 ≠ 结构变化","共同比先除以总资产再比趋势，否则 PPE 的升降会读反（1:30:25）。"],
+ ["AI 会幻觉","指定 10-K / SEC EDGAR / 财年 / 来源，排除二手摘要，要求回传文档标题与币种单位。"],
+ ["共同比分母别串","A 公司用 3 M、B 公司用 3.5 M，不能拿别家或别的年份的总资产去除。"]];
+document.getElementById("pit-grid").innerHTML=PIT.map((p,i)=>`
+ <div class="sheet tight"><b>${String(i+1).padStart(2,"0")}　${p[0]}</b><p style="font-size:12.5px;color:var(--ink2);margin:6px 0 0">${p[1]}</p></div>`).join("");
+
+/* 自测 */
+const QUIZ=[
+ ["看到 in advance，就直接记费用吗？","不。in advance 表示预付，先记为资产 Prepaid Rent / Prepaid Expense；等期间过去，再把对应部分转成费用。本题 24,000 预付一年，一个月后转 2,000 到 Rent Expense。"],
+ ["收到客户 4,000 现金，可以再贷记一笔 Service Revenue 吗？","不可以。6,000 赊销时收入已确认，这 4,000 只是 A/R 转成 Cash：借 Cash / 贷 A/R。重复确认会同时虚增收入与资产。"],
+ ["付 1,000 偿还货款，借记哪个账户？","借记 Accounts Payable（负债减少记借方），贷记 Cash。题干只写 office supplies 是干扰项。"],
+ ["Owner's Withdrawal 属于费用吗？","不属于。它是业主权益的抵减账户，正常余额在借方；26:50 提到的 Dividend 同理。"],
+ ["编制试算表的三个步骤是什么？","① 依据 T 账户列出每个账户名称及其余额；② 零余额可列 0 或省略，分别加总借方与贷方余额；③ 验证借方合计等于贷方合计。"],
+ ["试算表就是资产负债表吗？","不是。试算表是内部使用的全账户借贷余额清单，编制更早、账户更多、用来验平；资产负债表是时点财务状况的对外报表，只有资产/负债/权益三类进入。"],
+ ["25:53 之后那张表的现金 4,275，为什么和本题 24,200 不一样？","那是老师展示的另一道例题，含 prepaid insurance、unearned consulting revenue、common stock、dividend、salary expense 等账户。别和前 12 笔业务混算。"],
+ ["资产负债表为什么特别？","它是某一时点的快照（Statement of Financial Position），反映公司拥有什么、欠什么；利润表与现金流量表反映一段期间。"],
+ ["商誉 3 M 是怎么来的？","B 公司资产 10 M − 负债 8 M = 可辨认净资产 2 M；A 因竞购实付 5 M，差额 3 M 记作外购商誉。内部生成的客户关系、员工技能、声誉通常不确认。"],
+ ["库存股为什么是权益的减项？","公司从市场回购自己的股票后，这部分股份不再流通于资本市场，6,000 要从总权益中扣减。"],
+ ["加速折旧为什么会改变利润？","10,000 设备十年、直线法每年 1,000；加速法首年可能 3,000，费用多 2,000 → 净利少 2,000。只换会计政策，报表数字就不同。"],
+ ["资产负债表有哪些公认局限？","历史成本 + 折旧不代表当前公允价值；R&D 能力、内部生成无形资产、或有诉讼不确认，只能进附注。"],
+ ["为什么要用共同比报表？","把每项除以总资产，才能跨公司、跨时间、跨币种、跨规模比较；否则 2019 年 PPE 绝对金额上升、占比却下降，会读反结论。"],
+ ["耐克 PPE 占比为什么只有约 15%？","因为外包生产：几乎所有鞋服在亚洲及美国以外制造，总部无需自建厂房与产线，固定资产自然轻。"],
+ ["耐克应付票据与长期债务为什么也低？","两个原因：外包使它无需购置高额非流动资产，没有大额资金需求，也就不必举债；同时现金及等价物占比约 15–16% 偏高，可用自有现金内部融资。"],
+ ["AI 分析资产负债表时，提示词要防什么？","防幻觉：指定角色、最近一期 10-K/年报、SEC EDGAR 或公司 IR 官网、明确财年与币种单位，不依赖新闻稿/博客/二手摘要；要求回传文档标题与数据来源以便核对。"],
+ ["诉讼案例想说明什么？","AI 看 10,000 宗旧案给出约 100,000 的平均估计，人类凭律师的现场信息与 250,000 和解报价判断得更准。AI 只看过去，人类看到当下；独特案件仍需人类常识与实时信息。"]];
+document.getElementById("quiz").innerHTML=QUIZ.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+
+/* 页头图数与实际一致 */
+document.getElementById("m-fig").textContent=document.querySelectorAll("svg").length;
+</script>
+</body>
+</html>

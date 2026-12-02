@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会计交易分析与记账处理 · 结构化复习页</title>
+<style>
+:root{
+  --ink:#16283d; --sub:#4a6076; --muted:#7b8da0; --line:#dfe7ef; --bg:#f3f7fa; --card:#ffffff;
+  --asset:#1f6f8b; --asset2:#3f8fa8; --liab:#c9812b; --equity:#2f7d5d;
+  --up:#2c8a5b; --down:#c1483f; --accent:#0e7c86; --soft:#eaf2f7;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr);max-width:1500px;margin:0 auto}
+/* ---------- 侧栏 ---------- */
+.nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:26px 16px 40px}
+.nav .brand{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 4px}
+.nav h1{font-size:19px;line-height:1.4;margin:0 0 6px}
+.nav .meta{font-size:12px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.nav a{display:block;padding:7px 10px;margin:2px 0;border-radius:7px;color:var(--sub);text-decoration:none;font-size:13.5px;border-left:3px solid transparent;transition:.15s}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.on{background:#e6f3f3;color:#0b6670;border-left-color:var(--accent);font-weight:700}
+.nav .grp{font-size:11px;color:var(--muted);letter-spacing:.1em;margin:18px 0 6px 10px}
+.nav .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+/* ---------- 主体 ---------- */
+main{padding:34px 44px 90px;min-width:0}
+section{max-width:1120px;margin:0 0 46px;scroll-margin-top:20px}
+.hero{background:linear-gradient(120deg,#12314b,#0e6d78);color:#fff;border-radius:16px;padding:30px 34px;margin-bottom:38px;box-shadow:0 8px 26px rgba(18,49,75,.14)}
+.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.75;margin-bottom:8px}
+.hero h1{font-size:30px;margin:0 0 10px;line-height:1.35}
+.hero p{margin:0;opacity:.9;font-size:14.5px;max-width:800px}
+.hero .chips{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:20px;font-size:12px}
+h2{font-size:22px;margin:0 0 8px;padding-left:13px;border-left:5px solid var(--accent);line-height:1.4}
+h2 small{font-size:12px;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:.04em}
+h3{font-size:16.5px;margin:26px 0 10px;color:#123}
+h4{font-size:14px;margin:18px 0 8px;color:var(--sub)}
+p{margin:9px 0}
+.lead{color:var(--sub);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0;box-shadow:0 2px 8px rgba(22,40,61,.04)}
+.card.tight{padding:14px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chart{width:100%;overflow-x:auto;margin:8px 0}
+.chart svg{display:block;width:100%;height:auto;min-width:520px}
+.cap{font-size:12px;color:var(--muted);margin:2px 0 12px;line-height:1.65}
+.eq{font-family:var(--mono);font-size:20px;background:#eef5f8;border:1px solid #d6e5ec;border-radius:10px;padding:12px 16px;text-align:center;letter-spacing:.02em;margin:10px 0}
+.eq b{color:var(--asset)} .eq i{color:var(--liab);font-style:normal} .eq u{color:var(--equity);text-decoration:none}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:5px;background:#eaf2f7;color:#205a70;margin:0 3px 3px 0;font-family:var(--mono)}
+.tag.en{background:#f0eef9;color:#5a4b8c}
+.tag.a{background:#e2f0f5;color:#1c627d}.tag.l{background:#fbf0dd;color:#9a6016}.tag.e{background:#e4f3ea;color:#256c4d}
+.tag.up{background:#e3f3e9;color:#1e7449}.tag.down{background:#fbe9e7;color:#a83b32}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--up);font-weight:700}.neg{color:var(--down);font-weight:700}.zero{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f5f9;color:var(--sub);font-size:12px;letter-spacing:.03em;font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:#f7fbfd}
+tbody tr.active{background:#e6f3f3;box-shadow:inset 3px 0 0 var(--accent)}
+tbody tr.active td{font-weight:600}
+.callout{border-left:4px solid var(--accent);background:#eff7f8;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:13.6px}
+.callout.warn{border-left-color:#d8843c;background:#fdf5ea}
+.callout.err{border-left-color:var(--down);background:#fdf0ee}
+.callout.tip{border-left-color:var(--equity);background:#edf7f1}
+.callout b{color:#0b535c}
+.callout.warn b{color:#9a5a16}.callout.err b{color:#a83b32}.callout.tip b{color:#1e6b4a}
+ul,ol{margin:8px 0 8px 20px;padding:0}li{margin:5px 0}
+.kv{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.kv div{background:#f6f9fb;border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-width:130px}
+.kv span{display:block;font-size:11.5px;color:var(--muted)}
+.kv strong{font-family:var(--mono);font-size:18px;color:var(--ink)}
+/* 步进器 */
+.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0f3549;color:#fff;border-radius:12px;padding:14px 18px;margin:14px 0}
+.stepper button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:13px;font-family:inherit}
+.stepper button:hover:not(:disabled){background:rgba(255,255,255,.22)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper .now{font-family:var(--mono);font-size:15px;font-weight:700;min-width:150px;text-align:center}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;display:block}
+.dots i.on{background:#6fd3c0;transform:scale(1.35)}
+.pill{display:inline-block;background:#12405a;color:#fff;border-radius:6px;padding:3px 10px;font-family:var(--mono);font-size:12.5px;margin-right:8px}
+details{border:1px solid var(--line);border-radius:9px;background:#fff;margin:9px 0;padding:10px 15px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;color:#123;outline:none}
+details[open] summary{margin-bottom:8px;color:var(--accent)}
+.quiz{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.quiz button{text-align:left;border:1px solid var(--line);background:#f8fbfd;border-radius:7px;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:13.5px;color:var(--ink)}
+.quiz button:hover{border-color:var(--accent);background:#eef7f8}
+.quiz .ans{display:none;background:#eef7f1;border-left:3px solid var(--up);padding:9px 12px;border-radius:0 6px 6px 0;font-size:13px;margin-top:2px}
+.quiz .ans.show{display:block}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btnrow button{border:1px solid var(--accent);color:#0b6670;background:#fff;padding:7px 14px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:13px}
+.btnrow button:hover{background:#e6f3f3}
+.case-row{display:grid;grid-template-columns:38px 1fr 110px 110px 110px;gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13.2px}
+.case-row.head{background:#f0f5f9;font-weight:700;font-size:12px;color:var(--sub);border-radius:7px 7px 0 0}
+.case-row .n{text-align:right;font-family:var(--mono)}
+.case-row.hide{opacity:.28}
+.case-row .idx{font-family:var(--mono);color:var(--accent);font-weight:700}
+.src{font-size:11.5px;color:var(--muted);font-style:italic}
+.footer{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--muted);max-width:1120px}
+hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.nav{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}.nav a{display:inline-block;border-left:0;border-bottom:2px solid transparent}main{padding:22px 18px 60px}.grid2,.grid3{grid-template-columns:1fr}}
+@media print{.nav,.stepper,.btnrow,.dots{display:none!important}.layout{grid-template-columns:1fr}main{padding:0}.card,.hero{box-shadow:none;break-inside:avoid}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="nav">
+  <div class="brand">ACCOUNTING · WEEK 2</div>
+  <h1>会计交易分析<br>与记账处理</h1>
+  <div class="meta">第二节课 · 课堂录音转写整理<br>结构化复习页 · 图均由代码绘制</div>
+  <div class="grp">主线</div>
+  <a href="#s0" class="on">00　一图看懂本节课</a>
+  <div class="grp">一 · 等式与交易分析</div>
+  <a href="#s1">01　会计等式与权益构成</a>
+  <a href="#s2">02　逐笔交易 T1–T11（交互）</a>
+  <a href="#s3">03　数字全景与期末余额</a>
+  <a href="#s4">04　三个最容易错的地方</a>
+  <div class="grp">二 · 账户与借贷</div>
+  <a href="#s5">05　账户地图与易混概念</a>
+  <a href="#s6">06　借贷记账与 T 账户</a>
+  <div class="grp">三 · 报表与练习</div>
+  <a href="#s7">07　四大报表勾稽</a>
+  <a href="#s8">08　课堂练习：8 笔交易</a>
+  <a href="#s9">09　转写纠错 + 自测</a>
+  <div class="foot">所有金额沿用课堂例题单位（$）。<br>转写中的语音识别错字已校正；数值经会计等式逐笔校验。</div>
+</aside>
+
+<main>
+<div class="hero">
+  <div class="kicker">TRANSACTION ANALYSIS → RECORDING → FINANCIAL STATEMENTS</div>
+  <h1>一句话主线：每笔交易至少动两个账户，等式两边永远同增同减</h1>
+  <p>这节课从「用会计等式分析交易」（identify）走到「用借贷记账、过账」（record），最后把结果送进四大报表（communicate）。复习时抓住一条：左边 <b>Assets</b> 有任何变动，右边 <b>Liabilities + Equity</b> 必然出现等额变动，或在左边内部一增一减互相抵掉。</p>
+  <div class="chips"><span>Assets = Liabilities + Equity</span><span>T1–T11 交易分析</span><span>扩展等式</span><span>Debit / Credit</span><span>T 账户与 Journal</span><span>四表勾稽</span><span>8 笔课堂练习</span></div>
+</div>
+
+<!-- ============ 00 ============ -->
+<section id="s0">
+  <h2>00　一图看懂本节课<small>从交易到报表的五步链路</small></h2>
+  <p class="lead">讲师在 Chapter 2 开头把整个流程串了一遍：<span class="tag en">Identify</span> → <span class="tag en">Analyze</span> → <span class="tag en">Record (Journal)</span> → <span class="tag en">Post (Ledger)</span> → <span class="tag en">Communicate (Statements)</span>。前半节课的「交易分析表」就是第 2 步的产物，也是后面所有报表的数字来源。</p>
+  <div class="card"><div class="chart" id="c_overview"></div>
+  <div class="cap">图 0-1　流程链路。交易分析表（中间）是枢纽：它既解释了等式为何恒等，又直接供给利润表收入/费用、资产负债表各账户期末数、现金流量表收付明细。</div></div>
+  <div class="grid3">
+    <div class="card tight"><h4>① 交易分析做什么</h4><p style="font-size:13.5px;margin:0">判断「哪个账户、增还是减」，再归入 A / L / E 三大类。<b>不必细分权益科目</b>，写总额即可（讲师 01:56 明确说可简化）。</p></div>
+    <div class="card tight"><h4>② 记账做什么</h4><p style="font-size:13.5px;margin:0">把同一笔分析翻译成 <span class="tag en">Debit</span> / <span class="tag en">Credit</span>，写进 Journal，再过到 Ledger / T-account。</p></div>
+    <div class="card tight"><h4>③ 报表做什么</h4><p style="font-size:13.5px;margin:0">把这些账户的期末余额按四张表的格式重新排列，数字互相勾稽，不是另算一套。</p></div>
+  </div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <h2>01　会计等式与权益构成<small>为什么「费用增加」反而是权益减少</small></h2>
+  <div class="eq"><b>Assets</b> &nbsp;=&nbsp; <i>Liabilities</i> &nbsp;+&nbsp; <u>Equity</u></div>
+  <p>交易分析的全部逻辑就一句话：<b>等式必须恒等</b>。左侧出现正数，右侧必须出现同样大的正数；左侧出现负数，右侧也必须有同样大的负数（讲师 04:08：「Since there is a negative on the left side, there has to be another negative in the right side」）。</p>
+
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">等式天平</h3><div class="chart" id="c_scale_static"></div>
+      <div class="cap">图 1-1　天平永远水平：两边同增同减、或同一边内部一增一减。下方交互区可逐笔观察。</div></div>
+    <div class="card"><h3 style="margin-top:0">扩展等式：权益的四个组成</h3>
+      <div class="eq" style="font-size:15px"><u>Equity</u> = Common Stock <b>+</b> Revenues <b>−</b> Dividends <b>−</b> Expenses</div>
+      <div class="chart" id="c_equity"></div>
+      <div class="cap">图 1-2　绿色项使权益增加，红色项使权益减少。<b>股利和费用的「账户余额增加」，对应的是权益总额下降</b>——这是本节课最反直觉的一点（讲师 14:17、16:48 反复强调）。</div></div>
+  </div>
+
+  <div class="callout tip"><b>记忆钩子：</b>把 Equity 想成一个水池。普通股与收入往里注水；股利与费用是往外抽水。所以「Rent Expense +1,000」在费用账户里是 +1,000，在水池里却是 −1,000，交易分析表上必须写成 <span class="neg">Equity −1,000</span>。</div>
+
+  <h3>三大类账户的「方向感」</h3>
+  <table><thead><tr><th>类别</th><th>包含账户（本例）</th><th>增加时</th><th>对等式的影响</th></tr></thead><tbody>
+    <tr><td><span class="tag a">Assets</span></td><td>Cash / Accounts Receivable / Supplies / Equipment</td><td>资产 +</td><td>左边变大，右边须等额变化或左边另一账户 −</td></tr>
+    <tr><td><span class="tag l">Liabilities</span></td><td>Accounts Payable</td><td>负债 +</td><td>右边变大，左边须等额 +</td></tr>
+    <tr><td><span class="tag e">Equity</span></td><td>Common Stock / Revenues / (Dividends, Expenses)</td><td>权益 +</td><td>右边变大，左边须等额 +</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <h2>02　逐笔交易分析 T1–T11<small>可交互：点击「下一笔」逐笔推进</small></h2>
+  <p class="lead">起点是上节课留下的余额（讲师 01:20）：<span class="num">Assets 37,100 = Liabilities 7,100 + Equity 30,000</span>。下面用步进器把 T5 → T11 一笔笔加上去，天平图、分录影响图、余额堆叠条与汇总表会同步更新。</p>
+
+  <div class="stepper">
+    <button id="b_prev">◀ 上一笔</button>
+    <div class="now" id="s_now">起点：T1–T4 后</div>
+    <button id="b_next">下一笔 ▶</button>
+    <div class="dots" id="s_dots"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0" id="s_title">起点余额</h3>
+      <p id="s_desc" style="font-size:13.6px;color:var(--sub);min-height:44px"></p>
+      <div id="s_accounts" style="margin-bottom:6px"></div>
+      <div class="chart" id="c_impact"></div>
+      <div class="cap" id="s_impact_cap">图 2-1　本笔交易的三栏影响图。每个 affected account 单独列一行。</div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">等式天平 · 当前状态</h3>
+      <div class="chart" id="c_scale"></div>
+      <div class="kv">
+        <div><span>Assets 资产</span><strong id="k_a">37,100</strong></div>
+        <div><span>Liabilities 负债</span><strong id="k_l">7,100</strong></div>
+        <div><span>Equity 权益</span><strong id="k_e">30,000</strong></div>
+        <div><span>校验 A = L + E</span><strong id="k_ok" style="color:var(--up)">✓</strong></div>
+      </div>
+      <div class="cap">图 2-2　横梁始终水平。点击「下一笔」时横梁会先轻晃再回正，表示两边同时发生了变动。</div>
+    </div>
+  </div>
+
+  <div class="card"><h3 style="margin-top:0">余额结构：资产 vs 负债+权益</h3>
+    <div class="chart" id="c_bars"></div>
+    <div class="cap" id="s_bars_cap">图 2-3　两条堆叠条等长即等式成立。右侧红色段是权益的扣减项（股利、费用），从末端向左「回扣」。</div>
+  </div>
+
+  <h3>完整交易分析表（简化格式）</h3>
+  <p class="cap">按讲师要求：权益不必拆到具体科目，只写 A / L / E 三类变动；但<b>同一类里若动了两个账户，必须写出 + 与 − 两行，不能合并成 0</b>。</p>
+  <div style="overflow-x:auto"><table id="t_tx"><thead><tr>
+    <th>#</th><th>业务（英文原题 → 中文）</th><th>涉及账户</th><th class="n">Δ Assets</th><th class="n">Δ Liab.</th><th class="n">Δ Equity</th><th class="n">Assets 余额</th><th class="n">= L + E</th>
+  </tr></thead><tbody></tbody></table></div>
+  <div class="callout warn"><b>关于 T1–T4：</b>转写只口述了「前四笔后的余额」，四笔业务是在后半段讲 journal entry 时回述的：① 投资 30,000 换普通股；② 2,500 现金购物料；③ 26,000 现金购设备；④ 7,100 赊购物料。按此回推的 37,100 / 7,100 / 30,000 与讲师口述完全一致，也与期末各账户余额一致。</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <h2>03　数字全景与期末余额<small>现金轨迹、期末构成、三处交叉验证</small></h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">现金余额轨迹</h3><div class="chart" id="c_cash"></div>
+      <div class="cap">图 3-1　逐笔现金余额。T3 购设备后跌到 1,500，T10 付货款后是 5,000（讲师 13:05 口述「reducing to 5000」），T11 付股利后收在 4,800。</div></div>
+    <div class="card"><h3 style="margin-top:0">期末余额构成（T11 后）</h3><div class="chart" id="c_final"></div>
+      <div class="cap">图 3-2　Assets 40,400 = Liabilities 6,200 + Equity 34,200。应收账款已被 T9 结清归零（讲师 17:45「a countryceivable is zero」）。</div></div>
+  </div>
+
+  <h3>期末明细表</h3>
+  <div class="grid2">
+    <table><thead><tr><th>Assets 资产</th><th class="n">余额</th></tr></thead><tbody>
+      <tr><td>Cash 现金</td><td class="n">4,800</td></tr>
+      <tr><td>Accounts Receivable 应收账款</td><td class="n">0</td></tr>
+      <tr><td>Supplies 物料用品（2,500 + 7,100）</td><td class="n">9,600</td></tr>
+      <tr><td>Equipment 设备</td><td class="n">26,000</td></tr>
+      <tr><td><b>Total Assets</b></td><td class="n"><b>40,400</b></td></tr>
+    </tbody></table>
+    <table><thead><tr><th>Liabilities + Equity</th><th class="n">余额</th></tr></thead><tbody>
+      <tr><td>Accounts Payable 应付账款（7,100 − 900）</td><td class="n">6,200</td></tr>
+      <tr><td>Common Stock 普通股</td><td class="n">30,000</td></tr>
+      <tr><td>+ Consulting Revenue（4,200 + 1,600）</td><td class="n">5,800</td></tr>
+      <tr><td>+ Rental Revenue 租金收入</td><td class="n">300</td></tr>
+      <tr><td>− Dividends 股利</td><td class="n neg">−200</td></tr>
+      <tr><td>− Rent / Salary Expense（1,000 + 700）</td><td class="n neg">−1,700</td></tr>
+      <tr><td><b>Total Liabilities + Equity</b></td><td class="n"><b>40,400</b></td></tr>
+    </tbody></table>
+  </div>
+  <div class="callout tip"><b>三处交叉验证：</b>① 讲师 41:01 说利润表 consulting revenue 是 5,800（= 4,200 + 1,600）；② 17:45 说 supplies 9,600、equipment 26,000、AR 0；③ 43:42 说资产负债表 cash 4,800、总资产 40,400、AP 6,200、期末权益 34,200。三处与逐笔回推结果全部吻合。</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <h2>04　三个最容易错的地方<small>讲师在课上点名的坑</small></h2>
+
+  <h3>坑 1 · 「for credit / on credit」到底记应收还是应付</h3>
+  <p><b>看方向，不看词组。</b>我方<b>提供服务但没收到钱</b> → 别人欠我 → <span class="tag a">Accounts Receivable（资产）</span>；我方<b>买东西但没付钱</b> → 我欠别人 → <span class="tag l">Accounts Payable（负债）</span>。讲师讲 T8 时先说成 liability 随即自我更正（06:34 → 06:55），这个「口误—纠正」正好是考点。</p>
+  <div class="card"><div class="chart" id="c_credit"></div>
+    <div class="cap">图 4-1　信用交易的方向判定树。左支产生应收（T8），右支产生应付（T4、T10）。</div></div>
+
+  <h3>坑 2 · T8 → T9：资产内部一增一减，合计是 0，但不能写 0</h3>
+  <div class="card"><div class="chart" id="c_ar"></div>
+    <div class="cap">图 4-2　应收账款的生命周期：T8 挂账 1,900 → T9 收现结清。T9 使 Cash +1,900、A/R −1,900，资产总额不变，负债与权益完全不动。</div></div>
+  <div class="callout err"><b>讲师原话（10:44）：</b>「although I know if you make the calculation is zero, you cannot just put zero here. You need to make it very clear that there are two accounts affected.」<br>写成 <span class="num">+1,900 / −1,900</span> 才显示你看懂了业务；只写 <span class="num">0</span> 会扣分。同样适用于 T2、T3（现金换物料/设备）和练习案例的 T2、T3。</div>
+
+  <h3>坑 3 · 费用与股利：账户增加，权益减少</h3>
+  <div class="grid3">
+    <div class="card tight"><span class="pill">T6</span>付租金 1,000<br><span class="src">Rent Expense +1,000</span><hr><b>Assets −1,000 / Equity −1,000</b><br><span class="cap">Liabilities 不变</span></div>
+    <div class="card tight"><span class="pill">T7</span>付工资 700<br><span class="src">Salary Expense +700</span><hr><b>Assets −700 / Equity −700</b><br><span class="cap">Liabilities 不变</span></div>
+    <div class="card tight"><span class="pill">T11</span>付股利 200<br><span class="src">Dividends +200</span><hr><b>Assets −200 / Equity −200</b><br><span class="cap">股利与费用「same treatment」</span></div>
+  </div>
+  <div class="callout warn"><b>默认规则：</b>题目没明说收/付现金时，一律按现金处理（讲师 02:48：「if there is no mentioning whether something is paid or received in cash, we just assume it is cash」）。另外 <b>partial payment</b> 只冲减一部分应付账款，T10 付 900 后 AP 还剩 6,200，不是清零。</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <h2>05　账户地图与易混概念<small>Chapter 2 前半段的账户清单</small></h2>
+  <p class="lead">讲师在 58:42–1:11:15 逐个过了账户。最容易在考试里翻车的是四个「名字骗人」的账户，以及 note 与 account 的区别。</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">名字骗人的四个账户</h3>
+      <table><thead><tr><th>账户</th><th>真实类别</th><th>判断理由</th></tr></thead><tbody>
+        <tr><td>Prepaid Expense / Prepaid Insurance<br><span class="src">预付费用 · 1:00:28</span></td><td><span class="tag a">资产</span></td><td>钱已付、利益还没享受 → 未来收益权，是资产</td></tr>
+        <tr><td>Unearned Revenue<br><span class="src">预收收入 · 1:01:50</span></td><td><span class="tag l">负债</span></td><td>钱已收、服务还没做 → 欠客户一段服务，是负债</td></tr>
+        <tr><td>Notes Receivable / Payable</td><td>资产 / 负债</td><td>有正式书面票据（含利率、期限）；无票据才用 Accounts…</td></tr>
+        <tr><td>Dividends</td><td><span class="tag e">权益减项</span></td><td>不是费用，但同样使权益减少</td></tr>
+      </tbody></table>
+      <div class="callout"><b>讲师的餐厅比喻：</b>你预付一整月餐费 → 对你（客户）是资产；餐厅预收了这笔钱但还没供餐 → 对餐厅是 <b>unearned revenue 负债</b>；等月底供完餐，才转成真正的 revenue。</div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">账户分类全景</h3><div class="chart" id="c_accounts"></div>
+      <div class="cap">图 5-1　扩展会计等式下的科目树。右侧权益区里，股利与费用带负号。</div></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">四步处理法 &amp; 术语</h3>
+    <div class="chart" id="c_flow"></div>
+    <div class="cap">图 5-2　Identify → Analyze → Journal（按时间顺序的初始记录）→ Post 到 Ledger（按账户归集）→ Trial Balance → 财务报表。</div>
+    <ul style="font-size:13.6px">
+      <li><b>Account 账户</b>：记录某一个资产/负债/权益项目增减的明细账。</li>
+      <li><b>General Ledger 总账</b>：所有账户的集合；<b>Chart of Accounts 科目表</b>：给每个账户编了编号的清单。</li>
+      <li><b>Journal 日记账</b>：按日期顺序记；<b>Posting 过账</b>：把日记账信息抄到各账户里。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <h2>06　借贷记账与 T 账户<small>Debit = 左，Credit = 右</small></h2>
+  <div class="callout"><b>最关键的一句话（视频 1:20:52）：</b>「Debit means left, credit means right. That's it.」借贷本身<b>不表示增减</b>，增减取决于账户在等式的哪一侧。每笔交易借贷总额必相等，所以等式恒等。</div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">借贷方向规则图</h3><div class="chart" id="c_dc"></div>
+      <div class="cap">图 6-1　资产在等式左边 → 增加记 Debit；负债与权益在右边 → 增加记 Credit。股利与费用方向相反，增加记 Debit。</div></div>
+    <div class="card"><h3 style="margin-top:0">T 账户 / 余额方向</h3>
+      <div class="btnrow" id="dc_btns"></div>
+      <div class="chart" id="c_taccount"></div>
+      <div class="cap" id="c_tcap">图 6-2　点击上方按钮切换账户类型，观察「增加」落在哪一侧。</div></div>
+  </div>
+
+  <h3>规则速查表</h3>
+  <table><thead><tr><th>账户类别</th><th>Debit（左）</th><th>Credit（右）</th><th>正常余额</th></tr></thead><tbody>
+    <tr><td><span class="tag a">Assets</span> Cash / A/R / Supplies / Equipment / Prepaid</td><td class="pos">增加 +</td><td class="neg">减少 −</td><td>Debit</td></tr>
+    <tr><td><span class="tag l">Liabilities</span> A/P / Notes Payable / Unearned Revenue</td><td class="neg">减少 −</td><td class="pos">增加 +</td><td>Credit</td></tr>
+    <tr><td><span class="tag e">Common Stock</span></td><td class="neg">减少 −</td><td class="pos">增加 +</td><td>Credit</td></tr>
+    <tr><td><span class="tag e">Revenues</span> Consulting / Rental</td><td class="neg">减少 −</td><td class="pos">增加 +</td><td>Credit</td></tr>
+    <tr><td><span class="tag e">Dividends</span>（与权益反向）</td><td class="pos">增加 +</td><td class="neg">减少 −</td><td>Debit</td></tr>
+    <tr><td><span class="tag e">Expenses</span> Rent / Salary / Utility（与权益反向）</td><td class="pos">增加 +</td><td class="neg">减少 −</td><td>Debit</td></tr>
+  </tbody></table>
+
+  <div class="callout tip"><b>Cash T 账户实例（1:17:29）：</b>借方合计 36,100、贷方合计 31,300，借方大于贷方 → <b>debit balance 4,800</b>，正好等于资产负债表上的现金。讲师用它说明「余额 = 一侧合计减另一侧合计，落在较大的那一侧」。</div>
+
+  <h3>把交易分析翻译成 journal entry（T1–T11 示例）</h3>
+  <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Dr. 借方</th><th>Cr. 贷方</th><th>说明</th></tr></thead><tbody>
+    <tr><td>T1</td><td>Cash 30,000</td><td>Common Stock 30,000</td><td>业主投资</td></tr>
+    <tr><td>T2</td><td>Supplies 2,500</td><td>Cash 2,500</td><td>两个都是资产</td></tr>
+    <tr><td>T3</td><td>Equipment 26,000</td><td>Cash 26,000</td><td>两个都是资产</td></tr>
+    <tr><td>T4</td><td>Supplies 7,100</td><td>Accounts Payable 7,100</td><td>赊购</td></tr>
+    <tr><td>T5</td><td>Cash 4,200</td><td>Consulting Revenue 4,200</td><td>现收服务费</td></tr>
+    <tr><td>T6</td><td>Rent Expense 1,000</td><td>Cash 1,000</td><td><b>费用增加记借方</b></td></tr>
+    <tr><td>T7</td><td>Salary Expense 700</td><td>Cash 700</td><td>同上</td></tr>
+    <tr><td>T8</td><td>A/R 1,900</td><td>Consulting Rev. 1,600 + Rental Rev. 300</td><td>一借两贷，仍相等</td></tr>
+    <tr><td>T9</td><td>Cash 1,900</td><td>A/R 1,900</td><td>结清应收</td></tr>
+    <tr><td>T10</td><td>Accounts Payable 900</td><td>Cash 900</td><td>负债减少记借方</td></tr>
+    <tr><td>T11</td><td>Dividends 200</td><td>Cash 200</td><td><b>股利增加记借方</b></td></tr>
+  </tbody></table></div>
+  <p class="cap">后半段讲师又补了 T12–T16（预收 3,000 → Unearned Revenue、预付 24 个月保险 2,400 → Prepaid Insurance、120 购物料、305 水电费、700 工资），并汇总成 16 笔的 ledger。规则一致，可自行套用。</p>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <h2>07　四大报表勾稽<small>数字不是另算的，是从交易分析表搬过去的</small></h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">四表关系图</h3><div class="chart" id="c_stmt"></div>
+      <div class="cap">图 7-1　利润表算出净收益 → 流进所有者权益变动表 → 期末权益进资产负债表；现金流量表算出期末现金 → 也进资产负债表。资产负债表是唯一「时点」报表，其余三张都是「期间」报表。</div></div>
+    <div class="card"><h3 style="margin-top:0">数字链</h3>
+      <table><tbody>
+        <tr><td>收入 Revenue</td><td class="n">5,800 + 300 = 6,100</td></tr>
+        <tr><td>费用 Expense</td><td class="n">1,000 + 700 = 1,700</td></tr>
+        <tr><td><b>Net Income 净收益</b></td><td class="n"><b>4,400</b></td></tr>
+        <tr><td>期初权益 + 投资</td><td class="n">0 + 30,000</td></tr>
+        <tr><td>+ NI − Dividends</td><td class="n">+ 4,400 − 200</td></tr>
+        <tr><td><b>期末 Equity</b></td><td class="n"><b>34,200</b></td></tr>
+        <tr><td>Balance Sheet</td><td class="n">40,400 = 6,200 + 34,200 ✓</td></tr>
+      </tbody></table>
+      <div class="callout tip" style="margin-bottom:0"><b>报表名称校正：</b>Income Statement（也叫 Statement of Comprehensive Income）、Statement of Owner's/Changes in Equity、Balance Sheet（也叫 Statement of Financial Position）、Statement of Cash Flows。</div>
+    </div>
+  </div>
+
+  <h3>现金流量表：三类活动</h3>
+  <div class="card"><div class="chart" id="c_cf"></div>
+    <div class="cap">图 7-2　按讲师 45:20–47:14 的分类回推：经营活动净 +1,000、投资活动（购设备）−26,000、筹资活动（业主投资 +30,000、股利 −200）+29,800，合计净增现金 4,800，与期初 0 + 4,800 = 期末现金完全对上。</div></div>
+  <table><thead><tr><th>活动</th><th>本例现金收支</th><th class="n">净额</th></tr></thead><tbody>
+    <tr><td><b>Operating 经营</b></td><td>收客户 4,200 + 1,900；付物料 2,500、付货款 900、租金 1,000、工资 700</td><td class="n">+1,000</td></tr>
+    <tr><td><b>Investing 投资</b></td><td>购置设备 26,000（长期资产）</td><td class="n neg">−26,000</td></tr>
+    <tr><td><b>Financing 筹资</b></td><td>业主投资 +30,000；支付股利 −200（还有银行借款等也归此类）</td><td class="n">+29,800</td></tr>
+    <tr><td><b>Net increase in cash</b></td><td>期初 0 → 期末 4,800</td><td class="n"><b>+4,800</b></td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <h2>08　课堂练习：8 笔交易<small>2025-01-01 起，运输公司案例；讲师当堂给了完整答案</small></h2>
+  <p class="lead">讲师 20:44 布置、26:56–38:09 逐笔讲评，并强调「explicitly show whether it's plus or minus」，资产内部一增一减也要写两行。点击按钮逐笔揭晓，自己先算一遍再对答案。</p>
+  <div class="btnrow"><button id="case_next">显示下一笔</button><button id="case_all">全部显示</button><button id="case_reset">重新练习</button></div>
+  <div class="card" style="padding:12px 16px">
+    <div class="case-row head"><div>#</div><div>业务</div><div class="n">Δ Assets</div><div class="n">Δ Liab.</div><div class="n">Δ Equity</div></div>
+    <div id="case_rows"></div>
+    <div class="case-row" style="border:0;background:#eef6f7;border-radius:0 0 7px 7px;font-weight:700">
+      <div class="idx">Σ</div><div>最终余额</div><div class="n" id="case_a">25,200</div><div class="n" id="case_l">500</div><div class="n" id="case_e">24,700</div>
+    </div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">最终余额结构</h3><div class="chart" id="c_case"></div>
+    <div class="cap">图 8-1　25,200 = 500 + 24,700。每做完一笔都可以用 L + E 是否等于 A 来即时验算（讲师 31:58）。</div></div>
+  <div class="callout warn"><b>课堂争议点（55:06）：</b>有同学提出运输公司买燃料（fuel）可直接记作 fuel expense；AI 工具也认为两种处理都说得通。讲师建议按<b>配比原则</b>：燃料尚未耗用、收入尚未确认时先记 <b>Inventory / Supplies（资产）</b>，等与收入匹配时再转费用。考试按课堂口径写 inventory 更稳。</div>
+  <div class="callout"><b>顺带一提（48:19–56:25）：</b>讲师让同学把 8 笔交易分别丢给 Gemini 和 Kimi 做交易分析，结果 Kimi 的输出格式与课堂答案几乎一致，Gemini 结论相近但格式不同；结论是常规、低技术含量的整理工作可以借助 AI，但<b>要能自己判断格式与口径对不对</b>。</div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+  <h2>09　转写纠错 + 自测<small>录音识别错字对照，避免复习时被带偏</small></h2>
+  <details open><summary>录音转写高频错字 → 正确术语</summary>
+    <table><thead><tr><th>转写里出现</th><th>应为</th><th>说明</th></tr></thead><tbody>
+      <tr><td>Confession Six / conception four</td><td>Transaction 6 / 4</td><td>全篇把 transaction 听成 confession / conception</td></tr>
+      <tr><td>a country receivable / count receivable / countryceivable</td><td>Accounts Receivable</td><td>应收账款</td></tr>
+      <tr><td>own credit / on credit / for credit</td><td>on credit / on account</td><td>赊账（未收/未付现金）</td></tr>
+      <tr><td>1000 600 / 1000 900 / 7000 100 / 9000 600 / 6000 200</td><td>1,600 / 1,900 / 7,100 / 9,600 / 6,200</td><td>数字被拆读，如「1000 600」= 1,600</td></tr>
+      <tr><td>404000 800（17:45）</td><td>Cash 4,800；Total Assets 40,400</td><td>两个数字被粘连，后文 43:42 与现金流量表可交叉确认</td></tr>
+      <tr><td>three 7100 / 57100（01:20）</td><td>Assets 37,100 / Liabilities 7,100</td><td>前四笔后的余额</td></tr>
+      <tr><td>2000 540（案例 T7）</td><td>2,500</td><td>按案例最终余额 25,200 / 24,700 回推</td></tr>
+      <tr><td>Statement of Financial Person / tax flow / Compassive Income</td><td>Financial Position / Cash Flows / Comprehensive Income</td><td>报表名称</td></tr>
+      <tr><td>appoate / liility / con e cre ation / active</td><td>Equity / Liability / Accounting Equation / Assets</td><td>基础术语</td></tr>
+      <tr><td>Le B ility / a count parable / settal expense / cap code</td><td>Liability / Accounts Payable / Salary Expense / Cash</td><td>后半段 journal 部分</td></tr>
+    </tbody></table>
+  </details>
+
+  <h3>快速自测（点选后显示解析）</h3>
+  <div class="grid2" id="quiz"></div>
+
+  <h3>一页纸速记</h3>
+  <div class="card tight">
+    <ol style="font-size:13.8px;margin-bottom:0">
+      <li><b>等式恒等</b>：ΔA ≡ ΔL + ΔE，先定左边变动，再反推右边。</li>
+      <li><b>权益四件套</b>：+ Common Stock、+ Revenues、− Dividends、− Expenses。</li>
+      <li><b>信用交易看方向</b>：我服务未收钱 → A/R（资产）；我买货未付钱 → A/P（负债）。</li>
+      <li><b>同边一增一减要写两行</b>：+1,900 / −1,900 ≠ 0，写 0 会扣分。</li>
+      <li><b>Debit = 左，Credit = 右</b>；资产增加在左，负债/权益/收入增加在右，股利与费用反过来。</li>
+      <li><b>期末校验</b>：40,400 = 6,200 + 34,200；现金 4,800；净收益 4,400；AR = 0。</li>
+      <li><b>四表关系</b>：利润表 → 权益表 → 资产负债表；现金流量表 → 资产负债表的现金；只有资产负债表是时点报表。</li>
+    </ol>
+  </div>
+</section>
+
+<div class="footer">
+  <b>资料与数值说明</b>　本页依据《第二节课：会计交易分析与记账处理》课堂录音转写整理，覆盖 00:04–1:47:33 的交易分析、课堂练习、账户与借贷、四大报表四部分。所有金额沿用课堂例题单位（$），币种未在录音中明确。T1–T4 的分录由讲师后半段回述还原，T5–T11、期末余额、练习案例 8 笔的数字均按会计等式逐笔计算，并与讲师口述的余额（37,100 / 7,100 / 30,000、现金 5,000 与 4,800、AR 0、Supplies 9,600、Equipment 26,000、咨询收入 5,800、总资产 40,400、案例 25,200 / 500 / 24,700）交叉校验一致。转写中的语音识别错字已在第 09 节列出并校正。页面为单文件，图表全部由内联 SVG 代码绘制，无外部依赖，可离线打开与打印。
+</div>
+</main>
+</div>
+
+<script>
+/* ======================= 基础工具 ======================= */
+const F=(n)=>(n<0?'-':'')+Math.abs(n).toLocaleString('en-US');
+const S=(n)=>(n>0?'+':'')+n.toLocaleString('en-US');
+const CLR={ink:'#16283d',sub:'#4a6076',muted:'#7b8da0',line:'#dfe7ef',
+  A:'#1f6f8b',A2:'#3f8fa8',A3:'#7ab3c4',A4:'#b9d7e0',
+  L:'#c9812b',L2:'#e5ba78',E:'#2f7d5d',E2:'#63ad84',E3:'#8fc7a4',
+  up:'#2c8a5b',down:'#c1483f',accent:'#0e7c86',soft:'#eaf2f7'};
+const svg=(vb,body,bg)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" font-family="WenQuanYi Micro Hei,Microsoft YaHei,PingFang SC,sans-serif" ${bg?`style="background:${bg}"`:''}>${body}</svg>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" fill="${o.fill||CLR.ink}" text-anchor="${o.an||'start'}" font-weight="${o.fw||400}" opacity="${o.op||1}" font-family="${o.mono?'SFMono-Regular,Consolas,WenQuanYi Micro Hei,Microsoft YaHei,monospace':'WenQuanYi Micro Hei,Microsoft YaHei,sans-serif'}">${s}</text>`;
+const R=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${o.r===undefined?6:o.r}" fill="${f}" stroke="${o.st||'none'}" stroke-width="${o.sw||1}" opacity="${o.op||1}"/>`;
+const L=(x1,y1,x2,y2,c,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${o.w||2}" ${o.dash?'stroke-dasharray="5 4"':''} opacity="${o.op||1}"/>`;
+const AR=(x1,y1,x2,y2,c,o={})=>{
+  const a=Math.atan2(y2-y1,x2-x1), s=o.s||7;
+  const p=(dx,dy)=>`${(x2+dx).toFixed(1)},${(y2+dy).toFixed(1)}`;
+  const b1=[x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45)], b2=[x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45)];
+  return L(x1,y1,x2,y2,c,o)+`<polygon points="${x2},${y2} ${b1[0]},${b1[1]} ${b2[0]},${b2[1]}" fill="${c}" opacity="${o.op||1}"/>`;
+};
+const NODE=(x,y,w,h,title,sub,fill,tc)=>R(x,y,w,h,fill)+T(x+w/2,y+22,title,{fs:14,fw:700,an:'middle',fill:tc||'#fff'})+
+  (sub?T(x+w/2,y+41,sub,{fs:11.5,an:'middle',fill:tc||'#fff',op:.85}):'');
+const set=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html;};
+
+/* ======================= 账户与交易数据 ======================= */
+const ACC={
+  cash:    {n:'Cash 现金',cat:'A',c:CLR.A},
+  ar:      {n:'Accounts Receivable 应收账款',cat:'A',c:CLR.A2},
+  supplies:{n:'Supplies 物料用品',cat:'A',c:CLR.A3},
+  equipment:{n:'Equipment 设备',cat:'A',c:CLR.A4},
+  ap:      {n:'Accounts Payable 应付账款',cat:'L',c:CLR.L},
+  cs:      {n:'Common Stock 普通股',cat:'E',sign:1,c:CLR.E},
+  rev_c:   {n:'Consulting Revenue 咨询收入',cat:'E',sign:1,c:CLR.E2},
+  rev_r:   {n:'Rental Revenue 租金收入',cat:'E',sign:1,c:CLR.E3},
+  div:     {n:'Dividends 股利',cat:'E',sign:-1,c:'#cf6a5e'},
+  exp_r:   {n:'Rent Expense 租金费用',cat:'E',sign:-1,c:'#e08b7a'},
+  exp_s:   {n:'Salary Expense 工资费用',cat:'E',sign:-1,c:'#eda99a'}
+};
+const TX=[
+ {id:1,t:'业主投入现金 30,000，换取普通股',en:'Owner invests $30,000 cash for common stock',lines:[['cash',30000],['cs',30000]],tip:'起点：资产与权益同时增加。'},
+ {id:2,t:'现金 2,500 购买物料用品',en:'Purchase supplies for $2,500 cash',lines:[['cash',-2500],['supplies',2500]],tip:'资产内部一增一减，总额不变。'},
+ {id:3,t:'现金 26,000 购买设备',en:'Purchase equipment for $26,000 cash',lines:[['cash',-26000],['equipment',26000]],tip:'同上；投资活动现金流出。'},
+ {id:4,t:'赊购物料用品 7,100（on account）',en:'Purchase $7,100 supplies on credit',lines:[['supplies',7100],['ap',7100]],tip:'未付现金 → 应付账款（负债）。'},
+ {id:5,t:'提供服务，立即收现 4,200',en:'Provide services for $4,200 cash',lines:[['cash',4200],['rev_c',4200]],tip:'收入增加 → 权益增加，等式两边同增。'},
+ {id:6,t:'支付租金费用 1,000',en:'Pay $1,000 rent expense',lines:[['cash',-1000],['exp_r',1000]],tip:'费用账户 +1,000，但权益 −1,000。'},
+ {id:7,t:'支付员工工资 700',en:'Pay $700 salary to employees',lines:[['cash',-700],['exp_s',700]],tip:'与 T6 同理，负债不受影响。'},
+ {id:8,t:'赊账提供咨询服务 1,600 + 出租设施 300',en:'Provide consulting $1,600 & rent facilities $300 on credit',lines:[['ar',1900],['rev_c',1600],['rev_r',300]],tip:'两项收入分别记，共 +1,900；未收现 → 应收账款。'},
+ {id:9,t:'收到 T8 客户付来的 1,900',en:'Client from T8 pays $1,900',lines:[['cash',1900],['ar',-1900]],tip:'结清应收：资产内部一增一减，必须写两行。'},
+ {id:10,t:'支付 T4 赊购款的一部分 900',en:'Pay $900 as partial payment for T4 supplies',lines:[['cash',-900],['ap',-900]],tip:'partial → AP 只减 900，余额剩 6,200。'},
+ {id:11,t:'支付现金股利 200',en:'Pay $200 cash dividend',lines:[['cash',-200],['div',200]],tip:'股利与费用同样处理：权益 −200。'}
+];
+function balancesAt(k){const b={};Object.keys(ACC).forEach(a=>b[a]=0);for(let i=0;i<k;i++)TX[i].lines.forEach(([a,v])=>b[a]+=v);return b;}
+function totals(b){const A=b.cash+b.ar+b.supplies+b.equipment,L=b.ap,
+  E=b.cs-b.div+b.rev_c+b.rev_r-b.exp_r-b.exp_s;return {A,L,E,ok:A===L+E};}
+function delta(tx){const d={A:0,L:0,E:0};tx.lines.forEach(([a,v])=>{const c=ACC[a].cat;
+  if(c==='A')d.A+=v;else if(c==='L')d.L+=v;else d.E+=ACC[a].sign*v;});return d;}
+function cashAt(k){let c=0;for(let i=0;i<k;i++)TX[i].lines.forEach(([a,v])=>{if(a==='cash')c+=v;});return c;}
+
+/* ======================= 图 0-1 流程链路 ======================= */
+function drawOverview(){
+  const y=52,hs=76,items=[
+    ['交易 / 原始凭证','Identify',CLR.A],
+    ['交易分析表','A = L + E',CLR.accent],
+    ['Journal 日记账','Debit / Credit','#3b6ea8'],
+    ['Ledger / T账户','Post 过账','#6a5aa0'],
+    ['四大财务报表','Communicate',CLR.E]
+  ];
+  let s='';const W=178,GAP=22,x0=8;
+  items.forEach((it,i)=>{const x=x0+i*(W+GAP);
+    s+=NODE(x,y,W,hs,it[0],it[1],it[2]);
+    if(i<items.length-1)s+=AR(x+W+3,y+hs/2,x+W+GAP-6,y+hs/2,CLR.muted,{w:2.2});
+  });
+  s+=T(490,20,'Identify → Analyze → Record → Post → Communicate',{fs:12.5,an:'middle',fill:CLR.sub});
+  s+=R(210,158,580,54,'#eef6f8',{st:'#cfe3e7'});
+  s+=T(500,180,'交易分析表是枢纽：同一批数字同时供给利润表、资产负债表与现金流量表',{fs:12.5,an:'middle',fill:'#0b5966'});
+  s+=T(500,199,'例：Consulting Revenue 5,800 = T5 4,200 + T8 1,600；Cash 4,800 同时出现在 BS 与 CF',{fs:11.5,an:'middle',fill:CLR.sub});
+  s+=AR(500,128,500,154,CLR.accent,{w:2,dash:true});
+  set('c_overview',svg('0 0 1000 230',s));
+}
+
+/* ======================= 图 1-1 / 2-2 天平 ======================= */
+function drawScale(t,d,animate){
+  const H=250, cx=380, beamY=92;
+  let s='';
+  s+=`<g class="${animate?'wobble':''}">`;
+  s+=L(150,beamY,610,beamY,CLR.ink,{w:5});
+  s+=`<polygon points="380,96 350,178 410,178" fill="#c9d7e2"/>`;
+  s+=R(320,178,120,12,'#b7c8d6',{r:3})+R(300,190,160,10,'#aebfcd',{r:3});
+  s+=L(150,beamY,150,beamY+18,'#8fa4b6',{w:2})+L(610,beamY,610,beamY+18,'#8fa4b6',{w:2});
+  s+=`<circle cx="380" cy="92" r="7" fill="#fff" stroke="${CLR.ink}" stroke-width="2"/>`;
+  s+='</g>';
+  s+=T(380,58,'A = L + E',{fs:12,an:'middle',fill:CLR.muted,fw:700,mono:true});
+  // 托盘
+  s+=R(70,112,160,64,'#e8f2f6',{st:CLR.A})+R(530,112,160,64,'#f1f6ee',{st:CLR.E});
+  s+=T(150,134,'ASSETS',{fs:12,an:'middle',fill:CLR.A,fw:700});
+  s+=T(150,160,F(t.A),{fs:22,an:'middle',fill:CLR.ink,fw:700,mono:true});
+  s+=T(610,134,'LIAB. + EQUITY',{fs:12,an:'middle',fill:CLR.E,fw:700});
+  s+=T(610,160,F(t.L)+' + '+F(t.E),{fs:20,an:'middle',fill:CLR.ink,fw:700,mono:true});
+  s+=T(290,152,'=',{fs:26,an:'middle',fill:CLR.muted,fw:700});
+  // 变化标注
+  const dA=d?A:0,dL=d?d.L:0,dE=d?d.E:0;
+  const cc=(v)=>v>0?CLR.up:(v<0?CLR.down:CLR.muted);
+  s+=T(150,202,d?('Δ '+S(dA)):'起点余额',{fs:13,an:'middle',fill:d?cc(dA):CLR.sub,fw:700,mono:!!d});
+  s+=T(610,202,d?('ΔL '+S(dL)+'  ΔE '+S(dE)):'7,100 + 30,000',{fs:12.5,an:'middle',fill:d?cc(dL+dE):CLR.sub,fw:700,mono:true});
+  s+=T(380,232,'横梁永远水平：'+(d?S(dA)+' ≡ '+S(dL+dE):'A ≡ L + E'),{fs:12.5,an:'middle',fill:CLR.sub});
+  return svg('0 0 760 '+H,`<style>.wobble{transform-origin:380px 92px;animation:wb .7s ease}@keyframes wb{0%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}60%{transform:rotate(1.6deg)}100%{transform:rotate(0)}}</style>`+s);
+}
+
+/* ======================= 图 1-2 权益构成 ======================= */
+function drawEquity(){
+  let s='';
+  s+=T(80,20,'流入（+）',{fs:11.5,an:'middle',fill:CLR.up,fw:700});
+  s+=T(240,20,'EQUITY 权益',{fs:11.5,an:'middle',fill:CLR.E,fw:700});
+  s+=T(400,20,'流出（−）',{fs:11.5,an:'middle',fill:CLR.down,fw:700});
+  [[10,38,'Common Stock 普通股','+30,000'],[10,100,'Revenues 收入','+6,100']].forEach(([x,y,n,v])=>{
+    s+=R(x,y,140,50,'#e9f5ee',{st:CLR.E2});
+    s+=T(x+10,y+20,n,{fs:11.5,fill:CLR.ink,fw:700});
+    s+=T(x+10,y+39,v,{fs:14,fill:CLR.up,fw:700,mono:true});
+    s+=AR(152,y+25,172,y+25,CLR.up,{w:2.4});
+  });
+  s+=R(176,38,128,112,CLR.E,{r:10});
+  s+=T(240,88,'EQUITY',{fs:14,an:'middle',fill:'#fff',fw:700});
+  s+=T(240,114,'34,200',{fs:20,an:'middle',fill:'#fff',fw:700,mono:true});
+  s+=T(240,136,'期末余额',{fs:11,an:'middle',fill:'#d9f0e2'});
+  [[330,38,'Dividends 股利','−200'],[330,100,'Expenses 费用','−1,700']].forEach(([x,y,n,v])=>{
+    s+=R(x,y,140,50,'#fdeeea',{st:CLR.down});
+    s+=T(x+10,y+20,n,{fs:11.5,fill:CLR.ink,fw:700});
+    s+=T(x+10,y+39,v,{fs:14,fill:CLR.down,fw:700,mono:true});
+    s+=AR(306,y+25,328,y+25,CLR.down,{w:2.4,dash:true});
+  });
+  s+=T(240,174,'Equity = 30,000 + 6,100 − 200 − 1,700 = 34,200',{fs:12,an:'middle',fill:CLR.sub,mono:true});
+  s+=T(240,196,'账户余额「增加」≠ 权益「增加」：股利、费用在扩展等式里带负号',{fs:11.5,an:'middle',fill:CLR.accent});
+  set('c_equity',svg('0 0 480 210',s));
+}
+
+/* ======================= 图 2-1 逐笔影响图 ======================= */
+function drawImpact(tx,d){
+  if(!tx){ // 起点
+    let s=R(30,20,390,150,'#f2f8fa',{st:'#cfe3e7'})+R(480,20,390,150,'#f2f8fa',{st:'#cfe3e7'});
+    s+=T(225,48,'起点：T1–T4 已完成',{fs:15,an:'middle',fw:700});
+    s+=T(225,76,'Assets 37,100',{fs:17,an:'middle',fill:CLR.A,mono:true,fw:700});
+    s+=T(225,102,'= Liabilities 7,100 + Equity 30,000',{fs:13,an:'middle',fill:CLR.sub,mono:true});
+    s+=T(225,130,'① 投资 30,000　② 购物料 2,500　③ 购设备 26,000　④ 赊购 7,100',{fs:11,an:'middle',fill:CLR.muted});
+    s+=T(675,48,'本页从这里开始',{fs:15,an:'middle',fw:700});
+    s+=T(675,84,'点击「下一笔 ▶」应用 T5',{fs:14,an:'middle',fill:CLR.accent});
+    s+=T(675,112,'每点一次，天平 / 余额条 / 汇总表同步更新',{fs:11.5,an:'middle',fill:CLR.muted});
+    s+=T(450,100,'=',{fs:24,an:'middle',fill:CLR.muted});
+    return svg('0 0 900 190',s);
+  }
+  const As=tx.lines.filter(([a])=>ACC[a].cat==='A');
+  const Ls=tx.lines.filter(([a])=>ACC[a].cat==='L');
+  const Es=tx.lines.filter(([a])=>ACC[a].cat==='E');
+  const rows=Math.max(As.length,Ls.length+Es.length,1);
+  const H=64+rows*42+86;
+  let s=R(30,20,390,44+rows*42,'#f4f9fb',{st:CLR.A})+R(480,20,390,44+rows*42,'#f5faf6',{st:CLR.E});
+  s+=T(45,44,'ASSETS 资产',{fs:12.5,fill:CLR.A,fw:700})+T(495,44,'LIABILITIES + EQUITY',{fs:12.5,fill:CLR.E,fw:700});
+  s+=T(450,70,'=',{fs:22,an:'middle',fill:CLR.muted,fw:700});
+  As.forEach(([a,v],i)=>{const y=64+i*42;
+    s+=R(42,y,366,36,'#fff',{st:'#e2ecf1',r:5});
+    s+=T(52,y+23,ACC[a].n,{fs:12,fill:CLR.ink});
+    s+=T(396,y+23,S(v),{fs:14,an:'end',fill:v>0?CLR.up:CLR.down,fw:700,mono:true});
+  });
+  if(!As.length)s+=T(225,90,'— 无变动 —',{fs:12,an:'middle',fill:CLR.muted});
+  [...Ls,...Es].forEach(([a,v],i)=>{const y=64+i*42, sg=ACC[a].sign||1, eff=sg*v;
+    s+=R(492,y,366,36,'#fff',{st:'#e2ecf1',r:5});
+    s+=T(502,y+23,ACC[a].n,{fs:12,fill:CLR.ink});
+    s+=T(846,y+23,S(eff)+'  ('+(ACC[a].cat==='L'?'Liab.':'Equity')+')',{fs:12,an:'end',fill:eff>0?CLR.up:CLR.down,fw:700,mono:true});
+  });
+  if(!Ls.length&&!Es.length)s+=T(675,90,'— 无变动 —',{fs:12,an:'middle',fill:CLR.muted});
+  const y2=64+rows*42+24;
+  s+=R(30,y2,390,44,'#e8f2f6',{r:6})+R(480,y2,390,44,'#e8f4ec',{r:6});
+  s+=T(45,y2+28,'Δ Assets  '+S(d.A),{fs:14,fill:CLR.A,fw:700,mono:true});
+  s+=T(495,y2+28,'Δ Liab. '+S(d.L)+'   Δ Equity '+S(d.E),{fs:13.5,fill:CLR.E,fw:700,mono:true});
+  s+=T(450,y2+30,d.A===d.L+d.E?'✓':'✗',{fs:18,an:'middle',fill:d.A===d.L+d.E?CLR.up:CLR.down,fw:700});
+  s+=T(450,y2+64,S(d.A)+' ≡ '+S(d.L+d.E)+(d.A===0?'　（同边一增一减，总额不变）':'　（两边同向变动）'),{fs:12,an:'middle',fill:CLR.sub});
+  return svg('0 0 900 '+H,s);
+}
+
+/* ======================= 图 2-3 / 3-2 / 8-1 堆叠条 ======================= */
+function barsSVG(left,right,total,note){
+  const W=430,xL=40,xR=560,y=56,h=54;
+  const sc=(v)=>Math.abs(v)/(total||1)*W;
+  let s='';
+  s+=T(40,30,'ASSETS 资产',{fs:13,fill:CLR.A,fw:700})+T(560,30,'LIABILITIES + EQUITY',{fs:13,fill:CLR.E,fw:700});
+  s+=T(535,96,'=',{fs:24,an:'middle',fill:CLR.muted,fw:700});
+  let x=xL,legend=[];
+  left.forEach(g=>{const w=sc(g.v);if(w<=0)return;
+    s+=R(x,y,w,h,g.c||CLR.A2,{r:0,st:'#fff',sw:1.5});
+    if(w>52){s+=T(x+w/2,y+23,g.short,{fs:10.5,an:'middle',fill:'#123',fw:700});s+=T(x+w/2,y+40,F(g.v),{fs:10.5,an:'middle',fill:'#123',mono:true});}
+    legend.push({...g,c:g.c||CLR.A2});x+=w;});
+  let x2=xR;
+  right.forEach(g=>{const w=sc(g.v);
+    if(g.neg){s+=R(x2-w,y,w,h,'rgba(192,72,63,.55)',{r:0,st:'#fff',sw:1.5});x2-=w;}
+    else{s+=R(x2,y,w,h,g.c||CLR.E2,{r:0,st:'#fff',sw:1.5});x2+=w;}
+    legend.push({...g,c:g.neg?CLR.down:(g.c||CLR.E2)});
+  });
+  s+=R(xL,y+h+10,W,3,'#d6e3ea',{r:0})+R(xR,y+h+10,W,3,'#d6e3ea',{r:0});
+  s+=T(xL,y+h+36,'合计 '+F(total),{fs:13,fill:CLR.A,fw:700});
+  s+=T(xR+W,y+h+36,'合计 '+F(total)+'  ✓',{fs:13,an:'end',fill:CLR.E,fw:700});
+  // 图例
+  let lx=40,ly=y+h+58;
+  legend.forEach(g=>{const label=g.short+' '+(g.neg?'-':'+')+F(Math.abs(g.v));
+    const w=label.length*6.6+26;
+    if(lx+w>1000){lx=40;ly+=24;}
+    s+=R(lx,ly-11,11,11,g.c,{r:2})+T(lx+16,ly,label,{fs:11,fill:CLR.sub,mono:true});lx+=w+10;});
+  s+=T(40,ly+30,note,{fs:11.5,fill:CLR.muted});
+  return svg('0 0 1020 '+(ly+48),s);
+}
+function drawBars(step){
+  const b=balancesAt(step),t=totals(b);
+  const left=[{short:'Cash',v:b.cash,c:CLR.A},{short:'A/R',v:b.ar,c:CLR.A2},{short:'Supplies',v:b.supplies,c:CLR.A3},{short:'Equipment',v:b.equipment,c:CLR.A4}].filter(g=>g.v>0);
+  const right=[{short:'A/P',v:b.ap,c:CLR.L},{short:'Common Stock',v:b.cs,c:CLR.E},
+    {short:'Consulting Rev.',v:b.rev_c,c:CLR.E2},{short:'Rental Rev.',v:b.rev_r,c:CLR.E3},
+    {short:'Dividends',v:b.div,neg:true},{short:'Expenses',v:b.exp_r+b.exp_s,neg:true}].filter(g=>g.v>0);
+  set('c_bars',barsSVG(left,right,t.A,'红色段为权益扣减项（股利 / 费用），从末端向左回扣；两条总长相等即等式成立。'));
+  set('c_final',barsSVG(left,right,t.A,'期末：40,400 = 6,200 + 34,200　|　A/R 已结清为 0，故不出现在左侧条中。'));
+}
+
+/* ======================= 图 3-1 现金折线 ======================= */
+function drawCash(){
+  const pts=[];for(let k=0;k<=11;k++)pts.push(cashAt(k));
+  const X=(k)=>54+k*72, Y=(v)=>214-v/30000*158;
+  let s=L(54,214,54+11*72,214,CLR.muted,{w:1.5})+L(54,214,54,48,CLR.muted,{w:1.5});
+  [0,10000,20000,30000].forEach(v=>{s+=L(50,Y(v),54+11*72,Y(v),'#e6eef3',{w:1})+T(46,Y(v)+4,F(v),{fs:10,an:'end',fill:CLR.muted,mono:true});});
+  let path='';pts.forEach((v,k)=>{path+=(k?' L ':'M ')+X(k)+' '+Y(v);});
+  s+=`<path d="${path}" fill="none" stroke="${CLR.accent}" stroke-width="2.8" stroke-linejoin="round"/>`;
+  pts.forEach((v,k)=>{s+=`<circle cx="${X(k)}" cy="${Y(v)}" r="${k===0||k===3||k===5||k===10||k===11?5:3.4}" fill="#fff" stroke="${CLR.accent}" stroke-width="2"/>`;
+    s+=T(X(k),228,'T'+k,{fs:10,an:'middle',fill:CLR.sub,mono:true});});
+  [[1,'30,000'],[3,'1,500'],[5,'5,700'],[10,'5,000'],[11,'4,800']].forEach(([k,v])=>{
+    s+=T(X(k),Y(pts[k])-12,v,{fs:10.5,an:'middle',fill:CLR.ink,fw:700,mono:true});});
+  s+=T(450,254,'现金余额：投资 30,000 → 购置设备后 1,500 → 逐步收回 → 期末 4,800',{fs:11.5,an:'middle',fill:CLR.muted});
+  set('c_cash',svg('0 0 870 268',s));
+}
+
+/* ======================= 图 4-1 信用交易判定 ======================= */
+function drawCredit(){
+  let s=NODE(370,14,240,48,'看到 on credit / for credit','先判断「谁欠谁」',CLR.accent);
+  s+=AR(430,64,220,104,CLR.A,{w:2})+AR(550,64,760,104,CLR.L,{w:2});
+  s+=T(215,88,'我方已服务 / 已发货，未收钱',{fs:11.5,an:'middle',fill:CLR.A});
+  s+=T(760,88,'我方已收货，未付钱',{fs:11.5,an:'middle',fill:CLR.L});
+  s+=R(40,106,350,74,'#e8f2f6',{st:CLR.A})+R(590,106,350,74,'#fbf2e2',{st:CLR.L});
+  s+=T(56,132,'别人欠我 → Accounts Receivable',{fs:13,fill:CLR.ink,fw:700});
+  s+=T(56,154,'资产 +，同时 Revenue + → 权益 +',{fs:12,fill:CLR.sub});
+  s+=T(56,172,'例：T8 提供服务 1,600 + 出租 300（赊账）',{fs:11,fill:CLR.muted});
+  s+=T(606,132,'我欠别人 → Accounts Payable',{fs:13,fill:CLR.ink,fw:700});
+  s+=T(606,154,'负债 +，同时资产 / 费用 +',{fs:12,fill:CLR.sub});
+  s+=T(606,172,'例：T4 赊购物料 7,100；T10 付 900 冲减',{fs:11,fill:CLR.muted});
+  s+=T(490,212,'口诀：钱没进来挂「应收」，钱没出去挂「应付」',{fs:13,an:'middle',fill:CLR.accent,fw:700});
+  set('c_credit',svg('0 0 980 230',s));
+}
+
+/* ======================= 图 4-2 应收流转 ======================= */
+function drawAR(){
+  let s='';
+  s+=NODE(20,46,220,66,'T8 提供服务 / 出租设施','未收现金 → on credit',CLR.A);
+  s+=NODE(370,38,220,82,'Accounts Receivable','应收账款 1,900  ·  资产',CLR.A2);
+  s+=NODE(730,46,220,66,'T9 客户付款 1,900','Cash +1,900 / A/R −1,900',CLR.E);
+  s+=AR(242,79,366,79,CLR.A,{w:2.4})+AR(592,79,726,79,CLR.E,{w:2.4});
+  s+=T(304,68,'挂账',{fs:11.5,an:'middle',fill:CLR.A})+T(659,68,'结清',{fs:11.5,an:'middle',fill:CLR.E});
+  s+=R(20,140,930,58,'#fff7f1',{st:'#eacdb4'});
+  s+=T(40,164,'T8：A +1,900 / E +1,900（Consulting 1,600 + Rental 300）　·　T9：Cash +1,900 与 A/R −1,900，ΔA = 0，L 与 E 均不变',{fs:12.5,fill:'#8a4e1c'});
+  s+=T(40,184,'⚠ 分析表上必须写 +1,900 / −1,900 两行，只写 0 会扣分（讲师 10:44、案例 T2 29:08 重申）',{fs:12,fill:CLR.down,fw:700});
+  set('c_ar',svg('0 0 970 214',s));
+}
+
+/* ======================= 图 5-1 账户树 ======================= */
+function drawAccounts(){
+  const groups=[
+    {x:20,y:20,w:290,t:'ASSETS 资产',c:CLR.A,items:['Cash 现金','Accounts Receivable 应收账款','Notes Receivable 应收票据','Prepaid (Expense) 预付款项 ★资产','Supplies 物料（流动）','Equipment / Building / Land（非流动）']},
+    {x:350,y:20,w:250,t:'LIABILITIES 负债',c:CLR.L,items:['Accounts Payable 应付账款','Notes Payable 应付票据','Unearned Revenue 预收收入 ★负债','Tax Payable 应交税费']},
+    {x:640,y:20,w:330,t:'EQUITY 权益',c:CLR.E,items:['+ Common Stock 普通股','+ Revenues 收入','− Dividends 股利','− Expenses 费用','（股利与费用带负号）']}
+  ];
+  let s='';
+  groups.forEach(g=>{
+    s+=R(g.x,g.y,g.w,40,g.c,{r:8});
+    s+=T(g.x+g.w/2,g.y+26,g.t,{fs:13.5,an:'middle',fill:'#fff',fw:700});
+    s+=R(g.x,g.y+46,g.w,g.items.length*30+14,'#fff',{st:CLR.line,r:6});
+    g.items.forEach((it,i)=>{const yy=g.y+66+i*30;
+      s+=T(g.x+14,yy,it,{fs:11.8,fill:it.indexOf('−')===0?CLR.down:CLR.ink,fw:it.indexOf('★')>0?700:400});});
+  });
+  s+=T(485,222,'★ 名字带 Expense 不一定是费用；名字带 Revenue 不一定是收入——看「钱与服务的先后顺序」',{fs:12,an:'middle',fill:CLR.accent,fw:700});
+  set('c_accounts',svg('0 0 990 240',s));
+}
+
+/* ======================= 图 5-2 记账流程 ======================= */
+function drawFlow(){
+  const items=[['① Identify','交易 / 原始凭证',CLR.A],['② Analyze','会计等式分析',CLR.accent],['③ Journal','Dr / Cr 日记账','#3b6ea8'],['④ Post','过账到 Ledger','#6a5aa0'],['⑤ Trial Balance','试算平衡',CLR.L],['⑥ Statements','四大报表',CLR.E]];
+  let s='';const W=142,G=16;
+  items.forEach((it,i)=>{const x=10+i*(W+G);
+    s+=NODE(x,26,W,64,it[0],it[1],it[2]);
+    if(i<items.length-1)s+=AR(x+W+2,58,x+W+G-4,58,CLR.muted,{w:2});
+  });
+  s+=T(480,118,'前两步 = 交易分析（本节课前半段）　·　③④ = 记录（Chapter 2）　·　⑥ = 沟通',{fs:12,an:'middle',fill:CLR.sub});
+  s+=R(10,136,940,44,'#eef6f8',{st:'#cfe3e7'});
+  s+=T(480,163,'Journal 按「日期」排；Ledger 按「账户」排；Posting 就是把日记账逐笔抄到对应账户里',{fs:12.5,an:'middle',fill:'#0b5966'});
+  set('c_flow',svg('0 0 960 190',s));
+}
+
+/* ======================= 图 6-1 借贷规则 ======================= */
+function drawDC(){
+  let s='';
+  s+=R(20,20,180,40,'#1f4e6b',{r:8})+T(110,46,'DEBIT = 左',{fs:14,an:'middle',fill:'#fff',fw:700});
+  s+=R(760,20,180,40,'#1f6b52',{r:8})+T(850,46,'CREDIT = 右',{fs:14,an:'middle',fill:'#fff',fw:700});
+  s+=T(480,44,'看账户在等式哪一侧 → 决定「增加」记哪边',{fs:12.5,an:'middle',fill:CLR.sub});
+  const rows=[
+    ['Assets 资产','增加 +','减少 −',CLR.A,'左'],
+    ['Liabilities 负债','减少 −','增加 +',CLR.L,'右'],
+    ['Common Stock 普通股','减少 −','增加 +',CLR.E,'右'],
+    ['Revenues 收入','减少 −','增加 +',CLR.E2,'右'],
+    ['Dividends 股利','增加 +','减少 −',CLR.down,'左'],
+    ['Expenses 费用','增加 +','减少 −',CLR.down,'左']
+  ];
+  rows.forEach((r,i)=>{const y=76+i*36;
+    s+=R(210,y,270,30,i%2?'#f7fafb':'#fff',{st:CLR.line,r:5});
+    s+=T(222,y+20,r[0],{fs:12,fill:CLR.ink,fw:700});
+    s+=R(20,y,180,30,r[2].indexOf('增加')===0?'#e4f3ea':'#fdeeea',{r:5});
+    s+=T(110,y+20,r[1],{fs:12.5,an:'middle',fill:r[1].indexOf('增加')===0?CLR.up:CLR.down,fw:700});
+    s+=R(760,y,180,30,r[2].indexOf('增加')===0?'#e4f3ea':'#fdeeea',{r:5});
+    s+=T(850,y+20,r[2],{fs:12.5,an:'middle',fill:r[2].indexOf('增加')===0?CLR.up:CLR.down,fw:700});
+    s+=AR(492,y+15,756,y+15,r[4]==='左'?CLR.A:CLR.E,{w:1.2,dash:true,op:.35});
+  });
+  s+=T(480,310,'股利与费用之所以「反着来」：它们的增加会让 Equity 减少（等式右边变小 → 记到左边）',{fs:12,an:'middle',fill:CLR.accent,fw:700});
+  set('c_dc',svg('0 0 960 326',s));
+}
+
+/* ======================= 图 6-2 T 账户 ======================= */
+const DC_TYPES=[
+  {k:'Assets 资产',inc:'Debit 左',dec:'Credit 右',bal:'Debit 借方余额',c:CLR.A,ex:'收到现金 → 借 Cash'},
+  {k:'Liabilities 负债',inc:'Credit 右',dec:'Debit 左',bal:'Credit 贷方余额',c:CLR.L,ex:'赊购 → 贷 A/P'},
+  {k:'Common Stock 普通股',inc:'Credit 右',dec:'Debit 左',bal:'Credit 贷方余额',c:CLR.E,ex:'业主投资 → 贷 Common Stock'},
+  {k:'Revenues 收入',inc:'Credit 右',dec:'Debit 左',bal:'Credit 贷方余额',c:CLR.E2,ex:'赚得收入 → 贷 Revenue'},
+  {k:'Dividends 股利',inc:'Debit 左',dec:'Credit 右',bal:'Debit 借方余额',c:CLR.down,ex:'付股利 → 借 Dividends'},
+  {k:'Expenses 费用',inc:'Debit 左',dec:'Credit 右',bal:'Debit 借方余额',c:CLR.down,ex:'付租金 → 借 Rent Expense'}
+];
+function drawTAccount(i){
+  const t=DC_TYPES[i];
+  const left=t.inc.indexOf('Debit')>=0, lw=left,rw=!left;
+  let s=R(60,28,340,36,t.c,{r:7})+T(230,52,'T-ACCOUNT　'+t.k,{fs:13,an:'middle',fill:'#fff',fw:700});
+  s+=L(230,64,230,220,CLR.ink,{w:2});
+  s+=R(60,64,170,22,'#eaf1f5',{r:0})+R(230,64,170,22,'#eaf5ee',{r:0});
+  s+=T(145,80,'DEBIT (Dr.) 左',{fs:11.5,an:'middle',fill:CLR.ink,fw:700});
+  s+=T(315,80,'CREDIT (Cr.) 右',{fs:11.5,an:'middle',fill:CLR.ink,fw:700});
+  s+=R(74,96,142,44,lw?'#dff0e5':'#f6e9e7',{r:5});
+  s+=T(145,116,lw?'增加 +':'减少 −',{fs:13,an:'middle',fill:lw?CLR.up:CLR.down,fw:700});
+  s+=T(145,133,lw?'(记这里)':'',{fs:10.5,an:'middle',fill:CLR.muted});
+  s+=R(244,96,142,44,rw?'#dff0e5':'#f6e9e7',{r:5});
+  s+=T(315,116,rw?'增加 +':'减少 −',{fs:13,an:'middle',fill:rw?CLR.up:CLR.down,fw:700});
+  s+=T(315,133,rw?'(记这里)':'',{fs:10.5,an:'middle',fill:CLR.muted});
+  s+=T(230,168,'余额 = 借方合计 − 贷方合计',{fs:11.5,an:'middle',fill:CLR.sub});
+  s+=T(230,188,'正常余额：'+t.bal,{fs:12.5,an:'middle',fill:CLR.ink,fw:700});
+  s+=R(60,204,340,28,'#f2f7fa',{r:5})+T(230,223,t.ex,{fs:11.5,an:'middle',fill:CLR.accent});
+  set('c_taccount',svg('0 0 460 244',s));
+  set('c_tcap','图 6-2　当前：'+t.k+'。左侧永远 Dr.，右侧永远 Cr.；'+t.k+' 的「增加」记在 '+t.inc+'。');
+}
+function initDCButtons(){
+  const box=document.getElementById('dc_btns');
+  DC_TYPES.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.k;b.dataset.i=i;
+    b.onclick=()=>{drawTAccount(i);[...box.children].forEach(x=>x.style.background='#fff');b.style.background='#e6f3f3';};box.appendChild(b);});
+  box.children[0].style.background='#e6f3f3';drawTAccount(0);
+}
+
+/* ======================= 图 7-1 四表勾稽 ======================= */
+function drawStmt(){
+  let s='';
+  const boxes=[
+    {x:20,y:24,w:250,h:76,t:'① Income Statement',s:'Rev 6,100 − Exp 1,700 = NI 4,400',c:'#3b6ea8',tag:'期间'},
+    {x:20,y:150,w:250,h:76,t:'③ Statement of Equity',s:'0 + 30,000 + 4,400 − 200 = 34,200',c:'#6a5aa0',tag:'期间'},
+    {x:20,y:276,w:250,h:76,t:'④ Statement of Cash Flows',s:'Op +1,000 / Inv −26,000 / Fin +29,800',c:CLR.L,tag:'期间',fs:10.4},
+    {x:640,y:110,w:290,h:110,t:'② Balance Sheet',s:'40,400 = 6,200 + 34,200',c:CLR.E,tag:'时点 ★'}
+  ];
+  boxes.forEach(b=>{s+=R(b.x,b.y,b.w,b.h,'#fff',{st:b.c,sw:2});
+    s+=R(b.x,b.y,b.w,26,b.c,{r:0})+T(b.x+10,b.y+18,b.t,{fs:12.5,fill:'#fff',fw:700});
+    s+=T(b.x+12,b.y+50,b.s,{fs:b.fs||11.5,fill:CLR.ink,mono:true});
+    s+=R(b.x+b.w-58,b.y+4,50,18,'rgba(255,255,255,.25)',{r:9});
+    s+=T(b.x+b.w-33,b.y+17,b.tag,{fs:10,an:'middle',fill:'#fff'});});
+  s+=AR(272,62,636,140,CLR.E,{w:2.4,dash:true});
+  s+=T(450,86,'NI 4,400 → 权益表',{fs:12,an:'middle',fill:'#3b6ea8',fw:700});
+  s+=AR(272,188,636,178,CLR.E,{w:2.4});
+  s+=T(450,178,'期末 Equity 34,200',{fs:12,an:'middle',fill:'#6a5aa0',fw:700});
+  s+=AR(272,314,636,206,CLR.L,{w:2.4,dash:true});
+  s+=T(450,292,'期末 Cash 4,800',{fs:12,an:'middle',fill:CLR.L,fw:700});
+  s+=R(640,24,290,72,'#eef6f8',{st:'#cfe3e7'});
+  s+=T(785,52,'只有资产负债表是「时点」',{fs:12.5,an:'middle',fill:'#0b5966',fw:700});
+  s+=T(785,74,'其余三张都是「期间」报表',{fs:11.5,an:'middle',fill:CLR.sub});
+  set('c_stmt',svg('0 0 950 370',s));
+}
+
+/* ======================= 图 7-2 现金流分类 ======================= */
+function drawCF(){
+  const cx=430,unit=430/30000;
+  let s=L(cx,20,cx,220,'#c9d7e2',{w:1.5});
+  const rows=[['Operating 经营',1000,CLR.up,'+1,000'],['Investing 投资',-26000,CLR.down,'−26,000'],['Financing 筹资',29800,'#3b6ea8','+29,800'],['Net 净增现金',4800,CLR.accent,'+4,800']];
+  rows.forEach((r,i)=>{const y=34+i*46,w=Math.abs(r[1])*unit;
+    s+=T(cx-14,y+18,r[0],{fs:12.5,an:'end',fill:CLR.ink,fw:700});
+    if(r[1]>=0){s+=R(cx,y,w,26,r[2],{r:4})+T(cx+w+8,y+18,r[3],{fs:12,fill:r[2],fw:700,mono:true});}
+    else{s+=R(cx-w,y,w,26,r[2],{r:4})+T(cx-w+10,y+18,r[3],{fs:12,fill:'#fff',fw:700,mono:true});}
+  });
+  s+=T(430,228,'左为流出 / 右为流入　·　0 + 1,000 − 26,000 + 29,800 = 4,800 = 期末现金',{fs:11.5,an:'middle',fill:CLR.sub});
+  set('c_cf',svg('0 0 880 244',s));
+}
+
+/* ======================= 08 课堂练习 ======================= */
+const CASE=[
+ {id:1,t:'1/1 业主投入现金 20,000 开办企业',d:'+20,000 Cash / +20,000 Common Stock',A:20000,L:0,E:20000,a:'20,000',l:'0',e:'20,000',da:'+20,000',dl:'0',de:'+20,000'},
+ {id:2,t:'现金 15,000 购买送货货车（Equipment）',d:'−15,000 Cash / +15,000 Equipment；资产总额不变，但必须写两行',A:20000,L:0,E:20000,a:'20,000',l:'0',e:'20,000',da:'−15,000 / +15,000',dl:'0',de:'0'},
+ {id:3,t:'现金 500 购买办公用品（Supplies）',d:'−500 Cash / +500 Supplies；同上',A:20000,L:0,E:20000,a:'20,000',l:'0',e:'20,000',da:'−500 / +500',dl:'0',de:'0'},
+ {id:4,t:'赊购燃料 1,000（on credit）',d:'+1,000 Inventory / +1,000 A/P；负债增加',A:21000,L:1000,E:20000,a:'21,000',l:'1,000',e:'20,000',da:'+1,000',dl:'+1,000',de:'0'},
+ {id:5,t:'提供送货服务，收现 3,000',d:'+3,000 Cash / +3,000 Revenue → 权益增加',A:24000,L:1000,E:23000,a:'24,000',l:'1,000',e:'23,000',da:'+3,000',dl:'0',de:'+3,000'},
+ {id:6,t:'支付租金费用 800',d:'−800 Cash / Expense +800 → 权益 −800',A:23200,L:1000,E:22200,a:'23,200',l:'1,000',e:'22,200',da:'−800',dl:'0',de:'−800'},
+ {id:7,t:'赊账提供送货服务 2,500（on credit）',d:'+2,500 A/R / +2,500 Revenue',A:25700,L:1000,E:24700,a:'25,700',l:'1,000',e:'24,700',da:'+2,500',dl:'0',de:'+2,500'},
+ {id:8,t:'支付 T4 燃料款 500（部分付款）',d:'−500 Cash / −500 A/P；A/P 只剩 500',A:25200,L:500,E:24700,a:'25,200',l:'500',e:'24,700',da:'−500',dl:'−500',de:'0'}
+];
+let caseShown=0;
+function renderCase(){
+  const box=document.getElementById('case_rows');
+  box.innerHTML=CASE.map((c,i)=>{
+    const show=i<caseShown;
+    return `<div class="case-row ${show?'':'hide'}">
+      <div class="idx">T${c.id}</div>
+      <div>${show?c.t:'（点击「显示下一笔」揭晓）'}<div class="src" style="font-style:normal">${show?c.d:''}</div>
+        ${show?`<div class="cap" style="margin:2px 0 0">本笔后余额：A ${c.a} / L ${c.l} / E ${c.e}　${(parseInt(c.a.replace(/,/g,''))===parseInt(c.l.replace(/,/g,''))+parseInt(c.e.replace(/,/g,'')))?'✓ 等式成立':''}</div>`:''}</div>
+      <div class="n">${show?c.da:'?'}</div><div class="n">${show?c.dl:'?'}</div><div class="n">${show?c.de:'?'}</div>
+    </div>`;}).join('');
+  const last=CASE[Math.max(0,caseShown-1)];
+  const cur=caseShown?{a:last.a,l:last.l,e:last.e}:{a:'20,000',l:'0',e:'20,000'};
+  if(!caseShown){document.getElementById('case_a').textContent='?';document.getElementById('case_l').textContent='?';document.getElementById('case_e').textContent='?';}
+  else{['case_a','case_l','case_e'].forEach((id,k)=>document.getElementById(id).textContent=[cur.a,cur.l,cur.e][k]);}
+  // 图：始终展示最终结构，未揭晓时淡显
+  const left=[{short:'Cash',v:6200,c:CLR.A},{short:'Van/Equip.',v:15000,c:CLR.A4},{short:'Supplies',v:500,c:CLR.A3},{short:'Inventory',v:1000,c:CLR.A2},{short:'A/R',v:2500,c:CLR.A2}];
+  const right=[{short:'A/P',v:500,c:CLR.L},{short:'Common Stock',v:20000,c:CLR.E},{short:'Revenue',v:5500,c:CLR.E2},{short:'Rent Exp.',v:800,neg:true}];
+  const el=document.getElementById('c_case');
+  el.innerHTML=barsSVG(left,right,25200,'案例最终：Cash 6,200 + Van 15,000 + Supplies 500 + Inventory 1,000 + A/R 2,500 = 25,200；右侧 500 + 20,000 + 5,500 − 800 = 24,700。');
+  el.style.opacity=caseShown===8?1:.55;
+}
+function initCase(){
+  renderCase();
+  document.getElementById('case_next').onclick=()=>{if(caseShown<8)caseShown++;renderCase();};
+  document.getElementById('case_all').onclick=()=>{caseShown=8;renderCase();};
+  document.getElementById('case_reset').onclick=()=>{caseShown=0;renderCase();};
+}
+
+/* ======================= 02 步进器 ======================= */
+let step=4;
+function renderStep(animate){
+  const b=balancesAt(step),t=totals(b),tx=step>4?TX[step-1]:null,d=tx?delta(tx):null;
+  set('s_now',step===4?'起点：T1–T4 后':('Transaction '+step+' / 11'));
+  set('s_title',tx?('<span class="pill">T'+step+'</span>'+tx.t):'起点：前四笔交易后的余额');
+  set('s_desc',tx?(tx.en+'　——　'+tx.tip):'Assets 37,100 = Liabilities 7,100 + Equity 30,000。讲师从这里接着讲 T5。');
+  set('s_accounts',tx?tx.lines.map(([a,v])=>`<span class="tag ${ACC[a].cat==='A'?'a':ACC[a].cat==='L'?'l':'e'}">${ACC[a].n} ${S(v)}</span>`).join(''):'<span class="tag a">Cash 1,500</span><span class="tag a">Supplies 9,600</span><span class="tag a">Equipment 26,000</span><span class="tag l">A/P 7,100</span><span class="tag e">Common Stock 30,000</span>');
+  set('c_impact',drawImpact(tx,d));
+  set('s_impact_cap',tx?('图 2-1　T'+step+' 的账户级影响：每个 affected account 各占一行；'+tx.tip):'图 2-1　起点余额构成。');
+  set('c_scale',drawScale(t,d,animate));
+  set('k_a',F(t.A));set('k_l',F(t.L));set('k_e',F(t.E));
+  set('k_ok',t.ok?'✓':'✗');document.getElementById('k_ok').style.color=t.ok?CLR.up:CLR.down;
+  drawBars(step);
+  set('s_bars_cap','图 2-3　第 '+step+' 笔后的余额结构：Assets '+F(t.A)+' = Liabilities '+F(t.L)+' + Equity '+F(t.E)+'。红色段为权益扣减项。');
+  const dots=document.getElementById('s_dots');
+  dots.innerHTML='';for(let k=4;k<=11;k++){const i=document.createElement('i');if(k===step)i.className='on';i.title='T'+k;
+    i.onclick=()=>{step=k;renderStep(true);};dots.appendChild(i);}
+  document.getElementById('b_prev').disabled=step<=4;
+  document.getElementById('b_next').disabled=step>=11;
+  document.querySelectorAll('#t_tx tbody tr').forEach(tr=>tr.classList.toggle('active',+tr.dataset.k===step));
+}
+function initTable(){
+  const tb=document.querySelector('#t_tx tbody');
+  tb.innerHTML=TX.map((tx,i)=>{
+    const d=delta(tx),t=totals(balancesAt(i+1));
+    const f=(v)=>v===0?'<span class="zero">0</span>':('<span class="'+(v>0?'pos':'neg')+'">'+S(v)+'</span>');
+    const accts=tx.lines.map(([a,v])=>ACC[a].n.split(' ')[0]+' '+S(v)).join(' · ');
+    return `<tr data-k="${i+1}"><td class="num">T${i+1}</td><td>${tx.t}<div class="src">${tx.en}</div></td><td style="font-size:12px;color:var(--sub)">${accts}</td>
+      <td class="n">${f(d.A)}</td><td class="n">${f(d.L)}</td><td class="n">${f(d.E)}</td><td class="n">${F(t.A)}</td><td class="n">${F(t.L+t.E)}</td></tr>`;
+  }).join('');
+  tb.querySelectorAll('tr').forEach(tr=>{tr.style.cursor='pointer';tr.onclick=()=>{const k=+tr.dataset.k;if(k>=4){step=k;renderStep(true);document.getElementById('s2').scrollIntoView({behavior:'smooth',block:'start'});}};});
+}
+function initStepper(){
+  document.getElementById('b_prev').onclick=()=>{if(step>4){step--;renderStep(true);}};
+  document.getElementById('b_next').onclick=()=>{if(step<11){step++;renderStep(true);}};
+  initTable();renderStep(false);
+}
+
+/* ======================= 09 自测 ======================= */
+const QUIZ=[
+ {q:'公司「提供服务但客户暂未付款」，应记入哪个账户？',opts:['Accounts Payable 应付账款','Accounts Receivable 应收账款','Unearned Revenue 预收收入','直接记 Cash'],ok:1,why:'别人欠我钱 → 资产（A/R）。若是我方买东西未付钱，才是 A/P。讲师 T8 曾口误说成 liability 后立即更正。'},
+ {q:'支付租金 1,000 对权益的影响是？',opts:['权益 +1,000','权益 −1,000','权益不变','负债 −1,000'],ok:1,why:'Rent Expense 账户本身 +1,000，但扩展等式里费用带负号，所以 Equity −1,000，Assets 也 −1,000。'},
+ {q:'T9 收到客户前欠的 1,900，资产总额如何变化？',opts:['+1,900','−1,900','不变（但须写 +1,900 / −1,900 两行）','+3,800'],ok:2,why:'Cash +1,900、A/R −1,900，资产内部一增一减。只写 0 会扣分。'},
+ {q:'Prepaid Insurance（预付保险费）属于？',opts:['费用','资产','负债','收入'],ok:1,why:'钱付了、保险利益还没享受 → 未来收益权，是资产。名字带 Expense 也要看实质。'},
+ {q:'Unearned Revenue（预收收入）属于？',opts:['收入','资产','负债','权益'],ok:2,why:'钱收了、服务还没提供 → 欠客户一段服务，是负债；等服务完成才转 revenue。'},
+ {q:'支付现金股利 200 的 journal entry 是？',opts:['Dr. Cash / Cr. Dividends','Dr. Dividends / Cr. Cash','Dr. Expense / Cr. Cash','Dr. A/P / Cr. Cash'],ok:1,why:'股利与权益方向相反，增加记借方；现金减少（资产）记贷方。'},
+ {q:'期末 Cash 余额与总资产分别是？',opts:['4,800 / 40,400','5,000 / 40,600','4,800 / 34,200','5,700 / 41,500'],ok:0,why:'T10 后现金 5,000，T11 付股利 200 → 4,800；总资产 = 4,800 + 9,600 + 26,000 = 40,400。'},
+ {q:'四张报表中，唯一反映「时点」状况的是？',opts:['Income Statement','Statement of Equity','Statement of Cash Flows','Balance Sheet'],ok:3,why:'其余三张都带「for the period ended」；资产负债表是 at a point in time。'}
+];
+function initQuiz(){
+  const box=document.getElementById('quiz');
+  QUIZ.forEach((q,qi)=>{
+    const d=document.createElement('details');d.open=false;
+    const sm=document.createElement('summary');sm.textContent=(qi+1)+'. '+q.q;d.appendChild(sm);
+    const wrap=document.createElement('div');wrap.className='quiz';
+    q.opts.forEach((o,oi)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+oi)+'. '+o;
+      const ans=document.createElement('div');ans.className='ans';
+      ans.innerHTML=(oi===q.ok?'<b style="color:#1e7449">✓ 正确。</b> ':'<b style="color:#a83b32">✗ 再想想。</b> ')+q.why;
+      b.onclick=()=>{[...wrap.querySelectorAll('.ans')].forEach(x=>x.classList.remove('show'));ans.classList.add('show');};
+      wrap.appendChild(b);wrap.appendChild(ans);});
+    d.appendChild(wrap);box.appendChild(d);
+  });
+}
+
+/* ======================= 导航高亮 ======================= */
+function initNav(){
+  const links=[...document.querySelectorAll('.nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+    const id='#'+e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id));}});},
+    {rootMargin:'-10% 0px -75% 0px',threshold:0});
+  secs.forEach(s=>io.observe(s));
+}
+
+/* ======================= 启动 ======================= */
+document.addEventListener('DOMContentLoaded',()=>{
+  drawOverview();
+  set('c_scale_static',drawScale(totals(balancesAt(4)),null,false));
+  drawEquity();
+  initStepper();
+  drawCash();
+  drawCredit();drawAR();
+  drawAccounts();drawFlow();
+  drawDC();initDCButtons();
+  drawStmt();drawCF();
+  initCase();
+  initQuiz();initNav();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会计 × AI｜课堂复习页</title>
+<style>
+:root{
+  --paper:#fbf6ea; --card:#fffdf6; --ink:#273b4a; --muted:#6b7a86;
+  --orange:#e07a3f; --green:#4f8a6b; --red:#c2564f; --blue:#3f6f9e;
+  --line:#3b4a55; --dash:#c9bda4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; padding:0 14px 80px;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,rgba(120,105,80,.035) 0 1px,transparent 1px 26px);
+  color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.75;
+}
+.wrap{max-width:780px;margin:0 auto}
+a{color:var(--blue);text-decoration:none}
+
+/* 顶部 */
+header{position:relative;margin:22px 0 18px;padding:22px 20px 18px;
+  background:var(--card);border:2px dashed var(--dash);border-radius:14px;
+  box-shadow:3px 4px 0 rgba(59,74,85,.08);transform:rotate(-.5deg)}
+header:before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:20px;
+  transform:translateX(-50%) rotate(3deg);background:rgba(224,122,63,.35);border-radius:2px}
+h1{margin:0 0 6px;font-size:24px;letter-spacing:1px}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.kicker{display:inline-block;margin-bottom:10px;padding:2px 10px;border:1.5px solid var(--orange);
+  border-radius:20px;color:var(--orange);font-size:12px;transform:rotate(-1deg)}
+
+/* 导航 */
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 22px}
+nav a{display:inline-block;padding:5px 11px;background:var(--card);border:1.5px solid var(--dash);
+  border-radius:18px;font-size:12px;color:var(--ink)}
+nav a:hover{border-color:var(--orange);color:var(--orange)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+button{font:inherit;font-size:12px;padding:6px 12px;border-radius:16px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button:hover{background:#f3ead6}
+
+/* 章节卡 */
+section{margin:0 0 24px;padding:18px 16px 20px;background:var(--card);
+  border:1.5px solid var(--dash);border-radius:12px;box-shadow:2px 3px 0 rgba(59,74,85,.06)}
+.sec-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.num{flex:none;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;font-size:15px;font-weight:700;background:#fff3dc;transform:rotate(-6deg)}
+h2{margin:2px 0 0;font-size:19px;line-height:1.4}
+.lead{margin:0;color:var(--muted);font-size:12.5px}
+h3{margin:18px 0 8px;font-size:15px;padding-left:9px;border-left:4px solid var(--orange)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:20px}
+li{margin:5px 0}
+b,strong{color:#1d2d3a}
+code{background:#f1ead9;padding:1px 5px;border-radius:4px;font-size:12.5px;
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* 小组件 */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:11.5px;padding:3px 9px;border:1.4px solid var(--dash);border-radius:14px;background:#fff}
+.chip.en{border-color:#b9cfe2;background:#f2f8fd;color:#315d84}
+.exam{margin:14px 0 4px;padding:10px 12px;border-left:5px solid var(--orange);
+  background:#fff4e4;border-radius:0 8px 8px 0;font-size:13.5px}
+.exam .tag{display:inline-block;margin-right:8px;color:var(--orange);font-weight:700}
+.note{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+.mini-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+.mini-table th,.mini-table td{border:1.4px dashed var(--dash);padding:7px 8px;text-align:left;vertical-align:top}
+.mini-table th{background:#f6efdd;font-weight:700}
+details.more{margin:10px 0;border:1.4px dashed var(--dash);border-radius:8px;background:#fffef9}
+details.more summary{cursor:pointer;padding:8px 11px;font-size:13px;color:var(--blue);font-weight:600}
+details.more .inner{padding:2px 12px 10px}
+.prompt{margin:10px 0;padding:11px 12px;border:1.6px solid #b9cfe2;border-radius:9px;
+  background:#f4f9fd;font-size:12.5px;line-height:1.7}
+.prompt .lab{display:block;margin-bottom:5px;color:#315d84;font-weight:700;font-size:12px}
+
+/* 图 */
+figure{margin:16px 0 6px;padding:10px 8px 6px;border:1.5px dashed var(--dash);border-radius:10px;background:#fffcf2}
+.svgbox{width:100%;overflow-x:auto}
+svg.draw{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+svg.draw .sk{filter:url(#rough)}
+svg.draw .ln{fill:none;stroke:var(--line);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.draw .thin{fill:none;stroke:var(--line);stroke-width:1.1;stroke-linecap:round}
+svg.draw .box{fill:#fff8e7;stroke:var(--line);stroke-width:1.7}
+svg.draw .box2{fill:#fdeede;stroke:var(--line);stroke-width:1.7}
+svg.draw .box3{fill:#e9f3ea;stroke:var(--line);stroke-width:1.7}
+svg.draw .box4{fill:#eaf1f8;stroke:var(--line);stroke-width:1.7}
+svg.draw .dot{fill:var(--orange);stroke:var(--line);stroke-width:1.3}
+svg.draw .hl{fill:var(--orange)}
+svg.draw .bang{font-size:21px;font-weight:700;fill:#fff8e7}
+svg.draw .gr{fill:var(--green)}
+svg.draw .rd{fill:var(--red)}
+svg.draw .bl{fill:var(--blue)}
+svg.draw text{font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+svg.draw .t{font-size:11px}
+svg.draw .s{font-size:9.3px;fill:#6b7a86}
+svg.draw .b{font-size:11.5px;font-weight:700}
+svg.draw .ttl{font-size:13px;font-weight:700}
+figcaption{text-align:center;font-size:11.5px;color:var(--muted);margin:6px 0 2px}
+
+/* 速记条 */
+.cheat{margin-top:26px;padding:18px 16px;border:2.5px double var(--line);border-radius:12px;background:#fff6df}
+.cheat h2{margin:0 0 10px;font-size:18px}
+.cheat ol{margin:0;padding-left:20px}
+.cheat li{margin:7px 0;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:24px}
+#top{position:fixed;right:10px;bottom:12px;width:38px;height:38px;border-radius:50%;opacity:.82;
+  border:2px solid var(--line);background:var(--card);font-size:16px;box-shadow:2px 2px 0 rgba(0,0,0,.1)}
+
+body.focus .hideable{display:none}
+body.focus section{padding:12px 14px}
+body.focus .exam{display:block}
+
+@media print{
+  body{background:#fff;padding:0}
+  .toolbar,nav,#top{display:none}
+  section,figure,header{box-shadow:none;break-inside:avoid}
+  button{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 全局手绘滤镜 / 箭头 -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#3b4a55" stroke-width="1.4" stroke-linecap="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<header>
+  <span class="kicker">Chapter 9 · 复习页 · 闭卷向</span>
+  <h1>会计 × AI：从工具到「会提问」</h1>
+  <p class="sub">课堂录音转写整理 ｜ 内联 SVG 手绘示意图，离线可看、可打印</p>
+  <p class="sub" style="margin-top:8px">主线：AI 工具全景 → Python / Vic AI → 演进与利弊 → <b>利益相关者视角的 Prompt 设计</b> → AI 幻觉 → 下周 Quiz 演练</p>
+</header>
+
+<nav>
+  <a href="#s1">① 工具地图</a><a href="#s2">② 两个重点工具</a><a href="#s3">③ 演进时间轴</a>
+  <a href="#s4">④ 优缺点</a><a href="#s5">⑤ 第9章起点</a><a href="#s6">⑥ 四大与数羊</a>
+  <a href="#s7">⑦ Prompt 配方</a><a href="#s8">⑧ 幻觉</a><a href="#s9">⑨ Quiz 演练</a><a href="#cheat">速记条</a>
+</nav>
+
+<div class="toolbar">
+  <button onclick="toggleAll(true)">展开全部细节</button>
+  <button onclick="toggleAll(false)">收起全部细节</button>
+  <button onclick="document.body.classList.toggle('focus');this.textContent=document.body.classList.contains('focus')?'退出考点速览':'只看考点速览'">只看考点速览</button>
+</div>
+
+<!-- ① -->
+<section id="s1">
+  <div class="sec-head"><div class="num">1</div><div><h2>AI 会计工具全景（9 类）</h2><p class="lead">讲师口径：只需「有印象」，不必记工具名与逐个功能</p></div></div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 410" role="img" aria-labelledby="f1t f1d">
+      <title id="f1t">会计领域九类 AI 工具手绘地图</title><desc id="f1d">三乘三网格，从通用写作到事务管理，概括九类 AI 工具</desc>
+      <g class="sk">
+        <path class="ln" d="M12 30 Q180 24 348 31"/>
+        <rect class="box2" x="8" y="46" width="108" height="96" rx="9"/>
+        <rect class="box" x="126" y="46" width="108" height="96" rx="9"/>
+        <rect class="box" x="244" y="46" width="108" height="96" rx="9"/>
+        <rect class="box" x="8" y="152" width="108" height="96" rx="9"/>
+        <rect class="box3" x="126" y="152" width="108" height="96" rx="9"/>
+        <rect class="box" x="244" y="152" width="108" height="96" rx="9"/>
+        <rect class="box4" x="8" y="258" width="108" height="96" rx="9"/>
+        <rect class="box" x="126" y="258" width="108" height="96" rx="9"/>
+        <rect class="box" x="244" y="258" width="108" height="96" rx="9"/>
+        <circle class="dot" cx="22" cy="60" r="4"/><circle class="dot" cx="140" cy="60" r="4"/>
+        <circle class="dot" cx="258" cy="60" r="4"/><circle class="dot" cx="22" cy="166" r="4"/>
+        <circle class="dot" cx="140" cy="166" r="4"/><circle class="dot" cx="258" cy="166" r="4"/>
+        <circle class="dot" cx="22" cy="272" r="4"/><circle class="dot" cx="140" cy="272" r="4"/>
+        <circle class="dot" cx="258" cy="272" r="4"/>
+        <path class="thin" d="M18 372 Q180 366 342 373"/>
+        <path class="thin" d="M176 358 l4 8 l4 -8"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="20" text-anchor="middle">AI in Accounting · 工具地图</text>
+        <text class="b" x="62" y="82" text-anchor="middle">通用写作</text>
+        <text class="s" x="62" y="100" text-anchor="middle">邮件 / 备忘录</text><text class="s" x="62" y="114" text-anchor="middle">解释准则 / 长文摘要</text>
+        <text class="b" x="180" y="82" text-anchor="middle">表格专用</text>
+        <text class="s" x="180" y="100" text-anchor="middle">写与解释公式</text><text class="s" x="180" y="114" text-anchor="middle">找趋势 / 快出图</text>
+        <text class="b" x="298" y="82" text-anchor="middle">数据整理</text>
+        <text class="s" x="298" y="100" text-anchor="middle">清洗 / 连接大数据</text><text class="s" x="298" y="114" text-anchor="middle">重复任务 / 校验</text>
+        <text class="b" x="62" y="188" text-anchor="middle">记账捕获</text>
+        <text class="s" x="62" y="206" text-anchor="middle">读收据 / 银行单</text><text class="s" x="62" y="220" text-anchor="middle">录入与编码</text>
+        <text class="b" x="180" y="188" text-anchor="middle">发票与付款</text>
+        <text class="s" x="180" y="206" text-anchor="middle">发票编码 / PO 匹配</text><text class="s" x="180" y="220" text-anchor="middle">催审批 / 标异常</text>
+        <text class="b" x="298" y="188" text-anchor="middle">关账对账</text>
+        <text class="s" x="298" y="206" text-anchor="middle">关账清单 / 银企匹配</text><text class="s" x="298" y="220" text-anchor="middle">调节表 / 差异说明</text>
+        <text class="b" x="62" y="294" text-anchor="middle">审计分析</text>
+        <text class="s" x="62" y="312" text-anchor="middle">全量测试非抽样</text><text class="s" x="62" y="326" text-anchor="middle">回溯凭证 / 标异常</text>
+        <text class="b" x="180" y="294" text-anchor="middle">税务</text>
+        <text class="s" x="180" y="312" text-anchor="middle">规则适用</text><text class="s" x="180" y="326" text-anchor="middle">研究问答附引文</text>
+        <text class="b" x="298" y="294" text-anchor="middle">实务管理</text>
+        <text class="s" x="298" y="312" text-anchor="middle">跟项目 / 催资料</text><text class="s" x="298" y="326" text-anchor="middle">汇总邮件串</text>
+        <text class="s" x="180" y="392" text-anchor="middle">共同指向：把「人做重复」换成「人做判断」</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 1 · 九类工具：从「写字」到「管项目」，覆盖识别—记录—沟通全链条</figcaption>
+  </figure>
+
+  <div class="hideable">
+  <h3>逐类速记</h3>
+  <ul>
+    <li><b>通用对话 / 写作</b>（ChatGPT 类）：写邮件、备忘录，解释会计准则，总结长文档。</li>
+    <li><b>表格专用</b>：写并解释公式、发现趋势、快速建图。</li>
+    <li><b>数据整理</b>：清洗与连接大型数据集、重复任务自动化、常规检查。</li>
+    <li><b>记账与单据捕获</b>：读收据与银行对账单、录入数据、编码。</li>
+    <li><b>发票与付款（AP）</b>：读供应商发票并编码 → 匹配采购订单 → 催审批 → 标记可疑流程。</li>
+    <li><b>关账与对账</b>：跑关账余额清单、银行项与公司账匹配、编制调节表、为不一致起草解释。</li>
+    <li><b>审计与鉴证分析</b>：测试每一笔交易而非抽样、把每个数字回链到源凭证、标记异常模式。</li>
+    <li><b>税务</b>：适用成本 / 跨境规则、回答税务研究问题并附引文。</li>
+    <li><b>实务管理</b>：跟踪任务与截止日、向客户催资料、汇总邮件串与字段。</li>
+  </ul>
+  <div class="chips"><span class="chip en">OCR</span><span class="chip en">NLP</span><span class="chip en">RPA</span><span class="chip en">Generative AI</span><span class="chip en">AP / PO matching</span><span class="chip en">Reconciliation</span></div>
+  </div>
+  <div class="exam"><span class="tag">考点</span>老师说「just for your information」——不考工具名与单个功能，重点在后面「用 AI 做分析」的思路。</div>
+</section>
+
+<!-- ② -->
+<section id="s2">
+  <div class="sec-head"><div class="num">2</div><div><h2>挑出来的两个重点：Python 与 Vic AI</h2><p class="lead">一个通用数据能力，一个会计专用「窄 / 弱 AI」落地</p></div></div>
+
+  <h3>A. Python = 数据超能力</h3>
+  <div class="hideable">
+  <ul>
+    <li><b>为什么是它</b>：代码近乎英语、学习曲线平缓；海量现成库（别人写好的工具箱）；全球社区；从几行的小文件一路扩到 Netflix / NASA 级大数据。视频口径称其为「2025 年数据类岗位需求第一技能」。</li>
+    <li><b>讲师结论</b>：最大特点是<b>代码简单 + 大量现成函数</b>——面对通常非结构化的原始数据，可直接借用现成模式做计算，所以商界与学术界都通用（系里招 PhD 也看这项技能）。</li>
+  </ul>
+  <div class="chips"><span class="chip en">pandas｜表格增强，清洗整理，百万行不费力</span><span class="chip en">NumPy｜数值引擎</span><span class="chip en">Matplotlib｜基础图表</span><span class="chip en">Seaborn｜高级统计图</span><span class="chip en">scikit-learn｜机器学习 / 预测</span></div>
+  </div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 320" role="img" aria-labelledby="f2t f2d">
+      <title id="f2t">Python 四步数据工作流手绘图</title><desc id="f2d">纵向四步：导入加载、探索、分析、可视化，每步附一行示例代码或结论</desc>
+      <g class="sk">
+        <path class="ln" d="M40 44 Q38 180 40 282"/>
+        <circle class="dot" cx="40" cy="58" r="9"/><circle class="dot" cx="40" cy="128" r="9"/>
+        <circle class="dot" cx="40" cy="198" r="9"/><circle class="dot" cx="40" cy="268" r="9"/>
+        <rect class="box4" x="62" y="38" width="284" height="58" rx="8"/>
+        <rect class="box" x="62" y="108" width="284" height="58" rx="8"/>
+        <rect class="box3" x="62" y="178" width="284" height="58" rx="8"/>
+        <rect class="box2" x="62" y="248" width="284" height="58" rx="8"/>
+        <path class="thin" d="M204 96 v10 m-4 -4 l4 5 l4 -5"/>
+        <path class="thin" d="M204 166 v10 m-4 -4 l4 5 l4 -5"/>
+        <path class="thin" d="M204 236 v10 m-4 -4 l4 5 l4 -5"/>
+        <path class="ln" d="M14 20 Q180 15 346 21"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="13" text-anchor="middle">4 步走：从 raw file 到 insight</text>
+        <text class="b" x="70" y="58">① 导入与加载</text>
+        <text class="s" x="70" y="76">import pandas as pd　/　df = pd.read_csv(...)</text>
+        <text class="s" x="70" y="90">两行代码，整份 CSV 变成一张表</text>
+        <text class="b" x="70" y="128">② 探索</text>
+        <text class="s" x="70" y="146">df.head() → 看前几行与列名</text>
+        <text class="s" x="70" y="160">rank / discipline / 任职年限 / sex / salary</text>
+        <text class="b" x="70" y="198">③ 分析</text>
+        <text class="s" x="70" y="216">df['salary'].mean() → 一行出均值</text>
+        <text class="s" x="70" y="230">教授薪资示例：约 108,000 美元</text>
+        <text class="b" x="70" y="268">④ 可视化</text>
+        <text class="s" x="70" y="286">条形图：多数聚在 10 万附近</text>
+        <text class="s" x="70" y="300">右侧高薪把平均值往上拉</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 2 · 讲师强调：平均值只是一个数，画图才看得见「故事」</figcaption>
+  </figure>
+
+  <h3>B. Vic AI = AP 自动驾驶</h3>
+  <div class="hideable">
+  <p>传统 AP 软件依赖<b>旧模板 + 刚性 OCR 规则</b>：供应商改个版式、logo 挪半英寸，模板就崩，必须人工介入。Vic AI 把模板整个丢掉，用自主 AI 从经手的每一张发票里学习，越用越聪明。</p>
+  </div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 300" role="img" aria-labelledby="f3t f3d">
+      <title id="f3t">Vic AI 应付账款五步闭环</title><desc id="f3d">捕获发票、AI 抽数、采购订单匹配、自动审批路由、执行付款，形成端到端闭环</desc>
+      <g class="sk">
+        <rect class="box2" x="14" y="28" width="332" height="42" rx="10"/>
+        <path class="ln" d="M180 70 v16" marker-end="url(#ah)"/>
+        <rect class="box" x="14" y="88" width="332" height="38" rx="9"/><path class="ln" d="M180 126 v14" marker-end="url(#ah)"/>
+        <rect class="box3" x="14" y="142" width="332" height="38" rx="9"/><path class="ln" d="M180 180 v14" marker-end="url(#ah)"/>
+        <rect class="box4" x="14" y="196" width="332" height="38" rx="9"/><path class="ln" d="M180 234 v14" marker-end="url(#ah)"/>
+        <rect class="box2" x="14" y="250" width="332" height="38" rx="9"/>
+        <path class="thin" d="M330 70 q22 30 0 60 q-14 20 0 42 q14 22 0 42 q-14 20 0 36"/>
+        <path class="thin" d="M330 268 l6 -6 m-6 6 l-2 -8"/>
+      </g>
+      <g>
+        <text class="b" x="180" y="54" text-anchor="middle">① 从任意来源捕获发票</text>
+        <text class="b" x="180" y="113" text-anchor="middle">② AI 抽取数据（不靠模板）</text>
+        <text class="b" x="180" y="167" text-anchor="middle">③ 智能 PO / 采购订单匹配</text>
+        <text class="b" x="180" y="221" text-anchor="middle">④ 按支出语境自动路由审批</text>
+        <text class="b" x="180" y="275" text-anchor="middle">⑤ 执行付款　↺ 回到闭环</text>
+        <text class="s" x="180" y="21" text-anchor="middle">端到端自治 · 多数环节无需人工介入</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 3 · 生态延伸：Autopilot、实时财务分析、V Pay 现金控制、V Agents、开放 API 对接 ERP、查重与反舞弊</figcaption>
+  </figure>
+  <div class="exam"><span class="tag">对照记</span>Python 是「通用 + 你自己写几行」，Vic AI 是「专用 + 全自动替你做」；两者都指向同一句：人从录入转向判断。</div>
+  <p class="note">转写订正：录音中出现的 Vict Ai / Figma / big analytics 等，按语境统一为 Vic AI 及其模块名；讲师把它作为「弱 / 窄 AI」在会计落地的例子。</p>
+</section>
+
+<!-- ③ -->
+<section id="s3">
+  <div class="sec-head"><div class="num">3</div><div><h2>AI 在会计中的演进：一条时间线</h2><p class="lead">「当年不叫 AI，但工具今天还在用」</p></div></div>
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 350" role="img" aria-labelledby="f4t f4d">
+      <title id="f4t">会计 AI 演进手绘时间轴</title><desc id="f4d">手工簿记、1980 年代电子表格与 OCR、1990 年代神经网络、2000 年代机器学习、近期 NLP 与生成式 AI</desc>
+      <g class="sk">
+        <path class="ln" d="M46 26 Q42 180 46 328"/>
+        <circle class="dot" cx="46" cy="48" r="8"/><circle class="dot" cx="46" cy="112" r="8"/>
+        <circle class="dot" cx="46" cy="176" r="8"/><circle class="dot" cx="46" cy="240" r="8"/>
+        <circle class="dot" cx="46" cy="304" r="8"/>
+        <rect class="box" x="66" y="28" width="280" height="42" rx="8"/>
+        <rect class="box4" x="66" y="92" width="280" height="42" rx="8"/>
+        <rect class="box" x="66" y="156" width="280" height="42" rx="8"/>
+        <rect class="box3" x="66" y="220" width="280" height="42" rx="8"/>
+        <rect class="box2" x="66" y="284" width="280" height="42" rx="8"/>
+        <path class="thin" d="M46 326 l-5 10 m5 -10 l5 10"/>
+      </g>
+      <g>
+        <text class="b" x="76" y="46">手工簿记（数十年）</text>
+        <text class="s" x="76" y="62">细致的人手编表 · 耗时、人力成本高</text>
+        <text class="b" x="76" y="110">1980s：QuickBooks / Lotus 1-2-3 / Excel</text>
+        <text class="s" x="76" y="126">自动录入与费用管理；OCR 同期引入，纸质 → 数字</text>
+        <text class="b" x="76" y="174">1990s：人工神经网络</text>
+        <text class="s" x="76" y="190">欺诈检测、财务预测；技术不成熟 → 采用有限</text>
+        <text class="b" x="76" y="238">2000s：机器学习算法改进</text>
+        <text class="s" x="76" y="254">预测 / 分析 / 风险评估 → 金融业更广泛采用</text>
+        <text class="b" x="76" y="302">近期：NLP + 生成式 AI</text>
+        <text class="s" x="76" y="318">多语言合同、文本解读、生成报告、实时财务分析</text>
+        <text class="s" x="180" y="344" text-anchor="middle">注：早期工具未必叫 AI，但 OCR 至今仍在用</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 4 · 从「自动化」到「会读会写」的五次跃迁</figcaption>
+  </figure>
+  <div class="hideable">
+  <p><b>NLP 的典型场景</b>：两国公司签的不同语言合同，人工分析复杂耗时；NLP 可直接解读人类语言、生成报告、做实时财务分析。</p>
+  </div>
+</section>
+
+<!-- ④ -->
+<section id="s4">
+  <div class="sec-head"><div class="num">4</div><div><h2>优点 / 缺点：闭卷只需各答 2 点</h2><p class="lead">本章收尾 + 明确的应试口径</p></div></div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 230" role="img" aria-labelledby="f5t f5d">
+      <title id="f5t">AI 应用优劣势手绘天平</title><desc id="f5d">左侧绿色优势便签，右侧红色劣势便签，中间手绘天平保持平衡</desc>
+      <g class="sk">
+        <path class="ln" d="M180 34 v152 M130 190 q50 16 100 0"/>
+        <path class="ln" d="M92 66 Q180 50 268 66"/>
+        <path class="thin" d="M92 66 v22 M268 66 v22"/>
+        <path class="ln box3" d="M66 88 q26 26 52 0 z"/>
+        <path class="ln box2" d="M242 88 q26 26 52 0 z"/>
+        <rect class="box3" x="14" y="118" width="132" height="94" rx="9" transform="rotate(-2 80 165)"/>
+        <rect class="box2" x="214" y="118" width="132" height="94" rx="9" transform="rotate(2 280 165)"/>
+        <circle class="dot" cx="180" cy="34" r="7"/>
+        <path class="thin" d="M170 20 q10 -10 20 0"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="14" text-anchor="middle">天平：效率 ↑ vs 切换成本 ↑</text>
+        <text class="b gr" x="80" y="140" text-anchor="middle">优点（任选 2）</text>
+        <text class="s" x="80" y="158" text-anchor="middle">自动化重复 · 更准更快</text>
+        <text class="s" x="80" y="174" text-anchor="middle">省成本 · 实时洞察</text>
+        <text class="s" x="80" y="190" text-anchor="middle">异常预警 / 反舞弊</text>
+        <text class="b rd" x="280" y="140" text-anchor="middle">缺点（任选 2）</text>
+        <text class="s" x="280" y="158" text-anchor="middle">学习曲线 · 培训投入</text>
+        <text class="s" x="280" y="174" text-anchor="middle">切换期效率下降</text>
+        <text class="s" x="280" y="190" text-anchor="middle">过度依赖建议 → 出错</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 5 · 关键立场：至少现阶段，不能说 AI 可以替代人</figcaption>
+  </figure>
+
+  <details class="more hideable"><summary>展开：5 条优点 + 4 条缺点</summary><div class="inner">
+    <p><b>优点</b></p>
+    <ul>
+      <li><b>自动化人工重复任务</b>：录入、编码、对账、开票 → 省时间，人转向业务战略与客户支持。</li>
+      <li><b>准确性</b>：快速精确完成重复任务，识别人可能漏掉的模式，减少错误并发现舞弊。</li>
+      <li><b>成本节约</b>： reclaim 重复劳动时间，降人力成本、提效率。</li>
+      <li><b>实时洞察</b>：对客户经营构成给出实时视图，支持数据驱动决策。</li>
+      <li><b>安全性增强</b>：识别异常、快速通知对应人员，加速欺诈检测与预防。</li>
+    </ul>
+    <p><b>缺点</b></p>
+    <ul>
+      <li><b>学习</b>：要离开熟悉平台、学新系统，本身耗时耗力，令人却步。</li>
+      <li><b>培训</b>：投入培训时间必不可少；选专项培训或全事务所整体切换时，成本会上升。</li>
+      <li><b>切换成本</b>：采用新技术初期生产率下降，用户要重新适应流程。</li>
+      <li><b>质量控制</b>：过度依赖自动建议会出错 → 必须人工判断与复核；好在软件常有「查找 / 记录」类功能可纠错，并把错误反馈回去再训练模型。</li>
+    </ul>
+  </div></details>
+
+  <div class="exam"><span class="tag">考点 · 原话</span>闭卷考试，不希望大家花时间背细节；凡优缺点类 essay，<b>各写 2 点即足够</b>。</div>
+</section>
+
+<!-- ⑤ -->
+<section id="s5">
+  <div class="sec-head"><div class="num">5</div><div><h2>第 9 章的起点：先定视角，再写问题</h2><p class="lead">「我们从不缺答案，缺的是对的问题」</p></div></div>
+
+  <div class="hideable">
+  <p>AI 时代找答案太容易了（学术、生活、订行程、找餐厅都一样）。真正的问题是：<b>你怎么问</b>。同一个工具，问法不同，答案会根本不同。所以分析前先回答「我站在谁的位置上看这份年报」。</p>
+  <p>回到第一章：会计 = <b>identifying / recording / communicating</b>。同一份报告有两面——</p>
+  </div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 210" role="img" aria-labelledby="f6t f6d">
+      <title id="f6t">同一份报告的两面：信息提供方与使用方</title><desc id="f6d">中间是年报，左侧公司加审计师提供数字，右侧各利益相关者读数字做决策</desc>
+      <g class="sk">
+        <rect class="box3" x="8" y="46" width="112" height="112" rx="10"/>
+        <rect class="box2" x="124" y="56" width="112" height="96" rx="8"/>
+        <rect class="box4" x="240" y="46" width="112" height="112" rx="10"/>
+        <path class="ln" d="M120 102 q4 -6 4 0" marker-end="url(#ah)"/>
+        <path class="ln" d="M236 102 q4 -6 4 0" marker-end="url(#ah)"/>
+        <path class="thin" d="M132 64 h96 M132 144 h96"/>
+        <path class="thin" d="M138 74 h16 m8 0 h16 m8 0 h16 m8 0 h16"/>
+        <circle class="dot" cx="64" cy="58" r="5"/><circle class="dot" cx="296" cy="58" r="5"/>
+        <path class="ln" d="M12 182 Q180 176 348 183"/>
+      </g>
+      <g>
+        <text class="b" x="64" y="76" text-anchor="middle">提供方</text>
+        <text class="s" x="64" y="96" text-anchor="middle">公司 + 审计师</text>
+        <text class="s" x="64" y="112" text-anchor="middle">按 IFRS / US GAAP</text>
+        <text class="s" x="64" y="128" text-anchor="middle">记账、保管、发年报</text>
+        <text class="ttl" x="180" y="98" text-anchor="middle">年 报</text>
+        <text class="s" x="180" y="116" text-anchor="middle">同一份数字</text>
+        <text class="s" x="180" y="132" text-anchor="middle">两种读法</text>
+        <text class="b" x="296" y="76" text-anchor="middle">使用方</text>
+        <text class="s" x="296" y="96" text-anchor="middle">Stakeholders</text>
+        <text class="s" x="296" y="112" text-anchor="middle">读数字 → 做决策</text>
+        <text class="s" x="296" y="128" text-anchor="middle">各有不同利益与焦点</text>
+        <text class="s" x="180" y="200" text-anchor="middle">问句要匹配「谁在问」：投资者看增长，债权人看还得起吗</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 6 · 讲师原话：先决定 from what perspective，再向 AI 提问</figcaption>
+  </figure>
+
+  <h3>会计三职能 ↔ 三类 AI 技术</h3>
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 218" role="img" aria-labelledby="f7t f7d">
+      <title id="f7t">会计三职能与 AI 技术映射</title><desc id="f7d">识别对应 OCR 与 NLP，记录对应 RPA，沟通对应生成式 AI</desc>
+      <g class="sk">
+        <rect class="box4" x="10" y="34" width="104" height="146" rx="9"/>
+        <rect class="box3" x="128" y="34" width="104" height="146" rx="9"/>
+        <rect class="box2" x="246" y="34" width="104" height="146" rx="9"/>
+        <path class="ln" d="M114 106 h14" marker-end="url(#ah)"/>
+        <path class="ln" d="M232 106 h14" marker-end="url(#ah)"/>
+        <path class="thin" d="M62 84 v22 M180 84 v22 M298 84 v22"/>
+        <circle class="dot" cx="62" cy="74" r="7"/><circle class="dot" cx="180" cy="74" r="7"/><circle class="dot" cx="298" cy="74" r="7"/>
+        <path class="ln" d="M12 196 Q180 190 348 197"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="20" text-anchor="middle">Identify · Record · Communicate</text>
+        <text class="b" x="62" y="60" text-anchor="middle">识别</text>
+        <text class="s" x="62" y="112" text-anchor="middle">OCR</text>
+        <text class="s" x="62" y="128" text-anchor="middle">纸质 → 数字</text>
+        <text class="s" x="62" y="146" text-anchor="middle">NLP 读合同 /</text>
+        <text class="s" x="62" y="160" text-anchor="middle">发票 / 银行单</text>
+        <text class="b" x="180" y="60" text-anchor="middle">记录</text>
+        <text class="s" x="180" y="112" text-anchor="middle">RPA</text>
+        <text class="s" x="180" y="128" text-anchor="middle">过账 / 匹配 / 对账</text>
+        <text class="s" x="180" y="146" text-anchor="middle">规则化重复</text>
+        <text class="s" x="180" y="160" text-anchor="middle">等式自动平衡</text>
+        <text class="b" x="298" y="60" text-anchor="middle">沟通</text>
+        <text class="s" x="298" y="112" text-anchor="middle">生成式 AI</text>
+        <text class="s" x="298" y="128" text-anchor="middle">解释比率</text>
+        <text class="s" x="298" y="146" text-anchor="middle">起草摘要</text>
+        <text class="s" x="298" y="160" text-anchor="middle">白话答问</text>
+        <text class="s" x="180" y="212" text-anchor="middle">注：RPA 已用多年；不采用时系统里等式不平衡就存不进去</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 7 · 这张桥是「AI 用在哪一步」的总答案</figcaption>
+  </figure>
+
+  <details class="more hideable"><summary>展开：各利益相关者各自在关心什么</summary><div class="inner">
+    <table class="mini-table">
+      <tr><th>角色</th><th>核心关切</th><th>决策</th></tr>
+      <tr><td>投资者 / 股东</td><td>盈利、增长潜力、风险、股价与股息</td><td>要不要投</td></tr>
+      <tr><td>债权人 / 银行</td><td>能否还本付息（流动性与偿债比率），不是能赚多少</td><td>要不要放贷</td></tr>
+      <tr><td>供应商</td><td>能否按时付款、财务稳定性、赊销风险；类似债权人</td><td>要不要继续供货 / 铺产线</td></tr>
+      <tr><td>财务分析师</td><td>类投资者：盈利、杠杆、风险，给投资与规划建议</td><td>影响市场预期</td></tr>
+      <tr><td>审计师</td><td>准确性与合规、重大错报风险、内控</td><td>出审计意见</td></tr>
+      <tr><td>管理层</td><td>绩效评估、战略、增长、识别优劣</td><td>驱动改进</td></tr>
+      <tr><td>员工</td><td>财务健康 → 工作保障、薪酬福利</td><td>是否留任</td></tr>
+      <tr><td>客户</td><td>长期合同下的持续经营能力</td><td>是否续约</td></tr>
+      <tr><td>监管者</td><td>依法监管、合规与披露</td><td>如何监管</td></tr>
+    </table>
+    <p class="note">供应商为何在意客户财务不稳：若已为对方产线投入，对方明年因资金约束砍单，损失很大。</p>
+  </div></details>
+  <div class="exam"><span class="tag">考点</span>第 9、10、11 章连成一块：用 AI 做分析。第 9 章专讲「从利益相关者视角提问」。</div>
+</section>
+
+<!-- ⑥ -->
+<section id="s6">
+  <div class="sec-head"><div class="num">6</div><div><h2>信息提供方一侧：四大 + EY 数羊案例</h2><p class="lead">审计 AI 落地，讲师资讯性介绍（不必逐条背）</p></div></div>
+
+  <div class="hideable">
+  <ul>
+    <li><b>Deloitte</b>：重金投 AI，全球审计平台（转写作 Onion，一般指 Omnia），建立在可信 AI 框架上，自主智能体跨审计流程协同；覆盖风险扫描、备忘录、交易与文档分析、问答、披露与监管评估、控制测试、持续监控、分录测试、分析性复核。</li>
+    <li><b>KPMG</b>：把生成式 AI 与智能体并入全球智能审计平台 <b>Clara</b>；<b>Workbench</b> 多智能体平台含数千专用 agent；落地偏向具体程序：费用核查、未记录负债、政策分析。</li>
+    <li><b>PwC</b>：下一代平台投入，与 Microsoft 合作，主打 agentic 架构、<b>全量总体分析</b>、内部工作流。</li>
+    <li><b>EY</b>：负责任 AI 原则指导开发与部署、渐进式推广；应用含总账检测、时间序列分析、鉴证知识、清单与财报工具、专利检索、文档摘要、任务分派、标准工作底稿起草。经典案例是 <b>AI 辅助存货盘点</b>。</li>
+  </ul>
+  </div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 232" role="img" aria-labelledby="f8t f8d">
+      <title id="f8t">EY 数羊存货盘点案例手绘插画</title><desc id="f8d">羊群通过小门，人工用绳结每百只计数，右侧相机与计数模板自动打标签，仍需人工复核</desc>
+      <g class="sk">
+        <path class="ln" d="M10 150 Q180 142 350 151"/>
+        <path class="ln" d="M120 66 v84 M120 66 h96 v84"/>
+        <path class="thin" d="M120 88 h96 M120 112 h96"/>
+        <circle class="box" cx="46" cy="126" r="16"/><circle class="box" cx="78" cy="132" r="14"/>
+        <circle class="box" cx="60" cy="110" r="13"/><circle class="dot" cx="46" cy="126" r="3"/>
+        <path class="thin" d="M36 140 v8 M54 140 v8 M70 144 v7 M86 144 v7"/>
+        <path class="ln" d="M232 88 h72 v54 h-72 z"/>
+        <circle class="dot" cx="268" cy="115" r="10"/>
+        <path class="thin" d="M244 100 h14 M244 132 h48"/>
+        <path class="ln" d="M216 116 h16" marker-end="url(#ah)"/>
+        <path class="thin" d="M304 142 q16 10 0 20"/>
+        <path class="ln" d="M14 24 Q180 18 346 25"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="14" text-anchor="middle">从「绳上打结」到「模板计数」</text>
+        <text class="s" x="66" y="92" text-anchor="middle">羊成群冲过小门</text>
+        <text class="s" x="66" y="166" text-anchor="middle">风大、尘土、每 100 只打个结</text>
+        <text class="s" x="268" y="80" text-anchor="middle">Count Things 类工具</text>
+        <text class="s" x="268" y="172" text-anchor="middle">选模板 → 框区域 → 打标签</text>
+        <text class="s" x="180" y="196" text-anchor="middle">灵敏度太低漏数、太高把草当羊 → 逐格人工复核</text>
+        <text class="s" x="180" y="216" text-anchor="middle">1 小时数 3000+ 只：难且不准 → 如今广泛用于农场与工厂盘点</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 8 · 案例结论：AI 提效，但判断与复核仍在人手里</figcaption>
+  </figure>
+  <details class="more hideable"><summary>展开：数羊案例的完整逻辑链</summary><div class="inner">
+    <p>羊从冬季牧场转去夏季牧场，途经一组围栏与小门，是最适合计数的地方。牧人把羊赶过去、两人现场数，羊受惊会成群冲过，加上大风、噪音、尘土，极难数准；于是每数到 100 只就在绳上打个结，最后数结。视频让学生亲自数一小段（约 85 只）体会难度。</p>
+    <p>工具流程：打开图片 → 选择计数模板（模板库里有菠萝、豆子、livestock 下的羊）→ <b>Define Area</b> 框定要计数的区域，排除浅色草块 / 石块 → 点 Count，用机器学习给认为是的物体打编号 → 调<b>灵敏度</b>（一端只认确定的羊但会漏，另一端把草也算羊）→ Edit tags 调整标签大小 → 右键删误标、左键补漏标 → Count Review 把图切成 3×3 网格逐格人工复核。</p>
+    <p>讲师点题：这是早期技术，但方法今天仍在用；也正好呼应「质量控制」那条缺点。</p>
+  </div></details>
+</section>
+
+<!-- ⑦ -->
+<section id="s7">
+  <div class="sec-head"><div class="num">7</div><div><h2>Prompt 配方：把「视角」翻译成具体问题</h2><p class="lead">本章最可能出动手题的部分</p></div></div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 250" role="img" aria-labelledby="f9t f9d">
+      <title id="f9t">通用提问与专用提问对比</title><desc id="f9d">左侧通用 prompt 得到泛泛的业绩概况，右侧供应商专用 prompt 得到流动性与付款风险结论</desc>
+      <g class="sk">
+        <rect class="box" x="10" y="36" width="150" height="160" rx="10" transform="rotate(-1.5 85 116)"/>
+        <path class="thin" d="M40 196 l0 18 l18 -18"/>
+        <rect class="box3" x="200" y="36" width="150" height="160" rx="10" transform="rotate(1.5 275 116)"/>
+        <path class="thin" d="M320 196 l0 18 l-18 -18"/>
+        <path class="ln" d="M164 116 h30" marker-end="url(#ah)"/>
+        <path class="ln" d="M12 224 Q180 218 348 225"/>
+      </g>
+      <g>
+        <text class="b" x="85" y="60" text-anchor="middle">通用 Prompt</text>
+        <text class="s" x="85" y="80" text-anchor="middle">「分析苹果最新年报，</text>
+        <text class="s" x="85" y="94" text-anchor="middle">总结财务表现与状况」</text>
+        <text class="s" x="85" y="116" text-anchor="middle">营收 / 净利 / 总资产</text>
+        <text class="s" x="85" y="130" text-anchor="middle">现金 / 回购 / 分红</text>
+        <text class="s rd" x="85" y="152" text-anchor="middle">✗ 未量化短期偿付</text>
+        <text class="s rd" x="85" y="166" text-anchor="middle">✗ 忽略应付趋势</text>
+        <text class="s rd" x="85" y="180" text-anchor="middle">✗ 无贸易债权人红旗</text>
+        <text class="b gr" x="275" y="60" text-anchor="middle">供应商专用 Prompt</text>
+        <text class="s" x="275" y="80" text-anchor="middle">「评估付款安全与</text>
+        <text class="s" x="275" y="94" text-anchor="middle">短期流动性」</text>
+        <text class="s" x="275" y="116" text-anchor="middle">现金 / 流动比 / 速动比</text>
+        <text class="s" x="275" y="130" text-anchor="middle">DPO / 付款条件 / 信贷额度</text>
+        <text class="s gr" x="275" y="152" text-anchor="middle">✓ 正常与压力情景</text>
+        <text class="s gr" x="275" y="166" text-anchor="middle">✓ 供应商监控红旗</text>
+        <text class="s gr" x="275" y="180" text-anchor="middle">✓ 付款风险结论</text>
+        <text class="s" x="180" y="240" text-anchor="middle">相关性 · 指标 · 风险 · 决策有用性 · MD&amp;A 使用，全面不同</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 9 · 同一份年报，换个问法，输出从「概况」变成「能定信用期的结论」</figcaption>
+  </figure>
+
+  <div class="hideable">
+  <h3>通用公式（可套用）</h3>
+  <div class="prompt"><span class="lab">Prompt 骨架</span>
+    使用【公司】最新年报 → 从【某利益相关者】视角评估【具体方面】→ 提取【指标 / 信息】→ 结合【MD&amp;A 与附注 / 非财务信息】解释驱动与管理层评论 → 列出【该角色应监控的红旗或信号】→ 关键数据用表格 → 以【该角色的结论，如付款风险 / 信用风险评级】收尾。
+  </div>
+  <p class="note">老师说：不必死记 current ratio、quick ratio、cash and cash equivalents 这些名字，写「提取与公司偿还债务能力相关的信息」也完全可以。</p>
+  </div>
+
+  <h3>投资者 · 示例</h3>
+  <div class="prompt hideable"><span class="lab">示例 prompt（转写中公司名作 Echo，后续案例口径为 Apple）</span>
+    Using the latest annual report, assess the core business performance from an investor's perspective: extract and summarize key trends in revenue growth, gross margin, operating margin, free cash flow, ROE, net income / EBITDA over the past 3–5 years, citing specific figures and section references; from MD&amp;A and the financial statements explain the main drivers and management commentary on sustainability; highlight 3–5 red flags or positive signals that matter most to a long-term investor; present quantitative data in a clear table followed by a concise qualitative assessment.
+  </div>
+  <div class="hideable">
+  <p><b>输出长什么样</b>：2021–2025 定量趋势表 → MD&amp;A 解读（营收增长、毛利率扩张、FCF、杠杆）→ 长期投资者正面信号（结构性毛利扩张、现金生成与资本配置、生态韧性、地域多元）与红旗（营收增速温和、中国敞口、硬件集中、竞争加剧、R&amp;D 与资本开支上升）→ 整体投资评估。</p>
+  <p><b>交叉验证</b>：同一 prompt 跑 <b>Grok</b> 与 <b>Gemini</b>，定量表、MD&amp;A 解读、信号结构相似，细节有出入（如一方强调「极高股权杠杆 / 反垄断」，另一方强调「中国敞口 / 研发投入」）。重要决策至少用 2–3 个工具取共识，必要时第三个复核。</p>
+  <p class="note">讲师预告：比率与各类会计分析模型在第 10 章展开；熟悉模型后，让 AI 一次性算完所有比率会更高效。</p>
+  </div>
+  <div class="exam"><span class="tag">方法</span>「至少两个工具交叉验证」既是防幻觉，也是本章反复强调的操作习惯。</div>
+
+  <h3>其余角色 · 关注点 + 可写角度</h3>
+  <table class="mini-table hideable">
+    <tr><th>角色</th><th>可切入的角度（任选其一即可）</th><th>输出落点</th></tr>
+    <tr><td>债权人</td><td>短期流动性与偿债；债务结构与偿付能力；现金流可持续性；资产质量与抵押品；宏观战略风险；应急计划</td><td>近期到期债务、季节性现金需求、中等压力下缓冲是否充足 → 流动性信用风险评级</td></tr>
+    <tr><td>供应商</td><td>付款安全与短期流动性；订单稳定性与需求可见度；盈利与成本压力；应急与运营风险；战略匹配与未来可行性</td><td>正常 / 压力情景能否按时足额付款 → 付款风险结论</td></tr>
+    <tr><td>审计师</td><td>商业环境与行业背景；财报完整性与账户层面分析；风险评估与重要性；治理与内审协同；分析性程序；合规与伦理保障</td><td>董事会 / 审计委员会独立性与财务专长、内审范围与汇报线、外审能否借力 → 治理红旗与正面指标</td></tr>
+    <tr><td>监管者</td><td>反垄断与垄断风险；国际合规；财务韧性与处罚；披露透明度；消费者与市场稳定</td><td>地理足迹、跨境合规（隐私 / 制裁 / 反腐 / 出口管制）、监管敞口与重大变化、已报罚款与调查 → 多法域优先缺口</td></tr>
+    <tr><td>投资者</td><td>核心业务表现；市场与地域敞口；监管与外部风险；创新与长期战略；治理与可持续；风险评估</td><td>3–5 年趋势 + 驱动 + 长期信号 / 红旗</td></tr>
+  </table>
+
+  <details class="more hideable"><summary>展开：几个「专属输出」的差异感</summary><div class="inner">
+    <ul>
+      <li><b>债权人 / 供应商</b>的答案高度相似：都围绕现金及等价物、短期有价证券、流动资产、流动比 / 速动比、应付账款、营运资本、经营与自由现金流、DPO、付款条件；结论都是「偿付担忧低」。</li>
+      <li><b>审计师</b>的答案明显不一样：开头不是比率，而是董事会与审计委员会结构、独立性、财务专长、对财报与内控的监督表述、内审职能；因为内控强 → 外审省时、准确、质量高；若审计失败会损声誉、丢客户、被压价、丢份额，甚至引发财报重述。</li>
+      <li><b>监管者</b>关注多法域：不同分部落在不同司法辖区，各有法规；输出含地理足迹、外国法合规、风险因素与 MD&amp;A 的监管敞口、重大环境变化、罚款 / 调查 / 整改。</li>
+    </ul>
+  </div></details>
+
+  <div class="exam"><span class="tag">考点 · 评分口径</span>Prompt 设计题<b>没有绝对对错</b>：只要你的提问合理反映了指定利益相关者的关切，就算对。务必<b>具体</b>——写清公司、资料、视角、要提取什么、是否要读 MD&amp;A / 非财务信息、输出格式；别只丢一句简单问题。课堂上也允许让 AI 帮你生成更合适的 prompt。</div>
+  <p class="note">转写订正：Mda / D.A notes / Dna 统一为 MD&amp;A（管理层讨论与分析）；「K Png」为 KPMG。</p>
+</section>
+
+<!-- ⑧ -->
+<section id="s8">
+  <div class="sec-head"><div class="num">8</div><div><h2>AI 幻觉：为什么会错，以及怎么兜住</h2><p class="lead">讲师以自己查文献踩坑为例：标题、作者、期刊名、内容都可能是编的</p></div></div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 260" role="img" aria-labelledby="f10t f10d">
+      <title id="f10t">AI 幻觉的成因影响与缓解闭环</title><desc id="f10d">中心警示，四周依次为成因、表现、影响、缓解，箭头形成闭环</desc>
+      <g class="sk">
+        <rect class="box2" x="16" y="30" width="146" height="82" rx="9"/>
+        <rect class="box" x="198" y="30" width="146" height="82" rx="9"/>
+        <rect class="box" x="16" y="146" width="146" height="82" rx="9"/>
+        <rect class="box3" x="198" y="146" width="146" height="82" rx="9"/>
+        <circle class="dot" cx="180" cy="129" r="26"/>
+        <path class="thin" d="M162 74 h-8 M198 74 h8 M162 187 h-8 M198 187 h8"/>
+        <path class="ln" d="M180 103 v-14 M180 155 v14"/>
+        <path class="ln" d="M12 244 Q180 238 348 245"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="18" text-anchor="middle">Hallucination · 生成 ≠ 检索</text>
+        <text class="b" x="89" y="52" text-anchor="middle">① 为什么</text>
+        <text class="s" x="89" y="70" text-anchor="middle">训练数据本就真假混杂</text>
+        <text class="s" x="89" y="86" text-anchor="middle">（标签贴错，答案怎会对）</text>
+        <text class="s" x="89" y="102" text-anchor="middle">混拼多来源；付费墙拿不到</text>
+        <text class="b" x="271" y="52" text-anchor="middle">② 长什么样</text>
+        <text class="s" x="271" y="70" text-anchor="middle">虚构统计 / 不存在的异常</text>
+        <text class="s" x="271" y="86" text-anchor="middle">引文全假或张冠李戴</text>
+        <text class="s" x="271" y="102" text-anchor="middle">再问一次作者期刊又变了</text>
+        <text class="b" x="89" y="168" text-anchor="middle">③ 后果</text>
+        <text class="s" x="89" y="186" text-anchor="middle">信任受损 → 退回旧方法</text>
+        <text class="s" x="89" y="202" text-anchor="middle">错算 →  faulty 报告</text>
+        <text class="s" x="89" y="218" text-anchor="middle">糟糕决策 / 合规问题</text>
+        <text class="b gr" x="271" y="168" text-anchor="middle">④ 怎么兜</text>
+        <text class="s" x="271" y="186" text-anchor="middle">对照权威源 + 多工具交叉</text>
+        <text class="s" x="271" y="202" text-anchor="middle">抽真实年报数字复算比率</text>
+        <text class="s" x="271" y="218" text-anchor="middle">人工判断 · 批判性思维</text>
+        <text class="bang" x="180" y="137" text-anchor="middle">!</text>
+        <text class="s" x="180" y="256" text-anchor="middle">模型改进 / 可解释推理 / 透明出处，属研发侧的未来方向</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 10 · 核心一句：AI 的任务是「预测答案」，它并不知道答案对不对</figcaption>
+  </figure>
+
+  <div class="hideable">
+  <p><b>定义</b>：模型生成不正确、捏造或荒谬内容——虚构统计、误导性「事实」、毫无现实依据的叙述。</p>
+  <p><b>成因</b>：大语言模型训练在含准确与不准确信息的海量数据上；联想监督学习——标注本身错了，模型学出来的也错；生成时把不同来源的元素混在一起；且 LLM 不是搜索引擎，不判断对错，也拿不到订阅付费墙后的学术库。</p>
+  <p><b>缓解清单</b>：① 交叉验证（权威源、多工具、学生先 fact-check）；② 人工监督（AI 辅助而非替代，用真实财报数字复算核对）；③ 模型训练改进（更干净数据库、更好算法，研发侧）；④ 用户教育（批判性思维、用自己的知识质疑输出）；⑤ 未来方向（能解释推理与不确定性的模型、给出处与上下文的透明系统）。</p>
+  </div>
+
+  <details class="more hideable"><summary>展开：视频给出的「AI 适合 / 不适合」清单</summary><div class="inner">
+    <p><b>适合做的 5 件事</b>：头脑风暴与选题；生成主题关键词；写作编辑与建设性批评；把难懂概念改写到易懂；长文摘要。</p>
+    <p><b>不适合</b>：找研究文献、图书与可引用资料 → 直接去图书馆资源。Perplexity 类工具会连到原始来源，JSTOR 等数据库也在试嵌可访问学术文献的 AI；但无论用哪个工具，<b>核实信息正确是 human author 的责任</b>，需要找资料就问图书馆员。</p>
+  </div></details>
+  <div class="exam"><span class="tag">考点</span>把「交叉验证」和「人工复核」写进答案，正好同时接住本章的优缺点讨论与下一章的分析实践。</div>
+</section>
+
+<!-- ⑨ -->
+<section id="s9">
+  <div class="sec-head"><div class="num">9</div><div><h2>课堂 Worksheet → 下周三 Quiz 同格式</h2><p class="lead">不是测验，是预演；不提交，但务必先熟悉</p></div></div>
+
+  <figure>
+    <div class="svgbox">
+    <svg class="draw" viewBox="0 0 360 300" role="img" aria-labelledby="f11t f11d">
+      <title id="f11t">AI 驱动利益相关者分析 Worksheet 五步</title><desc id="f11d">选公司与年报、选两个利益相关者、选两个 AI 工具、写 prompt 并记录两份回答、批判分析与讨论</desc>
+      <g class="sk">
+        <rect class="box4" x="22" y="26" width="316" height="44" rx="8"/>
+        <rect class="box" x="22" y="78" width="316" height="44" rx="8"/>
+        <rect class="box3" x="22" y="130" width="316" height="44" rx="8"/>
+        <rect class="box" x="22" y="182" width="316" height="44" rx="8"/>
+        <rect class="box2" x="22" y="234" width="316" height="44" rx="8"/>
+        <path class="ln" d="M180 70 v8 M180 122 v8 M180 174 v8 M180 226 v8" marker-end="url(#ah)"/>
+        <rect class="box" x="30" y="36" width="16" height="16" rx="3"/><rect class="box" x="30" y="88" width="16" height="16" rx="3"/>
+        <rect class="box" x="30" y="140" width="16" height="16" rx="3"/><rect class="box" x="30" y="192" width="16" height="16" rx="3"/>
+        <rect class="box" x="30" y="244" width="16" height="16" rx="3"/>
+        <path class="ln" d="M14 14 Q180 9 346 15"/>
+      </g>
+      <g>
+        <text class="ttl" x="180" y="7" text-anchor="middle">Worksheet · 5 steps</text>
+        <text class="b" x="56" y="48">① 选 1 家上市公司 + 下载最新年报（也可让 AI 找）</text>
+        <text class="b" x="56" y="100">② 从清单里选 2 个利益相关者</text>
+        <text class="b" x="56" y="152">③ 选 2 个 AI 工具：交叉验证 + 比较视角差异</text>
+        <text class="b" x="56" y="204">④ 分别写 prompt，记录 Tool 1 / Tool 2 的回答</text>
+        <text class="b" x="56" y="256">⑤ 批判分析与讨论</text>
+        <text class="s" x="180" y="292" text-anchor="middle">两份回答的相似点与数据一致性？是否切中关切？有无幻觉或表面化？</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>图 11 · 已上传 Canvas；下周 Quiz 与这张 worksheet 格式非常接近</figcaption>
+  </figure>
+
+  <div class="hideable">
+  <h3>第 ⑤ 步的三个自问</h3>
+  <ul>
+    <li><b>比较</b>：两个工具答案的主要相似点是什么？数据与结论是否一致？</li>
+    <li><b>是否聚焦</b>：回答有没有切中该角色的特定关切——债权人 / 供应商看风险与偿付，投资者看增长与盈利？</li>
+    <li><b>局限</b>：用 AI 做财务分析有哪些局限？有没有注意到幻觉、数据错误或浮于表面的分析？</li>
+  </ul>
+  </div>
+  <div class="exam"><span class="tag">行动项</span>课前自己跑一遍：两角色 × 两工具 × 两份回答 + 一段批判分析。考场上的 prompt 要「具体」，不要一句话。</div>
+</section>
+
+<!-- 速记 -->
+<div class="cheat" id="cheat">
+  <h2>✎ 考前一页纸</h2>
+  <ol>
+    <li><b>答案不缺，缺的是好问题</b> → 先定视角，再写 prompt。</li>
+    <li>会计三职能：<b>识别→OCR/NLP，记录→RPA，沟通→生成式 AI</b>。</li>
+    <li>两面：<b>提供方</b>（公司+审计师，IFRS/US GAAP）／<b>使用方</b>（利益相关者，读数字做决策）。</li>
+    <li>优缺点 essay：<b>各 2 点即可</b>，闭卷不考细节背诵。</li>
+    <li>重要结论至少 <b>2–3 个 AI 工具交叉验证</b>，再用真实年报数字复算核对。</li>
+    <li>至少现阶段，<b>AI 辅助而非替代人</b>；自动建议必须人工判断。</li>
+    <li>Prompt 题<b>无标准答案</b>：写清公司 / 资料 / 视角 / 提取项 / MD&amp;A / 输出格式即合理。</li>
+    <li>下周 Quiz = worksheet 同格式，不提交但要先练。</li>
+  </ol>
+</div>
+
+<footer>依据课堂录音转写整理 · 术语保留英文原词便于对照课件 · 全部插图为内联 SVG 手绘，无外部依赖</footer>
+</div>
+
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
+
+<script>
+function toggleAll(open){document.querySelectorAll('details.more').forEach(function(d){d.open=open;});}
+window.addEventListener('beforeprint',function(){toggleAll(true);});
+</script>
+</body>
+</html>

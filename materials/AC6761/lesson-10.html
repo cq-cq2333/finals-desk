@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 10 复习页｜财务分析模型 × AI Prompt 设计</title>
+<style>
+  :root{
+    --ink:#14263d; --ink2:#3d5169; --muted:#6b7c91;
+    --line:#dfe6ee; --bg:#f5f8fb; --card:#ffffff;
+    --brand:#1e3a5f; --teal:#0f766e; --teal-l:#e6f4f1;
+    --amber:#b45309; --amber-l:#fff5e6;
+    --red:#b42318; --red-l:#fef0ee;
+    --blue-l:#eaf2fd;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Inter","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--teal);z-index:99;transition:width .1s}
+  .wrap{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1400px;margin:0 auto;gap:26px;padding:0 22px}
+  /* ---------- sidebar ---------- */
+  aside{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 0 40px}
+  .brand{font-size:12px;letter-spacing:.12em;color:var(--teal);font-weight:700;margin-bottom:6px}
+  aside h2{font-size:19px;margin:0 0 4px;line-height:1.4}
+  aside .sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+  nav a{display:block;padding:7px 12px;margin:1px 0;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:13.5px;border-left:3px solid transparent}
+  nav a:hover{background:#eaf0f6;color:var(--brand)}
+  nav a.active{background:var(--teal-l);color:var(--teal);border-left-color:var(--teal);font-weight:700}
+  .tools{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;text-align:left}
+  .btn:hover{border-color:var(--teal);color:var(--teal)}
+  .btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  /* ---------- main ---------- */
+  main{padding:28px 0 90px;min-width:0}
+  header.hero{background:linear-gradient(120deg,#1e3a5f,#0f766e);color:#fff;border-radius:18px;padding:30px 34px;margin-bottom:26px}
+  header.hero h1{margin:0 0 8px;font-size:27px;line-height:1.4}
+  header.hero p{margin:0;opacity:.9;font-size:14px}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 11px;border-radius:999px;font-size:12px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:22px;scroll-margin-top:18px}
+  section h2{font-size:20px;margin:0 0 4px;color:var(--brand);display:flex;align-items:baseline;gap:10px}
+  section h2 .num{font-size:12px;color:#fff;background:var(--teal);border-radius:6px;padding:2px 8px;letter-spacing:.06em}
+  section h3{font-size:16px;margin:26px 0 8px;color:var(--teal);border-left:4px solid var(--teal);padding-left:10px}
+  section h4{font-size:14px;margin:18px 0 6px;color:var(--ink)}
+  p{margin:8px 0}
+  .lead{color:var(--ink2);font-size:14.5px}
+  .en{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:.92em;color:#0f4c5c}
+  b,strong{color:var(--brand)}
+  .key{background:linear-gradient(transparent 62%,#ffe9a8 62%);font-weight:600}
+  body.focus .key{outline:2px solid #f0b429;outline-offset:2px;border-radius:3px}
+  /* figure */
+  .figure{margin:16px 0 6px;background:#fcfdff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;overflow:hidden}
+  .figure svg{display:block;width:100%;height:auto}
+  svg text{font-family:"Inter","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
+  figcaption{font-size:12.5px;color:var(--muted);margin:8px 2px 2px;line-height:1.6}
+  /* boxes */
+  .note,.warn,.tip,.quote{border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+  .note{background:var(--amber-l);border-left:4px solid #f0b429;color:#7a4a06}
+  .warn{background:var(--red-l);border-left:4px solid #e5484d;color:#8a211a}
+  .tip{background:var(--teal-l);border-left:4px solid var(--teal);color:#0b5c56}
+  .quote{background:#f7f9fc;border:1px dashed var(--line);color:var(--ink2)}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+  .mini{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .mini h4{margin:0 0 6px;color:var(--brand);font-size:14px}
+  .mini p,.mini li{font-size:13.5px;color:var(--ink2);margin:4px 0}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:5px 0}
+  /* table */
+  .tblwrap{overflow-x:auto;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef3f8;color:var(--brand);font-weight:700;white-space:nowrap}
+  tr:nth-child(even) td{background:#fafcfe}
+  td.num{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+  .ok{color:var(--teal);font-weight:700}
+  .bad{color:var(--red);font-weight:700}
+  /* prompt examples */
+  .prompt{background:#0f2237;color:#e6f0f8;border-radius:10px;padding:13px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.7;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+  .prompt .lbl{color:#7dd3c0;display:block;font-family:inherit;font-size:11px;letter-spacing:.08em;margin-bottom:4px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .cmp>div{border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .cmp .no{background:var(--red-l);border:1px solid #f4c7c3}
+  .cmp .yes{background:var(--teal-l);border:1px solid #b9e0d8}
+  /* self test */
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fbfcfe}
+  summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:14px}
+  details p{margin:8px 0 2px;color:var(--ink2);font-size:13.5px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px}
+  @media(max-width:960px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    aside{position:static;height:auto;padding:18px 0 0}
+    nav{display:flex;flex-wrap:wrap;gap:4px}nav a{border-left:0;font-size:12px;padding:5px 9px}
+    .grid2,.grid3,.cmp{grid-template-columns:1fr}
+    header.hero{padding:22px}
+  }
+  @media print{
+    aside,.tools{display:none!important}.wrap{display:block;padding:0}main{padding:0}
+    section{break-inside:avoid;box-shadow:none}header.hero{background:#1e3a5f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+
+<aside>
+  <div class="brand">COURSE REVIEW · CHAPTER 10</div>
+  <h2>财务分析模型<br>× AI Prompt 设计</h2>
+  <div class="sub">依据课堂录音转写整理 · 中英术语对照</div>
+  <nav id="nav">
+    <a href="#overview">00 · 一页速览 / 得分公式</a>
+    <a href="#position">01 · Ch9 与 Ch10 的定位</a>
+    <a href="#map">02 · 八大模型地图</a>
+    <a href="#ratio">03 · Ratio Analysis 总览</a>
+    <a href="#liquidity">04 · 流动性与资产质量</a>
+    <a href="#calc">05 · 课堂 Excel 例题重算</a>
+    <a href="#avg">06 · 时点 vs 区间</a>
+    <a href="#prompts">07 · 五类 Prompt 例句</a>
+    <a href="#trend">08 · Trend Analysis</a>
+    <a href="#dupont">09 · DuPont Analysis</a>
+    <a href="#swot">10 · SWOT</a>
+    <a href="#porter">11 · Porter's Five Forces</a>
+    <a href="#zscore">12 · Altman Z-score</a>
+    <a href="#scenario">13 · Scenario / Forecasting</a>
+    <a href="#quiz">14 · Quiz 3 作业清单</a>
+    <a href="#selftest">15 · 考前自测</a>
+  </nav>
+  <div class="tools">
+    <button class="btn" id="focusBtn">🔍 高亮全部考点</button>
+    <button class="btn" onclick="window.print()">🖨 打印 / 存为 PDF</button>
+  </div>
+  <div class="sub" style="margin-top:18px;line-height:1.6">
+    提示：全部示意图由内联 SVG 代码绘制，无外链资源，可离线打开。
+  </div>
+</aside>
+
+<main>
+<header class="hero">
+  <h1>Chapter 10 复习页：把「分析模型」写进给 AI 的问题里</h1>
+  <p>Ratio · Trend · DuPont · SWOT · Five Forces · Z-score · Scenario · Forecasting ｜ 从模型定义 → 指标口径 → 批判性思考 → 可直接套用的 Prompt</p>
+  <div class="chips">
+    <span class="chip">不要求背公式</span>
+    <span class="chip">每类至少记住 2 个指标英文名</span>
+    <span class="chip">Prompt 要点名模型 + 具体指标</span>
+    <span class="chip">两个 AI 工具交叉验证防幻觉</span>
+    <span class="chip">Quiz 3：1 模型 + 2 工具</span>
+  </div>
+</header>
+
+<!-- ============ 00 ============ -->
+<section id="overview">
+  <h2><span class="num">00</span>一页速览：这章到底考什么</h2>
+  <p class="lead">老师反复强调的不是会计计算能力，而是<strong>「能否把一个分析模型，翻译成一个具体、可计算、可比较、可验证的 AI 问题」</strong>。公式可以不写，但模型名、指标名、这个指标在衡量什么，必须说得出来。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 170" role="img" aria-label="高分 Prompt 的五个构成要素">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">高分 Prompt 的构成（老师给的评分口径）</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="20"  y="44" width="160" height="64" rx="10" fill="#eaf2fd" stroke="#c9dcf5"/>
+      <rect x="200" y="44" width="160" height="64" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+      <rect x="380" y="44" width="160" height="64" rx="10" fill="#fff5e6" stroke="#f3d9a4"/>
+      <rect x="560" y="44" width="160" height="64" rx="10" fill="#f3eefb" stroke="#ddd0f2"/>
+      <rect x="740" y="44" width="160" height="64" rx="10" fill="#fef0ee" stroke="#f4c7c3"/>
+      <text x="100" y="70" font-weight="700" fill="#1e3a5f">① 模型名</text><text x="100" y="90" fill="#3d5169">Ratio analysis…</text>
+      <text x="280" y="70" font-weight="700" fill="#0f766e">② 具体指标名</text><text x="280" y="90" fill="#3d5169">current ratio</text>
+      <text x="460" y="70" font-weight="700" fill="#b45309">③ 衡量什么</text><text x="460" y="90" fill="#3d5169">短期偿债能力</text>
+      <text x="640" y="70" font-weight="700" fill="#6b46a8">④ 期间 / 基准</text><text x="640" y="90" fill="#3d5169">3 年 + 基准 2.0</text>
+      <text x="820" y="70" font-weight="700" fill="#b42318">⑤ 输出要求</text><text x="820" y="90" fill="#3d5169">计算 + 判读 + 局限</text>
+    </g>
+    <g font-size="19" font-weight="700" fill="#6b7c91" text-anchor="middle">
+      <text x="190" y="84">＋</text><text x="370" y="84">＋</text><text x="550" y="84">＋</text><text x="730" y="84">＋</text>
+    </g>
+    <text x="20" y="136" font-size="12.5" fill="#b42318">反例：「Can you assess this company's liquidity?」→ 拿不到满分：没点模型、没点指标、没给比较口径。</text>
+    <text x="20" y="156" font-size="12.5" fill="#6b7c91">正解思路：先说「我用 ratio analysis 里的 current ratio」，再说「算什么、和谁比、要 AI 输出什么」。</text>
+  </svg>
+  <figcaption>图 1｜把评分标准拆成五个可勾选的零件。考试/作业里每少一个零件，就少一截分。</figcaption>
+  </div>
+
+  <div class="cmp">
+    <div class="no"><b>✗ 低分问法</b><br>Can you assess this company's liquidity?<br><span style="color:#8a211a">太笼统，AI 只能泛泛而谈；看不出你用了哪个模型。</span></div>
+    <div class="yes"><b>✓ 高分问法</b><br>Using <b>ratio analysis</b>, calculate the company's <b>current ratio</b> for the past three years, compare it with the industry benchmark of 2.0, and explain what it indicates about short-term debt-paying ability.<br><span style="color:#0b5c56">模型 + 指标 + 基准 + 判读，四件齐。</span></div>
+  </div>
+
+  <div class="grid3">
+    <div class="mini"><h4>不用背的</h4><p>各比率的完整公式、Z-score 的系数、杜邦五因子的推导细节。老师说「不要求 memorize」。</p></div>
+    <div class="mini"><h4>必须会的</h4><p><span class="key">每类至少报出两个比率的英文名</span>，并能一句话说明它衡量什么；设计 Prompt 时点明模型名与维度。</p></div>
+    <div class="mini"><h4>加分项</h4><p>主动写清「和历史 / 同业 / 行业均值比」，并提醒自己核查 AI 是否 hallucination。</p></div>
+  </div>
+  <div class="note"><b>贯穿全章的批判性思维：</b>比率高 ≠ 公司一定好。存货质量、window dressing、口径错配、只看单点不看趋势、AI 编数字——这五类坑，老师在每个模型后面都会再提一次。</div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="position">
+  <h2><span class="num">01</span>Chapter 9 与 Chapter 10 的分工</h2>
+  <p>Chapter 9 讲的是 <b>Prompt 要反映 stakeholders（信息使用者）的真实需求</b>；Chapter 10 转向技术侧：把会计与商业里的 <b>analytical models</b> 变成提问的骨架。两者不是替代，而是叠加。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 250" role="img" aria-label="第九章与第十章的定位对比流程">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">同一件事的两条主线：为谁写 → 用什么模型写</text>
+    <!-- row 1 -->
+    <rect x="20" y="46" width="120" height="66" rx="10" fill="#1e3a5f"/>
+    <text x="80" y="74" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Ch 9</text>
+    <text x="80" y="94" font-size="11.5" fill="#cfe0f2" text-anchor="middle">利益相关者</text>
+    <rect x="158" y="46" width="220" height="66" rx="10" fill="#eaf2fd" stroke="#c9dcf5"/>
+    <text x="268" y="74" font-size="13" font-weight="700" fill="#1e3a5f" text-anchor="middle">识别 stakeholders</text>
+    <text x="268" y="94" font-size="11.5" fill="#3d5169" text-anchor="middle">投资者 / 债权人 / 管理层…各自要什么</text>
+    <path d="M382,79 L408,79" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="414" y="46" width="240" height="66" rx="10" fill="#eaf2fd" stroke="#c9dcf5"/>
+    <text x="534" y="74" font-size="13" font-weight="700" fill="#1e3a5f" text-anchor="middle">Prompt 体现该群体的需求</text>
+    <text x="534" y="94" font-size="11.5" fill="#3d5169" text-anchor="middle">同一个年报，问法随使用者而变</text>
+    <rect x="672" y="46" width="228" height="66" rx="10" fill="#f7f9fc" stroke="#dfe6ee"/>
+    <text x="786" y="74" font-size="12.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">关键词：为谁写</text>
+    <text x="786" y="94" font-size="11.5" fill="#6b7c91" text-anchor="middle">real needs of information users</text>
+    <!-- row 2 -->
+    <rect x="20" y="136" width="120" height="66" rx="10" fill="#0f766e"/>
+    <text x="80" y="164" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Ch 10</text>
+    <text x="80" y="184" font-size="11.5" fill="#d3efe9" text-anchor="middle">分析模型</text>
+    <rect x="158" y="136" width="220" height="66" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+    <text x="268" y="164" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">选定一个 analytical model</text>
+    <text x="268" y="184" font-size="11.5" fill="#3d5169" text-anchor="middle">比率 / 趋势 / 杜邦 / SWOT…</text>
+    <path d="M382,169 L408,169" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+    <rect x="414" y="136" width="240" height="66" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+    <text x="534" y="164" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">点名具体指标 + 比较基准</text>
+    <text x="534" y="184" font-size="11.5" fill="#3d5169" text-anchor="middle">让答案可计算、可比较、可验证</text>
+    <rect x="672" y="136" width="228" height="66" rx="10" fill="#f7f9fc" stroke="#dfe6ee"/>
+    <text x="786" y="164" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">关键词：用哪个模型</text>
+    <text x="786" y="184" font-size="11.5" fill="#6b7c91" text-anchor="middle">看哪个数、和谁比</text>
+    <text x="20" y="234" font-size="12.5" fill="#6b7c91">叠加起来才完整：「作为债权人（Ch9），我用 solvency ratios 里的 interest coverage（Ch10）看它过去三年能否覆盖利息。」</text>
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/></marker></defs>
+  </svg>
+  <figcaption>图 2｜Ch9 决定「视角」，Ch10 决定「工具」。作业与考试里被扣分，多半是只写了视角、没写工具。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="map">
+  <h2><span class="num">02</span>八大分析模型地图</h2>
+  <p class="lead">老师在本章依次讲了 8 个模型。按「回溯诊断 / 战略定性 / 前瞻预测」分三组记，比按讲课顺序死记更牢。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 400" role="img" aria-label="八个分析模型的分组地图">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">Chapter 10 模型全景：8 个模型 → 每个模型至少能设计 1 个问题</text>
+    <!-- group A -->
+    <rect x="20" y="44" width="285" height="300" rx="12" fill="#f7fbff" stroke="#c9dcf5"/>
+    <rect x="20" y="44" width="285" height="40" rx="12" fill="#1e3a5f"/>
+    <rect x="20" y="72" width="285" height="12" fill="#1e3a5f"/>
+    <text x="162" y="70" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">① 量化诊断 · 回溯型</text>
+    <g font-size="12.5">
+      <rect x="36" y="96"  width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="48" y="118" font-weight="700" fill="#1e3a5f">Ratio Analysis 比率分析</text><text x="48" y="138" fill="#6b7c91">五类比率 · 最基础、AI 最爱给</text>
+      <rect x="36" y="156" width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="48" y="178" font-weight="700" fill="#1e3a5f">Trend Analysis 趋势分析</text><text x="48" y="198" fill="#6b7c91">看变化方向：绝对 / 共同比 / 比率</text>
+      <rect x="36" y="216" width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="48" y="238" font-weight="700" fill="#1e3a5f">DuPont Analysis 杜邦分析</text><text x="48" y="258" fill="#6b7c91">把 ROE 拆开，看是经营还是杠杆</text>
+      <rect x="36" y="276" width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="48" y="298" font-weight="700" fill="#1e3a5f">Altman Z-score</text><text x="48" y="318" fill="#6b7c91">五个因子合成破产风险分数</text>
+    </g>
+    <!-- group B -->
+    <rect x="317" y="44" width="285" height="300" rx="12" fill="#f8fbf9" stroke="#b9e0d8"/>
+    <rect x="317" y="44" width="285" height="40" rx="12" fill="#0f766e"/>
+    <rect x="317" y="72" width="285" height="12" fill="#0f766e"/>
+    <text x="459" y="70" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">② 战略框架 · 定性型</text>
+    <g font-size="12.5">
+      <rect x="333" y="96"  width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="345" y="118" font-weight="700" fill="#0f766e">SWOT</text><text x="345" y="138" fill="#6b7c91">S/W 内部 · O/T 外部</text>
+      <rect x="333" y="156" width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="345" y="178" font-weight="700" fill="#0f766e">Porter's Five Forces</text><text x="345" y="198" fill="#6b7c91">五力决定行业吸引力</text>
+      <rect x="333" y="216" width="253" height="112" rx="8" fill="#fffbeb" stroke="#f3d9a4"/>
+      <text x="345" y="240" font-weight="700" fill="#b45309">共同得分点</text>
+      <text x="345" y="262" fill="#7a4a06">必须在问题里写明模型名</text>
+      <text x="345" y="282" fill="#7a4a06">＋ 具体维度（如 Threats /</text>
+      <text x="345" y="302" fill="#7a4a06">Bargaining power of buyers）</text>
+    </g>
+    <!-- group C -->
+    <rect x="614" y="44" width="285" height="300" rx="12" fill="#fdf8f6" stroke="#f4c7c3"/>
+    <rect x="614" y="44" width="285" height="40" rx="12" fill="#b42318"/>
+    <rect x="614" y="72" width="285" height="12" fill="#b42318"/>
+    <text x="756" y="70" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">③ 前瞻预测 · 向前看</text>
+    <g font-size="12.5">
+      <rect x="630" y="96"  width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="642" y="118" font-weight="700" fill="#b42318">Scenario Analysis</text><text x="642" y="138" fill="#6b7c91">Best / Base / Worst 三情景</text>
+      <rect x="630" y="156" width="253" height="52" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="642" y="178" font-weight="700" fill="#b42318">Financial Statement Forecasting</text><text x="642" y="198" fill="#6b7c91">历史 + 假设 → 未来报表</text>
+      <rect x="630" y="216" width="253" height="112" rx="8" fill="#fff" stroke="#dfe6ee"/>
+      <text x="642" y="240" font-weight="700" fill="#1e3a5f">三种输入都算预测模型</text>
+      <text x="642" y="262" fill="#6b7c91">Trend + Scenario + Regression</text>
+      <text x="642" y="282" fill="#6b7c91">（回归在 Excel 里练过）</text>
+      <text x="642" y="302" fill="#6b7c91">输出：收入 / 费用 / 现金流 / 比率</text>
+    </g>
+    <text x="20" y="374" font-size="12.5" fill="#6b7c91">记忆钩子：先「算得出来」→ 再「说得清楚」→ 最后「猜得到未来」；越往后越定性，越需要把假设写进 Prompt。</text>
+  </svg>
+  <figcaption>图 3｜分组地图。注意 Ratio Analysis 虽然分五大类，<b>它仍然只是「一个」模型</b>——老师特意提醒过这一点。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="ratio">
+  <h2><span class="num">03</span>Ratio Analysis：五大类、十个指标</h2>
+  <p><b>定义：</b>计算财务指标之间的关系（debt vs equity、revenue vs costs…），用来评估公司的 <span class="en">liquidity</span>、<span class="en">profitability</span>、<span class="en">solvency</span>、<span class="en">efficiency</span>、<span class="en">market valuation</span> 五种能力。</p>
+  <p><b>为什么它排第一：</b>只要你把「请分析这家公司的财务状况 + 年报」丢给 AI，几乎所有工具都会先吐一堆比率——这就是它重要性的直接证据。比率的真正用途是<b>比较</b>：和公司历史比、和竞争对手比、和行业平均比。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 420" role="img" aria-label="比率分析五大类与十个指标树状图">
+    <rect x="20" y="170" width="170" height="80" rx="14" fill="#1e3a5f"/>
+    <text x="105" y="203" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Ratio Analysis</text>
+    <text x="105" y="225" font-size="12" fill="#cfe0f2" text-anchor="middle">五大类 · 一个模型</text>
+    <g stroke="#94a3b8" stroke-width="1.8" fill="none">
+      <path d="M190,210 C230,210 230,43 270,43"/>
+      <path d="M190,210 C230,210 230,123 270,123"/>
+      <path d="M190,210 C230,210 230,203 270,203"/>
+      <path d="M190,210 C230,210 230,283 270,283"/>
+      <path d="M190,210 C230,210 230,363 270,363"/>
+    </g>
+    <g>
+      <rect x="270" y="10"  width="630" height="66" rx="10" fill="#eaf2fd" stroke="#c9dcf5"/>
+      <rect x="270" y="90"  width="630" height="66" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+      <rect x="270" y="170" width="630" height="66" rx="10" fill="#fff5e6" stroke="#f3d9a4"/>
+      <rect x="270" y="250" width="630" height="66" rx="10" fill="#f3eefb" stroke="#ddd0f2"/>
+      <rect x="270" y="330" width="630" height="66" rx="10" fill="#fef0ee" stroke="#f4c7c3"/>
+    </g>
+    <g font-size="13">
+      <text x="288" y="34" font-weight="700" fill="#1e3a5f">① Liquidity 流动性 · 短期偿债</text>
+      <text x="288" y="54" fill="#14263d">Current ratio · Quick ratio（别名 acid-test ratio）</text>
+      <text x="288" y="70" font-size="11.5" fill="#6b7c91">经验基准 2.0 / 1.0；当前资产多快能变成现金去还短债</text>
+
+      <text x="288" y="114" font-weight="700" fill="#0f766e">② Profitability 盈利性 · 与股东最相关</text>
+      <text x="288" y="134" fill="#14263d">Gross profit margin · ROE（Return on Equity）</text>
+      <text x="288" y="150" font-size="11.5" fill="#6b7c91">毛利率看趋势，下滑是 major red flag；ROE 衡量股东每投 1 元赚多少</text>
+
+      <text x="288" y="194" font-weight="700" fill="#b45309">③ Solvency 长期偿债 · 可持续性</text>
+      <text x="288" y="214" fill="#14263d">Debt-to-equity · Interest coverage（EBIT / Interest）</text>
+      <text x="288" y="230" font-size="11.5" fill="#6b7c91">利息保障倍数低于 1.5 是预警，低于 1.0 表示赚的不够付利息</text>
+
+      <text x="288" y="274" font-weight="700" fill="#6b46a8">④ Efficiency 运营效率 · 资产利用</text>
+      <text x="288" y="294" fill="#14263d">Inventory turnover · Receivables turnover</text>
+      <text x="288" y="310" font-size="11.5" fill="#6b7c91">配套 365 / turnover → Days in inventory / DSO（天数越低通常越好）</text>
+
+      <text x="288" y="354" font-weight="700" fill="#b42318">⑤ Market 市场估值 · 市场怎么看</text>
+      <text x="288" y="374" fill="#14263d">P/E ratio（Price / EPS） · Price-to-book / P/B</text>
+      <text x="288" y="390" font-size="11.5" fill="#6b7c91">P/B 大于 1 常反映品牌、人力资本等无形资产带来的溢价</text>
+    </g>
+    <text x="20" y="416" font-size="12" fill="#6b7c91">老师口径：不必写公式，但每类至少能报出两个指标名，并说清它在衡量什么 —— 这就是设计 Prompt 的最小词汇量。</text>
+  </svg>
+  <figcaption>图 4｜五类比率速记树。右侧每行 = 类别 / 两个必记指标 / 一句判读口径。</figcaption>
+  </div>
+
+  <div class="tip"><b>课堂配套文件：</b>Canvas 里有 Chapter 10 的 supporting materials（PPT）和 <span class="en">ratio analysis.xlsx</span>，两者都要下载。PPT 给指标解释与 benchmark，Excel 给课堂示例公司的 Income Statement、Balance Sheet 与表尾 notes（补充信息）。下面的例题表就是按转写中念到的项目重算的。</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="liquidity">
+  <h2><span class="num">04</span>流动性：两个比率，一张「资产质量」图就懂了</h2>
+  <p><b>Current ratio</b> = Current assets / Current liabilities。传统基准 <b>2.0</b>，低于 1 说明短期偿债可能有问题（行业不同会有差异）。<b>Quick ratio</b> = (Cash + Receivables) / Current liabilities，基准 <b>1.0</b>，是更严格的测试——因为它把存货、预付费用这些「没那么容易变现金」的流动资产剔掉了。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 320" role="img" aria-label="流动资产堆叠条与两个流动性比率的分子范围">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">同一张资产负债表，两个比率只是「分子圈多大」的区别</text>
+    <!-- stacked bar -->
+    <rect x="40" y="44" width="135" height="44" fill="#0f766e"/>
+    <rect x="175" y="44" width="225" height="44" fill="#3d9c94"/>
+    <rect x="400" y="44" width="360" height="44" fill="#cbd5e1"/>
+    <g font-size="12" font-weight="700" text-anchor="middle" fill="#fff">
+      <text x="107" y="71">Cash 150,000</text>
+      <text x="287" y="71">Receivables 250,000</text>
+    </g>
+    <text x="580" y="71" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">Inventory 400,000</text>
+    <text x="40" y="106" font-size="12.5" fill="#6b7c91">Current Assets 流动资产合计 800,000 ｜ Current Liabilities 流动负债 300,000（课堂示例数据）</text>
+    <!-- range 1 -->
+    <text x="40" y="132" font-size="13" font-weight="700" fill="#1e3a5f">① Current ratio = CA / CL</text>
+    <path d="M40,140 L40,146 L760,146 L760,140" stroke="#1e3a5f" stroke-width="2" fill="none"/>
+    <text x="40" y="166" font-size="12.5" fill="#14263d">圈进全部流动资产 → 800,000 / 300,000 ≈ 2.67（基准 2.0，看起来没问题）</text>
+    <!-- range 2 -->
+    <text x="40" y="194" font-size="13" font-weight="700" fill="#0f766e">② Quick / Acid-test ratio = (Cash + AR) / CL</text>
+    <path d="M40,202 L40,208 L400,208 L400,202" stroke="#0f766e" stroke-width="2" fill="none"/>
+    <text x="40" y="228" font-size="12.5" fill="#14263d">只留最易变现的 400,000 → 400,000 / 300,000 ≈ 1.33（基准 1.0，仍算舒适）</text>
+    <!-- red note -->
+    <rect x="40" y="244" width="860" height="62" rx="10" fill="#fef0ee" stroke="#f4c7c3"/>
+    <text x="56" y="266" font-size="12.5" font-weight="700" fill="#b42318">批判性思考：比率高 ≠ 一定付得出钱</text>
+    <text x="56" y="286" font-size="12" fill="#8a211a">· 存货过时卖不掉：账面算进来了，但变不了现金 → 所以才需要 quick ratio 做二次检验；</text>
+    <text x="56" y="302" font-size="12" fill="#8a211a">· Window dressing：报告日前临时还掉流动负债，比率短暂变好看，期后打回原形 → 必须跨年比较、对突变提问。</text>
+  </svg>
+  <figcaption>图 5｜灰色段（存货）就是两个比率的全部差别。老师用这一段讲「quality of current assets」和「window dressing」两个 critical thinking 点。</figcaption>
+  </div>
+
+  <div class="warn"><b>Window dressing 的根因：</b>Balance Sheet 是<b>时点</b>数（"as of 某一天"），今天编和明天编可能完全不同；Income Statement 是<b>区间</b>数（整年累计）。这个「时点 vs 区间」的矛盾，后面还会再出现两次：一次解释为什么周转率要用平均余额，一次解释为什么杜邦要用 average equity。</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="calc">
+  <h2><span class="num">05</span>课堂 Excel 例题：把每个比率算一遍</h2>
+  <p class="lead">下面数值按转写中念到的报表项目重新计算，公式与判读口径全部来自课堂。口述中个别数字略有含糊，<b>最终以课程 ratio analysis.xlsx 显示为准</b>；重点是记住「去哪张表取数」和「和哪个基准比」。</p>
+
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>类别</th><th>指标</th><th>取数（Excel 位置）</th><th>计算</th><th>结果</th><th>课堂判读</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">Liquidity</td><td>Current ratio</td><td>BS：Total current assets / Current liabilities</td><td class="num">800,000 / 300,000</td><td class="num ok">2.67</td><td>＞ 基准 2.0 → 短期偿债尚可</td></tr>
+      <tr><td>Quick ratio</td><td>BS：Cash 150,000 + AR 250,000 / CL</td><td class="num">400,000 / 300,000</td><td class="num ok">1.33</td><td>＞ 基准 1.0 → 每 1 元短债有 1 元高流动性资产</td></tr>
+      <tr><td rowspan="2">Profitability</td><td>Gross margin</td><td>IS：Revenue 2,500,000 − COGS 1,500,000</td><td class="num">1,000,000 / 2,500,000</td><td class="num ok">40%</td><td>无硬基准，重点看趋势；下滑 = 竞争 / 原料涨价 / 生产效率下降</td></tr>
+      <tr><td>ROE</td><td>IS：Net income 280,000；BS：Equity 1,700,000</td><td class="num">280,000 / 1,700,000</td><td class="num ok">16.5%</td><td>股东每投 1 元赚约 0.165 元；后续用杜邦拆解</td></tr>
+      <tr><td rowspan="2">Solvency</td><td>Debt-to-equity</td><td>BS：短期有息债 100,000 + 长期债 500,000</td><td class="num">600,000 / 1,700,000</td><td class="num ok">0.35</td><td>债务略高于权益的 1/3，合理；快速上升才是警讯</td></tr>
+      <tr><td>Interest coverage</td><td>IS：EBIT 400,000；notes：Interest 50,000（表中以负数列示）</td><td class="num">400,000 / 50,000</td><td class="num ok">8.0×</td><td>远高于 1.5 预警线；低于 1.0 意味着赚的不够付利息</td></tr>
+      <tr><td rowspan="2">Efficiency</td><td>Inventory turnover</td><td>IS：COGS 1,500,000；BS：存货期初 350,000 / 期末 400,000</td><td class="num">1,500,000 / 375,000</td><td class="num ok">4.0×</td><td>Days in inventory ≈ 365 / 4 ≈ 91 天；过低可能滞销，过高可能缺货</td></tr>
+      <tr><td>Receivables turnover</td><td>IS：Revenue 2,500,000（notes 假设全为赊销）；AR 期初 200,000 / 期末 250,000</td><td class="num">2,500,000 / 225,000</td><td class="num ok">11.1×</td><td>DSO ≈ 33 天；DSO 上升 / 周转下降 = 回款变慢、坏账风险</td></tr>
+      <tr><td rowspan="2">Market</td><td>P/E ratio</td><td>EPS = 280,000 / 100,000 股 = 2.8；notes：股价 45</td><td class="num">45 / 2.8</td><td class="num ok">16.1×</td><td>高 P/E 常表示市场预期未来高增长；要和自身历史 / 同业 / 市场均值比</td></tr>
+      <tr><td>Price-to-book</td><td>BVPS = 1,700,000 / 100,000 股 = 17；股价 45</td><td class="num">45 / 17</td><td class="num ok">2.65</td><td>＞ 1 → 市场给的估值高于账面净资产，溢价来自品牌、人力资本等无形资产</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="quote"><b>关于两处口述差异：</b>转写中老师念速动比率时说「1.6 something」，但按同一张表上念出的 Cash 150,000 + AR 250,000 = 400,000、CL 300,000 重算是 <b>1.33</b>；利息费用未单独念出，按 EBIT 400,000 / 结果 8 反推为 50,000。本页统一采用可自洽的重算值，<b>实际数字请以课程 ratio analysis.xlsx 的单元格为准</b>——这也正好呼应老师强调的「回原始文件核对」。</div>
+
+<div class="figure">
+  <svg viewBox="0 0 920 370" role="img" aria-label="六个示例指标与经验基准的对比条形图">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">示例公司实际值 vs 经验基准（绿条＝实际，橙色虚线＝基准）</text>
+    <g font-size="12.5">
+      <!-- rows -->
+      <g><text x="20" y="62" font-weight="700" fill="#14263d">Current ratio</text><text x="20" y="78" font-size="11" fill="#6b7c91">流动比率</text>
+        <line x1="250" y1="64" x2="790" y2="64" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="250" y1="64" x2="662" y2="64" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+        <line x1="559" y1="52" x2="559" y2="78" stroke="#f0b429" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="559" y="94" font-size="10.5" fill="#b45309" text-anchor="middle">基准 2.0</text>
+        <text x="800" y="68" font-weight="700" fill="#0f766e">2.67</text></g>
+      <g><text x="20" y="112" font-weight="700" fill="#14263d">Quick ratio</text><text x="20" y="128" font-size="11" fill="#6b7c91">速动比率</text>
+        <line x1="250" y1="114" x2="790" y2="114" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="250" y1="114" x2="609" y2="114" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+        <line x1="520" y1="102" x2="520" y2="128" stroke="#f0b429" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="520" y="144" font-size="10.5" fill="#b45309" text-anchor="middle">基准 1.0</text>
+        <text x="800" y="118" font-weight="700" fill="#0f766e">1.33</text></g>
+      <g><text x="20" y="162" font-weight="700" fill="#14263d">Interest coverage</text><text x="20" y="178" font-size="11" fill="#6b7c91">利息保障倍数</text>
+        <line x1="250" y1="164" x2="790" y2="164" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="250" y1="164" x2="682" y2="164" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+        <line x1="331" y1="152" x2="331" y2="178" stroke="#f0b429" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="331" y="194" font-size="10.5" fill="#b45309" text-anchor="middle">预警 1.5</text>
+        <text x="800" y="168" font-weight="700" fill="#0f766e">8.0×</text></g>
+      <g><text x="20" y="212" font-weight="700" fill="#14263d">Gross margin</text><text x="20" y="228" font-size="11" fill="#6b7c91">毛利率</text>
+        <line x1="250" y1="214" x2="790" y2="214" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="250" y1="214" x2="610" y2="214" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+        <text x="250" y="244" font-size="10.5" fill="#6b7c91">无统一硬基准 → 看趋势 / 同业 / 历史</text>
+        <text x="800" y="218" font-weight="700" fill="#0f766e">40%</text></g>
+      <g><text x="20" y="262" font-weight="700" fill="#14263d">ROE</text><text x="20" y="278" font-size="11" fill="#6b7c91">净资产收益率</text>
+        <line x1="250" y1="264" x2="790" y2="264" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="250" y1="264" x2="547" y2="264" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+        <text x="250" y="294" font-size="10.5" fill="#6b7c91">无统一硬基准 → 用杜邦拆解看驱动来源</text>
+        <text x="800" y="268" font-weight="700" fill="#0f766e">16.5%</text></g>
+      <g><text x="20" y="312" font-weight="700" fill="#14263d">Price-to-book</text><text x="20" y="328" font-size="11" fill="#6b7c91">市净率</text>
+        <line x1="250" y1="314" x2="790" y2="314" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="250" y1="314" x2="608" y2="314" stroke="#0f766e" stroke-width="10" stroke-linecap="round"/>
+        <line x1="385" y1="302" x2="385" y2="328" stroke="#f0b429" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="385" y="344" font-size="10.5" fill="#b45309" text-anchor="middle">基准 1.0</text>
+        <text x="800" y="318" font-weight="700" fill="#0f766e">2.65</text></g>
+    </g>
+    <text x="20" y="362" font-size="11.5" fill="#6b7c91">注意：各行的量纲与刻度不同，此图只用于「实际值是否越过老师给的经验线」，不能横向比较长短。</text>
+  </svg>
+  <figcaption>图 6｜有硬基准的（流动 / 速动 / 利息保障 / 市净率）可直接判读；毛利率和 ROE 必须靠趋势与同业比较来判读。</figcaption>
+  </div>
+
+  <h3>两个最容易考的「为什么」</h3>
+  <div class="grid2">
+    <div class="mini"><h4>为什么利息保障倍数用 EBIT 不用净利润？</h4><p>EBIT = Earnings <b>Before</b> Interest and Taxes。利息是在税前、更在净利润之前就付掉的；用税后净利润去衡量「能不能付利息」，等于把已经付过的钱又拿来算一遍，逻辑倒置。</p></div>
+    <div class="mini"><h4>为什么 ROE 对股东最重要？</h4><p>Shareholders' equity 是股东投进公司的钱；Net income / Equity 直接回答「每投 1 元，公司替我赚/亏了多少」。也正因如此，老师专门用 DuPont 把它拆开看驱动来源。</p></div>
+  </div>
+  <div class="note"><b>课堂 AI 回答范例（Apple 2024 年报）：</b>问「What is the quick ratio for Apple and what does it indicate about short-term financial health?」，AI 算出约 <b>0.83</b> 并给出基准 1.0，但结论是「不构成重大担忧」——理由：经营现金流庞大且稳定、持有大量 non-current marketable securities、资本市场融资便利、存货相对销售规模很低、部分流动负债是无息的应付账款与递延收入。<br>👉 这正是复习重点：<span class="key">AI 给出数字 + 基准之后，还会结合公司特质解释「为什么这个信号在此处不适用」</span>。你要能看懂这条推理链，而不是只看 0.83 就下结论。</div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="avg">
+  <h2><span class="num">06</span>时点 vs 区间：为什么周转率要用「平均余额」</h2>
+  <p>存货周转 = COGS / <b>average inventory</b>；应收周转 = Net credit sales / <b>average receivables</b>。老师专门停下来解释这个平均分母：COGS / 销售收入是一整年累出来的<b>区间数</b>，而资产负债表上的存货 / 应收账款只是 12 月 31 日那一天的<b>时点快照</b>。拿全年流量去除以某一天存量，口径不匹配，所以用 (期初 + 期末) / 2 近似代表「全年平均占用」。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 270" role="img" aria-label="利润表区间数与资产负债表时点数的口径对比时间轴">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">一张时间轴，解释三个坑：平均余额、平均权益、window dressing</text>
+    <rect x="60" y="58" width="800" height="38" rx="8" fill="#dbeafe" stroke="#c9dcf5"/>
+    <text x="460" y="82" font-size="12.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Income Statement：Revenue / COGS / EBIT / Net income —— 整年累计（区间数）</text>
+    <line x1="60" y1="140" x2="860" y2="140" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar2)"/>
+    <line x1="60" y1="132" x2="60" y2="148" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="860" y1="132" x2="860" y2="148" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="60" y="164" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">Jan 1 · 期初</text>
+    <text x="860" y="164" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">Dec 31 · 期末 / 报告日</text>
+    <text x="460" y="132" font-size="11.5" fill="#6b7c91" text-anchor="middle">一整年</text>
+    <rect x="40" y="180" width="196" height="56" rx="8" fill="#fff" stroke="#dfe6ee"/>
+    <text x="138" y="202" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">BS 期初快照</text>
+    <text x="138" y="222" font-size="11" fill="#6b7c91" text-anchor="middle">存货 350,000 · AR 200,000</text>
+    <rect x="684" y="180" width="196" height="56" rx="8" fill="#fff" stroke="#dfe6ee"/>
+    <text x="782" y="202" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">BS 期末快照</text>
+    <text x="782" y="222" font-size="11" fill="#6b7c91" text-anchor="middle">存货 400,000 · AR 250,000</text>
+    <path d="M236,208 L296,208" stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)"/>
+    <path d="M684,208 L624,208" stroke="#0f766e" stroke-width="2" marker-end="url(#ar2)"/>
+    <rect x="300" y="178" width="320" height="60" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+    <text x="460" y="200" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">分母匹配全年 → (期初 + 期末) / 2</text>
+    <text x="460" y="220" font-size="11.5" fill="#3d5169" text-anchor="middle">存货均值 375,000 ｜ AR 均值 225,000</text>
+    <text x="20" y="258" font-size="12" fill="#8a211a">同一根因的另一面：BS 只记录「某一天」→ 报告日前临时还债可让比率短暂变好看（window dressing）→ 所以必须跨年比、对突变提问。</text>
+    <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0f766e"/></marker></defs>
+  </svg>
+  <figcaption>图 7｜「流量 / 存量」必须先配平口径。这条逻辑在 DuPont 里会原样再出现一次（用 average equity）。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="prompts">
+  <h2><span class="num">07</span>五类比率：可直接套用的 Prompt 例句</h2>
+  <p class="lead">下面都是课堂上展示过、可原样改写的问题。规律：<b>模型名 + 具体指标 + 时间跨度 + 比较对象 + 要 AI 解释什么</b>。</p>
+
+  <div class="prompt"><span class="lbl">LIQUIDITY · 课堂现场演示（Apple 2024 年报）</span>What is Apple's current ratio over the past three years, and how does it compare to the industry benchmark?
+What is the quick ratio for Apple, and what does it indicate about the company's short-term financial health?</div>
+
+  <div class="prompt"><span class="lbl">PROFITABILITY / SOLVENCY</span>What are the company's return on equity (ROE) and return on assets (ROA) for the last three years?
+How has Apple's profit margin changed over the past three years, and what factors could have influenced this trend?
+What is the debt-to-equity ratio for Apple over the last three years, and what does this suggest about its financial risk?
+How has Apple's interest coverage ratio evolved, and what does this indicate?
+<span style="color:#8aa4ba">※ ROA = Net income / Total assets，课堂补充提及，也是常用比率。</span></div>
+
+  <div class="prompt"><span class="lbl">EFFICIENCY</span>What is Apple's inventory turnover ratio, and how does it compare to previous years and competitors?
+What is Apple's accounts receivable turnover ratio, and what does it reveal about its credit policies and collection efficiency?</div>
+
+  <div class="prompt"><span class="lbl">MARKET</span>What is Apple's earnings per share (EPS) trend over the last few years, and how does it compare with the industry average?
+What is the P/E ratio for Apple, and how does it compare to competitors in the technology sector?</div>
+
+  <div class="tip"><b>老师对考试的原话：</b>「如果只说 can you assess this company's liquidity，你拿不到满分；至少要说出 please calculate this company's current ratio，再说 does it indicate the short-term financial health，就能拿很高分。」——<b>prompt</b> 指详细、完整的指令；<b>question</b> 可以是简短问题。作业里若要求 design a prompt，别只写一句话。</div>
+  <div class="warn"><b>防幻觉：</b>课堂演示只上传了 2024 年报，AI 却给出了多年趋势数据（来自公开来源）。老师明确要求：要么自己回文档核对这些数字，要么用第二个 AI 工具交叉验证。这也是 Quiz 3 强制「两个 AI 工具」的原因。</div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="trend">
+  <h2><span class="num">08</span>Trend Analysis：看的是「方向」，不是单点</h2>
+  <p><b>定义：</b>分析财务指标随时间的变动，用来发现增长模式、异常值、结构性变化；支撑战略规划与运营调整、提前识别风险、帮投资者理解增长轨迹与财务稳定性。三种做法：</p>
+  <ol>
+    <li><b>Line item trends</b>：直接比具体报表项目的绝对金额 → 绝对变动（本年 − 上年）与百分比变动（变动 / 基年）。</li>
+    <li><b>Common-size trends</b>：把各行项目换算成基准的百分比，标准化后再跨年比。<span class="key">Income Statement 以 Revenue = 100%；Balance Sheet 以 Total assets = 100%</span>。</li>
+    <li><b>Ratio trends</b>：把上一节的比率本身跨年连成线，例如毛利率逐年下降、流动比率下降且低于 1.0、D/E 逐年上升。</li>
+  </ol>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 320" role="img" aria-label="趋势分析三种类型的示意图">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">三种趋势分析，各自能看出什么</text>
+    <!-- col1 -->
+    <rect x="20" y="42" width="285" height="252" rx="12" fill="#f7fbff" stroke="#c9dcf5"/>
+    <text x="36" y="66" font-size="13" font-weight="700" fill="#1e3a5f">① Line item trends</text>
+    <line x1="52" y1="176" x2="276" y2="176" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="52" y1="96" x2="52" y2="176" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polyline points="62,166 164,132 266,116" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <circle cx="62" cy="166" r="4" fill="#0f766e"/><circle cx="164" cy="132" r="4" fill="#0f766e"/><circle cx="266" cy="116" r="4" fill="#0f766e"/>
+    <g font-size="10.5" fill="#6b7c91" text-anchor="middle"><text x="62" y="190">2021</text><text x="164" y="190">2022</text><text x="266" y="190">2023</text></g>
+    <text x="36" y="214" font-size="11.5" fill="#14263d">绝对变动 = 本年 − 上年</text>
+    <text x="36" y="232" font-size="11.5" fill="#14263d">百分比变动 = 变动 / 基年</text>
+    <text x="36" y="254" font-size="11.5" fill="#0f766e" font-weight="700">+20% → +13%：量在增，增速在放缓</text>
+    <text x="36" y="276" font-size="11" fill="#6b7c91">同时给绝对额与百分比，才有全貌</text>
+    <!-- col2 -->
+    <rect x="317" y="42" width="285" height="252" rx="12" fill="#f8fbf9" stroke="#b9e0d8"/>
+    <text x="333" y="66" font-size="13" font-weight="700" fill="#0f766e">② Common-size trends</text>
+    <g>
+      <rect x="352" y="88" width="44" height="88" fill="#cbd5e1"/><rect x="352" y="88" width="44" height="48" fill="#3d9c94"/>
+      <rect x="424" y="88" width="44" height="88" fill="#cbd5e1"/><rect x="424" y="88" width="44" height="55" fill="#3d9c94"/>
+      <rect x="496" y="88" width="44" height="88" fill="#cbd5e1"/><rect x="496" y="88" width="44" height="60" fill="#3d9c94"/>
+      <text x="374" y="190" font-size="10" fill="#6b7c91" text-anchor="middle">2021</text>
+      <text x="446" y="190" font-size="10" fill="#6b7c91" text-anchor="middle">2022</text>
+      <text x="518" y="190" font-size="10" fill="#6b7c91" text-anchor="middle">2023</text>
+    </g>
+    <text x="333" y="212" font-size="11.5" fill="#14263d">深色 = COGS 占收入比重，逐年 ↑</text>
+    <text x="333" y="230" font-size="11.5" fill="#14263d">Revenue = 100%；BS 用 Total assets = 100%</text>
+    <text x="333" y="252" font-size="11.5" fill="#b42318" font-weight="700">毛利占比 ↓ → 净利率 8.9% → 转负</text>
+    <text x="333" y="276" font-size="11" fill="#6b7c91">也可看现金占比 ↓、AR 占比 ↑、负债占比 ↑</text>
+    <!-- col3 -->
+    <rect x="614" y="42" width="285" height="252" rx="12" fill="#fdf8f6" stroke="#f4c7c3"/>
+    <text x="630" y="66" font-size="13" font-weight="700" fill="#b42318">③ Ratio trends</text>
+    <g stroke-width="2.5" fill="none">
+      <polyline points="646,96 740,112 834,136" stroke="#b42318"/>
+      <polyline points="646,126 740,142 834,164" stroke="#b45309"/>
+      <polyline points="646,164 740,146 834,120" stroke="#0f766e"/>
+    </g>
+    <g font-size="11" fill="#14263d"><text x="646" y="196">Gross margin ↓</text><text x="646" y="216">Current ratio ↓</text><text x="646" y="236">Debt-to-equity ↑</text></g>
+    <text x="630" y="262" font-size="11.5" fill="#b42318" font-weight="700">三个同向警示：盈利↓ / 流动性↓ / 债务负担↑</text>
+    <text x="630" y="282" font-size="11" fill="#6b7c91">老师：这些组合信号比单个数字更有说服力</text>
+    <text x="20" y="312" font-size="12" fill="#6b7c91">设计 Prompt 时记得给出年数（past three years）与比较对象（industry average / competitors），否则 AI 不知道「趋势」该画多长。</text>
+  </svg>
+  <figcaption>图 8｜课堂 Excel「China Analysis」示例的三块内容：line item 变动表、共同比利润表 / 资产负债表、比率趋势表。</figcaption>
+  </div>
+
+  <h3>课堂给出的趋势类问题（按主题分组）</h3>
+  <div class="prompt"><span class="lbl">REVENUE / PROFIT / EXPENSE / BALANCE SHEET / CASH FLOW / MARKET / EXTERNAL</span>What has been the trend in total revenue over the last three years, and how has the revenue growth rate changed year over year? What factors contributed to this change?
+What is the trend in net income over the three years, and how have profit margins trended during the period?
+What trends can be observed in operating expenses and COGS? How do SG&amp;A expenses trend in relation to revenue growth?
+What has been the trend in total assets and total liabilities, and how has the debt-to-equity ratio trended?
+What trends can be identified in cash flow from operating activities? How have investing and financing cash flows trended?
+How has EPS trended, and what does the stock price trend suggest?
+How do these trends compare with the industry average or competitors, and what external factors influenced them?</div>
+  <div class="note"><b>课堂演示结论：</b>把「与行业均值 / 主要竞争对手比较」这种较宽的问题丢给 AI，它会从公开来源补齐多年数据，再按 profitability、growth、returns、efficiency、liquidity、balance sheet 逐项对比，最后给出整体判断。越宽的问题，越要防 hallucination、越要交叉验证。</div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="dupont">
+  <h2><span class="num">09</span>DuPont Analysis：把 ROE 拆开看「靠什么赚的」</h2>
+  <p>ROE 是对股东最相关的指标，所以要再往里挖一层。三因子版：<b>ROE = Net profit margin × Total asset turnover × Equity multiplier</b>。三项分别回答：赚钱效率、资产利用效率、用了多少杠杆。把三项相乘，Revenue 和 Total assets 会互相约掉，最后仍回到 Net income / Equity。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 360" role="img" aria-label="杜邦分析三因子与五因子分解树">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">ROE 分解：从「多少」到「为什么」</text>
+    <rect x="310" y="38" width="300" height="52" rx="10" fill="#1e3a5f"/>
+    <text x="460" y="60" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">ROE = Net Income / Shareholder Equity</text>
+    <text x="460" y="80" font-size="11.5" fill="#cfe0f2" text-anchor="middle">股东每投 1 元，公司赚回多少</text>
+    <g stroke="#94a3b8" stroke-width="1.8" fill="none">
+      <path d="M460,90 L160,138"/><path d="M460,90 L460,138"/><path d="M460,90 L760,138"/>
+    </g>
+    <g>
+      <rect x="20"  y="140" width="280" height="78" rx="10" fill="#eaf2fd" stroke="#c9dcf5"/>
+      <rect x="320" y="140" width="280" height="78" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+      <rect x="620" y="140" width="280" height="78" rx="10" fill="#fff5e6" stroke="#f3d9a4"/>
+    </g>
+    <g text-anchor="middle" font-size="12.5">
+      <text x="160" y="164" font-weight="700" fill="#1e3a5f">Net Profit Margin</text><text x="160" y="184" fill="#14263d">Net income / Revenue</text><text x="160" y="204" font-size="11" fill="#6b7c91">每 1 元收入留下多少利润</text>
+      <text x="460" y="164" font-weight="700" fill="#0f766e">Total Asset Turnover</text><text x="460" y="184" fill="#14263d">Revenue / Avg total assets</text><text x="460" y="204" font-size="11" fill="#6b7c91">资产创造收入的效率</text>
+      <text x="760" y="164" font-weight="700" fill="#b45309">Equity Multiplier</text><text x="760" y="184" fill="#14263d">Total assets / Equity</text><text x="760" y="204" font-size="11" fill="#6b7c91">借了多少债 / 杠杆多高</text>
+    </g>
+    <g font-size="18" font-weight="700" fill="#6b7c91" text-anchor="middle"><text x="308" y="186">×</text><text x="608" y="186">×</text></g>
+    <text x="460" y="240" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">约分：Revenue 消去、Total assets 消去 → 回到 Net income / Equity ✓</text>
+    <rect x="20" y="252" width="880" height="42" rx="9" fill="#f3eefb" stroke="#ddd0f2"/>
+    <text x="36" y="278" font-size="12.5" fill="#6b46a8" font-weight="700">五因子扩展（课堂视频版）：Tax burden × Interest burden × Operating margin × Asset turnover × Leverage</text>
+    <rect x="20" y="302" width="880" height="50" rx="9" fill="#fef0ee" stroke="#f4c7c3"/>
+    <text x="36" y="322" font-size="12" fill="#8a211a">⚠ 分母要用 average equity / average assets：净利润是整年数，权益是时点快照（与图 7 同一逻辑）。</text>
+    <text x="36" y="342" font-size="12" fill="#8a211a">⚠ ROE 改善若只来自 equity multiplier 上升（借更多债、权益变小）→ red flag，不是经营真的变好。</text>
+  </svg>
+  <figcaption>图 9｜三因子是必记骨架；五因子是视频里的进阶拆分（把税负、利息负担、经营利润率单独拆出来），了解即可。</figcaption>
+  </div>
+
+  <div class="grid2">
+    <div class="mini"><h4>视频里的用法</h4><p>拿同一套分解去算<b>同业竞争对手</b>，或算<b>公司自己历年</b>：不只看 ROE 谁高，而是看差异来自利润率、资产周转还是杠杆。视频示例中 ROE 从 101% → 73% → 32%，逐项拆解后发现税负重、利息负担变差、经营利润率下滑、资产周转下降，最后提示杠杆推高的 ROE 要小心。</p></div>
+    <div class="mini"><h4>可设计的问题</h4><p>「Break down Apple's ROE into profit margin, asset turnover and equity multiplier for each of the last two years.」「What external factors might have impacted the DuPont components?」「How does DuPont-derived ROE compare with the traditional calculation?」「Compare the results with major competitors and give recommendations.」</p></div>
+  </div>
+  <div class="note"><b>课堂演示：</b>老师挑了「What external factors might have impacted the DuPont components?」，AI（Grok）先列三年 ROE 近似值，再拆成三因子，然后逐项讨论可能影响每个分量的外部因素。<b>越具体的维度，AI 的回答越有结构</b>——这正是本章的方法论。</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="swot">
+  <h2><span class="num">10</span>SWOT：内部 / 外部 × 有利 / 不利</h2>
+  <p>战略规划工具，把影响决策的因素归成四类。记牢一条分界线：<span class="key">S、W 是内部（公司自己）；O、T 是外部（市场环境）</span>。老师要求把它和财务指标挂钩，而不是写空泛的形容词。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 380" role="img" aria-label="SWOT 四象限矩阵与财务示例">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">SWOT 四象限（财务视角的填法）</text>
+    <text x="310" y="48" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">有利 · 有助于目标</text>
+    <text x="710" y="48" font-size="12" font-weight="700" fill="#b42318" text-anchor="middle">不利 · 阻碍目标</text>
+    <text x="62" y="130" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">内</text>
+    <text x="62" y="148" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">部</text>
+    <text x="62" y="266" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">外</text>
+    <text x="62" y="284" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="middle">部</text>
+    <rect x="110" y="58"  width="395" height="130" rx="10" fill="#e6f4f1" stroke="#b9e0d8"/>
+    <rect x="510" y="58"  width="395" height="130" rx="10" fill="#fef0ee" stroke="#f4c7c3"/>
+    <rect x="110" y="194" width="395" height="130" rx="10" fill="#eaf2fd" stroke="#c9dcf5"/>
+    <rect x="510" y="194" width="395" height="130" rx="10" fill="#fff5e6" stroke="#f3d9a4"/>
+    <g font-size="12">
+      <text x="128" y="84" font-size="16" font-weight="700" fill="#0f766e">S · Strengths 优势</text>
+      <text x="128" y="108" fill="#14263d">高毛利率、流动比率健康、经营现金流强</text>
+      <text x="128" y="130" fill="#14263d">强品牌声誉、熟练员工、先进技术与研发</text>
+      <text x="128" y="152" fill="#14263d">财务稳定本身就是谈判与抗风险的优势</text>
+      <text x="128" y="176" font-size="11" fill="#6b7c91">问法：key competitive advantages reflected in financial performance?</text>
+
+      <text x="528" y="84" font-size="16" font-weight="700" fill="#b42318">W · Weaknesses 劣势</text>
+      <text x="528" y="108" fill="#14263d">收入下滑、负债水平过高、成本结构低效</text>
+      <text x="528" y="130" fill="#14263d">存货周转差、客服人手不足、技术过时</text>
+      <text x="528" y="152" fill="#14263d">对单一产品 / 单一市场的依赖</text>
+      <text x="528" y="176" font-size="11" fill="#6b7c91">问法：which weaknesses can be deduced from the financial metrics?</text>
+
+      <text x="128" y="220" font-size="16" font-weight="700" fill="#1e3a5f">O · Opportunities 机会</text>
+      <text x="128" y="244" fill="#14263d">新兴市场扩张、有利的监管或税收变化</text>
+      <text x="128" y="266" fill="#14263d">环保 / 新消费需求、新技术催生新产品线</text>
+      <text x="128" y="288" fill="#14263d">潜在合作与并购增强市场地位</text>
+      <text x="128" y="312" font-size="11" fill="#6b7c91">问法：which emerging market trends could provide growth opportunities?</text>
+
+      <text x="528" y="220" font-size="16" font-weight="700" fill="#b45309">T · Threats 威胁</text>
+      <text x="528" y="244" fill="#14263d">供应链中断、新竞争者进入、价格战</text>
+      <text x="528" y="266" fill="#14263d">经济波动、汇率波动影响国际销售与毛利</text>
+      <text x="528" y="288" fill="#14263d">监管 / 法律变化、消费者偏好转移</text>
+      <text x="528" y="312" font-size="11" fill="#6b7c91">课堂演示：currency fluctuation 对国际销售与盈利能力的影响</text>
+    </g>
+    <text x="20" y="356" font-size="12.5" fill="#b42318">得分点：写成「Based on the SWOT model, focusing on the THREATS dimension, …」。只丢一个汇率问题而不点明模型与维度，老师明确说拿不到满分。</text>
+  </svg>
+  <figcaption>图 10｜课堂演示的汇率问题属于 T（外部 + 不利）。AI 的回答分了：影响机制、对 reported sales 与 gross margin 的传导、强弱美元两种情形、近年观察、风险管理、总体效果。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="porter">
+  <h2><span class="num">11</span>Porter's Five Forces：行业为什么赚不赚钱</h2>
+  <p>Michael Porter（Harvard）提出：有些行业长期就是比别的行业更赚钱（航空业 vs 软饮业），原因不在单个公司，而在<b>竞争环境</b>。五个力量共同决定行业的吸引力。课堂用咖啡店行业做例子。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 400" role="img" aria-label="波特五力模型放射图">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">五个力量 → 一个结论：这个行业吸引人吗？</text>
+    <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+      <path d="M460,104 L460,158"/><path d="M260,182 L348,196"/><path d="M660,182 L572,196"/>
+      <path d="M300,280 L380,232"/><path d="M620,280 L540,232"/>
+    </g>
+    <rect x="350" y="158" width="220" height="78" rx="12" fill="#1e3a5f"/>
+    <text x="460" y="190" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">行业吸引力</text>
+    <text x="460" y="212" font-size="12" fill="#cfe0f2" text-anchor="middle">/ 行业盈利能力</text>
+    <g>
+      <rect x="350" y="40"  width="220" height="64" rx="9" fill="#eaf2fd" stroke="#c9dcf5"/>
+      <rect x="30"  y="150" width="230" height="64" rx="9" fill="#eaf2fd" stroke="#c9dcf5"/>
+      <rect x="660" y="150" width="230" height="64" rx="9" fill="#eaf2fd" stroke="#c9dcf5"/>
+      <rect x="60"  y="278" width="240" height="64" rx="9" fill="#fef0ee" stroke="#f4c7c3"/>
+      <rect x="620" y="278" width="240" height="64" rx="9" fill="#fef0ee" stroke="#f4c7c3"/>
+    </g>
+    <g font-size="11.5" text-anchor="middle">
+      <text x="460" y="62" font-size="12.5" font-weight="700" fill="#1e3a5f">① Threat of new entrants</text><text x="460" y="82" fill="#3d5169">咖啡店进入门槛低 → 潜在竞争者随时进来</text>
+      <text x="145" y="172" font-size="12.5" font-weight="700" fill="#1e3a5f">② Power of suppliers</text><text x="145" y="192" fill="#3d5169">咖啡豆 / 奶 / 糖供应商多、易切换 → 力量弱</text>
+      <text x="775" y="172" font-size="12.5" font-weight="700" fill="#1e3a5f">③ Power of buyers</text><text x="775" y="192" fill="#3d5169">顾客易换店、能发社媒评价 → 力量偏强</text>
+      <text x="180" y="300" font-size="12.5" font-weight="700" fill="#b42318">④ Threat of substitutes</text><text x="180" y="320" fill="#3d5169">自己在家煮 / 自动售卖机；但「见面休息」难替代</text>
+      <text x="740" y="300" font-size="12.5" font-weight="700" fill="#b42318">⑤ Competitive rivalry</text><text x="740" y="320" fill="#3d5169">同城咖啡店多 → 竞争激烈，行业吸引力被拉低</text>
+    </g>
+    <rect x="20" y="352" width="880" height="40" rx="9" fill="#f7f9fc" stroke="#dfe6ee"/>
+    <text x="36" y="377" font-size="12" fill="#3d5169">四步法：① 界定行业 → ② 逐力识别现状（对手 / 客户 / 供应商 / 替代品 / 进入壁垒）→ ③ 评估每力对吸引力的影响 → ④ 整体结论与策略（会员卡降低切换、差异化减弱 rivalry）</text>
+  </svg>
+  <figcaption>图 11｜ buyer / supplier 的议价力都从<b>本公司视角</b>判断。即使行业整体不吸引人，创新策略仍能赚钱（老师原话）。</figcaption>
+  </div>
+
+  <div class="prompt"><span class="lbl">五力各自对应的问题示例（Apple / 科技与消费电子）</span>① New entrants: What barriers to entry exist? How do Apple's brand strength and customer loyalty deter new entrants? What capital requirements are needed?
+② Suppliers: How concentrated is Apple's supply base? What alternative sourcing options exist? How do raw material price fluctuations affect it?
+③ Buyers: What is the level of customer loyalty? How does availability of alternatives affect buyer power? What role does pricing play?
+④ Substitutes: What substitute products exist? How have competing technologies affected market share? What innovations could raise the threat?
+⑤ Rivalry: How intense is competition in smartphones and personal computing? What strategies do competitors use, and how do their pricing strategies affect Apple's position and profitability?</div>
+  <div class="tip">老师为了赶进度没在课堂逐个复制粘贴这些问题，但明确说<b>课后自己试一遍</b>能加深对五个维度的理解。同样记得在问题里写明「using Porter's Five Forces, focusing on … dimension」。</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="zscore">
+  <h2><span class="num">12</span>Altman Z-score：一个分数看破产风险</h2>
+  <p>Edward Altman 1968 年提出的定量模型，用五个财务因子加权合成 Z 值，<b>预测公司未来两年内破产的可能性</b>。老师明确说：这个模型很技术，<span class="key">不要求记公式、不要求背五个因子，只要知道「有这个模型、它衡量破产概率、三个区间怎么判读」</span>。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 280" role="img" aria-label="Z-score 三个风险区间与五个因子">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">Z-score 判读尺（0 → 4 示意）</text>
+    <text x="20" y="44" font-size="12" fill="#6b7c91">Altman (1968) · predict likelihood of bankruptcy within two years · 本课不要求背系数</text>
+    <rect x="60" y="62" width="362" height="46" fill="#fecaca"/>
+    <rect x="422" y="62" width="236" height="46" fill="#fde68a"/>
+    <rect x="658" y="62" width="202" height="46" fill="#a7f3d0"/>
+    <g font-size="12" font-weight="700" text-anchor="middle">
+      <text x="241" y="90" fill="#b42318">＜1.81　高风险</text>
+      <text x="540" y="90" fill="#b45309">1.81–2.99　灰色区 · 需监控</text>
+      <text x="759" y="90" fill="#0f766e">＞2.99　安全 · 低破产风险</text>
+    </g>
+    <line x1="422" y1="56" x2="422" y2="118" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="658" y1="56" x2="658" y2="118" stroke="#1e3a5f" stroke-width="2"/>
+    <g font-size="11.5" fill="#1e3a5f" text-anchor="middle"><text x="422" y="132">1.81</text><text x="658" y="132">2.99</text></g>
+    <text x="60" y="132" font-size="11" fill="#6b7c91" text-anchor="middle">0</text>
+    <text x="860" y="132" font-size="11" fill="#6b7c91" text-anchor="middle">4</text>
+    <g>
+      <rect x="20"  y="152" width="176" height="70" rx="9" fill="#f7fbff" stroke="#c9dcf5"/>
+      <rect x="204" y="152" width="176" height="70" rx="9" fill="#f7fbff" stroke="#c9dcf5"/>
+      <rect x="388" y="152" width="176" height="70" rx="9" fill="#f7fbff" stroke="#c9dcf5"/>
+      <rect x="572" y="152" width="176" height="70" rx="9" fill="#f7fbff" stroke="#c9dcf5"/>
+      <rect x="756" y="152" width="144" height="70" rx="9" fill="#f7fbff" stroke="#c9dcf5"/>
+    </g>
+    <g font-size="11" text-anchor="middle">
+      <text x="108" y="174" font-size="12" font-weight="700" fill="#1e3a5f">X1</text><text x="108" y="194" fill="#14263d">Working capital /</text><text x="108" y="210" fill="#14263d">Total assets</text><text x="108" y="226" font-size="10" fill="#6b7c91">流动性 / 运营效率</text>
+      <text x="292" y="174" font-size="12" font-weight="700" fill="#1e3a5f">X2</text><text x="292" y="194" fill="#14263d">Retained earnings /</text><text x="292" y="210" fill="#14263d">Total assets</text><text x="292" y="226" font-size="10" fill="#6b7c91">利润留存 / 长期稳定</text>
+      <text x="476" y="174" font-size="12" font-weight="700" fill="#1e3a5f">X3</text><text x="476" y="194" fill="#14263d">EBIT /</text><text x="476" y="210" fill="#14263d">Total assets</text><text x="476" y="226" font-size="10" fill="#6b7c91">资产生产力 / 核心盈利</text>
+      <text x="660" y="174" font-size="12" font-weight="700" fill="#1e3a5f">X4</text><text x="660" y="194" fill="#14263d">Market value of equity</text><text x="660" y="210" fill="#14263d">/ Total liabilities</text><text x="660" y="226" font-size="10" fill="#6b7c91">杠杆 / 长期偿债</text>
+      <text x="828" y="174" font-size="12" font-weight="700" fill="#1e3a5f">X5</text><text x="828" y="194" fill="#14263d">Sales /</text><text x="828" y="210" fill="#14263d">Total assets</text><text x="828" y="226" font-size="10" fill="#6b7c91">资产周转效率</text>
+    </g>
+    <text x="20" y="252" font-size="12" fill="#6b7c91">可设计的问题：提供计算 Z-score 所需的财务数据 / 过去三年 Z-score 及财务健康含义 / 与行业基准比较 / 哪些因素造成显著变化 / 由 Z-score 看出的强弱项。</text>
+    <text x="20" y="270" font-size="12" fill="#0f766e">课后玩法：挑一家看起来有麻烦的公司算一次 Z，看是否低于 1.81，过一阵再回头验证它是否真出问题。</text>
+  </svg>
+  <figcaption>图 12｜把五个因子想成「流动性 + 留存 + 盈利 + 杠杆 + 周转」五个体检项，合成一个破产风险分。</figcaption>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="scenario">
+  <h2><span class="num">13</span>Scenario Analysis 与 Financial Statement Forecasting</h2>
+  <p><b>Scenario analysis</b>：前瞻性的财务建模，把未来分成若干条件组合，看不同条件下财务表现会怎样。三个必须记住的情景：<span class="key">Base / most likely（当前假设）、Bull / best case（有利）、Bear / worst case（不利）</span>。</p>
+  <p><b>Financial statement forecasting</b>：基于历史数据、市场趋势与战略假设，把历史报表变成预测模型，用于战略决策、风险管理与资源配置。老师说它其实是个「筐」：<b>Trend analysis、Scenario analysis、Regression analysis（课堂 Excel 练过）都能作为它的输入</b>；而且这个模型偏定性，只要问题围绕 forecasting 的某个维度（收入、费用、现金流、假设）就算数。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 300" role="img" aria-label="三情景分析与财务报表预测模型的输入关系">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">左边：三情景发散　｜　右边：预测模型的三种输入</text>
+    <rect x="20" y="42" width="430" height="222" rx="12" fill="#f8fbf9" stroke="#b9e0d8"/>
+    <text x="36" y="64" font-size="13" font-weight="700" fill="#0f766e">Scenario Analysis</text>
+    <rect x="36" y="120" width="96" height="48" rx="9" fill="#1e3a5f"/>
+    <text x="84" y="142" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">当前假设</text>
+    <text x="84" y="158" font-size="10" fill="#cfe0f2" text-anchor="middle">starting point</text>
+    <g stroke="#0f766e" stroke-width="2" fill="none">
+      <path d="M132,144 C180,144 180,74 240,74"/>
+      <path d="M132,144 C180,144 180,144 240,144"/>
+      <path d="M132,144 C180,144 180,214 240,214"/>
+    </g>
+    <g font-size="11.5">
+      <rect x="240" y="50"  width="190" height="48" rx="9" fill="#e6f4f1" stroke="#b9e0d8"/>
+      <text x="254" y="70" font-weight="700" fill="#0f766e">Bull / Best case</text><text x="254" y="88" fill="#3d5169">假设条件有利</text>
+      <rect x="240" y="120" width="190" height="48" rx="9" fill="#f7f9fc" stroke="#dfe6ee"/>
+      <text x="254" y="140" font-weight="700" fill="#1e3a5f">Base / Neutral</text><text x="254" y="158" fill="#3d5169">反映预期表现</text>
+      <rect x="240" y="190" width="190" height="48" rx="9" fill="#fef0ee" stroke="#f4c7c3"/>
+      <text x="254" y="210" font-weight="700" fill="#b42318">Bear / Worst case</text><text x="254" y="228" fill="#3d5169">假设条件不利</text>
+    </g>
+    <rect x="470" y="42" width="430" height="222" rx="12" fill="#fdf8f6" stroke="#f4c7c3"/>
+    <text x="486" y="64" font-size="13" font-weight="700" fill="#b42318">Financial Statement Forecasting</text>
+    <g font-size="11.5">
+      <rect x="486" y="82"  width="176" height="40" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="574" y="107" fill="#14263d" text-anchor="middle">Trend analysis</text>
+      <rect x="486" y="130" width="176" height="40" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="574" y="155" fill="#14263d" text-anchor="middle">Scenario analysis</text>
+      <rect x="486" y="178" width="176" height="40" rx="8" fill="#fff" stroke="#dfe6ee"/><text x="574" y="197" fill="#14263d" text-anchor="middle">Regression analysis</text><text x="574" y="212" font-size="10" fill="#6b7c91" text-anchor="middle">（Excel 练过）</text>
+    </g>
+    <path d="M662,150 L700,150" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar3)"/>
+    <rect x="706" y="92" width="178" height="128" rx="10" fill="#b42318"/>
+    <text x="795" y="120" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">预测模型输出</text>
+    <text x="795" y="144" font-size="11.5" fill="#ffe4e0" text-anchor="middle">收入 / 费用</text>
+    <text x="795" y="164" font-size="11.5" fill="#ffe4e0" text-anchor="middle">经营 / 投资 / 融资现金流</text>
+    <text x="795" y="184" font-size="11.5" fill="#ffe4e0" text-anchor="middle">关键财务比率</text>
+    <text x="795" y="206" font-size="10.5" fill="#ffd3cc" text-anchor="middle">战略决策 · 风险 · 资源配置</text>
+    <text x="20" y="286" font-size="12" fill="#6b7c91">Prompt 要给历史年数与假设条件；场景类问题常问「best / worst / most likely 下的收入增长」「各情景对关键指标与股价、市值的影响」「应纳入哪些市场扰动」。</text>
+    <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/></marker></defs>
+  </svg>
+  <figcaption>图 13｜越往「前瞻」走，越依赖假设；因此预测类 Prompt 必须把假设、历史区间、要预测的对象写清楚。</figcaption>
+  </div>
+
+  <div class="prompt"><span class="lbl">FORECASTING 类问题（任一维度都算）</span>What key financial metrics from the last three years should be considered for forecasting?
+How have historical growth rates in revenue and profit margins trended, and what assumptions should be made about market conditions?
+What methods can be used to project future revenue growth? How might new product launches or expansion into new markets affect forecasts?
+What historical trends in operating expenses and COGS should be considered? How will anticipated supply-chain cost changes affect future expenses?
+How can cash flow from operating activities be projected, and what factors matter for investing and financing cash flows?
+Which key ratios should be monitored during the forecasting period?</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="quiz">
+  <h2><span class="num">14</span>Quiz 3：最后一次作业，照着清单做</h2>
+  <p class="lead">可单人，也可组队（<b>最多 3 人</b>）。选一家上市公司、下载它的年报，完成 worksheet 后发到老师邮箱。 worksheet 看着复杂，其实只有下面几步。</p>
+
+  <div class="figure">
+  <svg viewBox="0 0 920 160" role="img" aria-label="Quiz 3 提交流程六步">
+    <text x="20" y="24" font-size="15" font-weight="700" fill="#1e3a5f">Quiz 3 六步流程</text>
+    <g font-size="11.5" text-anchor="middle">
+      <rect x="20"  y="42" width="132" height="70" rx="9" fill="#eaf2fd" stroke="#c9dcf5"/><text x="86" y="68" font-weight="700" fill="#1e3a5f">① 选公司</text><text x="86" y="88" fill="#3d5169">上市公司 + 年报</text><text x="86" y="104" fill="#6b7c91">填姓名 / ID / 年度</text>
+      <rect x="170" y="42" width="132" height="70" rx="9" fill="#e6f4f1" stroke="#b9e0d8"/><text x="236" y="68" font-weight="700" fill="#0f766e">② 选模型</text><text x="236" y="88" fill="#3d5169">只选 1 个</text><text x="236" y="104" fill="#6b7c91">写清模型名</text>
+      <rect x="320" y="42" width="132" height="70" rx="9" fill="#fff5e6" stroke="#f3d9a4"/><text x="386" y="68" font-weight="700" fill="#b45309">③ 写问题</text><text x="386" y="88" fill="#3d5169">1 个相关 analytical</text><text x="386" y="104" fill="#6b7c91">question / prompt</text>
+      <rect x="470" y="42" width="132" height="70" rx="9" fill="#f3eefb" stroke="#ddd0f2"/><text x="536" y="68" font-weight="700" fill="#6b46a8">④ 两个工具</text><text x="536" y="88" fill="#3d5169">AI 1 与 AI 2</text><text x="536" y="104" fill="#6b7c91">同一问题各问一次</text>
+      <rect x="620" y="42" width="132" height="70" rx="9" fill="#f7f9fc" stroke="#dfe6ee"/><text x="686" y="68" font-weight="700" fill="#1e3a5f">⑤ 贴回答</text><text x="686" y="88" fill="#3d5169">复制粘贴两份</text><text x="686" y="104" fill="#6b7c91">AI analysis</text>
+      <rect x="770" y="42" width="132" height="70" rx="9" fill="#fef0ee" stroke="#f4c7c3"/><text x="836" y="68" font-weight="700" fill="#b42318">⑥ 对比提交</text><text x="836" y="88" fill="#3d5169">差异 + 局限</text><text x="836" y="104" fill="#6b7c91">发到老师邮箱</text>
+    </g>
+    <g font-size="14" fill="#94a3b8" text-anchor="middle"><text x="161" y="82">›</text><text x="311" y="82">›</text><text x="461" y="82">›</text><text x="611" y="82">›</text><text x="761" y="82">›</text></g>
+    <text x="20" y="140" font-size="12" fill="#6b7c91">「没看出差异」也可以照实写；看到差异就简述。用两个工具的核心目的是交叉验证、压住 hallucination。</text>
+  </svg>
+  <figcaption>图 14｜worksheet 的字段顺序基本就是这张流程：基本信息 → 模型 → 问题 → 两份回答 → 简短比较。</figcaption>
+  </div>
+
+  <div class="grid2">
+    <div class="mini"><h4>worksheet 要填的字段</h4><p>本人与组员姓名、ID；所选公司与年报年份；选择的 analytical model；为该模型设计的 1 个问题 / prompt；AI Tool 1 的问题与回答、AI Tool 2 的问题与回答；两份回答的差异与局限（没有就写没有）。</p></div>
+    <div class="mini"><h4>Prompt 与 Question 的区别</h4><p>老师特意区分：<b>prompt</b> = 详细、完整的指令（把角色、数据范围、指标、比较对象、输出格式都写全）；<b>question</b> = 可以简短的一问。若题目明说 design a prompt，只写一句 «请分析一下» 会吃亏。</p></div>
+  </div>
+  <div class="warn"><b>三条最容易翻车的点：</b>① 忘了写模型名与具体指标名；② 只用一个 AI 工具，没做交叉验证；③ 直接把 AI 补出来的多年数据当事实，没回年报核对。<span class="key">这三条正好对应本章反复强调的「具体化 + 批判性思维 + 防幻觉」。</span></div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="selftest">
+  <h2><span class="num">15</span>考前自测：合上页面能答出来就行</h2>
+  <p class="lead">点开看答案。全部题目只考「说得出来」，不考公式默写。</p>
+
+  <details><summary>1. Chapter 9 与 Chapter 10 在 Prompt 设计上的侧重点有何不同？</summary><p>Ch9：Prompt 要反映 stakeholders（信息使用者）的真实信息需求，同一份年报对不同使用者问法不同。Ch10：技术侧，选定 analytical model，把模型名、具体指标、比较口径写进 Prompt，让答案可计算可验证。考试要叠加两者。</p></details>
+  <details><summary>2. Ratio analysis 分哪五类？每类报出两个指标英文名（不写公式）。</summary><p>Liquidity：current ratio / quick ratio (acid-test)。Profitability：gross profit margin / ROE。Solvency：debt-to-equity / interest coverage。Efficiency：inventory turnover / receivables turnover。Market：P/E ratio / price-to-book (P/B)。注意五类合起来仍是「一个」模型。</p></details>
+  <details><summary>3. Current ratio 与 quick ratio 的差别、各自基准，以及为什么高流动比率仍可能付不出钱？</summary><p>前者分子含全部流动资产（基准 2.0），后者只留 cash + receivables，剔除存货与预付（基准 1.0，也叫 acid-test ratio）。两个坑：存货过时卖不掉，账面算进来了却变不了现金；window dressing——报告日前临时偿还流动负债让比率短暂变好看，因为资产负债表是时点快照，期后打回原形。所以要跨年比较、对突变发问。</p></details>
+  <details><summary>4. 为什么 interest coverage 用 EBIT 而不是 net income？两个警戒值是多少？</summary><p>EBIT 是 earnings before interest and taxes，利息在税前就已支付；净利润是扣完利息和税之后的数，拿它衡量「能否付利息」逻辑倒置。低于 1.5 常被视为预警，低于 1.0 表示经营收益不够覆盖利息，属于危急情况。</p></details>
+  <details><summary>5. 为什么周转率的分母要用平均余额？还要能说出配套的天数指标。</summary><p>COGS / 赊销收入是整年累计（区间数），而存货 / 应收账款是资产负债表上的时点快照；口径不匹配，所以用 (期初 + 期末) / 2 近似全年平均。配套：Days in inventory = 365 / inventory turnover；DSO (days sales outstanding) = 365 / receivables turnover。周转异常高也可能是缺货（understocked），不是越高越好；DSO 上升 / 周转下降是回款与坏账的警讯。</p></details>
+  <details><summary>6. Trend analysis 有哪三种？共同比报表的基数分别是什么？</summary><p>Line item trends（绝对变动 + 百分比变动）、Common-size trends、Ratio trends。共同比：Income Statement 以 Revenue = 100%，Balance Sheet 以 Total assets = 100%。课堂示例信号：收入增速由 20%+ 降到 13%；COGS 占比升、毛利占比降、净利率由 8.9% 转负；现金占比降、AR 占比升、负债占比升；毛利率↓ + 流动比率↓ + D/E↑ 三重警示。</p></details>
+  <details><summary>7. DuPont 的三因子是什么？什么情况下 ROE 上升反而是 red flag？</summary><p>ROE = Net profit margin × Total asset turnover × Equity multiplier，相乘后 Revenue 与 Total assets 约掉，回到 NI / Equity。五因子扩展：tax burden × interest burden × operating margin × asset turnover × leverage。若 ROE 改善主要来自 equity multiplier 上升（多借债、权益变小），说明是杠杆而非经营改善，是红旗。分母要用 average equity（同平均余额逻辑）。</p></details>
+  <details><summary>8. SWOT 四个字母怎么分？为什么课堂那个汇率问题不能拿满分？</summary><p>S/W 是内部优势与劣势，O/T 是外部机会与威胁。汇率波动影响国际销售与盈利能力属于 T（外部 + 不利）。老师明确说：只丢这个具体问题、没写明「基于 SWOT 模型、针对 threats 维度」，拿不到满分。财务化填法：S 高毛利 / 现金流强，W 收入下滑 / 负债过高 / 存货周转慢，O 新兴市场 / 税收利好，T 供应链中断 / 竞争 / 汇率 / 监管。</p></details>
+  <details><summary>9. Porter's Five Forces 是哪五力？分析按哪四步走？</summary><p>Threat of new entrants、Bargaining power of suppliers、Bargaining power of buyers、Threat of substitute products、Competitive rivalry。四步：界定行业 → 逐力识别现状（谁是对手、客户、供应商，替代品与进入壁垒）→ 评估每力对行业吸引力的影响 → 整体结论与应对策略。咖啡店例子：进入门槛低、顾客易切换、供应商弱、替代品有限、同业激烈。</p></details>
+  <details><summary>10. Z-score 用来干什么？三个区间怎么判？Scenario 有哪三种情景？</summary><p>Altman 1968，预测公司未来两年内破产概率；Z ＞ 2.99 安全，1.81–2.99 灰色区需监控，＜ 1.81 高风险。五个因子围绕流动性、留存收益、资产盈利、杠杆、周转，不需背公式。情景：Bull / best case、Base / most likely (neutral)、Bear / worst case。</p></details>
+  <details><summary>11. 哪些模型属于 financial statement forecasting？设计 forecasting 类问题要注意什么？</summary><p>Trend analysis、Scenario analysis、Regression analysis 都可作为预测模型的输入；输出未来收入、费用、现金流与关键比率。模型偏定性，只要围绕 forecasting 的某个维度（收入 / 费用 / 现金流 / 假设）提问都算，但要给历史年数、假设条件与预测对象。</p></details>
+  <details><summary>12. 怎样设计一个问题才能拿满分？Quiz 3 有哪些硬性要求？</summary><p>写明模型名 + 具体指标名 + 该指标衡量什么 + 时间跨度与比较基准 / 对象 + 输出要求。反例 «Can you assess this company's liquidity?» 不能满分。Quiz 3：一家上市公司 + 年报，选 1 个模型，设计 1 个相关问题，用 2 个 AI 工具各问一次并粘贴回答，简述差异与局限，最多 3 人一组，worksheet 交邮箱。宽问题要用年报或第二个 AI 交叉验证，防 hallucination。</p></details>
+
+  <div class="tip"><b>最后一句：</b>这一章的知识不是「会算」，而是「会问」。能把 <span class="en">ratio analysis</span>、<span class="en">current ratio</span>、<span class="en">benchmark 2.0</span>、<span class="en">past three years</span> 这几个词准确地塞进同一个句子里，就已经赢过大半人了。</div>
+</section>
+
+<footer>依据课堂录音转写整理 · 示意图均为内联 SVG 代码绘制 · 示例数值以课程 ratio analysis.xlsx 为准</footer>
+</main>
+</div>
+
+<script>
+  // 阅读进度条
+  const bar = document.getElementById('progress');
+  function onScroll(){
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 目录高亮
+  const links = [...document.querySelectorAll('#nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-10% 0px -80% 0px', threshold:0});
+  sections.forEach(s => io.observe(s));
+
+  // 考点高亮开关
+  const fb = document.getElementById('focusBtn');
+  fb.addEventListener('click', () => {
+    const on = document.body.classList.toggle('focus');
+    fb.classList.toggle('on', on);
+    fb.textContent = on ? '🔍 取消考点高亮' : '🔍 高亮全部考点';
+  });
+</script>
+</body>
+</html>

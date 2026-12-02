@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REA 数据库建模 · 思维导图复习资料</title>
+<style>
+:root{
+  --blue:#2563eb; --blue-l:#eff6ff;
+  --cyan:#06b6d4; --green:#10b981; --amber:#f59e0b;
+  --red:#ef4444; --purple:#8b5cf6; --pink:#ec4899; --teal:#14b8a6;
+  --ink:#1e293b; --gray:#64748b; --line:#e2e8f0; --bg:#f1f5f9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 60px}
+
+/* ---------- Header ---------- */
+header{
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#06b6d4 100%);
+  color:#fff;padding:34px 20px 28px;text-align:center;
+  border-radius:0 0 26px 26px;box-shadow:0 6px 24px rgba(37,99,235,.28);
+}
+header h1{font-size:24px;font-weight:800;letter-spacing:.5px}
+header p{opacity:.92;font-size:13.5px;margin-top:8px}
+.chips{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  padding:4px 12px;border-radius:20px;font-size:12px;backdrop-filter:blur(4px)}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin-bottom:20px;
+}
+nav .in{max-width:960px;margin:0 auto;padding:9px 12px;
+  display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a{
+  flex:0 0 auto;font-size:12.5px;text-decoration:none;color:var(--gray);
+  background:#f8fafc;border:1px solid var(--line);padding:5px 12px;border-radius:16px;
+  white-space:nowrap;transition:.2s;
+}
+nav a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ---------- Card ---------- */
+.card{
+  background:#fff;border-radius:18px;padding:20px 18px;margin-bottom:18px;
+  box-shadow:0 2px 14px rgba(15,23,42,.07);border:1px solid #f1f5f9;
+}
+.sec{margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+.sec .no{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+}
+.sec h2{font-size:19px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:13.5px;color:var(--gray);margin:2px 0 12px}
+
+h3{font-size:15.5px;font-weight:700;margin:16px 0 8px;padding-left:11px;
+   border-left:4px solid var(--blue);line-height:1.4}
+p{font-size:14px;margin-bottom:9px}
+ul{margin:0 0 10px 0;padding-left:0;list-style:none}
+li{font-size:14px;margin-bottom:7px;padding-left:20px;position:relative}
+li::before{content:"";position:absolute;left:6px;top:10px;width:6px;height:6px;
+  border-radius:50%;background:var(--blue)}
+b,strong{color:#0f172a}
+code{background:#f1f5f9;color:#b91c1c;padding:1px 6px;border-radius:5px;
+  font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;margin:10px 0 14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.2px;min-width:430px}
+th{background:#f8fafc;font-weight:700;text-align:left;padding:9px 10px;
+   border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fcfdff}
+
+/* ---------- 提示框 ---------- */
+.box{border-radius:13px;padding:12px 14px;margin:12px 0;font-size:13.5px;border-left:5px solid}
+.box .t{font-weight:800;margin-bottom:5px;font-size:13.5px}
+.tip{background:#eff6ff;border-color:var(--blue)} .tip .t{color:#1d4ed8}
+.warn{background:#fef2f2;border-color:var(--red)} .warn .t{color:#b91c1c}
+.ok{background:#ecfdf5;border-color:var(--green)} .ok .t{color:#047857}
+.note{background:#fffbeb;border-color:var(--amber)} .note .t{color:#b45309}
+
+/* ---------- SVG 图 ---------- */
+.fig{background:#fbfdff;border:1px dashed #cbd5e1;border-radius:14px;
+  padding:10px 6px;margin:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.cap{text-align:center;font-size:12px;color:var(--gray);margin-top:4px}
+
+/* ---------- 网格卡 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:12px 0}
+.gcard{border-radius:13px;padding:13px 12px;color:#fff;box-shadow:0 3px 10px rgba(15,23,42,.12)}
+.gcard .gt{font-size:14px;font-weight:800;margin-bottom:5px}
+.gcard .gd{font-size:12.2px;line-height:1.6;opacity:.95}
+
+/* ---------- Checklist ---------- */
+.ck{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ck label{
+  display:flex;align-items:flex-start;gap:9px;font-size:13.6px;background:#f8fafc;
+  border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;transition:.2s;
+}
+.ck label:hover{background:#eff6ff;border-color:#bfdbfe}
+.ck input{margin-top:3px;width:16px;height:16px;accent-color:var(--blue);flex:0 0 16px}
+.ck input:checked + span{text-decoration:line-through;color:var(--gray)}
+
+/* ---------- 折叠 ---------- */
+details{background:#f8fafc;border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;margin:10px 0}
+summary{font-weight:700;font-size:14px;cursor:pointer;color:var(--blue);outline:none}
+details p,details li{font-size:13.5px}
+
+footer{text-align:center;font-size:12px;color:var(--gray);padding:26px 10px 0;line-height:1.9}
+.top{position:fixed;right:14px;bottom:20px;width:44px;height:44px;border-radius:50%;
+  background:var(--blue);color:#fff;border:none;font-size:19px;box-shadow:0 4px 14px rgba(37,99,235,.4);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:99}
+
+@media(max-width:600px){
+  header h1{font-size:20px}
+  .sec h2{font-size:17px}
+  .card{padding:16px 14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>REA 数据库建模 · 思维导图复习</h1>
+  <p>课堂录音整理｜概念模型 → 关系表｜多重性判定｜三大原则｜REA 核心模式</p>
+  <div class="chips">
+    <span class="chip">四大构造</span>
+    <span class="chip">多重性</span>
+    <span class="chip">⚠️ 方向易错</span>
+    <span class="chip">四问法</span>
+    <span class="chip">5 步转换</span>
+    <span class="chip">三大原则</span>
+    <span class="chip">考试重点</span>
+  </div>
+</header>
+
+<nav><div class="in">
+  <a href="#map">🧠 导图</a>
+  <a href="#s1">① 四大构造</a>
+  <a href="#s2">② 多重性</a>
+  <a href="#s3">③ 四问法</a>
+  <a href="#s4">④ 表转换</a>
+  <a href="#s5">⑤ 三大原则</a>
+  <a href="#s6">⑥ REA 模式</a>
+  <a href="#s7">⑦ 考试清单</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ================= 主思维导图 ================= -->
+<div class="sec" id="map"><div class="no" style="background:#2563eb">🧠</div><h2>全课思维导图</h2></div>
+<p class="sub">点击导图中的任意分支，可直接跳转到对应章节。</p>
+
+<div class="card">
+<div class="fig">
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" width="1000" height="780" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- 连线 -->
+  <g stroke="#cbd5e1" stroke-width="2" fill="none">
+    <path d="M500,330 Q500,240 500,196"/>
+    <path d="M596,352 Q650,300 676,262"/>
+    <path d="M600,382 Q690,382 726,382"/>
+    <path d="M596,412 Q650,462 676,502"/>
+    <path d="M500,450 Q500,540 500,578"/>
+    <path d="M404,412 Q350,462 324,502"/>
+    <path d="M400,382 Q310,382 274,382"/>
+    <path d="M404,352 Q350,300 324,262"/>
+  </g>
+
+  <!-- 中心 -->
+  <a href="#s1">
+    <rect x="398" y="330" width="204" height="80" rx="18" fill="#1e3a8a" filter="url(#sh)"/>
+    <text x="500" y="363" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">REA 概念建模</text>
+    <text x="500" y="388" text-anchor="middle" font-size="13" fill="#bfdbfe">课堂复习导图</text>
+  </a>
+
+  <!-- 分支 1 上 -->
+  <a href="#s1">
+    <rect x="430" y="140" width="140" height="58" rx="14" fill="#3b82f6" filter="url(#sh)"/>
+    <text x="500" y="163" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">① 四大构造</text>
+    <text x="500" y="183" text-anchor="middle" font-size="11.5" fill="#dbeafe">Class/Attr/Assoc</text>
+  </a>
+  <!-- 分支 2 右上 -->
+  <a href="#s2">
+    <rect x="606" y="234" width="140" height="58" rx="14" fill="#06b6d4" filter="url(#sh)"/>
+    <text x="676" y="257" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">② 多重性</text>
+    <text x="676" y="277" text-anchor="middle" font-size="11.5" fill="#cffafe">贴着谁就数谁</text>
+  </a>
+  <!-- 分支 3 右 -->
+  <a href="#s3">
+    <rect x="726" y="354" width="140" height="58" rx="14" fill="#10b981" filter="url(#sh)"/>
+    <text x="796" y="377" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">③ 四问法</text>
+    <text x="796" y="397" text-anchor="middle" font-size="11.5" fill="#d1fae5">Narrative 描述</text>
+  </a>
+  <!-- 分支 4 右下 -->
+  <a href="#s4">
+    <rect x="606" y="474" width="140" height="58" rx="14" fill="#f59e0b" filter="url(#sh)"/>
+    <text x="676" y="497" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">④ 表转换</text>
+    <text x="676" y="517" text-anchor="middle" font-size="11.5" fill="#fef3c7">5 步 + PK/FK</text>
+  </a>
+  <!-- 分支 5 下 -->
+  <a href="#s5">
+    <rect x="430" y="576" width="140" height="58" rx="14" fill="#ef4444" filter="url(#sh)"/>
+    <text x="500" y="599" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">⑤ 三大原则</text>
+    <text x="500" y="619" text-anchor="middle" font-size="11.5" fill="#fee2e2">完整性 + 一事一地</text>
+  </a>
+  <!-- 分支 6 左下 -->
+  <a href="#s6">
+    <rect x="254" y="474" width="140" height="58" rx="14" fill="#8b5cf6" filter="url(#sh)"/>
+    <text x="324" y="497" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">⑥ REA 模式</text>
+    <text x="324" y="517" text-anchor="middle" font-size="11.5" fill="#ede9fe">Duality/Stockflow</text>
+  </a>
+  <!-- 分支 7 左 -->
+  <a href="#s7">
+    <rect x="134" y="354" width="140" height="58" rx="14" fill="#ec4899" filter="url(#sh)"/>
+    <text x="204" y="377" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">⑦ 考试清单</text>
+    <text x="204" y="397" text-anchor="middle" font-size="11.5" fill="#fce7f3">填空 + 判多重性</text>
+  </a>
+  <!-- 分支 8 左上 -->
+  <a href="#s8">
+    <rect x="254" y="234" width="140" height="58" rx="14" fill="#14b8a6" filter="url(#sh)"/>
+    <text x="324" y="257" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fff">⑧ 术语对照</text>
+    <text x="324" y="277" text-anchor="middle" font-size="11.5" fill="#ccfbf1">中英文速查</text>
+  </a>
+
+  <!-- 底部流 -->
+  <text x="500" y="700" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">建模主线流程</text>
+  <g font-size="12.5" fill="#334155">
+    <rect x="120" y="716" width="150" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="195" y="743" text-anchor="middle">概念模型</text>
+    <rect x="300" y="716" width="150" height="44" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="375" y="743" text-anchor="middle">多重性判定</text>
+    <rect x="480" y="716" width="150" height="44" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="555" y="743" text-anchor="middle">转成关系表</text>
+    <rect x="660" y="716" width="150" height="44" rx="10" fill="#fdf4ff" stroke="#e9d5ff"/>
+    <text x="735" y="743" text-anchor="middle">入库并关联</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="#94a3b8">
+    <path d="M270,738 l28,0 m-6,-5 l6,5 l-6,5" fill="none"/>
+    <path d="M450,738 l28,0 m-6,-5 l6,5 l-6,5" fill="none"/>
+    <path d="M630,738 l28,0 m-6,-5 l6,5 l-6,5" fill="none"/>
+  </g>
+</svg>
+</div>
+<div class="cap">图 1｜全课知识导图：从概念模型出发，经多重性判定，最终落成关系表</div>
+</div>
+
+<!-- ================= ① 四大构造 ================= -->
+<div class="sec" id="s1"><div class="no" style="background:#3b82f6">1</div><h2>概念模型的四大构造</h2></div>
+<div class="sub">Class（类）· Attribute（属性）· Association（关联）· Multiplicity（多重性）</div>
+
+<div class="card">
+<h3>四大构造速览</h3>
+<div class="grid">
+  <div class="gcard" style="background:#3b82f6">
+    <div class="gt">Class 类</div>
+    <div class="gd">业务中的对象，如 Customer、Sale、Cash Receipt、Supplier</div>
+  </div>
+  <div class="gcard" style="background:#06b6d4">
+    <div class="gt">Attribute 属性</div>
+    <div class="gd">类/关联的特征；唯一标识的那个叫主键，必须标 <b>PK</b></div>
+  </div>
+  <div class="gcard" style="background:#10b981">
+    <div class="gt">Association 关联</div>
+    <div class="gd">类与类之间的关系，需要命名，如 duality、stock flow、participation</div>
+  </div>
+  <div class="gcard" style="background:#f59e0b">
+    <div class="gt">Multiplicity 多重性</div>
+    <div class="gd">关联两端的数量约束。<b style="color:#fff">全课最难，也是考试重点</b></div>
+  </div>
+</div>
+
+<h3>类的标准画法（三隔间）</h3>
+<div class="fig">
+<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" width="760" height="260" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <g>
+    <rect x="60" y="30" width="230" height="200" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <text x="175" y="52" text-anchor="middle" font-size="11.5" fill="#7c3aed">&lt;&lt;Agent&gt;&gt;</text>
+    <text x="175" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">Customer</text>
+    <line x1="60" y1="80" x2="290" y2="80" stroke="#2563eb" stroke-width="2"/>
+    <text x="76" y="102" font-size="13" fill="#334155">CustomerID</text>
+    <text x="264" y="102" text-anchor="end" font-size="12" font-weight="bold" fill="#dc2626">PK</text>
+    <line x1="60" y1="112" x2="290" y2="112" stroke="#2563eb" stroke-width="2"/>
+    <text x="76" y="136" font-size="13" fill="#334155">Name</text>
+    <text x="76" y="160" font-size="13" fill="#334155">Address</text>
+    <text x="76" y="184" font-size="13" fill="#334155">Telephone</text>
+    <text x="76" y="210" font-size="11.5" fill="#94a3b8">主体类：ID + 姓名 + 联系方式</text>
+  </g>
+
+  <g>
+    <rect x="470" y="30" width="230" height="200" rx="12" fill="#fff" stroke="#06b6d4" stroke-width="2"/>
+    <text x="585" y="52" text-anchor="middle" font-size="11" fill="#7c3aed">&lt;&lt;economicDecrement&gt;&gt;</text>
+    <text x="585" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#0e7490">Sale</text>
+    <line x1="470" y1="80" x2="700" y2="80" stroke="#06b6d4" stroke-width="2"/>
+    <text x="486" y="102" font-size="13" fill="#334155">SaleID</text>
+    <text x="674" y="102" text-anchor="end" font-size="12" font-weight="bold" fill="#dc2626">PK</text>
+    <line x1="470" y1="112" x2="700" y2="112" stroke="#06b6d4" stroke-width="2"/>
+    <text x="486" y="136" font-size="13" fill="#334155">SaleDate</text>
+    <text x="486" y="160" font-size="13" fill="#334155">Amount</text>
+    <text x="486" y="184" font-size="13" fill="#334155">SalespersonID</text>
+    <text x="674" y="184" text-anchor="end" font-size="12" font-weight="bold" fill="#0891b2">FK</text>
+    <text x="486" y="210" font-size="11.5" fill="#94a3b8">事件类：ID + 日期 + 金额</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="2" fill="none">
+    <path d="M290,130 Q380,130 470,130"/>
+    <path d="M462,124 l8,6 l-8,6" fill="#64748b"/>
+  </g>
+  <text x="380" y="118" text-anchor="middle" font-size="12.5" fill="#475569">participation</text>
+
+  <!-- 多重性：紧贴各自类 -->
+  <text x="298" y="126" font-size="12.5" font-weight="bold" fill="#1d4ed8">1..1</text>
+  <text x="462" y="126" text-anchor="end" font-size="12.5" font-weight="bold" fill="#0f766e">0..*</text>
+  <text x="298" y="150" font-size="11" fill="#1d4ed8">↑ 靠 Customer 端</text>
+  <text x="462" y="150" text-anchor="end" font-size="11" fill="#0f766e">↑ 靠 Sale 端</text>
+
+  <g font-size="11.5" fill="#475569">
+    <text x="298" y="222" font-size="11" fill="#1d4ed8">每个 Sale 恰好 1 个 Customer</text>
+    <text x="462" y="240" text-anchor="end" font-size="11" fill="#0f766e">每个 Customer 有 0..* 笔 Sale</text>
+  </g>
+</svg>
+</div>
+<div class="cap">图 2｜类的三隔间画法 + participation 关联的正确多重性顺序</div>
+
+<div class="box warn">
+  <div class="t">⚠️ 关键：多重性到底「读哪一边」</div>
+  写在<b>靠近哪个类</b>的数字，表示的是「<b>另一端</b>的一个实例，对应<b>本端</b>多少个实例」。<br><br>
+  本图正确读法（<b>与课件原图一致</b>）：<br>
+  · 靠近 <b>Customer</b> 的 <code>1..1</code> → 读作「<b>每笔 Sale 有且仅有 1 个 Customer</b>」<br>
+  · 靠近 <b>Sale</b> 的 <code>0..*</code> → 读作「<b>每个 Customer 可以有 0 笔或多笔 Sale</b>」<br><br>
+  <b>顺序千万别写反</b>：老师的口述是「Customer 可以参与 0 次或多次」，这句话对应的是<b>靠 Sale 端的 <code>0..*</code></b>，而不是靠 Customer 端的数字。
+</div>
+
+<div class="box tip">
+  <div class="t">✅ 老师反复强调的书写规范</div>
+  在自己画模型时，标主键一定要把 <code>PK</code> 两个字母写在 ID 属性<b>后面同一行</b>。ID 类属性（xxID）几乎总是主键。
+</div>
+
+<div class="box note">
+  <div class="t">📌 属性也可以描述「关联」</div>
+  属性不只属于类，也可以挂在关联上。典型属性类型：<br>
+  · <b>资源类</b>：ID、描述、体积/规格<br>
+  · <b>事件类</b>：ID、日期时间、金额/数量<br>
+  · <b>主体类</b>：ID、姓名、地址、电话等联系方式
+</div>
+</div>
+
+<!-- ================= ② 多重性 ================= -->
+<div class="sec" id="s2"><div class="no" style="background:#06b6d4">2</div><h2>多重性（Multiplicity）</h2></div>
+<div class="sub">全课最难、最易丢分，也是考试必考</div>
+
+<div class="card">
+
+<div class="box warn">
+  <div class="t">🎯 先立规矩：多重性「贴着谁，就数谁」</div>
+  数字写在<b>靠近哪个类</b>的那一端，就表示「<b>另一端</b>的一个实例，对应<b>本端</b>多少个实例」。<br><br>
+  以课件原图 <b>Customer ── participation ── Sale</b> 为准：<br>
+  · 靠 <b>Customer</b> 写 <code>1..1</code> → 每笔 <b>Sale</b> 恰好 1 个 Customer<br>
+  · 靠 <b>Sale</b> 写 <code>0..*</code> → 每个 <b>Customer</b> 可以有 0 笔或多笔 Sale<br><br>
+  <b>推论：一句话的主语是谁，答案就写在「对方」那一端。</b>例如「Customer 可以参与 0 次或多次」，对应的是<b>靠 Sale 端的 <code>0..*</code></b>。
+</div>
+
+<h3>符号对照表</h3>
+<div class="tw">
+<table>
+<thead><tr><th>符号</th><th>含义</th><th>常见业务说法</th></tr></thead>
+<tbody>
+<tr><td><code>0..1</code></td><td>零个或一个</td><td>「可以没有，但最多一个」</td></tr>
+<tr><td><code>1</code> / <code>1..1</code></td><td>恰好一个</td><td>「one and only one」</td></tr>
+<tr><td><code>0..*</code></td><td>零个或多个</td><td>「可以没有，也可以很多」</td></tr>
+<tr><td><code>1..*</code></td><td>至少一个</td><td>「at least one」</td></tr>
+<tr><td><code>*</code></td><td>多个</td><td>「many」</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>两端都要填，且顺序不能反</h3>
+<div class="fig">
+<svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" width="700" height="230" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect x="40" y="66" width="160" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="99" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1e3a8a">Employee</text>
+  <rect x="500" y="66" width="160" height="56" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="580" y="99" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#047857">Department</text>
+
+  <line x1="200" y1="94" x2="500" y2="94" stroke="#475569" stroke-width="2"/>
+  <text x="350" y="84" text-anchor="middle" font-size="13" fill="#475569">assigned to</text>
+
+  <text x="214" y="90" font-size="13.5" font-weight="bold" fill="#1d4ed8">1..*</text>
+  <text x="486" y="90" text-anchor="end" font-size="13.5" font-weight="bold" fill="#047857">0..1</text>
+  <text x="214" y="116" font-size="10.5" fill="#1d4ed8">靠 Employee 端</text>
+  <text x="486" y="116" text-anchor="end" font-size="10.5" fill="#047857">靠 Department 端</text>
+
+  <rect x="40" y="136" width="280" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="180" y="156" text-anchor="middle" font-size="11.5" fill="#1e40af">读作：每个 <tspan font-weight="bold">Department</tspan> 有</text>
+  <text x="180" y="176" text-anchor="middle" font-size="11.5" fill="#1e40af"><tspan font-weight="bold">1..*</tspan> 个 Employee（至少 1 人，可多人）</text>
+
+  <rect x="380" y="136" width="280" height="56" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="520" y="156" text-anchor="middle" font-size="11.5" fill="#065f46">读作：每个 <tspan font-weight="bold">Employee</tspan> 有</text>
+  <text x="520" y="176" text-anchor="middle" font-size="11.5" fill="#065f46"><tspan font-weight="bold">0..1</tspan> 个 Department（可不分配，最多 1 个）</text>
+
+  <text x="350" y="215" text-anchor="middle" font-size="11.5" fill="#b45309">对应描述：员工可不分配部门 · 员工最多属 1 个部门 · 每部门至少 1 名员工</text>
+</svg>
+</div>
+<div class="cap">图 3｜经典例题：Employee 与 Department 的正确多重性顺序</div>
+
+<div class="box warn">
+  <div class="t">⚠️ 最容易犯的错：两端写反</div>
+  老师说得很重：<b>哪怕逻辑完全理解，只要 0 或 1 放错了边，就会丢掉大量分数。</b><br><br>
+  防错口诀 —— <b>「贴着谁，就数谁」</b>：<br>
+  贴在 <b>Employee</b> 旁边的数字，数的是「<b>一个 Department 有几个 Employee</b>」；<br>
+  贴在 <b>Department</b> 旁边的数字，数的是「<b>一个 Employee 有几个 Department</b>」。<br><br>
+  所以「员工可以不分配部门」这句话，决定的是<b>靠 Department 端的 <code>0</code></b>，而不是靠 Employee 端的数字。
+</div>
+
+<div class="box tip">
+  <div class="t">🔑 判定顺序（老师原话）</div>
+  <b>① 叙述性描述（narrative description）</b> → <b>② 商业常识（common business sense）</b> → <b>③ 自己的合理假设</b>。<br>
+  只有当前两者都判断不了时才用假设；只要答案与你的假设<b>自洽</b>，就可以被接受。
+</div>
+
+<h3>常用商业常识（描述没写时靠它）</h3>
+<div class="box tip">
+  <div class="t">🔁 每句话都要问：「这句话决定的是<b>哪一端</b>？」</div>
+  牢记 <b>「贴着谁，就数谁」</b>：描述主语是谁，答案就写在<b>对方那一端</b>。
+</div>
+<ul>
+  <li>公司可以<b>多次</b>向同一供应商采购 → 主语是 Supplier → 写在<b>靠 Purchase 端</b>为 <code>*</code></li>
+  <li>一次采购退货必须关联<b>至少一次</b>采购 → 主语是 Purchase Return → 写在<b>靠 Purchase 端</b>最小为 <code>1</code></li>
+  <li>采购可分<b>多个批次</b>到货、分批退货 → 主语是 Purchase → 写在<b>靠 Purchase Return 端</b>最大为 <code>*</code></li>
+  <li>员工可以暂不分配部门 → 主语是 Employee → 写在<b>靠 Department 端</b>最小为 <code>0</code></li>
+</ul>
+
+<details>
+<summary>📝 课堂练习：Purchase 与 Supplier（录音 Q1）</summary>
+<p><b>描述：</b>供应商可以在没有任何采购的情况下存在于数据库中；一次采购只能向一个供应商进行。</p>
+<p><b>推导（注意方向）：</b></p>
+<ul>
+  <li>「供应商可以没有采购而存在」→ 主语是 <b>Supplier</b> → 决定<b>靠 Purchase 端</b>：最小 <code>0</code></li>
+  <li>常识：可多次向同一供应商采购 → <b>靠 Purchase 端</b>最大 <code>*</code> → 靠 Purchase 端 = <code>0..*</code></li>
+  <li>「一次采购只能向一个供应商」→ 主语是 <b>Purchase</b> → 决定<b>靠 Supplier 端</b>：最小 1、最大 1 → <code>1..1</code></li>
+</ul>
+<p><b>答案：</b>靠 Supplier 端 <code>1..1</code>　——　靠 Purchase 端 <code>0..*</code></p>
+<p style="color:#475569">✅ 读作：每笔 Purchase 恰好对应 1 个 Supplier；每个 Supplier 可对应 0 笔或多笔 Purchase。</p>
+</details>
+
+<details>
+<summary>📝 课堂练习：Purchase 与 Purchase Return（录音 Q2）</summary>
+<p><b>描述：</b>通常货物质量合格、没有退货；但某批货物有问题时供应商允许退货，且允许把不同采购单（不同参考号）的货<b>合并退回</b>。</p>
+<ul>
+  <li>「通常没有退货」→ 主语是 Purchase → 决定<b>靠 Purchase Return 端</b>最小 <code>0</code></li>
+  <li>「一批货分多个批次、有问题就退」→ 一次采购可引发<b>多次</b>退货 → <b>靠 Purchase Return 端</b>最大 <code>*</code></li>
+  <li>「允许合并退货」→ 主语是 Purchase Return → 决定<b>靠 Purchase 端</b>最大 <code>*</code></li>
+  <li>常识：退货必须关联至少一次采购 → <b>靠 Purchase 端</b>最小 <code>1</code></li>
+</ul>
+<p><b>答案：</b>靠 Purchase 端 <code>1..*</code>　——　靠 Purchase Return 端 <code>0..*</code></p>
+<p style="color:#475569">✅ 读作：每次 Purchase Return 至少对应 1 笔 Purchase（可合并多笔）；每笔 Purchase 可对应 0 次或多次退货。</p>
+</details>
+</div>
+
+<!-- ================= ③ 四问法 ================= -->
+<div class="sec" id="s3"><div class="no" style="background:#10b981">3</div><h2>多重性判定：四问法</h2></div>
+<div class="sub">由「公司真实业务描述 narrative description」反推两端的多重性</div>
+
+<div class="card">
+<p>老师的方法：<b>只要回答 4 个问题，就能唯一确定一条关联两端的多重性</b>。以 <b>Sale（销售）</b> 与 <b>Cash Receipt（收款）</b> 为例：</p>
+
+<div class="fig">
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" width="700" height="340" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#059669"/></marker>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#dc2626"/></marker>
+  </defs>
+
+  <!-- 中间两个类 -->
+  <rect x="30" y="150" width="150" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="105" y="183" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1e3a8a">Sale</text>
+  <rect x="520" y="150" width="150" height="56" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="595" y="183" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#047857">Cash Receipt</text>
+  <line x1="180" y1="178" x2="520" y2="178" stroke="#475569" stroke-width="2"/>
+  <text x="350" y="168" text-anchor="middle" font-size="13" fill="#475569">duality</text>
+
+  <!-- 两端标注框 -->
+  <rect x="188" y="196" width="118" height="30" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="247" y="216" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e40af">靠 Sale 端</text>
+  <rect x="394" y="196" width="118" height="30" rx="7" fill="#d1fae5" stroke="#10b981"/>
+  <text x="453" y="216" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#065f46">靠 CashR. 端</text>
+
+  <!-- 顶部四问标签：Q1Q2 红→右端；Q3Q4 绿→左端 -->
+  <g font-size="11.5">
+    <rect x="380" y="20" width="150" height="30" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="455" y="40" text-anchor="middle" fill="#b91c1c" font-weight="bold">Q1 → 靠 CashR. 端最小</text>
+    <rect x="540" y="20" width="130" height="30" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="605" y="40" text-anchor="middle" fill="#b91c1c" font-weight="bold">Q2 → 该端最大</text>
+    <rect x="30" y="20" width="150" height="30" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="105" y="40" text-anchor="middle" fill="#047857" font-weight="bold">Q3 → 靠 Sale 端最小</text>
+    <rect x="190" y="20" width="150" height="30" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="265" y="40" text-anchor="middle" fill="#047857" font-weight="bold">Q4 → 该端最大</text>
+  </g>
+
+  <!-- 指示箭头 -->
+  <g stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#a2)" stroke-dasharray="5,4">
+    <path d="M455,52 Q455,120 453,194"/>
+    <path d="M605,52 Q605,120 500,190"/>
+  </g>
+  <g stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#a1)" stroke-dasharray="5,4">
+    <path d="M105,52 Q105,120 247,194"/>
+    <path d="M265,52 Q265,120 300,190"/>
+  </g>
+
+  <!-- 底部四问文字 -->
+  <g font-size="12" fill="#334155">
+    <text x="105" y="256" text-anchor="middle" font-weight="bold" fill="#047857">Q3 一笔收款可以</text>
+    <text x="105" y="274" text-anchor="middle">没有对应销售吗？</text>
+    <text x="105" y="294" text-anchor="middle" fill="#b45309">＝ 现金有其他来源？</text>
+
+    <text x="265" y="256" text-anchor="middle" font-weight="bold" fill="#047857">Q4 一笔收款可以</text>
+    <text x="265" y="274" text-anchor="middle">对应多笔销售吗？</text>
+    <text x="265" y="294" text-anchor="middle" fill="#b45309">＝ 允许合并付款？</text>
+
+    <text x="455" y="256" text-anchor="middle" font-weight="bold" fill="#b91c1c">Q1 一笔销售可以</text>
+    <text x="455" y="274" text-anchor="middle">没有收款吗？</text>
+    <text x="455" y="294" text-anchor="middle" fill="#b45309">＝ 允许赊销？</text>
+
+    <text x="605" y="256" text-anchor="middle" font-weight="bold" fill="#b91c1c">Q2 一笔销售可以</text>
+    <text x="605" y="274" text-anchor="middle">对应多笔收款吗？</text>
+    <text x="605" y="294" text-anchor="middle" fill="#b45309">＝ 允许部分付款？</text>
+  </g>
+  <text x="350" y="326" text-anchor="middle" font-size="12" fill="#64748b">答 No → 该端写 1；答 Yes → 该端写 0（最小）或 *（最大）</text>
+</svg>
+</div>
+<div class="cap">图 4｜四问法：Q1/Q2 决定<b>靠 Cash Receipt 端</b>，Q3/Q4 决定<b>靠 Sale 端</b></div>
+
+<div class="box warn">
+  <div class="t">⚠️ 四问法的方向（最容易搞反）</div>
+  问题的<b>主语是谁</b>，答案就写在<b>对方那一端</b>：<br>
+  · 问「<b>一笔 Sale</b> 有多少笔 Cash Receipt？」→ 答案写在 <b>靠 Cash Receipt 端</b>（Q1 决定最小，Q2 决定最大）<br>
+  · 问「<b>一笔 Cash Receipt</b> 有多少笔 Sale？」→ 答案写在 <b>靠 Sale 端</b>（Q3 决定最小，Q4 决定最大）
+</div>
+
+<div class="box ok">
+  <div class="t">🧠 记忆口诀</div>
+  <b>最小看「能不能没有」，最大看「能不能多个」。</b><br>
+  Q1/Q3（能不能没有）→ 决定<b>最小值</b>：不能没有 = 1，能没有 = 0<br>
+  Q2/Q4（能不能多个）→ 决定<b>最大值</b>：能多个 = *，不能 = 1<br>
+  <span style="color:#b45309">再加上方向规则：<b>主语是谁，就写在对方那端</b>。</span>
+</div>
+
+<h3>四种典型业务 → 四种答案（已按正确方向修正）</h3>
+<div class="tw">
+<table>
+<thead>
+<tr>
+  <th>业务描述</th>
+  <th>Q1<br><span style="font-weight:400;font-size:11px">赊销？</span></th>
+  <th>Q2<br><span style="font-weight:400;font-size:11px">部分付款？</span></th>
+  <th>Q3<br><span style="font-weight:400;font-size:11px">他源现金？</span></th>
+  <th>Q4<br><span style="font-weight:400;font-size:11px">合并付款？</span></th>
+  <th>靠 Sale 端<br><span style="font-weight:400;font-size:11px">由 Q3/Q4 决定</span></th>
+  <th>靠 CashReceipt 端<br><span style="font-weight:400;font-size:11px">由 Q1/Q2 决定</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><b>A.</b> 全部销售立即现金支付；销售是公司唯一现金来源</td>
+  <td>No</td><td>No</td><td>No</td><td>No</td>
+  <td><code>1..1</code></td><td><code>1..1</code></td>
+</tr>
+<tr>
+  <td><b>B.</b> 允许赊销；不允许部分付款、不允许合并付款；销售是唯一现金来源</td>
+  <td><b>Yes</b></td><td>No</td><td>No</td><td>No</td>
+  <td><code>1..1</code></td><td><b><code>0..1</code></b></td>
+</tr>
+<tr>
+  <td><b>C.</b> 允许赊销 + 部分付款；不允许合并付款；销售是唯一现金来源<br><span style="font-size:11.5px;color:#b45309">（＝ 课堂 Exercise 3）</span></td>
+  <td><b>Yes</b></td><td><b>Yes</b></td><td>No</td><td>No</td>
+  <td><code>1..1</code></td><td><b><code>0..*</code></b></td>
+</tr>
+<tr>
+  <td><b>D.</b> 允许赊销 + 部分付款 + 合并付款；现金还有其他来源<br><span style="font-size:11.5px;color:#b45309">（＝ 课堂 Exercise 4）</span></td>
+  <td><b>Yes</b></td><td><b>Yes</b></td><td><b>Yes</b></td><td><b>Yes</b></td>
+  <td><b><code>0..*</code></b></td><td><b><code>0..*</code></b></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="box ok">
+  <div class="t">✅ 逐行验读（用「贴着谁，就数谁」校验）</div>
+  · <b>A：</b>每笔 Sale 恰好 1 笔收款；每笔收款恰好 1 笔 Sale。<br>
+  · <b>B：</b>每笔 Sale 可以暂时<b>没有</b>收款（赊销）→ 靠 CashReceipt 端为 <code>0..1</code>；每笔收款仍恰好对应 1 笔 Sale。<br>
+  · <b>C：</b>每笔 Sale 可以对应 <b>0 笔或多笔</b>收款（赊销 + 部分付款）→ 靠 CashReceipt 端为 <code>0..*</code>。<br>
+  · <b>D：</b>两端都放开 → 一笔收款可覆盖多笔 Sale（合并付款）、一笔 Sale 也可分多次收款。
+</div>
+
+<div class="box note">
+  <div class="t">💡 老师强调</div>
+  这四个情景里，每个「Yes / No」<b>都对应一种不同的商业实践</b>：赊销、部分付款、合并付款、现金其他来源。考试就是考你能不能把<b>文字描述翻译成数字</b>，并且<b>放对端</b>。
+</div>
+</div>
+
+<!-- ================= ④ 表转换 ================= -->
+<div class="sec" id="s4"><div class="no" style="background:#f59e0b">4</div><h2>概念模型 → 关系表（5 步）</h2></div>
+<div class="sub">老师说：这部分逻辑偏难，只要理解基本思路，考试不要求完整转换</div>
+
+<div class="card">
+<h3>先记住两个关键概念</h3>
+<ul>
+  <li><b>PK（Primary Key 主键）</b>：唯一标识一行，<b>不能为空</b></li>
+  <li><b>FK（Foreign Key 外键）</b>：把<b>另一张表的主键</b>搬过来放进本表，用来建立两表之间的链接</li>
+</ul>
+
+<div class="fig">
+<svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" width="700" height="240" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <text x="90" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Sale 表</text>
+  <g font-size="11.5" fill="#334155">
+    <rect x="20" y="34" width="140" height="26" fill="#dbeafe" stroke="#93c5fd"/><text x="90" y="52" text-anchor="middle">SaleID</text>
+    <rect x="20" y="60" width="140" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="90" y="78" text-anchor="middle">SaleDate</text>
+    <rect x="20" y="86" width="140" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="90" y="104" text-anchor="middle">Amount</text>
+    <rect x="20" y="112" width="140" height="26" fill="#fef3c7" stroke="#fcd34d"/><text x="90" y="130" text-anchor="middle">SalespersonID</text>
+  </g>
+  <text x="90" y="160" text-anchor="middle" font-size="11" fill="#dc2626">↑ 外键 FK</text>
+
+  <text x="500" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">Salesperson 表</text>
+  <g font-size="11.5" fill="#334155">
+    <rect x="430" y="34" width="140" height="26" fill="#d1fae5" stroke="#6ee7b7"/><text x="500" y="52" text-anchor="middle">SalespersonID</text>
+    <rect x="430" y="60" width="140" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="500" y="78" text-anchor="middle">Name</text>
+    <rect x="430" y="86" width="140" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="500" y="104" text-anchor="middle">Telephone</text>
+  </g>
+  <text x="500" y="160" text-anchor="middle" font-size="11" fill="#059669">↑ 主键 PK</text>
+
+  <path d="M160,125 Q330,60 430,47" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-dasharray="6,4"/>
+  <path d="M424,41 l8,6 l-8,6" fill="#f59e0b"/>
+  <text x="310" y="76" text-anchor="middle" font-size="11.5" fill="#b45309">同一列的值相同 → 两表可连接</text>
+
+  <rect x="150" y="188" width="400" height="40" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="350" y="206" text-anchor="middle" font-size="12" fill="#92400e">同一个 ID：在 Salesperson 表里是 PK，</text>
+  <text x="350" y="221" text-anchor="middle" font-size="12" fill="#92400e">被搬到 Sale 表里做链接时，改叫 FK</text>
+</svg>
+</div>
+<div class="cap">图 5｜PK 与 FK：把一张表的主键搬进另一张表，就形成了外键</div>
+
+<h3>5 步转换规则</h3>
+<div class="tw">
+<table>
+<thead><tr><th style="width:70px">步骤</th><th>适用情况</th><th>做法</th></tr></thead>
+<tbody>
+<tr><td><b>Step 1</b></td><td>所有类</td><td>每个<b>类</b>建一张独立表；类的每个属性 → 一列；主键标 PK</td></tr>
+<tr><td><b>Step 2</b></td><td>多对多 <code>* : *</code></td><td><b>新建一张表</b>，用两端主键组成<b>复合主键</b>（composite PK）</td></tr>
+<tr><td><b>Step 3</b></td><td>一对一 <code>1 : 1</code></td><td>posted foreign key：<b>任选一端</b>加外键，两个方向都行，但<b>不能两边都加</b></td></tr>
+<tr><td><b>Step 4</b></td><td>含「1」的一方<br><code>0..* : 1</code> 等</td><td>从「一」那一端 post 外键到「多」那一端（能避免空值，更优）</td></tr>
+<tr><td><b>Step 5</b></td><td>其余含 <code>0..1</code> 的情况</td><td>从 <code>0..1</code> 那一端 post 外键</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" width="700" height="220" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">多对多必须建「中间表」</text>
+
+  <rect x="20" y="45" width="130" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="85" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Student</text>
+  <rect x="550" y="45" width="130" height="50" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="615" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">Course</text>
+  <rect x="265" y="45" width="170" height="50" rx="10" fill="#fdf4ff" stroke="#a855f7" stroke-width="1.6"/>
+  <text x="350" y="66" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7e22ce">StudentCourse</text>
+  <text x="350" y="84" text-anchor="middle" font-size="11" fill="#7e22ce">复合主键：StuID + CourseID</text>
+
+  <g stroke="#94a3b8" stroke-width="1.8" fill="none">
+    <path d="M150,70 L265,70"/><path d="M143,64 l8,6 l-8,6" fill="#94a3b8"/>
+    <path d="M435,70 L550,70"/><path d="M543,64 l8,6 l-8,6" fill="#94a3b8"/>
+  </g>
+  <text x="262" y="58" text-anchor="end" font-size="11" font-weight="bold" fill="#7e22ce">0..*</text>
+  <text x="158" y="58" text-anchor="start" font-size="11" font-weight="bold" fill="#1d4ed8">1..1</text>
+  <text x="438" y="58" text-anchor="start" font-size="11" font-weight="bold" fill="#7e22ce">0..*</text>
+  <text x="542" y="58" text-anchor="end" font-size="11" font-weight="bold" fill="#047857">1..1</text>
+  <text x="350" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">靠中间表端 0..*（一个学生/一门课可有多条记录）｜靠原表端 1..1（每条记录只对应一个）</text>
+
+  <text x="350" y="125" text-anchor="middle" font-size="12" fill="#b91c1c">❌ 若直接把 CourseID 塞进 Student 表 → 违反「一事一地」</text>
+  <rect x="110" y="140" width="480" height="62" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="350" y="161" text-anchor="middle" font-size="12" fill="#334155">中间表：Student1 选了多门课，同一门课也被多个学生选</text>
+  <text x="350" y="182" text-anchor="middle" font-size="12" fill="#334155">每一行 = 一个「学生 + 课程」的组合，用复合主键唯一标识</text>
+</svg>
+</div>
+<div class="cap">图 6｜Step 2：多对多必须拆出一张带复合主键的关联表</div>
+
+<div class="box tip">
+  <div class="t">✅ 为什么要拆表？</div>
+  建立关系模型的最终目的，是把所有信息<b>存进计算机</b>。如果同一事实在多处重复出现，就是<b>浪费存储资源</b>，还会<b>造成数据不一致</b>。
+</div>
+</div>
+
+<!-- ================= ⑤ 三大原则 ================= -->
+<div class="sec" id="s5"><div class="no" style="background:#ef4444">5</div><h2>关系模型三大原则</h2></div>
+<div class="sub">老师说：不考默写定义，考你「能不能举出违规例子」</div>
+
+<div class="card">
+<h3>① 实体完整性 Entity Integrity</h3>
+<p><b>规则：</b>表中的<b>主键不能为空（NULL）</b>。主键缺失在任何模型中都不可接受。</p>
+<div class="fig">
+<svg viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg" width="640" height="130" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <g font-size="11.5">
+    <rect x="30" y="20" width="120" height="26" fill="#dbeafe" stroke="#93c5fd"/><text x="90" y="38" text-anchor="middle" fill="#1e40af">SaleID (PK)</text>
+    <rect x="150" y="20" width="90" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="195" y="38" text-anchor="middle">Date</text>
+    <rect x="240" y="20" width="90" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="285" y="38" text-anchor="middle">Amount</text>
+    <rect x="30" y="46" width="120" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="90" y="64" text-anchor="middle">S001</text>
+    <rect x="150" y="46" width="90" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="195" y="64" text-anchor="middle">6/15</text>
+    <rect x="240" y="46" width="90" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="285" y="64" text-anchor="middle">500</text>
+    <rect x="30" y="72" width="120" height="26" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="90" y="90" text-anchor="middle" fill="#b91c1c">（空）</text>
+    <rect x="150" y="72" width="90" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="195" y="90" text-anchor="middle">6/16</text>
+    <rect x="240" y="72" width="90" height="26" fill="#f8fafc" stroke="#cbd5e1"/><text x="285" y="90" text-anchor="middle">300</text>
+  </g>
+  <text x="400" y="60" font-size="14" fill="#b91c1c">✗ 违反</text>
+  <text x="400" y="82" font-size="12" fill="#64748b">主键列出现空值</text>
+  <text x="30" y="118" font-size="11.5" fill="#64748b">注：非主键列缺失可以容忍；主键缺失是最严重的问题</text>
+</svg>
+</div>
+<div class="cap">图 7｜违反实体完整性：主键列出现空值</div>
+
+<h3>② 参照完整性 Referential Integrity</h3>
+<div class="box tip">
+  <div class="t">规则</div>
+  外键的值，<b>要么为空（blank），要么精确匹配</b>它所引用的那张表主键中的某个值。
+</div>
+<div class="fig">
+<svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" width="660" height="300" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect x="15" y="18" width="300" height="120" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="165" y="38" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#047857">✓ 符合参照完整性</text>
+  <g font-size="11">
+    <rect x="28" y="48" width="82" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="69" y="63" text-anchor="middle">SaleID</text>
+    <rect x="110" y="48" width="82" height="22" fill="#fef3c7" stroke="#fcd34d"/><text x="151" y="63" text-anchor="middle">SalespersonID</text>
+    <rect x="192" y="48" width="110" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="247" y="63" text-anchor="middle">备注</text>
+    <rect x="28" y="70" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="69" y="84" text-anchor="middle">S1</text>
+    <rect x="110" y="70" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="151" y="84" text-anchor="middle">123456</text>
+    <rect x="192" y="70" width="110" height="20" fill="#fff" stroke="#e2e8f0"/><text x="247" y="84" text-anchor="middle">匹配 ✓</text>
+    <rect x="28" y="90" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="69" y="104" text-anchor="middle">S2</text>
+    <rect x="110" y="90" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="151" y="104" text-anchor="middle">（空）</text>
+    <rect x="192" y="90" width="110" height="20" fill="#dcfce7" stroke="#86efac"/><text x="247" y="104" text-anchor="middle" fill="#166534">为空也 OK ✓</text>
+    <rect x="28" y="110" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="69" y="124" text-anchor="middle">S3</text>
+    <rect x="110" y="110" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="151" y="124" text-anchor="middle">654321</text>
+    <rect x="192" y="110" width="110" height="20" fill="#fff" stroke="#e2e8f0"/><text x="247" y="124" text-anchor="middle">匹配 ✓</text>
+  </g>
+
+  <rect x="345" y="18" width="300" height="120" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="495" y="38" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">✗ 违反参照完整性</text>
+  <g font-size="11">
+    <rect x="358" y="48" width="82" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="399" y="63" text-anchor="middle">SaleID</text>
+    <rect x="440" y="48" width="82" height="22" fill="#fef3c7" stroke="#fcd34d"/><text x="481" y="63" text-anchor="middle">SalespersonID</text>
+    <rect x="522" y="48" width="110" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="577" y="63" text-anchor="middle">备注</text>
+    <rect x="358" y="70" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="399" y="84" text-anchor="middle">S1</text>
+    <rect x="440" y="70" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="481" y="84" text-anchor="middle">123456</text>
+    <rect x="522" y="70" width="110" height="20" fill="#fff" stroke="#e2e8f0"/><text x="577" y="84" text-anchor="middle">匹配 ✓</text>
+    <rect x="358" y="90" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="399" y="104" text-anchor="middle">S2</text>
+    <rect x="440" y="90" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="481" y="104" text-anchor="middle">（空）</text>
+    <rect x="522" y="90" width="110" height="20" fill="#fff" stroke="#e2e8f0"/><text x="577" y="104" text-anchor="middle">为空 OK ✓</text>
+    <rect x="358" y="110" width="82" height="20" fill="#fff" stroke="#e2e8f0"/><text x="399" y="124" text-anchor="middle">S3</text>
+    <rect x="440" y="110" width="82" height="20" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="481" y="124" text-anchor="middle" fill="#b91c1c">234567</text>
+    <rect x="522" y="110" width="110" height="20" fill="#fee2e2" stroke="#ef4444"/><text x="577" y="124" text-anchor="middle" fill="#b91c1c">源表里没有 ✗</text>
+  </g>
+
+  <rect x="15" y="160" width="630" height="40" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="330" y="185" text-anchor="middle" font-size="12" fill="#334155">Salesperson 表中已有主键值：123456、654321　→　外键必须是这两个之一，或留空</text>
+
+  <text x="330" y="228" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#475569">判断口诀</text>
+  <text x="330" y="252" text-anchor="middle" font-size="12" fill="#64748b">FK 为空 → 允许　｜　FK 有值但源表 PK 中找不到 → 违规</text>
+  <text x="330" y="274" text-anchor="middle" font-size="12" fill="#b45309">注意：这里的「允许为空」只针对外键，主键永远不能为空</text>
+</svg>
+</div>
+<div class="cap">图 8｜参照完整性正反例对比</div>
+
+<h3>③ 一事一地 One Fact One Place</h3>
+<div class="box note">
+  <div class="t">什么是 Fact（事实）？</div>
+  标准定义：<b>候选键属性值 与 另一个属性值的配对</b>。<br>
+  老师说人话：<b>一个 ID 属性 + 另一个属性，就是一条事实</b>。<br>
+  例：<code>SaleID + Date</code> 是一条事实，<code>SaleID + Amount</code> 是另一条。
+</div>
+<div class="fig">
+<svg viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" width="660" height="200" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <rect x="15" y="16" width="300" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="165" y="38" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">违规类型 A：一个事实出现在多处</text>
+  <g font-size="11">
+    <rect x="30" y="50" width="80" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="70" y="65" text-anchor="middle">CustID</text>
+    <rect x="110" y="50" width="80" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="150" y="65" text-anchor="middle">Name</text>
+    <rect x="190" y="50" width="110" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="245" y="65" text-anchor="middle">Address</text>
+    <rect x="30" y="72" width="80" height="20" fill="#fff" stroke="#e2e8f0"/><text x="70" y="86" text-anchor="middle">C422</text>
+    <rect x="110" y="72" width="80" height="20" fill="#fee2e2" stroke="#fca5a5"/><text x="150" y="86" text-anchor="middle">Amy</text>
+    <rect x="190" y="72" width="110" height="20" fill="#fee2e2" stroke="#fca5a5"/><text x="245" y="86" text-anchor="middle">Time Street</text>
+    <rect x="30" y="92" width="80" height="20" fill="#fff" stroke="#e2e8f0"/><text x="70" y="106" text-anchor="middle">C456</text>
+    <rect x="110" y="92" width="80" height="20" fill="#fff" stroke="#e2e8f0"/><text x="150" y="106" text-anchor="middle">Bob</text>
+    <rect x="190" y="92" width="110" height="20" fill="#fff" stroke="#e2e8f0"/><text x="245" y="106" text-anchor="middle">Park Road</text>
+    <rect x="30" y="112" width="80" height="20" fill="#fff" stroke="#e2e8f0"/><text x="70" y="126" text-anchor="middle">C422</text>
+    <rect x="110" y="112" width="80" height="20" fill="#fee2e2" stroke="#fca5a5"/><text x="150" y="126" text-anchor="middle">Amy</text>
+    <rect x="190" y="112" width="110" height="20" fill="#fee2e2" stroke="#fca5a5"/><text x="245" y="126" text-anchor="middle">Time Street</text>
+    <rect x="30" y="132" width="80" height="20" fill="#fff" stroke="#e2e8f0"/><text x="70" y="146" text-anchor="middle">C363</text>
+    <rect x="110" y="132" width="80" height="20" fill="#fff" stroke="#e2e8f0"/><text x="150" y="146" text-anchor="middle">Cindy</text>
+    <rect x="190" y="132" width="110" height="20" fill="#fff" stroke="#e2e8f0"/><text x="245" y="146" text-anchor="middle">Beach Ave</text>
+  </g>
+  <text x="165" y="168" text-anchor="middle" font-size="11.5" fill="#b91c1c">C422+Amy 重复出现 → 浪费存储</text>
+
+  <rect x="345" y="16" width="300" height="160" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="495" y="38" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">违规类型 B：一个格子里放多个事实</text>
+  <g font-size="11">
+    <rect x="360" y="52" width="90" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="405" y="67" text-anchor="middle">EmployeeID</text>
+    <rect x="450" y="52" width="180" height="22" fill="#f8fafc" stroke="#cbd5e1"/><text x="540" y="67" text-anchor="middle">Degree</text>
+    <rect x="360" y="74" width="90" height="34" fill="#fff" stroke="#e2e8f0"/><text x="405" y="95" text-anchor="middle">E01</text>
+    <rect x="450" y="74" width="180" height="34" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="540" y="95" text-anchor="middle" fill="#b91c1c">BS, MBA</text>
+    <rect x="360" y="108" width="90" height="34" fill="#fff" stroke="#e2e8f0"/><text x="405" y="129" text-anchor="middle">E02</text>
+    <rect x="450" y="108" width="180" height="34" fill="#fff" stroke="#e2e8f0"/><text x="540" y="129" text-anchor="middle">BS</text>
+  </g>
+  <text x="495" y="162" text-anchor="middle" font-size="11.5" fill="#b91c1c">一格两个学位 → 造成混淆</text>
+</svg>
+</div>
+<div class="cap">图 9｜「一事一地」的两种违规形式</div>
+
+<div class="box ok">
+  <div class="t">✅ 两种违规如何解决？</div>
+  · <b>类型 A（一事实多处）</b>：拆出独立表，如 <code>Customer(CustID, Name, Address)</code>，主表只留 CustomerID，靠主键外键关联引用。<br>
+  · <b>类型 B（一地多事实）</b>：拆出带<b>复合主键</b>的新表，让「一个 ID + 一个值」各占一行。
+</div>
+</div>
+
+<!-- ================= ⑥ REA 核心模式 ================= -->
+<div class="sec" id="s6"><div class="no" style="background:#8b5cf6">6</div><h2>REA 核心模式（Core Pattern）</h2></div>
+<div class="sub">老师说：所有模式里，<b>只有核心模式要求你掌握并能自己画</b></div>
+
+<div class="card">
+<p><b>REA = Resource（资源）· Event（事件）· Agent（主体）</b>。画的时候按固定布局：<b>左边放资源，中间放事件，右边放主体</b>。</p>
+
+<div class="fig">
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" width="720" height="330" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+
+  <rect x="20" y="120" width="120" height="52" rx="11" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="80" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#047857">Resource</text>
+  <text x="80" y="158" text-anchor="middle" font-size="11" fill="#065f46">资源（如 Inventory）</text>
+
+  <rect x="230" y="120" width="120" height="52" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="290" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Event A</text>
+  <text x="290" y="158" text-anchor="middle" font-size="11" fill="#1e40af">事件（如 Purchase）</text>
+
+  <rect x="370" y="120" width="120" height="52" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="430" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Event B</text>
+  <text x="430" y="158" text-anchor="middle" font-size="11" fill="#1e40af">事件（如 CashDisb.）</text>
+
+  <rect x="580" y="120" width="120" height="52" rx="11" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="640" y="140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7e22ce">Agent</text>
+  <text x="640" y="158" text-anchor="middle" font-size="11" fill="#6b21a8">主体（如 Supplier）</text>
+
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="140" y1="146" x2="228" y2="146"/>
+    <line x1="350" y1="146" x2="368" y2="146"/>
+    <line x1="490" y1="146" x2="578" y2="146"/>
+  </g>
+  <text x="184" y="136" text-anchor="middle" font-size="11" fill="#0f766e">stock flow</text>
+  <text x="359" y="136" text-anchor="middle" font-size="11" fill="#1d4ed8">duality</text>
+  <text x="534" y="136" text-anchor="middle" font-size="11" fill="#7e22ce">participation</text>
+
+  <rect x="20" y="230" width="680" height="80" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="360" y="252" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">典型例子：采购循环（Acquisition Cycle）</text>
+  <text x="360" y="274" text-anchor="middle" font-size="12" fill="#78350f">Inventory / Overhead —stockflow→ Purchase —duality→ Cash Disbursement —stockflow→ Cash</text>
+  <text x="360" y="296" text-anchor="middle" font-size="12" fill="#78350f">Supplier 与 Purchasing Agent / Cashier 通过 participation 挂到对应事件上</text>
+
+  <text x="360" y="42" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#475569">REA 核心模式布局</text>
+  <text x="360" y="64" text-anchor="middle" font-size="12" fill="#64748b">左：资源　│　中：事件（两个经济事件互为 duality）　│　右：主体</text>
+  <text x="360" y="86" text-anchor="middle" font-size="12" fill="#b45309">两个事件之间必定是 duality；事件与资源之间是 stock flow（多个要编号：stock flow 1、2…）</text>
+</svg>
+</div>
+<div class="cap">图 10｜REA 核心模式标准布局</div>
+
+<h3>构建核心模式的 6 个步骤</h3>
+<div class="tw">
+<table>
+<thead><tr><th style="width:66px">步骤</th><th>做什么</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td><b>Step 1</b></td><td>识别经济交换事件</td><td>如 Purchase + Cash Disbursement，两事件之间建 <code>duality</code> 关联</td></tr>
+<tr><td><b>Step 2</b></td><td>挂接资源</td><td>Purchase 关联 Inventory type / Overhead；Cash Disbursement 关联 Cash。用 <code>stock flow</code>，多个要编号区分</td></tr>
+<tr><td><b>Step 3</b></td><td>挂接外部主体</td><td>如 Supplier（公司外部）</td></tr>
+<tr><td><b>Step 4</b></td><td>挂接内部主体</td><td>如 Purchasing Agent、Cashier / Account Payable Clerk；要不要画取决于描述</td></tr>
+<tr><td><b>Step 5</b></td><td>分配属性</td><td>每个类加 ID 主键（标 PK）与相关属性</td></tr>
+<tr><td><b>Step 6</b></td><td>确定多重性</td><td>描述 → 常识 → 假设</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>必背关联名称</h3>
+<div class="grid">
+  <div class="gcard" style="background:#8b5cf6">
+    <div class="gt">Duality 对偶</div>
+    <div class="gd">两个经济事件之间的配对（采购 ↔ 付款、销售 ↔ 收款）</div>
+  </div>
+  <div class="gcard" style="background:#0d9488">
+    <div class="gt">Stock Flow 存量流</div>
+    <div class="gd">事件与资源之间的流入／流出关系，多个要编号区分</div>
+  </div>
+  <div class="gcard" style="background:#db2777">
+    <div class="gt">Participation 参与</div>
+    <div class="gd">主体参与事件，如供应商参与采购、收银员参与收款</div>
+  </div>
+  <div class="gcard" style="background:#ea580c">
+    <div class="gt">Custody / Assignment</div>
+    <div class="gd">保管：主体对资源的物理控制；指派：内部主体对外部主体的对应</div>
+  </div>
+</div>
+
+<div class="box note">
+  <div class="t">📌 资源 vs 资源类型</div>
+  · <b>Resource</b>：个体<b>不可互换</b>、有独立编号。例：<b>钻石</b>（每颗有编号，卖掉就没了）<br>
+  · <b>Resource Type</b>：个体<b>可互换</b>。例：<b>饼干</b>（不需要指定某一块饼干卖给谁）
+</div>
+</div>
+
+<!-- ================= ⑦ 考试清单 ================= -->
+<div class="sec" id="s7"><div class="no" style="background:#ec4899">7</div><h2>考试重点清单</h2></div>
+<div class="sub">老师明确说明的考试形式与自查清单</div>
+
+<div class="card">
+<div class="box warn">
+  <div class="t">🎯 期中考形式（老师原话）</div>
+  考试会<b>给出核心模式的骨架</b>（类之间的连线已画好），你需要自己完成三件事：<br>
+  ① <b>填属性</b>　② <b>给关联命名</b>　③ <b>确定多重性</b>
+</div>
+
+<h3>考前自查（可勾选）</h3>
+<div class="ck">
+  <label><input type="checkbox"><span>能说出概念模型的四大构造，并画出类的三隔间（标 PK）</span></label>
+  <label><input type="checkbox"><span>能背出方向口诀：<b>贴着谁，就数谁；主语是谁，写在对方那端</b></span></label>
+  <label><input type="checkbox"><span>能写出 0..1 / 1 / 0..* / 1..* 各自的含义</span></label>
+  <label><input type="checkbox"><span>看到业务描述，能立刻翻译成「赊销？部分付款？合并付款？其他现金来源？」</span></label>
+  <label><input type="checkbox"><span>能用四问法推出 Sale 与 Cash Receipt 在四种情景下的多重性（两端都对）</span></label>
+  <label><input type="checkbox"><span>知道 Q1/Q2 决定<b>靠 Cash Receipt 端</b>，Q3/Q4 决定<b>靠 Sale 端</b></span></label>
+  <label><input type="checkbox"><span>能默写出课件原图：Customer 端 <code>1..1</code>、Sale 端 <code>0..*</code></span></label>
+  <label><input type="checkbox"><span>知道多对多必须建中间表、用复合主键</span></label>
+  <label><input type="checkbox"><span>知道 1:1 时外键只能选一个方向，不能两边都加</span></label>
+  <label><input type="checkbox"><span>能举出违反「实体完整性」的例子（主键为空）</span></label>
+  <label><input type="checkbox"><span>能举出违反「参照完整性」的例子（外键值在源表找不到）</span></label>
+  <label><input type="checkbox"><span>能举出「一事一地」的两种违规例子并说出解决办法</span></label>
+  <label><input type="checkbox"><span>能默画 REA 核心模式：左资源／中事件／右主体 + duality + stock flow + participation</span></label>
+  <label><input type="checkbox"><span>能说出构建核心模式的 6 个步骤</span></label>
+</div>
+
+<div class="box tip">
+  <div class="t">📅 课后答疑</div>
+  老师答疑时间：<b>周六下午 2 点之后，803 办公室（3 楼）</b>。多重性这部分听不懂，建议课间或这个时间去问。
+</div>
+</div>
+
+<!-- ================= ⑧ 术语对照 ================= -->
+<div class="sec" id="s8"><div class="no" style="background:#14b8a6">8</div><h2>老师口述说法 ↔ 标准术语对照</h2></div>
+<div class="sub">录音是英文口述 + 语音转写，对照这张表不容易听错</div>
+
+<div class="card">
+<div class="tw">
+<table>
+<thead><tr><th>录音里听起来像</th><th>实际术语</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>class / clear</td><td>Class</td><td>类</td></tr>
+<tr><td>attrib / attributes</td><td>Attribute</td><td>属性</td></tr>
+<tr><td>association</td><td>Association</td><td>关联</td></tr>
+<tr><td>market list case / multiplist</td><td><b>Multiplicity</b></td><td>多重性 ← 最易听错</td></tr>
+<tr><td>「the 0 is beside the supplier」</td><td><b>多重性的方向</b></td><td>数字写在<b>靠近哪个类</b>那端＝「另一端一个实例对应本端几个」</td></tr>
+<tr><td>at least one / at most one</td><td>Minimum / Maximum</td><td>最小值（能不能没有＝0 或 1）／最大值（能不能多个＝1 或 *）</td></tr>
+<tr><td>narrative / negative description</td><td><b>Narrative description</b></td><td>叙述性业务描述</td></tr>
+<tr><td>partial payment</td><td>Partial payment</td><td>部分付款（一笔销售分多次收款）</td></tr>
+<tr><td>combined payment</td><td>Combined payment</td><td>合并付款（一次收款覆盖多笔销售）</td></tr>
+<tr><td>credit sale</td><td>Credit sale</td><td>赊销</td></tr>
+<tr><td>stock low / stock flow</td><td><b>Stock flow</b></td><td>事件与资源的存量流关系</td></tr>
+<tr><td>reality / dual</td><td><b>Duality</b></td><td>两个经济事件的对偶关系</td></tr>
+<tr><td>particulate / population</td><td><b>Participation</b></td><td>主体参与事件</td></tr>
+<tr><td>posted warranty / foreign key</td><td><b>Posted foreign key</b></td><td>把主键搬进另一张表做外键</td></tr>
+<tr><td>entity integrity</td><td>Entity integrity</td><td>实体完整性（主键非空）</td></tr>
+<tr><td>represential / referential integrity</td><td><b>Referential integrity</b></td><td>参照完整性（外键可空或精确匹配）</td></tr>
+<tr><td>one fact one place</td><td>One fact one place</td><td>一事一地</td></tr>
+<tr><td>marginal facts</td><td>Multiple facts in one place</td><td>一地多事实（违规）</td></tr>
+<tr><td>candidate key</td><td>Candidate key</td><td>候选键（可作主键的属性）</td></tr>
+<tr><td>low / load</td><td>Null</td><td>空值（转写易误识别为 low/load）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box ok">
+  <div class="t">🔍 离线复习时怎么搜资料</div>
+  英文关键词命中率最高：<br>
+  <code>REA model accounting information systems</code><br>
+  <code>REA data modeling duality stockflow participation</code><br>
+  <code>UML class diagram multiplicity 0..1 1..*</code><br>
+  <code>conceptual model to relational schema conversion</code>
+</div>
+</div>
+
+</div>
+
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>
+  资料由课堂录音整理生成 · 仅供个人复习使用<br>
+  建议配合老师课件中的示例图一起看，多重性部分务必自己动手推一遍
+</footer>
+
+</body>
+</html>

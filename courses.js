@@ -44,7 +44,44 @@ const courses = [
     "file": "materials/IS5113/lesson-11.html"
   }
 ] },
-  { code: "AC6761", name: "人工智能会计", english: "Artificial Intelligence Actg", day: 12, time: "09:30–12:30", art: "accounting", lessons: [] },
+  { code: "AC6761", name: "人工智能会计", english: "Artificial Intelligence Actg", day: 12, time: "09:30–12:30", art: "accounting", lessons: [
+  {
+    "title": "第一节　人工智能会计",
+    "file": "materials/AC6761/lesson-1.html"
+  },
+  {
+    "title": "第二节　会计交易分析与记账处理",
+    "file": "materials/AC6761/lesson-2.html"
+  },
+  {
+    "title": "第三节　从 T 账户到耐克为什么外包",
+    "file": "materials/AC6761/lesson-3.html"
+  },
+  {
+    "title": "第四节　T 字账与借贷规则",
+    "file": "materials/AC6761/lesson-4.html"
+  },
+  {
+    "title": "第五节　REA 概念建模",
+    "file": "materials/AC6761/lesson-5.html"
+  },
+  {
+    "title": "第六节　扩展 REA 模型与 Access 查询",
+    "file": "materials/AC6761/lesson-6.html"
+  },
+  {
+    "title": "第九节　会计与 AI",
+    "file": "materials/AC6761/lesson-9.html"
+  },
+  {
+    "title": "第十节　财务分析模型与 AI 提示词设计",
+    "file": "materials/AC6761/lesson-10.html"
+  },
+  {
+    "title": "第十二节　AI 会计与资本市场",
+    "file": "materials/AC6761/lesson-12.html"
+  }
+] },
   { code: "IS5413", name: "数据库管理系统", english: "Database Management Systems", day: 14, time: "18:30–20:30", art: "database", lessons: [] },
   { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", art: "analysis", lessons: [] },
   { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", art: "finance", lessons: [] }

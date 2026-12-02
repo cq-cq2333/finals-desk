@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Accounting &amp; Capital Market｜期末复习页</title>
+<style>
+:root{
+  --ink:#1b2334; --muted:#5d6780; --faint:#8b93a7;
+  --bg:#f5f7fc; --card:#ffffff; --line:#e2e7f1;
+  --blue:#2f5fe0; --blue-l:#eaf0ff;
+  --green:#0e9b76; --green-l:#e4f6f0;
+  --red:#d5484c; --red-l:#fdecec;
+  --amber:#c9820a; --amber-l:#fdf3dd;
+  --purple:#7148b6; --purple-l:#f0eafb;
+  --shadow:0 2px 10px rgba(27,35,52,.06),0 12px 32px rgba(27,35,52,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+
+/* ---------- layout ---------- */
+.wrap{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto}
+.side{position:sticky;top:0;flex:0 0 246px;height:100vh;overflow-y:auto;
+  padding:26px 16px 30px 22px;border-right:1px solid var(--line);background:#fff}
+.side .brand{font-weight:800;font-size:15px;letter-spacing:.2px;line-height:1.45;margin-bottom:3px}
+.side .brand small{display:block;font-weight:400;color:var(--faint);font-size:11.5px;letter-spacing:.6px;margin-top:4px}
+.side nav{margin-top:22px}
+.side nav a{display:block;padding:7px 10px;margin:2px 0;border-radius:8px;color:var(--muted);
+  font-size:13px;border-left:3px solid transparent;transition:.18s}
+.side nav a:hover{background:var(--blue-l);color:var(--blue)}
+.side nav a.on{background:var(--blue-l);color:var(--blue);font-weight:700;border-left-color:var(--blue)}
+.side nav a .n{display:inline-block;width:22px;color:var(--faint);font-variant-numeric:tabular-nums}
+.exam-mini{margin-top:20px;padding:13px 12px;border-radius:12px;background:var(--amber-l);
+  border:1px solid #f0dcaa;font-size:12px;line-height:1.7;color:#7a5606}
+.exam-mini b{display:block;font-size:12.5px;margin-bottom:5px;color:#5c4002}
+.prog{margin-top:18px;font-size:11.5px;color:var(--faint)}
+.prog .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+
+main{flex:1;min-width:0;padding:34px 46px 90px;max-width:1060px}
+section{scroll-margin-top:18px;margin-bottom:44px}
+h1{font-size:29px;line-height:1.35;margin:0 0 8px;letter-spacing:-.4px}
+h2{font-size:21px;margin:0 0 4px;padding-bottom:11px;border-bottom:2px solid var(--line);letter-spacing:-.2px}
+h2 .idx{font-size:12px;color:var(--blue);background:var(--blue-l);padding:3px 8px;border-radius:6px;
+  vertical-align:3px;margin-right:9px;font-weight:700;letter-spacing:.5px}
+h3{font-size:16px;margin:26px 0 10px}
+h4{font-size:14px;margin:18px 0 8px;color:var(--muted)}
+p{margin:9px 0}
+.lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+.small{font-size:12.5px;color:var(--muted)}
+.tiny{font-size:11.5px;color:var(--faint)}
+.en{font-family:"Segoe UI",Consolas,monospace;font-size:.92em;color:var(--blue)}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11.5px;font-weight:700;
+  line-height:1.6;vertical-align:1px}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.t-green{background:var(--green-l);color:var(--green)}
+.t-red{background:var(--red-l);color:var(--red)}
+.t-amber{background:var(--amber-l);color:var(--amber)}
+.t-purple{background:var(--purple-l);color:var(--purple)}
+.t-gray{background:#eef1f6;color:var(--muted)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1080px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.side{display:none}main{padding:22px 18px 60px}}
+.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mini b{display:block;font-size:13.5px;margin-bottom:5px}
+.mini p{font-size:12.8px;color:var(--muted);margin:4px 0;line-height:1.65}
+ul,ol{margin:8px 0;padding-left:21px}
+li{margin:5px 0}
+li::marker{color:var(--blue)}
+.kv{display:flex;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+.kv .k{flex:0 0 118px;color:var(--muted)}
+.kv .v{flex:1}
+
+/* figure */
+figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px 14px;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:12.3px;color:var(--muted);margin-top:10px;padding-top:9px;
+  border-top:1px dashed var(--line);line-height:1.65}
+figcaption b{color:var(--ink)}
+.ftitle{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.ftitle span{font-weight:400;color:var(--faint);font-size:11.5px;margin-left:8px}
+svg text{font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+svg .lbl{font-size:12px;fill:var(--ink)}
+svg .sub{font-size:10.5px;fill:var(--muted)}
+svg .ttl{font-size:13px;font-weight:700;fill:var(--ink)}
+svg .mono{font-family:Consolas,"Segoe UI",monospace;font-size:11px;fill:var(--blue)}
+svg .box{fill:#fff;stroke:var(--line);stroke-width:1.4}
+svg .boxb{fill:var(--blue-l);stroke:#bcd0ff}
+svg .boxg{fill:var(--green-l);stroke:#b6e5d5}
+svg .boxr{fill:var(--red-l);stroke:#f3c2c2}
+svg .boxa{fill:var(--amber-l);stroke:#efd79c}
+svg .boxp{fill:var(--purple-l);stroke:#d8c8f2}
+svg .arr{stroke:var(--blue);stroke-width:1.8;fill:none;marker-end:url(#ah)}
+svg .arrg{stroke:var(--green);stroke-width:1.8;fill:none;marker-end:url(#ahg)}
+svg .arrr{stroke:var(--red);stroke-width:1.8;fill:none;marker-end:url(#ahr)}
+svg .dash{stroke-dasharray:5 4;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+svg .node{cursor:default;transition:.2s}
+svg .node:hover{transform:translateY(-2px);filter:drop-shadow(0 3px 5px rgba(27,35,52,.16))}
+
+/* callouts */
+.note{border-left:4px solid var(--blue);background:var(--blue-l);padding:11px 15px;border-radius:0 10px 10px 0;
+  font-size:13px;margin:14px 0;color:#233f86}
+.warn{border-left:4px solid var(--red);background:var(--red-l);padding:11px 15px;border-radius:0 10px 10px 0;
+  font-size:13px;margin:14px 0;color:#8d2b2e}
+.good{border-left:4px solid var(--green);background:var(--green-l);padding:11px 15px;border-radius:0 10px 10px 0;
+  font-size:13px;margin:14px 0;color:#0a664e}
+
+table{width:100%;border-collapse:collapse;font-size:12.8px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f3fa;font-weight:700;color:var(--muted);font-size:12px}
+td.y{background:var(--green-l);color:#0a664e;font-weight:700}
+td.n{background:#f4f5f8;color:var(--faint)}
+
+/* chapter map */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;color:var(--muted);padding:6px 13px;border-radius:20px;
+  font-size:12.5px;cursor:pointer;font-family:inherit;transition:.18s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.chap{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin:11px 0;
+  box-shadow:var(--shadow);border-left:5px solid var(--blue)}
+.chap.skip{border-left-color:#c9cfdb;background:#fafbfd;opacity:.92}
+.chap.today{border-left-color:var(--amber)}
+.chap .ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chap .ch b{font-size:15px}
+.chap .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+@media(max-width:760px){.chap .cols{grid-template-columns:1fr}}
+.chap .cols h5{margin:0 0 5px;font-size:12px;letter-spacing:.5px}
+.chap .yes{color:var(--green)}
+.chap .no{color:var(--faint)}
+.chap ul{font-size:12.8px;margin:0;padding-left:18px}
+.chap ul li{margin:4px 0}
+.chap .pg{font-size:11.5px;color:var(--faint);font-family:Consolas,monospace}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;padding:7px 2px;cursor:pointer;
+  border-bottom:1px dashed var(--line)}
+.chk:last-child{border:0}
+.chk input{margin-top:5px;accent-color:var(--green);width:15px;height:15px;flex:0 0 auto;cursor:pointer}
+.chk.done span{text-decoration:line-through;color:var(--faint)}
+.chk span{line-height:1.6}
+.foot{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+
+@media print{
+  .side,.filters,.btn{display:none!important}
+  main{padding:0;max-width:none}
+  body{background:#fff;font-size:12px}
+  .card,figure,.chap{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  section{break-before:auto}
+  svg .dash{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2f5fe0"/></marker>
+  <marker id="ahg" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e9b76"/></marker>
+  <marker id="ahr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d5484c"/></marker>
+</defs></svg>
+<div class="wrap">
+
+<aside class="side">
+  <div class="brand">AI 与资本市场 · 期末复习页
+    <small>FINAL REVIEW / CLOSED BOOK</small></div>
+  <nav id="nav">
+    <a href="#s0"><span class="n">00</span>考前速览与答题策略</a>
+    <a href="#s1"><span class="n">01</span>机器学习预测股价</a>
+    <a href="#s2"><span class="n">02</span>AI 伦理与偏见</a>
+    <a href="#s3"><span class="n">03</span>未来趋势与区块链</a>
+    <a href="#s4"><span class="n">04</span>期末考点地图 ★</a>
+    <a href="#s5"><span class="n">05</span>术语速查与转写校正</a>
+  </nav>
+  <div class="exam-mini">
+    <b>⏱ 考试关键信息</b>
+    12 月 12 日（周六）9:30–12:30，共 3 小时<br>
+    闭卷 · 分两间教室：LT13 / B5<br>
+    老师主要在 LT13，会巡场<br>
+    ⚠ 务必先核对自己的教室
+  </div>
+  <div class="prog">自查完成度 <span id="pct">0%</span>
+    <div class="bar"><i id="bar"></i></div>
+    <span id="cnt">0 / 0 项</span>（浏览器本地保存）
+  </div>
+</aside>
+
+<main>
+<header>
+  <h1>AI in Accounting &amp; Capital Market<br>期末复习页</h1>
+  <p class="lead">依据最后一章课堂录音转写整理 · 覆盖「股价预测 → AI 伦理 → 未来趋势」三条主线 + 全学期考点划范围。所有图示均为内联 SVG / CSS 代码绘制，无外部图片依赖。</p>
+  <div class="grid g4">
+    <div class="mini"><b>📕 形式</b><p>Closed book（闭卷）；纸笔，非上机</p></div>
+    <div class="mini"><b>🕤 时间</b><p>Dec 12（Sat）9:30–12:30，3 小时</p></div>
+    <div class="mini"><b>🏫 考场</b><p>LT13 / B5 两组；期中曾有人走错教室</p></div>
+    <div class="mini"><b>✅ 及格线</b><p>原文提到需取得 15 分以通过整门课，口径以课程规定为准</p></div>
+  </div>
+  <div class="warn"><b>先说结论：</b>今天新讲的这一章，绝大多数内容是 introductory，<b>唯一要重点准备的是 bias and fairness（课件 p27–29）</b>——要能写出例子、影响、缓解策略。其余精力请按第 04 节「考点地图」分配到 Ch1 / Ch3 / Ch4 / Ch5 / Ch6 / Ch8 / Ch9 / Ch10。</div>
+</header>
+
+<!-- ============ 00 ============ -->
+<section id="s0">
+  <h2><span class="idx">00</span>考前速览与答题策略</h2>
+
+  <figure>
+    <div class="ftitle">图 0-1　按分值分配作答投入<span>老师反复提醒的原话：20% 的题只写 5 个关键词，没法给分</span></div>
+    <svg viewBox="0 0 900 200" role="img" aria-label="分值与作答投入对应关系">
+      <text x="18" y="26" class="ttl">题目分值 → 应该写多少</text>
+      <rect x="18" y="42" width="250" height="56" rx="9" class="box boxb"/>
+      <text x="34" y="65" class="lbl">2–5 分小题</text>
+      <text x="34" y="85" class="sub">定义 / 举两例 / 两条优缺点，简洁即可</text>
+      <rect x="300" y="42" width="580" height="56" rx="9" class="box boxg"/>
+      <text x="316" y="65" class="lbl">占 20% 的大题（Essay question）</text>
+      <text x="316" y="85" class="sub">要有结构：概念 + 机制/流程 + 例子 + 影响 + 缓解/评价，别只丢关键词</text>
+      <path d="M18 116 H880" stroke="#e2e7f1" stroke-width="1.4"/>
+      <rect x="18" y="128" width="190" height="46" rx="8" class="box boxr"/>
+      <text x="32" y="148" class="lbl" style="fill:#d5484c">✗ 失分写法</text>
+      <text x="32" y="166" class="sub">"bias, fairness, data, audit" 五个词</text>
+      <rect x="228" y="128" width="652" height="46" rx="8" class="box boxg"/>
+      <text x="244" y="148" class="lbl" style="fill:#0e9b76">✓ 得分写法</text>
+      <text x="244" y="166" class="sub">历史数据 85% 男性 → 模型把 women 与 not hired 关联 → 形成反馈闭环 → 影响与三类缓解措施</text>
+    </svg>
+    <figcaption><b>读图：</b>先扫一遍卷面分值再动笔。凡是「briefly discuss / discuss」且分值高的题，按「是什么 → 怎么发生 → 举个例子 → 后果 → 怎么办」五段式展开，这也是本页所有知识卡的组织方式。</figcaption>
+  </figure>
+
+  <div class="card">
+    <h3 style="margin-top:0">考务与答疑（转写原话整理）</h3>
+    <div class="kv"><div class="k">期中答案</div><div class="v">按系里（departmental guideline）规定<b>不上传 Canvas</b>；课堂上只口头过了一遍题目与建议答案。</div></div>
+    <div class="kv"><div class="k">查卷 / 复议</div><div class="v">下周可查自己的答卷；若觉得实际表现与分数不符，<b>邮件约老师面谈</b>核对。</div></div>
+    <div class="kv"><div class="k">考前答疑</div><div class="v">"Just discuss with me face to face if you have any difficulties." 考前仍可邮件约面谈。</div></div>
+    <div class="kv"><div class="k">考场注意</div><div class="v">先查自己被分到 LT13 还是 B5；考试中有问题耐心等老师巡场到本教室再提，可先做其他题。</div></div>
+    <div class="kv"><div class="k">收尾原话</div><div class="v"><span class="en">"Okay, so good luck for the final."</span></div></div>
+  </div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <h2><span class="idx">01</span>主线一：用监督学习做股价预测</h2>
+  <p class="lead">本章承接 Chapter 8 的机器学习：现代实用 AI 应用大多依赖 ML，讲资本市场应用时就把焦点放在 ML 上；四种 ML 类型里，资本市场最常用的是 <b>supervised learning</b>。</p>
+
+  <figure>
+    <div class="ftitle">图 1-1　传统编程 vs 监督学习：谁产出「规则」<span>本章最核心的那一句 big difference</span></div>
+    <svg viewBox="0 0 900 290" role="img" aria-label="传统编程与监督学习对比流程">
+      <text x="20" y="24" class="ttl">A. Traditional programming</text>
+      <rect x="20" y="38" width="160" height="62" rx="9" class="box boxb"/>
+      <text x="36" y="61" class="lbl">Data</text><text x="36" y="80" class="sub">输入数据</text>
+      <rect x="20" y="110" width="160" height="62" rx="9" class="box boxb"/>
+      <text x="36" y="133" class="lbl">Rules</text><text x="36" y="152" class="sub">人写的规则 / 程序</text>
+      <path d="M180 69 C215 69 215 90 240 90" class="arr"/>
+      <path d="M180 141 C215 141 215 100 240 100" class="arr"/>
+      <rect x="242" y="62" width="150" height="56" rx="9" class="box"/>
+      <text x="258" y="86" class="lbl">Program</text><text x="258" y="104" class="sub">软件 / 代码执行</text>
+      <path d="M392 90 H432" class="arr"/>
+      <rect x="434" y="62" width="150" height="56" rx="9" class="box boxb"/>
+      <text x="450" y="86" class="lbl">Answers</text><text x="450" y="104" class="sub">得到答案</text>
+
+      <line x1="610" y1="30" x2="610" y2="270" stroke="#e2e7f1" stroke-dasharray="4 4"/>
+      <text x="628" y="24" class="ttl">B. Supervised machine learning</text>
+      <rect x="628" y="38" width="120" height="62" rx="9" class="box boxg"/>
+      <text x="642" y="61" class="lbl">Data + Labels</text><text x="642" y="80" class="sub">数据自带答案</text>
+      <rect x="770" y="38" width="110" height="62" rx="9" class="box boxg"/>
+      <text x="784" y="61" class="lbl">ML algorithm</text><text x="784" y="80" class="sub">训练 / 找关系</text>
+      <path d="M748 69 H768" class="arrg"/>
+      <path d="M825 100 V128 H470" class="arrg dash"/>
+      <rect x="300" y="128" width="170" height="58" rx="9" class="box boxg"/>
+      <text x="316" y="152" class="lbl">Rules / Model</text><text x="316" y="171" class="sub">学到的映射 f(X) → Y</text>
+
+      <rect x="20" y="212" width="250" height="56" rx="9" class="box boxa"/>
+      <text x="36" y="235" class="lbl">关键差别</text>
+      <text x="36" y="254" class="sub">A：人给规则 → 机器算答案</text>
+      <rect x="290" y="212" width="270" height="56" rx="9" class="box boxa"/>
+      <text x="306" y="235" class="lbl">B：人给答案（labeled）</text>
+      <text x="306" y="254" class="sub">→ 机器学出规则 → 用于预测未来</text>
+      <rect x="580" y="212" width="300" height="56" rx="9" class="box boxr"/>
+      <text x="596" y="235" class="lbl">为什么股价预测算监督学习</text>
+      <text x="596" y="254" class="sub">历史每年都已知真实股价 = 每行都有 label</text>
+    </svg>
+    <figcaption><b>读图：</b>考试若问「financial forecast 为什么是典型的 supervised learning」，答题点就是：每一行观测同时有 X（公司特征）和 Y（已知股价/收益），即 <b>every input is labeled</b>；算法分析数据找出 X 与 Y 的最佳关系，模型再吃新的 X 吐出预测 Y。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="ftitle">图 1-2　从 Excel 到预测值：完整管线<span>课堂 Excel 示例：公司-年度面板数据</span></div>
+    <svg viewBox="0 0 900 330" role="img" aria-label="股价预测训练与预测流程">
+      <!-- Excel table -->
+      <rect x="18" y="34" width="196" height="150" rx="9" class="box"/>
+      <text x="32" y="54" class="ttl">Historical data（Excel）</text>
+      <line x1="28" y1="62" x2="204" y2="62" stroke="#e2e7f1"/>
+      <text x="32" y="78" class="sub">gvkey | year | BM | ROE | Size | Price</text>
+      <text x="32" y="96" class="mono">001004 · 2012 · … · 20.06</text>
+      <text x="32" y="113" class="mono">001004 · 2013 · … ·  ↕</text>
+      <text x="32" y="130" class="mono">001004 · 2020 · … · 41.75</text>
+      <text x="32" y="151" class="sub">同一 gvkey = 同一公司，逐年观测</text>
+      <text x="32" y="172" class="sub">每行的 Price 已知 → 有 label</text>
+
+      <path d="M214 105 H248" class="arr"/>
+      <!-- X / Y split -->
+      <rect x="250" y="40" width="172" height="62" rx="9" class="box boxb"/>
+      <text x="264" y="63" class="lbl">X = independent vars</text>
+      <text x="264" y="82" class="sub">BM · Size · ROE（+更多）</text>
+      <rect x="250" y="116" width="172" height="62" rx="9" class="box boxg"/>
+      <text x="264" y="139" class="lbl">Y = dependent var</text>
+      <text x="264" y="158" class="sub">Stock price / next-year return</text>
+      <path d="M422 71 C450 71 450 100 470 100" class="arr"/>
+      <path d="M422 147 C450 147 450 110 470 110" class="arr"/>
+
+      <rect x="472" y="72" width="156" height="56" rx="9" class="box boxp"/>
+      <text x="486" y="95" class="lbl">Training（OLS）</text>
+      <text x="486" y="114" class="sub">找 X 与 Y 的最佳关系</text>
+      <path d="M628 100 H660" class="arrg"/>
+      <rect x="662" y="66" width="220" height="68" rx="9" class="box boxg"/>
+      <text x="676" y="90" class="lbl">Model  Ŷ = β₀ + β₁·BM + β₂·ROE + β₃·Size</text>
+      <text x="676" y="112" class="sub">系数由回归输出给出（以课堂文件为准）</text>
+
+      <!-- prediction -->
+      <path d="M772 134 V186" class="arrg dash"/>
+      <rect x="600" y="188" width="282" height="56" rx="9" class="box boxa"/>
+      <text x="614" y="211" class="lbl">New X：今年的 BM / ROE / Size</text>
+      <text x="614" y="230" class="sub">代入模型做一次简单计算</text>
+      <path d="M600 216 H556" class="arrg"/>
+      <rect x="330" y="188" width="224" height="56" rx="9" class="box boxa"/>
+      <text x="344" y="211" class="lbl">Predicted Ŷ（下一年股价/收益）</text>
+      <text x="344" y="230" class="sub">Forecast ≠ guarantee</text>
+
+      <!-- GIGO -->
+      <rect x="18" y="266" width="864" height="48" rx="9" class="box boxr"/>
+      <text x="34" y="287" class="lbl" style="fill:#d5484c">⚠ Garbage in, garbage out</text>
+      <text x="34" y="305" class="sub">模型准确度完全取决于历史数据质量 + 所选特征的相关性；过去成立的关系未来可能失效（relationships may break down）</text>
+    </svg>
+    <figcaption><b>读图：</b>老师用 Excel 演示「把数据上传给 AI 工具 → 一句 prompt 要求以 stock price 为因变量、三个特征为自变量跑 OLS → 直接拿到系数」。考试不要求写方程或算系数，但要能<b>口述这条流程</b>：define target Y → choose features from financial theory → collect historical data → train → apply to latest data → predict。</figcaption>
+  </figure>
+
+  <div class="grid g2">
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">特征从哪里来？<span class="tag t-blue">financial theory</span></h3>
+      <ul style="font-size:13px">
+        <li><b>Book-to-market (BM)</b> = 权益账面价值 / 市值，反映市场如何看待公司成长性</li>
+        <li><b>ROE</b> = return on equity，盈利能力</li>
+        <li><b>Size</b> = 公司规模（如总销售额 / 总资产）</li>
+        <li>SAS 案例里还加了 <b>asset growth</b>（资产增长）与 <b>previous-year return / momentum</b>（去年表现好，明年可能延续）</li>
+      </ul>
+      <p class="small" style="margin-bottom:0">要点：不是随便挑变量，要有<b>理论上的理由</b>说明「为什么这个公司层面特征会影响股价」。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">常用工具 <span class="tag t-gray">了解即可</span></h3>
+      <table style="margin:0">
+        <tr><th>类型</th><th>工具</th><th>课堂定位</th></tr>
+        <tr><td>开源语言</td><td>Python / R</td><td>灵活，可做预测</td></tr>
+        <tr><td>商业软件</td><td>SAS / Stata</td><td>比 Excel 复杂也更强大；SAS 用 <span class="en">PROC REG</span>、<span class="en">PROC LOGISTIC</span> 等预定义过程</td></tr>
+        <tr><td>其他输出</td><td>SPSS</td><td>回归输出示例（audit choice 例子）</td></tr>
+      </table>
+      <p class="small" style="margin-bottom:0">Stata 可画趋势图，直观看到 X 与 Y 的关联形态。</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="ftitle">图 1-3　SAS 案例五步：一个可复述的研究设计<span>研究问题：Can we use a firm's financial characteristics today to predict its stock price one year from now?</span></div>
+    <svg viewBox="0 0 900 178" role="img" aria-label="SAS 案例五步骤流程">
+      <g class="node"><rect x="14" y="36" width="160" height="92" rx="10" class="box boxb"/>
+        <text x="28" y="58" class="ttl">1 Define</text>
+        <text x="28" y="78" class="sub">Target Y：一年后股价</text>
+        <text x="28" y="95" class="sub">Features：BM/ROE/Size/</text>
+        <text x="28" y="111" class="sub">asset growth/momentum</text></g>
+      <path d="M174 82 H196" class="arr"/>
+      <g class="node"><rect x="198" y="36" width="160" height="92" rx="10" class="box"/>
+        <text x="212" y="58" class="ttl">2 Data prep</text>
+        <text x="212" y="78" class="sub">导入股价 + 财报数据</text>
+        <text x="212" y="95" class="sub">计算 Y、合并 X 与 Y</text>
+        <text x="212" y="111" class="sub">成一张数据集</text></g>
+      <path d="M358 82 H380" class="arr"/>
+      <g class="node"><rect x="382" y="36" width="160" height="92" rx="10" class="box boxp"/>
+        <text x="396" y="58" class="ttl">3 Train model</text>
+        <text x="396" y="78" class="sub">split training / testing</text>
+        <text x="396" y="95" class="sub">用 SAS 语言训练</text>
+        <text x="396" y="111" class="sub">得到各特征系数</text></g>
+      <path d="M542 82 H564" class="arr"/>
+      <g class="node"><rect x="566" y="36" width="160" height="92" rx="10" class="box boxg"/>
+        <text x="580" y="58" class="ttl">4 Forecast</text>
+        <text x="580" y="78" class="sub">建最新财报数据库</text>
+        <text x="580" y="95" class="sub">predict → 算 predicted</text>
+        <text x="580" y="111" class="sub">price → print</text></g>
+      <path d="M726 82 H748" class="arr"/>
+      <g class="node"><rect x="750" y="36" width="136" height="92" rx="10" class="box boxa"/>
+        <text x="764" y="58" class="ttl">5 Caution</text>
+        <text x="764" y="78" class="sub">预测是「基于历史</text>
+        <text x="764" y="95" class="sub">关系的陈述」，</text>
+        <text x="764" y="111" class="sub">不是保证</text></g>
+      <text x="14" y="158" class="sub">老师总结：Machine learning = pattern recognition（用历史模式为未来预测提供信息）；process is key。</text>
+    </svg>
+    <figcaption><b>读图：</b>这五步同时也是一道 essay 题的标准骨架。如果题目给一个「用今天的财务特征预测明年股价」的场景，按 1→5 展开就几乎不会漏点。</figcaption>
+  </figure>
+
+  <div class="warn"><b>视频讨论的结论（务必会写）：</b>AI 不是水晶球。有人宣称 2019 年用 Python + ML 做到 98% 准确率，但若真这么简单大家早都是百万富翁了。要点包括：① 市场受大量难以量化的实时因素影响；② 深度学习可能 <b>overfitting</b>（过度贴合历史数据，预测不了新趋势）；③ 高频交易可能放大波动、被突发行情打懵；④ sentiment analysis 会被反讽、 sarcasm、假信息误导；⑤ 有人冒充「financial gurus」兜售「miracle algorithms」，对异常高回报承诺要极度谨慎。<b>Investing always carries risk.</b></div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <h2><span class="idx">02</span>主线二：AI 伦理 —— 重点中的重点是 Bias &amp; Fairness</h2>
+  <p class="lead">老师明说：今天这章「most of the content is introductory」，<b>只有 bias and fairness 要考</b>（课件 p27–29，配合 Canvas 上那份 <span class="en">AI bias</span> Word 案例）。</p>
+
+  <figure>
+    <div class="ftitle">图 2-1　Floridi 五原则框架<span>从大量 AI 伦理准则中归纳出的 overarching framework</span></div>
+    <svg viewBox="0 0 900 246" role="img" aria-label="AI 伦理五原则五边形">
+      <polygon points="450,32 655,116 576,224 324,224 245,116" fill="#f0eafb" stroke="#d8c8f2" stroke-width="1.6"/>
+      <circle cx="450" cy="132" r="46" fill="#fff" stroke="#7148b6" stroke-width="1.8"/>
+      <text x="450" y="128" text-anchor="middle" class="ttl" style="fill:#7148b6">Ethical AI</text>
+      <text x="450" y="146" text-anchor="middle" class="sub">responsible AI</text>
+      <g class="node"><circle cx="450" cy="32" r="9" fill="#7148b6"/><text x="450" y="18" text-anchor="middle" class="lbl">① Beneficence</text>
+        <text x="450" y="8" text-anchor="middle" class="sub">增进人类与地球的福祉</text></g>
+      <g class="node"><circle cx="655" cy="116" r="9" fill="#7148b6"/><text x="668" y="112" class="lbl">② Non-maleficence</text>
+        <text x="668" y="130" class="sub">do no harm：隐私/自主/就业</text></g>
+      <g class="node"><circle cx="576" cy="224" r="9" fill="#7148b6"/><text x="588" y="220" class="lbl">③ Autonomy</text>
+        <text x="588" y="238" class="sub">保人的自主，限机器的自主</text></g>
+      <g class="node"><circle cx="324" cy="224" r="9" fill="#7148b6"/><text x="312" y="220" text-anchor="end" class="lbl">④ Justice</text>
+        <text x="312" y="238" text-anchor="end" class="sub">公平、正义、equity</text></g>
+      <g class="node"><circle cx="245" cy="116" r="9" fill="#7148b6"/><text x="232" y="112" text-anchor="end" class="lbl">⑤ Explicability</text>
+        <text x="232" y="130" text-anchor="end" class="sub">知道 how &amp; why 才能问责</text></g>
+      <text x="20" y="236" class="sub">延伸概念：AI for social good —— 开发者有道德责任用 AI 增进社会福祉，而不只是「不造成伤害」。</text>
+    </svg>
+    <figcaption><b>读图：</b>五原则里 <b>explicability</b> 是「使能性原则」：只有知道系统如何、为何做出决策，才能把正面/负面影响归到正确的责任主体（accountability + intelligibility）。</figcaption>
+  </figure>
+
+  <div class="grid g4">
+    <div class="mini"><b>① 数据隐私与安全</b><p><b>关注：</b>大数据库含客户资料、交易记录等敏感财务信息<br><b>风险：</b>data breaches、未授权访问、滥用<br><b>实践：</b>加密、严格访问控制、定期安全审计</p></div>
+    <div class="mini" style="border-color:#f3c2c2;background:var(--red-l)"><b style="color:#d5484c">② 偏见与公平 ★考点</b><p><b>成因：</b>训练数据不具代表性 → 不公平/歧视性结果<br><b>案例：</b>招聘 AI（见下图）<br><b>实践：</b>多样数据集、统计审计 + fairness metrics、多元团队</p></div>
+    <div class="mini"><b>③ 透明与可解释</b><p><b>挑战：</b>深度学习黑箱；accuracy 与 interpretability 存在 trade-off<br><b>实践：</b>用线性回归 / 决策树等简单模型、可视化决策路径、完整文档</p></div>
+    <div class="mini"><b>④ 责任与问责</b><p><b>问题：</b>manager？developer？data scientist？<br><b>实践：</b>制定角色与责任分配框架、定期 review 与 audit 确保合规</p></div>
+  </div>
+
+  <figure>
+    <div class="ftitle">图 2-2　招聘 AI 偏见：从历史数据到自我强化的闭环<span>Canvas 上的 AI bias Word 案例 · 期末若考「举例说明 AI bias」就照这个逻辑写</span></div>
+    <svg viewBox="0 0 900 372" role="img" aria-label="AI 招聘偏见反馈循环">
+      <!-- center -->
+      <rect x="322" y="140" width="256" height="86" rx="12" class="box boxr"/>
+      <text x="450" y="166" text-anchor="middle" class="ttl" style="fill:#d5484c">Garbage in, garbage out</text>
+      <text x="450" y="188" text-anchor="middle" class="sub">模型从「不代表公平招聘流程」的数据里</text>
+      <text x="450" y="206" text-anchor="middle" class="sub">学到了不准确、不公平的模式</text>
+
+      <!-- loop nodes -->
+      <g class="node"><rect x="20" y="30" width="216" height="72" rx="10" class="box boxa"/>
+        <text x="34" y="52" class="ttl">① 历史招聘数据本身有偏</text>
+        <text x="34" y="71" class="sub">近十年该部门约 85% 录用为男性</text>
+        <text x="34" y="88" class="sub">且毕业院校集中在少数几所</text></g>
+      <g class="node"><rect x="664" y="30" width="216" height="72" rx="10" class="box boxa"/>
+        <text x="678" y="52" class="ttl">② 模型学到伪关联</text>
+        <text x="678" y="71" class="sub">"women" ≈ not hired</text>
+        <text x="678" y="88" class="sub">院校（部分专业男性主导）也成信号</text></g>
+      <g class="node"><rect x="664" y="150" width="216" height="72" rx="10" class="box"/>
+        <text x="678" y="172" class="ttl">③ 打分出现落差</text>
+        <text x="678" y="191" class="sub">A 男·目标院校 → 高分</text>
+        <text x="678" y="208" class="sub">B 女·同等能力经验 → 低分</text></g>
+      <g class="node"><rect x="664" y="270" width="216" height="72" rx="10" class="box boxr"/>
+        <text x="678" y="292" class="ttl">④ 简历被自动拒绝</text>
+        <text x="678" y="311" class="sub">B 根本到不了 HR 人手</text>
+        <text x="678" y="328" class="sub">歧视性结果在现实中落地</text></g>
+      <g class="node"><rect x="322" y="270" width="256" height="72" rx="10" class="box boxr"/>
+        <text x="336" y="292" class="ttl">⑤ 女性录用更少 → 新数据更偏</text>
+        <text x="336" y="311" class="sub">偏差数据再次进入训练，形成 vicious circle</text>
+        <text x="336" y="328" class="sub">偏见被不断放大、自我固化</text></g>
+      <g class="node"><rect x="20" y="150" width="216" height="72" rx="10" class="box boxg"/>
+        <text x="34" y="172" class="ttl">✚ 缓解措施（插断闭环）</text>
+        <text x="34" y="191" class="sub">多样/具代表性的训练数据</text>
+        <text x="34" y="208" class="sub">统计方法 + 公平性指标定期审计</text></g>
+      <g class="node"><rect x="20" y="270" width="216" height="72" rx="10" class="box boxg"/>
+        <text x="34" y="292" class="ttl">✚ 开发过程多元视角</text>
+        <text x="34" y="311" class="sub">diverse teams 参与模型开发</text>
+        <text x="34" y="328" class="sub">避免单一群体定义「好候选人」</text></g>
+
+      <!-- arrows around the loop -->
+      <path d="M236 66 H664" class="arrr dash"/>
+      <path d="M772 102 V150" class="arrr"/>
+      <path d="M772 222 V270" class="arrr"/>
+      <path d="M664 306 H578" class="arrr"/>
+      <path d="M322 306 H236" class="arrr"/>
+      <path d="M128 270 V222" class="arrg dash"/>
+      <path d="M128 150 V102" class="arrg dash"/>
+      <path d="M236 186 H320" stroke="#0e9b76" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+      <text x="20" y="362" class="sub">影响（要会写）：biased algorithm → hiring / lending / auditing 等场景的歧视性决策；利益相关者对经济流程与 AI 系统失去信任。</text>
+    </svg>
+    <figcaption><b>读图：</b>答题不必写长案例，但要保住这条因果链：<b>有偏的历史数据 → 模型学到伪关联 → 裁决直接作用于真人 → 结果反过来污染下一轮数据</b>。注意点出 B 其实毕业于质量更好、性别更均衡的院校且能力经验与 A 相当——这正说明模型抓的是「历史偏见」而不是「能力」。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="ftitle">图 2-3　准确率 vs 可解释性的权衡<span>为什么老师反复建议「用简单模型 + 可视化 + 文档」</span></div>
+    <svg viewBox="0 0 900 262" role="img" aria-label="准确率与可解释性权衡散点图">
+      <line x1="90" y1="216" x2="852" y2="216" stroke="#c9cfdb" stroke-width="1.6"/>
+      <line x1="90" y1="216" x2="90" y2="24" stroke="#c9cfdb" stroke-width="1.6"/>
+      <text x="90" y="238" class="sub">低 可解释性 / interpretability →</text>
+      <text x="700" y="238" class="sub">高</text>
+      <text x="12" y="34" class="sub">高</text>
+      <text x="12" y="212" class="sub">低</text>
+      <text x="14" y="130" class="sub" transform="rotate(-90 20 130)">预测准确率 accuracy</text>
+      <path d="M120 196 C300 190 500 120 820 44" stroke="#7148b6" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+      <g class="node"><circle cx="150" cy="192" r="11" fill="#0e9b76"/>
+        <text x="168" y="188" class="lbl">Linear regression / OLS</text>
+        <text x="168" y="205" class="sub">好解释：系数直接读得出方向</text></g>
+      <g class="node"><circle cx="430" cy="152" r="11" fill="#2f5fe0"/>
+        <text x="448" y="148" class="lbl">Decision tree</text>
+        <text x="448" y="165" class="sub">路径可画出来给人看</text></g>
+      <g class="node"><circle cx="792" cy="52" r="11" fill="#d5484c"/>
+        <text x="660" y="44" class="lbl">Deep learning（black box）</text>
+        <text x="660" y="61" class="sub">可能更准，但内部运作不透明</text></g>
+      <rect x="560" y="96" width="320" height="76" rx="9" class="box boxr"/>
+      <text x="574" y="118" class="lbl" style="fill:#d5484c">缺乏可见性的后果</text>
+      <text x="574" y="137" class="sub">skepticism &amp; resistance to adoption</text>
+      <text x="574" y="155" class="sub">→ 用可视化、文档、责任框架补回来</text>
+      <text x="110" y="60" class="sub">trade-off：复杂模型常更准，却更难解释</text>
+    </svg>
+    <figcaption><b>读图：</b>这条权衡把「透明与可解释」和「责任与问责」两个维度串起来了：越黑箱，越需要外部机制（文档、审计、明确谁负责）来兜底。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <h2><span class="idx">03</span>主线三：会计领域 AI 的五个未来趋势</h2>
+
+  <figure>
+    <div class="ftitle">图 3-1　五大趋势与它们改变的到底是什么<span>introductory，理解方向即可</span></div>
+    <svg viewBox="0 0 900 208" role="img" aria-label="AI 在会计中的五大未来趋势">
+      <g class="node"><rect x="12" y="34" width="166" height="132" rx="10" class="box boxb"/>
+        <text x="26" y="57" class="ttl">① Increased</text><text x="26" y="74" class="ttl">automation</text>
+        <text x="26" y="96" class="sub">数据录入 / 发票处理 /</text>
+        <text x="26" y="113" class="sub">银行对账</text>
+        <text x="26" y="135" class="sub">→ 会计师转向战略工作</text>
+        <text x="26" y="152" class="sub">→ re-skilling 需求</text></g>
+      <g class="node"><rect x="188" y="34" width="166" height="132" rx="10" class="box boxg"/>
+        <text x="202" y="57" class="ttl">② Enhanced</text><text x="202" y="74" class="ttl">predictive analytics</text>
+        <text x="202" y="96" class="sub">大数据库找模式、预测</text>
+        <text x="202" y="113" class="sub">real-time insights</text>
+        <text x="202" y="135" class="sub">scenario analysis 模拟</text>
+        <text x="202" y="152" class="sub">市场变化 / 经济波动</text></g>
+      <g class="node"><rect x="364" y="34" width="166" height="132" rx="10" class="box boxp"/>
+        <text x="378" y="57" class="ttl">③ Integration</text><text x="378" y="74" class="ttl">with blockchain</text>
+        <text x="378" y="96" class="sub">不可篡改 → 透明度</text>
+        <text x="378" y="113" class="sub">smart contracts 自动执行</text>
+        <text x="378" y="135" class="sub">实时异常 / 舞弊检测</text>
+        <text x="378" y="152" class="sub">加速审计与合规</text></g>
+      <g class="node"><rect x="540" y="34" width="166" height="132" rx="10" class="box boxa"/>
+        <text x="554" y="57" class="ttl">④ Personalized</text><text x="554" y="74" class="ttl">client services</text>
+        <text x="554" y="96" class="sub">按客户数据给投资 /</text>
+        <text x="554" y="113" class="sub">节税建议</text>
+        <text x="554" y="135" class="sub">NLP → 更自然问答</text>
+        <text x="554" y="152" class="sub">chatbot / virtual assistant</text></g>
+      <g class="node"><rect x="716" y="34" width="172" height="132" rx="10" class="box"/>
+        <text x="730" y="57" class="ttl">⑤ Continuous</text><text x="730" y="74" class="ttl">learning</text>
+        <text x="730" y="96" class="sub">从新数据持续学习</text>
+        <text x="730" y="113" class="sub">随市场与法规调整模型</text>
+        <text x="730" y="135" class="sub">feedback loops 迭代</text>
+        <text x="730" y="152" class="sub">用户反馈兼顾伦理问题</text></g>
+      <text x="12" y="192" class="sub">共同主线：从「事后记录、历史报表」走向「实时、预测、自动执行、持续自适应」；同时把人推到判断、咨询与监督的位置。</text>
+    </svg>
+  </figure>
+
+  <figure>
+    <div class="ftitle">图 3-2　区块链为什么「写进去就很难改」<span>课堂视频的机制拆解，理解三层防护即可</span></div>
+    <svg viewBox="0 0 900 300" role="img" aria-label="区块链结构与防篡改机制">
+      <text x="16" y="24" class="ttl">链结构：每个块 = data + 本块 hash + 前一块 hash</text>
+      <g class="node"><rect x="16" y="38" width="212" height="92" rx="10" class="box boxb"/>
+        <text x="30" y="59" class="ttl">Block 1 · Genesis</text>
+        <text x="30" y="80" class="sub">data: 交易（sender/receiver/amount）</text>
+        <text x="30" y="98" class="mono">hash: 1A2B…　prev: —</text>
+        <text x="30" y="118" class="sub">首块没有前驱</text></g>
+      <path d="M228 84 H256" class="arr"/>
+      <g class="node"><rect x="258" y="38" width="212" height="92" rx="10" class="box boxr"/>
+        <text x="272" y="59" class="ttl" style="fill:#d5484c">Block 2（被篡改 ✗）</text>
+        <text x="272" y="80" class="sub">data 被改动 → hash 立刻改变</text>
+        <text x="272" y="98" class="mono">hash: 9F3C…　prev: 1A2B…</text>
+        <text x="272" y="118" class="sub" style="fill:#d5484c">后续块存的 prev hash 随即失效</text></g>
+      <path d="M470 84 H498" class="arrr"/>
+      <g class="node"><rect x="500" y="38" width="212" height="92" rx="10" class="box"/>
+        <text x="514" y="59" class="ttl">Block 3</text>
+        <text x="514" y="80" class="sub">data + hash + prev(Block2)</text>
+        <text x="514" y="98" class="mono">hash: 7D10…　prev: 9F3C…?</text>
+        <text x="514" y="118" class="sub">指向失效 → 整条后续链无效</text></g>
+      <text x="16" y="158" class="sub">hash 像指纹：块内容一变，hash 就变，所以「检测改动」很容易；但光靠 hash 不够，计算机每秒能算几十万次 hash。</text>
+
+      <line x1="16" y1="172" x2="884" y2="172" stroke="#e2e7f1"/>
+      <text x="16" y="194" class="ttl">三层防护叠加，才让篡改「几乎不可能」</text>
+      <g class="node"><rect x="16" y="206" width="272" height="76" rx="10" class="box boxp"/>
+        <text x="30" y="228" class="lbl">① Hashing + 链式引用</text>
+        <text x="30" y="248" class="sub">改一块 → 后面所有块都要重算</text>
+        <text x="30" y="266" class="sub">hash 变化可被任何节点发现</text></g>
+      <g class="node"><rect x="300" y="206" width="272" height="76" rx="10" class="box boxp"/>
+        <text x="314" y="228" class="lbl">② Proof of work</text>
+        <text x="314" y="248" class="sub">故意放慢新块生成（比特币约 10 分钟）</text>
+        <text x="314" y="266" class="sub">重算全部后续块的 PoW 成本极高</text></g>
+      <g class="node"><rect x="584" y="206" width="300" height="76" rx="10" class="box boxp"/>
+        <text x="598" y="228" class="lbl">③ Distributed P2P + consensus</text>
+        <text x="598" y="248" class="sub">每人一份完整副本，新块须全网验证同意</text>
+        <text x="598" y="266" class="sub">要成功须改全部块 + 重做 PoW + 控制 &gt;50% 网络</text></g>
+    </svg>
+    <figcaption><b>读图：</b>区块链是 distributed ledger，完全开放、数据一旦记录很难更改。把它和 AI 组合的价值在于：交易可追踪可验证（transparency）、智能合约按预设条件自动执行减少人工监督、去中心化降低舞弊空间、AI 可实时扫链上记录找异常并 streamlined audit。<b>Smart contracts</b> 是存在链上的简单程序，可按条件自动兑换。</figcaption>
+  </figure>
+  <div class="note">视频里还提到区块链最早 1991 年由研究者提出用于给数字文档打时间戳（防倒签/篡改，类似公证），后来被 Satoshi Nakamoto 用于比特币；如今还扩展到医疗记录、数字公证、收税等场景。转写中的年份识别有误，年份以课件/视频为准。</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <h2><span class="idx">04</span>期末考点地图 <span class="tag t-amber">★ 最该先看</span></h2>
+  <p class="lead">以下按老师 review 全学期 PPT 的顺序整理。「不考」是老师明确说 will not be tested / we can ignore 的内容；标 ★ 的是被反复强调的高概率点。</p>
+
+  <figure>
+    <div class="ftitle">图 4-1　全学期章节路线：哪些要停、哪些可跳过<span>Ch7 未出现在本次 review；Ch2 整章略过</span></div>
+    <svg viewBox="0 0 900 132" role="img" aria-label="章节重点分布路线图">
+      <line x1="40" y1="62" x2="860" y2="62" stroke="#d8deea" stroke-width="3" stroke-dasharray="7 6"/>
+      <g class="node"><circle cx="60" cy="62" r="13" fill="#2f5fe0"/><text x="60" y="94" text-anchor="middle" class="lbl">Ch1</text><text x="60" y="110" text-anchor="middle" class="sub">假设/报表</text></g>
+      <g class="node"><circle cx="148" cy="62" r="9" fill="#c9cfdb"/><text x="148" y="94" text-anchor="middle" class="sub">Ch2</text><text x="148" y="110" text-anchor="middle" class="sub">整章略过</text></g>
+      <g class="node"><circle cx="236" cy="62" r="14" fill="#2f5fe0"/><text x="236" y="94" text-anchor="middle" class="lbl">Ch3</text><text x="236" y="110" text-anchor="middle" class="sub">共同比分析★</text></g>
+      <g class="node"><circle cx="324" cy="62" r="14" fill="#2f5fe0"/><text x="324" y="94" text-anchor="middle" class="lbl">Ch4</text><text x="324" y="110" text-anchor="middle" class="sub">完整性★</text></g>
+      <g class="node"><circle cx="412" cy="62" r="16" fill="#c9820a"/><text x="412" y="94" text-anchor="middle" class="lbl">Ch5</text><text x="412" y="110" text-anchor="middle" class="sub">REA 循环★</text></g>
+      <g class="node"><circle cx="500" cy="62" r="15" fill="#2f5fe0"/><text x="500" y="94" text-anchor="middle" class="lbl">Ch6</text><text x="500" y="110" text-anchor="middle" class="sub">SQL 查询★</text></g>
+      <g class="node"><circle cx="588" cy="62" r="16" fill="#c9820a"/><text x="588" y="94" text-anchor="middle" class="lbl">Ch8</text><text x="588" y="110" text-anchor="middle" class="sub">ML 四类型★</text></g>
+      <g class="node"><circle cx="676" cy="62" r="16" fill="#c9820a"/><text x="676" y="94" text-anchor="middle" class="lbl">Ch9</text><text x="676" y="110" text-anchor="middle" class="sub">幻觉/ stakeholder★</text></g>
+      <g class="node"><circle cx="764" cy="62" r="12" fill="#2f5fe0"/><text x="764" y="94" text-anchor="middle" class="lbl">Ch10</text><text x="764" y="110" text-anchor="middle" class="sub">分析模型</text></g>
+      <g class="node"><circle cx="852" cy="62" r="16" fill="#d5484c"/><text x="852" y="94" text-anchor="middle" class="lbl">本周</text><text x="852" y="110" text-anchor="middle" class="sub">Bias★</text></g>
+      <text x="40" y="26" class="sub">● 蓝 = 需复习　● 橙 = 高频强调　● 红 = 今天唯一重点　● 灰 = 可忽略</text>
+    </svg>
+    <figcaption><b>读图：</b>复习顺序建议按「本周 Bias → Ch8/Ch9（AI 主线）→ Ch5/Ch6（REA + SQL 要动手练）→ Ch1/Ch3/Ch4（概念与读表）→ Ch10（写 prompt）」推进。</figcaption>
+  </figure>
+
+  <div class="filters">
+    <button class="btn on" data-f="all">全部章节</button>
+    <button class="btn" data-f="yes">只看「要考」</button>
+    <button class="btn" data-f="no">只看「不考 / 可忽略」</button>
+    <span class="tiny">切换只影响显示，不影响自查清单</span>
+  </div>
+
+  <div id="chaps">
+    <!-- Ch1 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 1</b><span class="tag t-blue">会计基础</span><span class="pg">p36 · p51</span><span class="tag t-green">要考</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li><b>Accounting assumptions</b>：4 个里至少熟悉 <b>3 个</b>，能用自己的话解释（不要求背原句）。期中已考 <b>accounting principles</b>，不再考。</li>
+          <li><b>Accounting constraints</b>（p36）两个，要能 discuss。</li>
+          <li><b>交易判定</b>（p51）：能判断哪些业务活动属于 accounting transaction —— 看它是否影响会计等式（assets / liabilities / equity）。</li>
+          <li><b>四张报表</b>里只需 <b>income statement + balance sheet</b>：给出一张表要能简述。<span class="tag t-amber">★</span> 关键区分：balance sheet = <b>a point in time</b>（特定日期 / as at）；income statement = <b>over a period</b>（for the month/year ended）。利润表 = revenue − expenses → net income。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul>
+          <li>Transaction analysis（期中已考，final 不再考）</li>
+          <li>T account 相关分析（Ch2 整章 ignore）</li>
+          <li>Cash flow statement、statement of owners' equity、notes</li>
+          <li>不要求亲手画财务报表</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <!-- Ch2 -->
+    <div class="chap skip" data-t="no">
+      <div class="ch"><b>Chapter 2</b><span class="tag t-gray">Debit / Credit · T account</span><span class="tag t-gray">整章忽略</span></div>
+      <div class="cols"><div><h5 class="yes">✓ 要掌握</h5><ul><li>无 —— 老师原话 "we ignore the total chapter two"</li></ul></div>
+      <div><h5 class="no">✗ 不考</h5><ul><li>借贷记账细节、明细账 / 总账定义、T account 分析全部不考</li></ul></div></div>
+    </div>
+
+    <!-- Ch3 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 3</b><span class="tag t-blue">年报分析</span><span class="tag t-green">要考 ★</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li><b>流动资产 vs 非流动资产</b>：能否容易转换为现金来区分；给出 balance sheet 要能归类。负债与权益部分不用管。</li>
+          <li><b>Common-size balance sheet</b>：所有项目以 <b>total assets = 100%</b> 缩放；Canvas 有示范案例，务必看一遍。</li>
+          <li><b>Common-size income statement</b>：能对 1–2 个成分的剧烈变化做简单解读，例如「Year 1→Year 2 净利率大幅下降，主因是收入占比明显下滑」。不必逐项分析。</li>
+          <li>知道利润表提供 net income 信息（收入减费用）即可，公式不必背。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>现金流表、权益变动表、notes、Lucky example</li><li>不要求做比率计算</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Ch4 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 4</b><span class="tag t-blue">传统系统 → REA / 关系模型</span><span class="pg">p5 · p39–42</span><span class="tag t-green">要考 ★</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li>传统 double-entry bookkeeping 的 <b>2 个 strengths + 2 个 limitations</b>（期中已考，仍建议准备）。</li>
+          <li><b>REA / IRM model</b> 的 <b>2 个 strengths + 2 个 limitations</b>（p5）。</li>
+          <li>能讨论「传统财务信息系统能否披露所有对外部使用者有用的信息」→ 当然不能，部分财务与非财务信息都无法披露。</li>
+          <li><b>Foreign key</b> 用来连接两张表。</li>
+          <li><span class="tag t-amber">★</span> <b>三条完整性原则</b>（p39）：<b>entity integrity</b>（主键不能缺失）、<b>referential integrity</b>（p40 左右正确 / 右侧错误的例子要能说清为什么）、<b>one fact one place</b>（p40–42，两类错误：<b>one fact in multiple places</b> / <b>multiple facts in one place</b>）。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>Attributes、multiplicities（期中已考，final 不考细节，最多考整体 pattern）</li><li>Conceptual → relational table 的转换</li><li>Transaction analysis、T account</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Ch5 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 5 / Week 5</b><span class="tag t-blue">REA 核心与业务循环</span><span class="pg">p11 · p21/24 · p23</span><span class="tag t-amber">★ 高频</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li><b>REA core pattern 的三条 association</b>：要能记住名字。题目会给一个简化底图，不需从零画，但要熟悉每个框与每条关联的构成。</li>
+          <li><b>Acquisition / purchase cycle</b>（p11）：整张 pattern 要花时间理解并记忆；p 后面那张「不同 inventory / 不同 agent」的复杂版本逻辑相同，也有用。</li>
+          <li><b>Revenue / sales cycle</b>（p21 或 p24）：与采购循环很相似，<b>要能说出差别</b>。</li>
+          <li><span class="tag t-amber">★</span> 扩展模型只考两个关联：<b>proposition</b> 与 <b>reservation</b>。不要求写名字，但要能描述作用：<br>· proposition → instigation event = <b>sales call</b>，销售员给潜在客户打电话、介绍公司产品；<br>· reservation → commitment event = <b>sale order</b>，签约后把相应 inventory 为客户预留 / 保留。<br>之后才是 delivery 与收款。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>attributes 页、multiplicity 页</li><li>custody / assignment / responsibility 关联</li><li>fulfillment、reversal、typification 及其他 expansion</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Ch6 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 6 / Week 6</b><span class="tag t-blue">Access 与 SQL 查询</span><span class="pg">p39 · p41 · p50 前后</span><span class="tag t-amber">★ 要动手</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li><b>SQL</b>：p39 起各语句的顺序与作用。<span class="tag t-amber">★</span> <b>p41 题型</b>：给 customer table + cash receipt table（含行列）和一段 SQL，要求<b>手写出查询结果表</b>；老师会改表名、改顺序，别背原题。</li>
+          <li>可选列、可选行（SELECT / WHERE）。<b>Comparison operators</b> 要认得：<span class="en">&gt;=</span>、<span class="en">&lt;&gt;</span>（不等于）、<span class="en">BETWEEN</span>（两个日期端点<b>都包含</b>的区间）。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>Inner join / outer join（老师判断太复杂，ignore）</li><li>p52 起一切计算、QBE（已有 quiz，不再考）</li><li>上机建库操作 —— final 是 paper based</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Ch8 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 8</b><span class="tag t-purple">AI 基础 · 四种机器学习</span><span class="pg">至 p25</span><span class="tag t-amber">★ 高频</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li><span class="tag t-amber">★</span> <b>四种 machine learning 类型</b>（到 p25 全部）：每种的<b>基本思想 + 例子 + pros and cons</b> 都要能说。本章股价预测用的 supervised 就是其一。</li>
+          <li><b>AI 会计六大关键技术</b>：可能挑 1–3 个要你简述 —— deep learning、<b>NLP</b>（如何实现）、<b>generative AI</b>（为什么有用）、<b>RPA</b>、<b>OCR</b>（为何有用、怎么落地）等。</li>
+          <li><b>Advantages / disadvantages</b> 各至少 2 条（凡见 pros &amp; cons 都要准备 essay）。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>AI 历史（introductory）</li><li>ML vs deep learning 的区别（老师觉得不好考）</li><li>技术方程 / 线性回归模型细节、应用章节多数介绍性内容、AI powered tools、evolution of AI</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Ch9 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 9 / Week 9</b><span class="tag t-purple">利益相关者 · AI 幻觉</span><span class="pg">p15–17 · p36</span><span class="tag t-amber">★ 高频</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li>11 类 <b>stakeholders</b> 里至少能讲 <b>5–6 类</b>：每类的角色、关心什么问题、若用 AI 辅助决策该问什么。课堂细讲过 <b>investors / creditors / supplier / auditor / regulator</b>；选 competitors、community 等只要合理也给分。每类至少能写出 2 个相关点。</li>
+          <li><span class="tag t-amber">★</span> <b>Prompt vs Question</b>：要求写 <b>prompt</b> 就要更详细、更长、给 AI 清晰指引；只要求写 <b>questions</b> 则简单问句即可。AI 工具任选。<b>问题太简单（如 "Please analyze trend for me"）拿不到高分。</b></li>
+          <li><b>AI hallucination</b>：定义 + 简单案例/例子 + <b>mitigation</b>（p36）。相关页面都要看懂。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>AI 在事务所 / 审计 firm 的应用（老师自评 "nothing much to be tested"）</li><li>use of education and the future</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Ch10 -->
+    <div class="chap" data-t="yes">
+      <div class="ch"><b>Chapter 10 / Week 10</b><span class="tag t-blue">财务报表分析模型</span><span class="tag t-green">要考</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li>除 value chain 外共 <b>8 种 analytical models</b>，至少熟悉 <b>3–4 种</b>，能针对给定模型设计相关 prompt / 问题。</li>
+          <li>对应关系示例：问 <b>liquidity ratios</b> → <b>ratio analysis</b>；问<b>趋势</b> → <b>trend analysis</b>；<b>Porter's Five Forces</b> 只要沾到其中任一 force 就算对，<b>不必写出五个 force，也不必解释模型本身</b>。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 不考 / 可忽略</h5><ul><li>Ratio analysis 那份 PPT 不用看 —— <b>不做任何计算</b></li></ul></div>
+      </div>
+    </div>
+
+    <!-- Today -->
+    <div class="chap today" data-t="yes">
+      <div class="ch"><b>本周新章（AI + 资本市场 / 伦理 / 趋势）</b><span class="pg">p27–29</span><span class="tag t-red">唯一重点：Bias &amp; Fairness</span></div>
+      <div class="cols">
+        <div><h5 class="yes">✓ 要掌握</h5><ul>
+          <li><span class="tag t-amber">★</span> <b>AI bias 的例子</b>：读 Canvas 上的 <span class="en">AI bias</span> Word 文件，按图 2-2 的因果链做简要描述即可，不必写长案例。</li>
+          <li><b>Impact</b>：歧视性决策（hiring / lending / auditing）、信任受损。</li>
+          <li><b>Mitigation strategies</b>：多样化训练数据、统计方法与 fairness metrics 定期审计、多元团队参与开发。</li>
+          <li>顺带记住 <b>garbage in, garbage out</b> —— 它同时解释了股价预测失准与偏见放大。</li>
+        </ul></div>
+        <div><h5 class="no">✗ 其余全部 introductory / 可忽略</h5><ul><li>OLS 方程与系数计算、SAS/Stata 语法细节、Python 代码</li><li>Floridi 五原则、隐私、可解释性、问责的细节（理解就好）</li><li>区块链机制、五大未来趋势的细节</li><li>视频里 98% 准确率等故事（可作为 essay 素材，非考点）</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>高频问法速查</h3>
+  <table>
+    <tr><th style="width:26%">如果题目这样问</th><th>你该给什么</th></tr>
+    <tr><td>briefly discuss <b>strengths and limitations</b> of …</td><td class="y">2 条优点 + 2 条缺点，各带一句解释。适用：double-entry、REA/IRM、AI（Ch8）</td></tr>
+    <tr><td>provide / describe <b>an example</b> of AI bias</td><td class="y">历史数据偏 → 伪关联 → A/B 评分落差 → 自动拒绝 → 反馈闭环（图 2-2），再补影响与缓解</td></tr>
+    <tr><td>design a <b>prompt</b> for a stakeholder / analytical model</td><td class="y">长、具体、有角色与输出要求；别写成一句简单 question；与指定视角/模型强相关</td></tr>
+    <tr><td>given tables + SQL code, show the <b>query result</b></td><td class="y">逐行画结果表；注意 WHERE 条件、列顺序、BETWEEN 含端点</td></tr>
+    <tr><td>briefly introduce this <b>financial statement</b></td><td class="y">说清它反映什么（net income / financial position）+ point in time vs period + 主要构成</td></tr>
+    <tr><td>explain <b>proposition / reservation</b> in revenue cycle</td><td class="y">sales call 推介产品 / sale order 后预留库存，不必背术语名</td></tr>
+  </table>
+
+  <div class="card">
+    <h3 style="margin-top:0">✅ 考前自查清单 <span class="tiny">（勾选状态保存在本机浏览器，刷新不丢）</span></h3>
+    <div id="checks"></div>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <h2><span class="idx">05</span>术语速查与转写校正</h2>
+  <div class="grid g2">
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">中英对照（卷面大概率是英文）</h3>
+      <table style="margin:0">
+        <tr><th>中文</th><th>English</th></tr>
+        <tr><td>监督学习 / 带标签数据</td><td>supervised learning / labeled data</td></tr>
+        <tr><td>自变量 / 因变量</td><td>independent (X) / dependent (Y) variable</td></tr>
+        <tr><td>普通最小二乘回归</td><td>OLS regression · PROC REG</td></tr>
+        <tr><td>账面市值比 / 净资产收益率</td><td>book-to-market (BM) / ROE</td></tr>
+        <tr><td>过拟合 / 历史关系失效</td><td>overfitting / relationships may break down</td></tr>
+        <tr><td>偏见与公平 / 反馈闭环</td><td>bias and fairness / vicious circle</td></tr>
+        <tr><td>透明度与可解释性 / 黑箱</td><td>transparency &amp; explainability / black box</td></tr>
+        <tr><td>责任与问责</td><td>responsibility &amp; accountability</td></tr>
+        <tr><td>AI 幻觉 / 缓解</td><td>AI hallucination / mitigation</td></tr>
+        <tr><td>共同比报表</td><td>common-size financial statement</td></tr>
+        <tr><td>实体 / 参照完整性</td><td>entity / referential integrity</td></tr>
+        <tr><td>一事实一地</td><td>one fact, one place</td></tr>
+        <tr><td>命题 / 预留关联</td><td>proposition / reservation</td></tr>
+        <tr><td>工作量证明 / 智能合约</td><td>proof of work / smart contracts</td></tr>
+        <tr><td>论述题</td><td>essay question</td></tr>
+      </table>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="margin-top:0">转写误识别校正 <span class="tag t-gray">以课件为准</span></h3>
+      <p class="small">录音自动转写里有明显识别错误，复习时别被带偏：</p>
+      <table style="margin:0">
+        <tr><th>转写里出现</th><th>应为</th></tr>
+        <tr><td>Gbt / 1oo4 / order data</td><td>gvkey（公司标识）/ 公司编号 / annual data</td></tr>
+        <tr><td>Bn ratio / Bm ratio</td><td>book-to-market ratio (BM)</td></tr>
+        <tr><td>Iem / Irm / Ryan / Rea / I model</td><td>REA model（同一模型的不同误听）</td></tr>
+        <tr><td>weak side / Weak six</td><td>Week 6（Access / SQL 那份 PPT）</td></tr>
+        <tr><td>asset question</td><td>essay question（论述题）</td></tr>
+        <tr><td>Spss / Sas / stata</td><td>SPSS / SAS / Stata</td></tr>
+        <tr><td>Grok</td><td>课堂上用来跑回归的某 AI 工具（泛指即可）</td></tr>
+        <tr><td>2900 / Satoshi 年份</td><td>年份识别有误，比特币相关年份以视频/课件为准</td></tr>
+        <tr><td>audit choice</td><td>另一个回归输出示例的因变量，非本章股价案例</td></tr>
+        <tr><td>"we tonight go to…" 等中文夹杂</td><td>ASR 串入的现场杂音，可忽略</td></tr>
+      </table>
+      <div class="note" style="margin-bottom:0">考试日期、教室、及格口径均按录音原话记录，<b>务必以 Canvas / 系里正式通知为最终依据</b>。</div>
+    </div>
+  </div>
+
+  <div class="good"><b>一句话收尾：</b>把这页的图 1-1、图 1-2、图 2-2、图 4-1 四张图能对着白纸复述出来，再加上第 04 节清单逐项打勾，这章和整学期的复习就基本稳了。<span class="en">Good luck for the final.</span></div>
+
+  <div class="foot">
+    本页由课堂录音转写整理，图表为内联 SVG / CSS 代码绘制，可离线打开、可直接打印。<br>
+    内容为复习辅助，考点范围与考务信息请以授课教师课件、Canvas 公告及系里正式通知为准。
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  /* nav highlight */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, {rootMargin:'-12% 0px -72% 0px', threshold:0});
+    secs.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* chapter filter */
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.btn[data-f]'));
+  var chaps = Array.prototype.slice.call(document.querySelectorAll('#chaps .chap'));
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.getAttribute('data-f');
+      chaps.forEach(function(c){
+        c.style.display = (f === 'all' || c.getAttribute('data-t') === f) ? '' : 'none';
+      });
+    });
+  });
+
+  /* checklist with localStorage */
+  var items = [
+    '能画出「传统编程 vs 监督学习」的差别，并说清为什么股价预测是 supervised learning',
+    '能口述 define Y → 选特征 → 收历史数据 → 训练 → 用最新数据预测 的流程，并写出 garbage in garbage out 的含义',
+    '能写出 AI 预测股价的 3 条以上局限（过拟合、实时事件、情绪分析被误导、虚假高收益宣传…）',
+    '能按因果链复述招聘 AI 偏见案例（85% 男性 + 院校集中 → 伪关联 → 自动拒 → 闭环）',
+    '能写出偏见的影响 + 三类缓解策略（多样数据 / 定期审计 + fairness metrics / 多元团队）',
+    'Ch1：4 个 accounting assumptions 至少能讲 3 个，2 个 constraints 能 discuss',
+    'Ch1：能区分 balance sheet（时点）与 income statement（期间），并简述两张表',
+    'Ch3：会用 total assets = 100% 做 common-size balance sheet；会解读 income statement 占比变化',
+    'Ch4：double-entry 与 REA 各能写 2 优点 2 缺点',
+    'Ch4：entity integrity / referential integrity / one fact one place 三类都能举出对错例子',
+    'Ch5：记得 REA core pattern 三条 association；能画 purchase 与 sales cycle 的框与关联',
+    'Ch5：能用 sales call 与 sale order 描述 proposition / reservation',
+    'Ch6：给两张表 + 一段 SQL 能手写结果表；认得 >=、<>、BETWEEN（含端点）',
+    'Ch8：四种 ML 类型各自的基本思想、例子、优缺点都能说；六大关键技术能挑 2–3 个简述',
+    'Ch8：AI 的 2 优点 + 2 缺点',
+    'Ch9：能讲 5–6 类 stakeholders 的角色与关切，并写出「长而具体」的 prompt（不是简单 question）',
+    'Ch9：AI hallucination 定义 + 例子 + mitigation（p36）',
+    'Ch10：8 种 analytical models 里熟悉 3–4 种，能按模型设计相关 prompt（liquidity→ratio、趋势→trend、Porter 任一 force）',
+    '本周：p27–29 的 bias 例子 / 影响 / 缓解三块已看完',
+    '考务：已核对自己的考场是 LT13 还是 B5；已知按分值分配答题篇幅'
+  ];
+  var box = document.getElementById('checks');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('aicc_final_checks') || '{}'); } catch(e){ saved = {}; }
+
+  function update(){
+    var done = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('input'), function(i){
+      if(i.checked) done++;
+      i.parentNode.classList.toggle('done', i.checked);
+    });
+    var total = box.querySelectorAll('input').length;
+    document.getElementById('pct').textContent = Math.round(done/total*100) + '%';
+    document.getElementById('bar').style.width = (done/total*100) + '%';
+    document.getElementById('cnt').textContent = done + ' / ' + total + ' 项';
+  }
+  items.forEach(function(t, idx){
+    var lab = document.createElement('label');
+    lab.className = 'chk';
+    var inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.dataset.k = 'k' + idx;
+    inp.checked = !!saved['k' + idx];
+    var sp = document.createElement('span');
+    sp.textContent = t;
+    lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab);
+    inp.addEventListener('change', function(){
+      saved['k' + idx] = inp.checked;
+      try { localStorage.setItem('aicc_final_checks', JSON.stringify(saved)); } catch(e){}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
