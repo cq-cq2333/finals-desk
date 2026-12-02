@@ -1,8 +1,9 @@
 // 将资料放在 dist/materials/ 下，再按阅读顺序填写对应课程的 lessons。
 // 每节格式为 { title: "章节标题", file: "materials/课程代码/文件名.html" }。
 // 同一份 HTML 引用的图片和样式请保留原有的相对目录。
+const lecture13 = "LT-13 Jennifer & Haywood Cheung Lecture Theatre (LT13)";
 const courses = [
-  { code: "IS5113", name: "AI 伦理与法规", english: "AI Ethics and Regulations", day: 10, time: "18:30–20:30", art: "ethics", lessons: [
+  { code: "IS5113", name: "AI 伦理与法规", english: "AI Ethics and Regulations", day: 10, time: "18:30–20:30", room: "LT-13", venue: lecture13, building: "Yeung Kin Man Acad Building", seat: "0031", art: "ethics", lessons: [
   {
     "title": "第二节　AI伦理基础课程核心内容",
     "file": "materials/IS5113/lesson-2.html"
@@ -44,7 +45,7 @@ const courses = [
     "file": "materials/IS5113/lesson-11.html"
   }
 ] },
-  { code: "AC6761", name: "人工智能会计", english: "Artificial Intelligence Actg", day: 12, time: "09:30–12:30", art: "accounting", lessons: [
+  { code: "AC6761", name: "人工智能会计", english: "Artificial Intelligence Actg", day: 12, time: "09:30–12:30", room: "LT-13", venue: lecture13, building: "Yeung Kin Man Acad Building", seat: "0015", art: "accounting", lessons: [
   {
     "title": "第一节　人工智能会计",
     "file": "materials/AC6761/lesson-1.html"
@@ -82,7 +83,7 @@ const courses = [
     "file": "materials/AC6761/lesson-12.html"
   }
 ] },
-  { code: "IS5413", name: "数据库管理系统", english: "Database Management Systems", day: 14, time: "18:30–20:30", art: "database", lessons: [] },
-  { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", art: "analysis", lessons: [] },
-  { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", art: "finance", lessons: [] }
+  { code: "IS5413", name: "数据库管理系统", english: "Database Management Systems", day: 14, time: "18:30–20:30", room: "LT-13", venue: lecture13, building: "Yeung Kin Man Acad Building", seat: "0021", art: "database", lessons: [] },
+  { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", room: "4307", venue: "4307 Teaching Studio (Computer Lab)", building: "Li Dak Sum Yip Yio Chin A Bldg", seat: "0050", art: "analysis", lessons: [] },
+  { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "", art: "finance", lessons: [] }
 ];

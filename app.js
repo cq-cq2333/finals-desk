@@ -24,13 +24,13 @@ function hero(){
   const c = courses.find(item => Date.parse(year+'-12-'+item.day+'T'+item.time.split('–')[1]+':00+08:00') >= Date.now());
   if(!c) return '';
   const days = daysLeft(c);
-  return '<a class="ticket" href="'+courseHref(c)+'"><div class="ticket-main"><span class="ticket-label">'+icon('calendar')+' 下一场考试</span><h2>'+c.name+'</h2><div class="ticket-meta"><b>'+c.code+'</b><span>'+icon('clock')+c.time+'</span></div></div><div class="stub"><div class="stub-date">'+c.day+'<small>DEC</small></div><span>'+(days===0?'今天考试':'距考试 '+days+' 天')+'</span></div></a>';
+  return '<a class="ticket" href="'+courseHref(c)+'"><div class="ticket-main"><span class="ticket-label">'+icon('calendar')+' 下一场考试</span><h2>'+c.name+'</h2><div class="ticket-meta"><b>'+c.code+'</b><span>'+icon('clock')+c.time+'</span><span>'+icon('pin')+c.room+'</span></div></div><div class="stub"><div class="stub-date">'+c.day+'<small>DEC</small></div><span>'+(days===0?'今天考试':'距考试 '+days+' 天')+'</span></div></a>';
 }
 function card(c){
   return '<a class="card '+c.art+'" href="'+courseHref(c)+'"><div class="cover"><span class="course-code">'+c.code+'</span>'+diagram(c)+'</div><div class="card-info"><h3>'+c.name+'</h3><p lang="en">'+c.english+'</p><div class="card-foot"><span>'+icon('calendar')+'12 月 '+c.day+' 日</span><span>'+icon('book')+c.lessons.length+' 节</span></div></div></a>';
 }
 function overview(){return '<div class="page-title"><h1>期末复习台</h1><span class="edition">十二月考季</span></div>'+hero()+'<div class="section-heading"><h2>我的课程 <small>5</small></h2><span>按考试日期排列</span></div><div class="cards">'+courses.map(card).join('')+'</div>';}
-function schedule(){return '<div class="page-title"><h1>考试日程</h1><span class="edition">2026 年 12 月</span></div><div class="schedule">'+courses.map(c=>'<article class="exam-row '+c.art+'"><div class="exam-date"><small>DEC</small><strong>'+c.day+'</strong></div><div class="exam-content"><a href="'+courseHref(c)+'">'+c.name+'</a><span class="code-inline">'+c.code+'</span><p>'+icon('clock')+c.time+'</p></div></article>').join('')+'</div>';}
+function schedule(){return '<div class="page-title"><h1>考试日程</h1><span class="edition">2026 年 12 月</span></div><div class="schedule">'+courses.map(c=>'<article class="exam-row '+c.art+'"><div class="exam-date"><small>DEC</small><strong>'+c.day+'</strong></div><div class="exam-content"><a href="'+courseHref(c)+'">'+c.name+'</a><span class="code-inline">'+c.code+'</span><p>'+icon('clock')+c.time+'</p><p>'+icon('pin')+c.venue+'</p>'+(c.building?'<p class="building">'+c.building+'</p>':'')+'</div>'+(c.seat?'<span class="seat">座位 '+c.seat+'</span>':'')+'</article>').join('')+'</div>';}
 function coursePage(c){
   const lessons=c.lessons;
   const crumb='<div class="crumb"><a href="#/">我的课程</a><span>/</span><a href="'+courseHref(c)+'">'+c.code+'</a></div>';
