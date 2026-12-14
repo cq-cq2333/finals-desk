@@ -83,7 +83,48 @@ const courses = [
     "file": "materials/AC6761/lesson-12.html"
   }
 ] },
-  { code: "IS5413", name: "数据库管理系统", english: "Database Management Systems", day: 14, time: "18:30–20:30", room: "LT-13", venue: lecture13, building: "Yeung Kin Man Acad Building", seat: "0021", art: "database", lessons: [] },
+  { code: "IS5413", name: "数据库管理系统", english: "Database Management Systems", day: 14, time: "18:30–20:30", room: "LT-13", venue: lecture13, building: "Yeung Kin Man Acad Building", seat: "0021", art: "database", lessons: [
+  {
+    "title": "Week 1　数据库环境与开发过程",
+    "file": "materials/IS5413/week1.html"
+  },
+  {
+    "title": "Week 2　数据库 ER 建模",
+    "file": "materials/IS5413/week2.html"
+  },
+  {
+    "title": "Week 3　数据库 ER 建模",
+    "file": "materials/IS5413/week3.html"
+  },
+  {
+    "title": "Week 4　ER 建模",
+    "file": "materials/IS5413/week4.html"
+  },
+  {
+    "title": "Week 5　物理数据库设计",
+    "file": "materials/IS5413/week5.html"
+  },
+  {
+    "title": "Week 6　SQL 入门",
+    "file": "materials/IS5413/week6.html"
+  },
+  {
+    "title": "Week 7　SQL 与数据库实现",
+    "file": "materials/IS5413/week7.html"
+  },
+  {
+    "title": "Week 8　SQL 聚合函数与多表连接",
+    "file": "materials/IS5413/week8.html"
+  },
+  {
+    "title": "Week 10　数据库应用开发",
+    "file": "materials/IS5413/week10.html"
+  },
+  {
+    "title": "Week 11　期末复习",
+    "file": "materials/IS5413/week11.html"
+  }
+] },
   { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", room: "4307", venue: "4307 Teaching Studio (Computer Lab)", building: "Li Dak Sum Yip Yio Chin A Bldg", seat: "0050", art: "analysis", lessons: [] },
   { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "0179", art: "finance", lessons: [] }
 ];

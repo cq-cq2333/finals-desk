@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL 聚合函数与多表连接 · 课堂复习页</title>
+<style>
+:root{
+  --navy:#12304f;
+  --navy-2:#1d4a72;
+  --teal:#0e7c86;
+  --teal-soft:#e3f3f3;
+  --orange:#d9762b;
+  --orange-soft:#fdf0e4;
+  --ink:#1d2b3a;
+  --muted:#63748a;
+  --line:#dde5ee;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --code-bg:#10243c;
+  --code-fg:#dce8f7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei","Helvetica Neue",Arial,sans-serif;
+  font-size:15.5px;
+  line-height:1.8;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(135deg,#0d2b48 0%,#174a6d 55%,#0e7c86 100%);
+  color:#fff;
+  padding:46px 40px 40px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-70px;top:-90px;width:340px;height:340px;
+  border:1px solid rgba(255,255,255,.16);border-radius:50%;
+  box-shadow:0 0 0 55px rgba(255,255,255,.045),0 0 0 115px rgba(255,255,255,.03);
+}
+.hero-inner{max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.hero .kicker{font-size:13px;letter-spacing:.16em;opacity:.78;margin:0 0 8px}
+.hero h1{margin:0;font-size:34px;line-height:1.35;letter-spacing:.5px}
+.hero .sub{margin:10px 0 20px;font-size:15px;opacity:.9;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+  padding:4px 12px;border-radius:20px;font-size:12.5px;
+}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:30px;padding:28px 24px 70px}
+.toc{
+  position:sticky;top:20px;align-self:start;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 14px;box-shadow:0 3px 14px rgba(18,48,79,.05);
+}
+.toc h3{margin:0 0 10px;font-size:13px;color:var(--muted);letter-spacing:.1em;padding-left:8px}
+.toc a{
+  display:block;padding:6px 10px;border-radius:7px;font-size:13.5px;color:#42556b;
+  border-left:3px solid transparent;transition:.18s;
+}
+.toc a:hover{background:#f1f6fb;text-decoration:none}
+.toc a.active{background:var(--teal-soft);border-left-color:var(--teal);color:#0a5f68;font-weight:600}
+.toc .toc-tools{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;text-align:center}
+
+main{min-width:0}
+section{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:26px 30px 30px;margin-bottom:22px;box-shadow:0 3px 14px rgba(18,48,79,.045);
+  scroll-margin-top:20px;
+}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #edf2f7;padding-bottom:12px;margin-bottom:20px}
+.sec-no{
+  font-size:12px;font-weight:700;color:#fff;background:var(--teal);
+  border-radius:6px;padding:2px 9px;letter-spacing:.06em;
+}
+h2{margin:0;font-size:22px;color:var(--navy);letter-spacing:.3px}
+h3{font-size:16.5px;color:var(--navy-2);margin:26px 0 10px}
+h4{font-size:14.5px;color:var(--navy-2);margin:18px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-left:22px;margin:9px 0}
+li{margin:5px 0}
+strong{color:var(--navy)}
+code.inline{
+  background:#eef3f9;border:1px solid #dde7f1;color:#0b5c73;
+  padding:1px 6px;border-radius:5px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:13px;
+}
+
+/* ---------- Notice / callout ---------- */
+.notice{
+  background:#fff8ec;border:1px solid #f2d5a8;border-left:4px solid var(--orange);
+  border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;color:#6b4a1f;
+}
+.tip{
+  background:var(--teal-soft);border-left:4px solid var(--teal);
+  border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;color:#0e5a61;
+}
+.notice b,.tip b{color:inherit}
+
+/* ---------- Table ---------- */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f0f5fa;color:var(--navy);font-weight:600;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafcff}
+td.del{color:#b1524a;text-decoration:line-through;text-decoration-color:#d9a19c}
+td.ok{color:#0b6a72;font-weight:600}
+
+/* ---------- Figure ---------- */
+figure{margin:18px 0 6px;background:#fbfdff;border:1px solid var(--line);border-radius:10px;padding:16px 18px 12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.6}
+.svg-title{font-size:13px;font-weight:600;fill:var(--navy)}
+.svg-label{font-size:11.5px;fill:#4a5f76}
+.svg-small{font-size:10.5px;fill:#6b7d92}
+.svg-num{font-size:12px;font-weight:700;fill:#fff}
+.svg-res{font-size:12.5px;font-weight:600;fill:var(--navy)}
+
+/* ---------- Function cards ---------- */
+.fn-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}
+.fn{
+  border:1px solid var(--line);border-radius:10px;padding:14px 12px;text-align:center;
+  background:linear-gradient(180deg,#fff,#f7fbff);
+}
+.fn .fname{font-family:Consolas,monospace;font-size:17px;font-weight:700;color:var(--teal);letter-spacing:.04em}
+.fn .fdesc{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.fn .fex{font-size:11.5px;color:#8b9bab;margin-top:7px;font-family:Consolas,monospace}
+
+/* ---------- Stat cards ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fbfdff}
+.stat .n{font-size:26px;font-weight:800;color:var(--orange);line-height:1.2}
+.stat .t{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* ---------- Exercise ---------- */
+.q{
+  border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;
+}
+.q-head{display:flex;gap:12px;align-items:flex-start;background:#f3f8fc;padding:12px 16px;border-bottom:1px solid var(--line)}
+.q-badge{
+  flex:0 0 auto;background:var(--navy);color:#fff;border-radius:6px;
+  font-size:12px;font-weight:700;padding:3px 9px;margin-top:2px;letter-spacing:.04em;
+}
+.q-title{font-weight:600;color:var(--navy);font-size:15.5px}
+.q-origin{font-size:12px;color:var(--muted);margin-top:1px}
+.q-body{padding:12px 16px 16px}
+.q-idea{font-size:14px;color:#42556b;margin:0 0 10px}
+details{
+  border:1px dashed #c9d8e6;border-radius:8px;background:#fafcff;margin-top:8px;
+}
+details summary{
+  cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--teal);font-weight:600;
+  list-style:none;user-select:none;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .ans{padding:0 14px 14px}
+
+/* ---------- Code ---------- */
+.code-wrap{position:relative;margin:10px 0 0}
+pre{
+  background:var(--code-bg);color:var(--code-fg);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:0;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:13px;line-height:1.75;
+}
+.copy-btn{
+  position:absolute;right:9px;top:9px;background:rgba(255,255,255,.12);color:#dce8f7;
+  border:1px solid rgba(255,255,255,.22);border-radius:6px;font-size:11.5px;
+  padding:3px 9px;cursor:pointer;transition:.18s;
+}
+.copy-btn:hover{background:rgba(255,255,255,.25)}
+.kw{color:#7fc8ff;font-weight:600}
+.st{color:#f5b97a}
+.nm{color:#a9e0b3}
+.cm{color:#7c8fa5;font-style:italic}
+.fn2{color:#c9a7ff}
+
+/* ---------- Venn grid ---------- */
+.venn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.venn{border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;background:#fbfdff}
+.venn svg{width:100%;height:auto;display:block}
+.venn .vname{font-family:Consolas,monospace;font-size:13.5px;font-weight:700;color:var(--navy);margin-top:6px}
+.venn .vdesc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px;min-height:38px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  background:var(--teal);color:#fff;border:none;border-radius:7px;
+  padding:7px 15px;font-size:13px;cursor:pointer;transition:.18s;
+  font-family:inherit;
+}
+.btn:hover{background:#0a646d}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid #b7d9da}
+.btn.ghost:hover{background:var(--teal-soft)}
+
+/* ---------- checklist ---------- */
+.check li{list-style:none;position:relative;padding-left:26px;margin:8px 0}
+.check li::before{
+  content:"";position:absolute;left:2px;top:8px;width:13px;height:13px;
+  border:2px solid var(--teal);border-radius:3px;
+}
+
+footer{
+  max-width:1280px;margin:0 auto;padding:0 24px 50px;color:var(--muted);font-size:12.5px;line-height:1.8;
+}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;padding:18px 14px 50px}
+  .toc{position:static;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .toc h3,.toc .toc-tools{width:100%}
+  .fn-grid{grid-template-columns:repeat(2,1fr)}
+  .venn-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-row{grid-template-columns:1fr}
+  section{padding:20px 18px}
+  .hero{padding:32px 20px}
+  .hero h1{font-size:26px}
+}
+@media print{
+  .toc,.copy-btn,.btn,.hero::after{display:none}
+  .layout{display:block;padding:0}
+  section{box-shadow:none;break-inside:avoid;border:1px solid #ccc}
+  details{display:block}
+  details .ans{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">课堂录音转写整理 · 2026.10.29</p>
+    <h1>SQL 聚合函数与多表连接 · 复习页</h1>
+    <p class="sub">从「一张表算总数」到「多张表拼信息」：MIN / MAX / SUM / AVG / COUNT、GROUP BY、ORDER BY、LIKE，以及 INNER / LEFT / RIGHT / FULL JOIN。全部示意图由页面内嵌 SVG 代码绘制，无需联网。</p>
+    <div class="chips">
+      <span class="chip">环境：SQL Server Management Studio</span>
+      <span class="chip">演示表：SalesReport（12 条记录）</span>
+      <span class="chip">7 道课堂练习</span>
+      <span class="chip">4 种 JOIN</span>
+      <span class="chip">单文件 · 离线可看</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc">
+    <h3>目录</h3>
+    <a href="#s0">00 转写纠错对照</a>
+    <a href="#s1">01 五个聚合函数</a>
+    <a href="#s2">02 GROUP BY 分组逻辑</a>
+    <a href="#s3">03 七道练习逐题精讲</a>
+    <a href="#s4">04 四种 JOIN 韦恩图</a>
+    <a href="#s5">05 三表关系与建表顺序</a>
+    <a href="#s6">06 综合题：Safety 课程</a>
+    <a href="#s7">07 一页速查 &amp; 自测</a>
+    <div class="toc-tools">
+      <button class="btn ghost" id="toggleAll" type="button">展开全部答案</button>
+    </div>
+  </nav>
+
+  <main>
+
+  <!-- ============ 0 ============ -->
+  <section id="s0">
+    <div class="sec-head"><span class="sec-no">00</span><h2>先把转写「翻译」回 SQL</h2></div>
+    <p>录音转写里混进了不少同音错词和系统音（游戏语音、闲聊），先做一次对照，后面读起来才不会卡壳。</p>
+    <table>
+      <thead><tr><th style="width:34%">转写里听到的</th><th style="width:33%">实际是</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td class="del">circles of a management studio / circle server</td><td class="ok">SQL Server Management Studio（SSMS）</td><td>连接分配的数据库，新建查询窗口</td></tr>
+        <tr><td class="del">drawing statement / joint statement / inner drawing</td><td class="ok">JOIN / INNER JOIN</td><td>"drawing" 是 JOIN 的误识别</td></tr>
+        <tr><td class="del">red door / roundtable / whole drawing</td><td class="ok">RIGHT JOIN / right table / FULL JOIN</td><td>讲四种连接类型那一段</td></tr>
+        <tr><td class="del">ice / some / contest / common star / comic star</td><td class="ok">AS / SUM / COUNT(*)</td><td>「逗号 + use ice 给它起名」= <code class="inline">AS 别名</code></td></tr>
+        <tr><td class="del">group five / older by 2 years / use number three</td><td class="ok">GROUP BY / ORDER BY 1、2、3</td><td>数字是 <strong>SELECT 列的序号</strong></td></tr>
+        <tr><td class="del">sales recourse / sales report / SO</td><td class="ok">SalesReport（销售记录表）</td><td>每行一条销售记录，共 12 行</td></tr>
+        <tr><td class="del">quantity sort / selling quality / price</td><td class="ok">QuantitySold / UnitPrice</td><td>销售额 = 数量 × 单价</td></tr>
+        <tr><td class="del">COO one / Co two …</td><td class="ok">'CO1'、'CO2' …</td><td>客户编号，字符串常量要加单引号</td></tr>
+        <tr><td class="del">percent sign / character after thinking</td><td class="ok">% 通配符（配合 LIKE）</td><td>代表任意长度的任意字符</td></tr>
+        <tr><td class="del">a vg / Max / min / count</td><td class="ok">AVG / MAX / MIN / COUNT</td><td>五个常用聚合函数</td></tr>
+      </tbody>
+    </table>
+    <div class="notice"><b>使用说明：</b>下面的 SQL 是依据讲解逻辑<strong>还原</strong>的，表名、列名以你自己的课件 / 数据库为准；转写中明确说出的结果数字（12 条、CO1=4、最高销售额 660）则按原样保留。</div>
+  </section>
+
+  <!-- ============ 1 ============ -->
+  <section id="s1">
+    <div class="sec-head"><span class="sec-no">01</span><h2>五个常用聚合函数</h2></div>
+    <p>聚合函数的共同点：<strong>把一列（或多列运算结果）的多行值，压成一个结果值</strong>。</p>
+    <div class="fn-grid">
+      <div class="fn"><div class="fname">MIN</div><div class="fdesc">给定列的最小值</div><div class="fex">MIN(UnitPrice)</div></div>
+      <div class="fn"><div class="fname">MAX</div><div class="fdesc">给定列的最大值</div><div class="fex">MAX(Qty*Price)</div></div>
+      <div class="fn"><div class="fname">SUM</div><div class="fdesc">数值列求和</div><div class="fex">SUM(QuantitySold)</div></div>
+      <div class="fn"><div class="fname">AVG</div><div class="fdesc">平均值</div><div class="fex">AVG(Qty*Price)</div></div>
+      <div class="fn"><div class="fname">COUNT</div><div class="fdesc">所选记录的行数</div><div class="fex">COUNT(*)</div></div>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 760 210" role="img" aria-label="聚合函数把多行压缩为一个结果的示意图">
+        <defs>
+          <marker id="arr1" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <path d="M0,0 L10,4 L0,8 z" fill="#0e7c86"/>
+          </marker>
+        </defs>
+        <text class="svg-title" x="18" y="22">① 一张表：12 条销售记录</text>
+        <text class="svg-title" x="400" y="22">② 聚合后：一个结果值</text>
+        <g>
+          <rect x="18" y="38" width="230" height="26" rx="4" fill="#e8f1f9" stroke="#c9dcea"/>
+          <rect x="18" y="68" width="230" height="26" rx="4" fill="#e8f1f9" stroke="#c9dcea"/>
+          <rect x="18" y="98" width="230" height="26" rx="4" fill="#e8f1f9" stroke="#c9dcea"/>
+          <rect x="18" y="128" width="230" height="26" rx="4" fill="#e8f1f9" stroke="#c9dcea"/>
+          <rect x="18" y="158" width="230" height="26" rx="4" fill="#e8f1f9" stroke="#c9dcea"/>
+          <text class="svg-label" x="30" y="56">Row 1 · ProductID / Qty / UnitPrice / CustomerID</text>
+          <text class="svg-label" x="30" y="86">Row 2 · …</text>
+          <text class="svg-label" x="30" y="116">Row 3 · …</text>
+          <text class="svg-label" x="30" y="146">Row 4 · …</text>
+          <text class="svg-label" x="30" y="176">… 直到 Row 12</text>
+        </g>
+        <line x1="262" y1="108" x2="386" y2="108" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr1)"/>
+        <text class="svg-small" x="266" y="92">COUNT / SUM / AVG</text>
+        <text class="svg-small" x="266" y="128">MAX(…) → 单值</text>
+        <g>
+          <rect x="400" y="42" width="330" height="42" rx="8" fill="#0e7c86"/>
+          <text class="svg-num" x="416" y="68">COUNT(*)  →  12</text>
+          <rect x="400" y="92" width="330" height="42" rx="8" fill="#1d4a72"/>
+          <text class="svg-num" x="416" y="118">SUM(Qty * UnitPrice)  →  总销售额</text>
+          <rect x="400" y="142" width="330" height="42" rx="8" fill="#d9762b"/>
+          <text class="svg-num" x="416" y="168">MAX(Qty * UnitPrice)  →  660</text>
+        </g>
+      </svg>
+      <figcaption>图 1　聚合 = 多行进、单值出。不加 GROUP BY 时，整张表就是一个「大组」，SELECT 里不能同时写未聚合的普通列。</figcaption>
+    </figure>
+
+    <h3>演示表 SalesReport 的字段（据讲解还原）</h3>
+    <table>
+      <thead><tr><th>字段</th><th>含义</th><th>在练习里的作用</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">ProductID</code> / <code class="inline">ProductName</code></td><td>产品编号 / 名称</td><td>分组依据（每个产品一组）</td></tr>
+        <tr><td><code class="inline">CustomerID</code></td><td>客户编号（CO1…CO5）</td><td>分组依据 / WHERE 过滤条件</td></tr>
+        <tr><td><code class="inline">QuantitySold</code></td><td>销售数量</td><td>与单价相乘得销售额</td></tr>
+        <tr><td><code class="inline">UnitPrice</code></td><td>单位价格</td><td>每行一个单价</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><b>关键一行：</b>表里没有「销售额」这一列，要用 <code class="inline">QuantitySold * UnitPrice</code> 现算。所以 Q2、Q7 都是 <code class="inline">SUM(QuantitySold * UnitPrice)</code> / <code class="inline">MAX(QuantitySold * UnitPrice)</code>，而不是对某一列直接求和。</div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section id="s2">
+    <div class="sec-head"><span class="sec-no">02</span><h2>GROUP BY：从「一个答案」到「每组一个答案」</h2></div>
+    <p>老师原话的意思是：<em>"Now we want one answer for each group —— 把 ProductID 和 ProductName 相同的行放进同一组，SUM 在每一组内部各算一次。"</em></p>
+
+    <figure>
+      <svg viewBox="0 0 760 300" role="img" aria-label="GROUP BY 把 12 行按产品分组并逐组聚合的示意图">
+        <defs>
+          <marker id="arr2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <path d="M0,0 L10,4 L0,8 z" fill="#0e7c86"/>
+          </marker>
+        </defs>
+        <text class="svg-title" x="16" y="20">分组前：12 行记录混在一起</text>
+        <text class="svg-title" x="440" y="20">GROUP BY 后：每组输出 1 行</text>
+        <!-- 12 rows, 3 colors -->
+        <g>
+          <rect x="16" y="34" width="250" height="19" rx="3" fill="#dbeaf7" stroke="#a9c8e2"/><text class="svg-small" x="24" y="47">P01</text>
+          <rect x="16" y="57" width="250" height="19" rx="3" fill="#d7efee" stroke="#a4d6d4"/><text class="svg-small" x="24" y="70">P02</text>
+          <rect x="16" y="80" width="250" height="19" rx="3" fill="#dbeaf7" stroke="#a9c8e2"/><text class="svg-small" x="24" y="93">P01</text>
+          <rect x="16" y="103" width="250" height="19" rx="3" fill="#fbe6d2" stroke="#eec49c"/><text class="svg-small" x="24" y="116">P03</text>
+          <rect x="16" y="126" width="250" height="19" rx="3" fill="#d7efee" stroke="#a4d6d4"/><text class="svg-small" x="24" y="139">P02</text>
+          <rect x="16" y="149" width="250" height="19" rx="3" fill="#dbeaf7" stroke="#a9c8e2"/><text class="svg-small" x="24" y="162">P01</text>
+          <rect x="16" y="172" width="250" height="19" rx="3" fill="#fbe6d2" stroke="#eec49c"/><text class="svg-small" x="24" y="185">P03</text>
+          <rect x="16" y="195" width="250" height="19" rx="3" fill="#d7efee" stroke="#a4d6d4"/><text class="svg-small" x="24" y="208">P02</text>
+          <rect x="16" y="218" width="250" height="19" rx="3" fill="#dbeaf7" stroke="#a9c8e2"/><text class="svg-small" x="24" y="231">P01</text>
+          <rect x="16" y="241" width="250" height="19" rx="3" fill="#d7efee" stroke="#a4d6d4"/><text class="svg-small" x="24" y="254">P02</text>
+          <rect x="16" y="264" width="250" height="19" rx="3" fill="#fbe6d2" stroke="#eec49c"/><text class="svg-small" x="24" y="277">P03</text>
+        </g>
+        <line x1="282" y1="150" x2="418" y2="150" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr2)"/>
+        <text class="svg-small" x="288" y="118">GROUP BY</text>
+        <text class="svg-small" x="288" y="134">ProductID, ProductName</text>
+        <g>
+          <rect x="432" y="40" width="310" height="62" rx="8" fill="#eaf3fb" stroke="#9fc2dd"/>
+          <circle cx="458" cy="71" r="13" fill="#1d4a72"/><text class="svg-num" x="452" y="75">P1</text>
+          <text class="svg-res" x="482" y="66">P01 · ProductName</text>
+          <text class="svg-small" x="482" y="86">SUM(QuantitySold) → 组内合计，输出 1 行</text>
+
+          <rect x="432" y="118" width="310" height="62" rx="8" fill="#e5f5f4" stroke="#9ad4d2"/>
+          <circle cx="458" cy="149" r="13" fill="#0e7c86"/><text class="svg-num" x="452" y="153">P2</text>
+          <text class="svg-res" x="482" y="144">P02 · ProductName</text>
+          <text class="svg-small" x="482" y="164">SUM(QuantitySold) → 组内合计，输出 1 行</text>
+
+          <rect x="432" y="196" width="310" height="62" rx="8" fill="#fdf0e4" stroke="#eec49c"/>
+          <circle cx="458" cy="227" r="13" fill="#d9762b"/><text class="svg-num" x="452" y="231">P3</text>
+          <text class="svg-res" x="482" y="222">P03 · ProductName</text>
+          <text class="svg-small" x="482" y="242">SUM(QuantitySold) → 组内合计，输出 1 行</text>
+        </g>
+        <text class="svg-small" x="432" y="280">ORDER BY 3 DESC → 按第 3 列（合计）从大到小排</text>
+      </svg>
+      <figcaption>图 2　颜色代表分组键。分组后行数从 12 行变成「组数」行，聚合函数在每个组里各算一次。</figcaption>
+    </figure>
+
+    <h3>三条必须记住的规则</h3>
+    <ol>
+      <li><strong>SELECT 里的非聚合列，必须写进 GROUP BY。</strong>所以 Q3 是 <code class="inline">GROUP BY ProductID, ProductName</code>，两个都要写，不能只写一个。</li>
+      <li><strong>ORDER BY 可以用列序号。</strong><code class="inline">ORDER BY 3 DESC</code> = 按 SELECT 的第 3 列降序；<code class="inline">DESC</code> 是最大值优先，不写则默认 <code class="inline">ASC</code> 升序（Q4 里老师特意说「不用写 ASC」）。</li>
+      <li><strong>过滤时机。</strong><code class="inline">WHERE</code> 在分组<strong>前</strong>筛行（Q6 的 <code class="inline">WHERE CustomerID='CO1'</code>）；分组之后才筛结果要用 <code class="inline">HAVING</code>（本页延伸补充，课堂未展开）。</li>
+    </ol>
+    <div class="notice"><b>易错点：</b>转写里 Q5 问「每个产品有多少客户」，演示用的是 <code class="inline">COUNT(*)</code>，它数的其实是<strong>销售记录条数</strong>；若同一客户买过同一产品多次，严格数「客户数」应写 <code class="inline">COUNT(DISTINCT CustomerID)</code>。考试时按老师给的口径写，实际项目里想清楚要去不去重。</div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section id="s3">
+    <div class="sec-head"><span class="sec-no">03</span><h2>七道课堂练习逐题精讲</h2></div>
+    <p>建议先自己写一版，再点开答案对照。右上角按钮可一次性展开全部答案。</p>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n">12</div><div class="t">SalesReport 总记录数（Q1）</div></div>
+      <div class="stat"><div class="n">4 / 3 / 1 / 3 / 1</div><div class="t">CO1～CO5 各自报告数（Q4）</div></div>
+      <div class="stat"><div class="n">660</div><div class="t">最高单笔销售额 = MAX(数量×单价)（Q7）</div></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q1</span><div><div class="q-title">销售记录的总数是多少？</div><div class="q-origin">原：first question · What is the total number of sales records</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">数行数 → <code class="inline">COUNT(*)</code>；用 <code class="inline">AS</code> 给结果列起别名。结果 = <strong>12</strong>。</p>
+        <details><summary>查看 SQL 与要点</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT COUNT(*) AS number_of_records
+FROM SalesReport;</pre></div>
+          <p class="tip" style="margin-top:10px"><code class="inline">COUNT(*)</code> 数所有行（含 NULL 行）；<code class="inline">COUNT(列名)</code> 会跳过该列为 NULL 的行。</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q2</span><div><div class="q-title">这些记录的总销售额与平均销售额各是多少？</div><div class="q-origin">原：second question · total and average sales amount</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">先按行算 <code class="inline">QuantitySold * UnitPrice</code>，再分别套 <code class="inline">SUM()</code> 和 <code class="inline">AVG()</code>，两个聚合可以写在同一条 SELECT 里，用逗号隔开、各自起别名。</p>
+        <details><summary>查看 SQL 与要点</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT SUM(QuantitySold * UnitPrice) AS total_sales_amount,
+       AVG(QuantitySold * UnitPrice) AS avg_sales_amount
+FROM SalesReport;</pre></div>
+          <p class="tip" style="margin-top:10px">老师原话是 <em>"add a comma and use AVG"</em>：在同一条 SELECT 里用逗号并列两个聚合，对<strong>同一个表达式</strong>分别求 SUM 与 AVG，不是「先求和、再对和求平均」。函数参数里可以直接放表达式，<code class="inline">AVG(QuantitySold * UnitPrice)</code> 完全合法。</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q3</span><div><div class="q-title">每种产品的销售总数，按销售总数降序排列</div><div class="q-origin">原：question C · total number of products sold for each product, descending</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">「每种产品一个答案」→ 按 <code class="inline">ProductID, ProductName</code> 分组；组内用 <code class="inline">SUM(QuantitySold)</code>；排序用<strong>第 3 列</strong>的列序号。</p>
+        <details><summary>查看 SQL 与要点</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT ProductID,
+       ProductName,
+       SUM(QuantitySold) AS total_number
+FROM SalesReport
+GROUP BY ProductID, ProductName
+ORDER BY 3 DESC;</pre></div>
+          <p class="tip" style="margin-top:10px"><code class="inline">ORDER BY 3</code> 指 SELECT 清单里的第 3 列（<code class="inline">total_number</code>）；<code class="inline">DESC</code> = descending = 最大值排最前。列序号写法简洁，但列顺序一改就容易错，正式代码里更推荐写别名。</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q4</span><div><div class="q-title">每个客户各有多少条销售报告？按客户 ID 升序</div><div class="q-origin">原：question D · how many sales reports does each customer have</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">每个客户一组 → <code class="inline">GROUP BY CustomerID</code>；<code class="inline">COUNT(*)</code> 数每组行数；按<strong>第 1 列</strong>排序，默认升序，所以不用写 <code class="inline">ASC</code>。</p>
+        <details><summary>查看 SQL 与结果</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT CustomerID,
+       COUNT(*) AS number_of_sales
+FROM SalesReport
+GROUP BY CustomerID
+ORDER BY 1;   -- 默认 ASC，可省略</pre></div>
+          <p style="margin-top:10px">课堂给出的结果：CO1 = 4，CO2 = 3，CO3 = 1，CO4 = 3，CO5 = 1（合计 12，与 Q1 自洽 ✓）。</p>
+        </div></details>
+      </div>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 760 250" role="img" aria-label="CO1 到 CO5 各客户销售报告数柱状图">
+        <text class="svg-title" x="18" y="22">Q4 结果可视化：每个客户的销售报告数</text>
+        <!-- axes -->
+        <line x1="70" y1="200" x2="720" y2="200" stroke="#9fb2c6" stroke-width="1.5"/>
+        <line x1="70" y1="40" x2="70" y2="200" stroke="#9fb2c6" stroke-width="1.5"/>
+        <!-- grid lines 0..4 -->
+        <g stroke="#e4ebf3" stroke-width="1">
+          <line x1="70" y1="160" x2="720" y2="160"/>
+          <line x1="70" y1="120" x2="720" y2="120"/>
+          <line x1="70" y1="80" x2="720" y2="80"/>
+          <line x1="70" y1="40" x2="720" y2="40"/>
+        </g>
+        <g class="svg-small" fill="#6b7d92">
+          <text x="48" y="204">0</text><text x="48" y="164">1</text><text x="48" y="124">2</text>
+          <text x="48" y="84">3</text><text x="48" y="44">4</text>
+        </g>
+        <!-- bars: 4,3,1,3,1 ; unit=40px -->
+        <g>
+          <rect x="120" y="40" width="80" height="160" rx="4" fill="#1d4a72"/>
+          <text class="svg-res" x="160" y="62" text-anchor="middle" style="fill:#ffffff">4</text>
+          <rect x="240" y="80" width="80" height="120" rx="4" fill="#0e7c86"/>
+          <text class="svg-res" x="280" y="102" text-anchor="middle" style="fill:#ffffff">3</text>
+          <rect x="360" y="160" width="80" height="40" rx="4" fill="#d9762b"/>
+          <text class="svg-res" x="400" y="184" text-anchor="middle" style="fill:#ffffff">1</text>
+          <rect x="480" y="80" width="80" height="120" rx="4" fill="#0e7c86"/>
+          <text class="svg-res" x="520" y="102" text-anchor="middle" style="fill:#ffffff">3</text>
+          <rect x="600" y="160" width="80" height="40" rx="4" fill="#d9762b"/>
+          <text class="svg-res" x="640" y="184" text-anchor="middle" style="fill:#ffffff">1</text>
+        </g>
+        <g class="svg-label" text-anchor="middle">
+          <text x="160" y="220">CO1</text><text x="280" y="220">CO2</text><text x="400" y="220">CO3</text>
+          <text x="520" y="220">CO4</text><text x="640" y="220">CO5</text>
+        </g>
+        <text class="svg-small" x="70" y="242">柱高 = COUNT(*)；ORDER BY 1 让横轴按 CO1 → CO5 升序排列</text>
+      </svg>
+      <figcaption>图 3　Q4 的分组结果。5 根柱子加起来正好 12，正好回扣 Q1 的 <code>COUNT(*)</code>。</figcaption>
+    </figure>
+
+    <!-- Q5 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q5</span><div><div class="q-title">每种产品有多少客户？按产品名称升序</div><div class="q-origin">原：question E · how many customers does each product have</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">与 Q3 结构相同，只是排序键换成第 2 列（ProductName），且用默认升序。</p>
+        <details><summary>查看 SQL 与要点</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT ProductID,
+       ProductName,
+       COUNT(*) AS number_of_customer
+FROM SalesReport
+GROUP BY ProductID, ProductName
+ORDER BY 2;   -- 第 2 列 = ProductName，默认 ASC</pre></div>
+          <p class="notice" style="margin-top:10px">课堂演示用 <code class="inline">COUNT(*)</code>；严格意义「不同客户数」用 <code class="inline">COUNT(DISTINCT CustomerID)</code>。另外 Q3 是 <code class="inline">ORDER BY 3 DESC</code>，这里是 <code class="inline">ORDER BY 2</code>，别把列序号记串了。</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q6</span><div><div class="q-title">客户 CO1 有多少条销售报告？</div><div class="q-origin">原：question F-1 · how many sales reports belong to customer CO1</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">只要一个客户 → 用 <code class="inline">WHERE</code> 先筛行再计数，<strong>不需要 GROUP BY</strong>。字符串常量 <code class="inline">'CO1'</code> 要放单引号里。结果 = <strong>4</strong>，与 Q4 第一根柱子一致。</p>
+        <details><summary>查看 SQL 与要点</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT COUNT(*) AS number_of_sales_reports
+FROM SalesReport
+WHERE CustomerID = 'CO1';</pre></div>
+          <p class="tip" style="margin-top:10px">对照记忆：Q1 是「全表一个数」，Q4 是「每组一个数」，Q6 是「先筛后算一个数」。三题都是 <code class="inline">COUNT(*)</code>，差别只在 WHERE 与 GROUP BY 有没有出现。</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q">
+      <div class="q-head"><span class="q-badge">Q7</span><div><div class="q-title">销售报告里最高的单笔销售额是多少？</div><div class="q-origin">原：question F-2 · highest sales amount</div></div></div>
+      <div class="q-body">
+        <p class="q-idea">用 <code class="inline">MAX()</code> 包住「数量 × 单价」表达式，起别名 <code class="inline">highest_amount</code>。结果 = <strong>660</strong>。</p>
+        <details><summary>查看 SQL 与要点</summary><div class="ans">
+          <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT MAX(QuantitySold * UnitPrice) AS highest_amount
+FROM SalesReport;</pre></div>
+          <p class="tip" style="margin-top:10px">660 来自某一行的销售数量 × 该行单价，不是 <code class="inline">MAX(UnitPrice)</code>，也不是先 <code class="inline">SUM</code> 再 <code class="inline">MAX</code>。若还想知道是哪一笔，改写为 <code class="inline">SELECT TOP 1 … ORDER BY QuantitySold * UnitPrice DESC</code>；注意不能在这条 MAX 查询里直接加普通列，那会触发 GROUP BY 报错。</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section id="s4">
+    <div class="sec-head"><span class="sec-no">04</span><h2>从单表到多表：四种 JOIN</h2></div>
+    <p>老师的话翻成正常说法：<em>"当一张表装不下全部信息时，就要用 JOIN 把不同表的记录拼起来。"</em> 下面四个韦恩图，深色区域就是<strong>会被保留下来的行</strong>。</p>
+
+    <div class="venn-grid">
+      <div class="venn">
+        <svg viewBox="0 0 200 130" role="img" aria-label="INNER JOIN 只保留两表交集">
+          <defs><clipPath id="vc-inner"><circle cx="122" cy="62" r="42"/></clipPath></defs>
+          <circle cx="76" cy="62" r="42" fill="#e8eef5" stroke="#9fb2c6" stroke-width="1.5"/>
+          <circle cx="122" cy="62" r="42" fill="#e8eef5" stroke="#9fb2c6" stroke-width="1.5"/>
+          <circle cx="76" cy="62" r="42" fill="#0e7c86" clip-path="url(#vc-inner)"/>
+          <circle cx="76" cy="62" r="42" fill="none" stroke="#4d6a86" stroke-width="1.5"/>
+          <circle cx="122" cy="62" r="42" fill="none" stroke="#4d6a86" stroke-width="1.5"/>
+          <text class="svg-small" x="40" y="118">左表</text><text class="svg-small" x="140" y="118">右表</text>
+        </svg>
+        <div class="vname">INNER JOIN</div>
+        <div class="vdesc">只保留两表都匹配上的行</div>
+      </div>
+      <div class="venn">
+        <svg viewBox="0 0 200 130" role="img" aria-label="LEFT JOIN 保留左表全部行">
+          <defs><clipPath id="vc-left"><circle cx="122" cy="62" r="42"/></clipPath></defs>
+          <circle cx="76" cy="62" r="42" fill="#7fc4c9" stroke="#4d6a86" stroke-width="1.5"/>
+          <circle cx="122" cy="62" r="42" fill="#e8eef5" stroke="#4d6a86" stroke-width="1.5"/>
+          <circle cx="76" cy="62" r="42" fill="#0e7c86" clip-path="url(#vc-left)"/>
+          <circle cx="76" cy="62" r="42" fill="none" stroke="#4d6a86" stroke-width="1.5"/>
+          <text class="svg-small" x="40" y="118">左表</text><text class="svg-small" x="140" y="118">右表</text>
+        </svg>
+        <div class="vname">LEFT JOIN</div>
+        <div class="vdesc">左表全部行 + 右表匹配行；右表没匹配上填 NULL</div>
+      </div>
+      <div class="venn">
+        <svg viewBox="0 0 200 130" role="img" aria-label="RIGHT JOIN 保留右表全部行">
+          <defs><clipPath id="vc-right"><circle cx="76" cy="62" r="42"/></clipPath></defs>
+          <circle cx="76" cy="62" r="42" fill="#e8eef5" stroke="#4d6a86" stroke-width="1.5"/>
+          <circle cx="122" cy="62" r="42" fill="#7fc4c9" stroke="#4d6a86" stroke-width="1.5"/>
+          <circle cx="122" cy="62" r="42" fill="#0e7c86" clip-path="url(#vc-right)"/>
+          <circle cx="122" cy="62" r="42" fill="none" stroke="#4d6a86" stroke-width="1.5"/>
+          <text class="svg-small" x="40" y="118">左表</text><text class="svg-small" x="140" y="118">右表</text>
+        </svg>
+        <div class="vname">RIGHT JOIN</div>
+        <div class="vdesc">右表全部行 + 左表匹配行（转写的 "red door"）</div>
+      </div>
+      <div class="venn">
+        <svg viewBox="0 0 200 130" role="img" aria-label="FULL JOIN 保留两表全部行">
+          <circle cx="76" cy="62" r="42" fill="#7fc4c9" fill-opacity="0.75" stroke="#4d6a86" stroke-width="1.5"/>
+          <circle cx="122" cy="62" r="42" fill="#7fc4c9" fill-opacity="0.75" stroke="#4d6a86" stroke-width="1.5"/>
+          <text class="svg-small" x="40" y="118">左表</text><text class="svg-small" x="140" y="118">右表</text>
+        </svg>
+        <div class="vname">FULL JOIN</div>
+        <div class="vdesc">任一侧有匹配就保留，两侧缺失处都补 NULL</div>
+      </div>
+    </div>
+
+    <h3>写 JOIN 的三步（老师用 Employee / Contact 举例）</h3>
+    <ol>
+      <li><strong>认表并起短别名</strong>：<code class="inline">Employee AS e</code>、<code class="inline">Contact AS c</code>，让查询更好读。</li>
+      <li><strong>用 ON 写匹配规则</strong>：<code class="inline">ON e.ContactID = c.ContactID</code> —— 把 ContactID 相同的行对上。</li>
+      <li><strong>再 SELECT 想要的列</strong>：多表时用 <code class="inline">别名.列名</code> 限定，避免列名歧义。</li>
+    </ol>
+    <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT e.EmployeeID,
+       e.Name,
+       c.ContactInfo
+FROM Employee AS e
+INNER JOIN Contact AS c
+        ON e.ContactID = c.ContactID;   -- 只保留匹配上的行</pre></div>
+    <div class="tip"><b>顺口溜：</b>INNER 只留交集；LEFT 保左、RIGHT 保右、FULL 全都要。LEFT / RIGHT 是相对于 <code class="inline">FROM</code> 后面那张「左表」来说的，换一下表的书写顺序，结果就变了。</div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section id="s5">
+    <div class="sec-head"><span class="sec-no">05</span><h2>练习数据：三张表与建表顺序</h2></div>
+    <p>进入 JOIN 练习前，老师让大家从课件复制代码：先 DROP 掉之前练习的表，再建 <strong>Course、Student</strong>，最后建 <strong>Enrollment</strong>（注册表引用了前两张表的主键）；插入数据也按同样顺序。</p>
+
+    <figure>
+      <svg viewBox="0 0 760 290" role="img" aria-label="Student、Course、Enrollment 三表关系图">
+        <defs>
+          <marker id="arr3" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+            <path d="M0,0 L9,4 L0,8 z" fill="#d9762b"/>
+          </marker>
+        </defs>
+        <text class="svg-title" x="18" y="22">三表关系（简化 ER 图）</text>
+        <!-- Student -->
+        <g>
+          <rect x="30" y="46" width="200" height="86" rx="8" fill="#eaf3fb" stroke="#9fc2dd"/>
+          <rect x="30" y="46" width="200" height="26" rx="8" fill="#1d4a72"/>
+          <text class="svg-num" x="42" y="64">Student（学生表）</text>
+          <text class="svg-label" x="42" y="94">SID　PK　主键</text>
+          <text class="svg-label" x="42" y="116">Name　学生姓名</text>
+        </g>
+        <!-- Course -->
+        <g>
+          <rect x="530" y="46" width="200" height="86" rx="8" fill="#fdf0e4" stroke="#eec49c"/>
+          <rect x="530" y="46" width="200" height="26" rx="8" fill="#d9762b"/>
+          <text class="svg-num" x="542" y="64">Course（课程表）</text>
+          <text class="svg-label" x="542" y="94">CourseID　PK</text>
+          <text class="svg-label" x="542" y="116">CourseName　课程名</text>
+        </g>
+        <!-- Enrollment -->
+        <g>
+          <rect x="265" y="176" width="230" height="98" rx="8" fill="#e5f5f4" stroke="#9ad4d2"/>
+          <rect x="265" y="176" width="230" height="26" rx="8" fill="#0e7c86"/>
+          <text class="svg-num" x="277" y="194">Enrollment（注册表）</text>
+          <text class="svg-label" x="277" y="222">SID　　　FK → Student.SID</text>
+          <text class="svg-label" x="277" y="242">CourseID　FK → Course.CourseID</text>
+          <text class="svg-label" x="277" y="262">EnrollDate　注册日期</text>
+        </g>
+        <!-- connectors -->
+        <path d="M130,132 C130,158 330,150 350,176" fill="none" stroke="#d9762b" stroke-width="2" marker-end="url(#arr3)"/>
+        <path d="M630,132 C630,158 430,150 410,176" fill="none" stroke="#d9762b" stroke-width="2" marker-end="url(#arr3)"/>
+        <text class="svg-small" x="150" y="158">1 : N</text>
+        <text class="svg-small" x="560" y="158">1 : N</text>
+      </svg>
+      <figcaption>图 4　Enrollment 是「桥梁表」：只靠它自己拿不到学生姓名和课程名称，所以必须 JOIN 出去。</figcaption>
+    </figure>
+
+    <h3>顺序为什么不能反</h3>
+    <table>
+      <thead><tr><th>步骤</th><th>操作</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td>DROP 旧表（先删 Enrollment，再删 Student / Course）</td><td>有引用关系的表，删除顺序与创建顺序相反</td></tr>
+        <tr><td>②</td><td>CREATE TABLE Student、Course</td><td>被引用的一方要先存在</td></tr>
+        <tr><td>③</td><td>CREATE TABLE Enrollment（含主键 / 外键）</td><td>外键指向 ② 的主键</td></tr>
+        <tr><td>④</td><td>INSERT：Student → Course → Enrollment</td><td>注册记录里的 SID / CourseID 必须已存在</td></tr>
+      </tbody>
+    </table>
+    <div class="notice"><b>课堂原话：</b>"pay attention to the sequence of creating table and inserting data"（注意建表和插数的顺序）——这是实操里最容易报错的地方，报错信息通常是外键约束冲突。</div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section id="s6">
+    <div class="sec-head"><span class="sec-no">06</span><h2>综合题 A：找出注册了 Safety 课程的学生</h2></div>
+    <p><strong>题目：</strong>写一条查询，找出所有注册了 Safety（安全）课程的学生，显示 <strong>StudentID、Name、EnrollmentDate</strong>。</p>
+    <p>转写里这一段被系统音切得最碎，且 "safety courses / city courses" 出现了不一致；按题干取 <strong>Safety</strong> 为准。</p>
+
+    <h3>拆解</h3>
+    <ol>
+      <li>要显示<strong>姓名</strong> → 只有 Enrollment 不够，<code class="inline">INNER JOIN Student</code> 用 <code class="inline">SID</code> 对上。</li>
+      <li>要按<strong>课程名</strong>筛 → 还得 <code class="inline">INNER JOIN Course</code> 用 <code class="inline">CourseID</code> 对上。</li>
+      <li>日期来自注册表 → 写 <code class="inline">e.EnrollDate</code>，用「别名.列名」限定到具体表。</li>
+      <li>课程名匹配 → <code class="inline">WHERE CourseName LIKE 'Safety%'</code>；<code class="inline">%</code> 代表<strong>任意长度的任意字符</strong>，能匹配 "Safety" 及 "Safety I / Safety Basics" 这类以 Safety 开头的名称。</li>
+    </ol>
+
+    <div class="code-wrap"><button class="copy-btn" type="button">复制</button><pre class="sql">SELECT e.SID,
+       s.Name,
+       e.EnrollDate
+FROM Enrollment AS e
+INNER JOIN Student AS s
+        ON e.SID = s.SID
+INNER JOIN Course AS c
+        ON e.CourseID = c.CourseID
+WHERE c.CourseName LIKE 'Safety%';</pre></div>
+
+    <div class="tip"><b>别名的真正用途：</b>三张表都有类似 ID 列，写 <code class="inline">e.SID</code> 而不是裸 <code class="inline">SID</code>，既避免歧义报错，也让读代码的人一眼看出列来自哪张表。</div>
+
+    <h4>LIKE 通配符速记（延伸）</h4>
+    <table>
+      <thead><tr><th>写法</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">LIKE 'Safety%'</code></td><td>以 Safety 开头，后面任意字符（课堂用的这个）</td></tr>
+        <tr><td><code class="inline">LIKE '%Safety%'</code></td><td>任意位置包含 Safety</td></tr>
+        <tr><td><code class="inline">LIKE 'Safety_'</code></td><td>Safety 后<strong>恰好一个</strong>字符（<code class="inline">_</code> 是单字符通配符）</td></tr>
+        <tr><td><code class="inline">= 'Safety'</code></td><td>完全相等，不做模糊匹配</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section id="s7">
+    <div class="sec-head"><span class="sec-no">07</span><h2>一页速查 &amp; 自测</h2></div>
+    <h3>关键字速查</h3>
+    <table>
+      <thead><tr><th style="width:24%">关键字</th><th>作用</th><th style="width:30%">本页出处</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">COUNT / SUM / AVG / MIN / MAX</code></td><td>多行压成一个值</td><td>§1、Q1、Q2、Q7</td></tr>
+        <tr><td><code class="inline">AS</code></td><td>给结果列 / 表起别名</td><td>全部题目、§4</td></tr>
+        <tr><td><code class="inline">GROUP BY</code></td><td>按列分组，每组输出一行</td><td>§2、Q3、Q4、Q5</td></tr>
+        <tr><td><code class="inline">ORDER BY 列序号 [ASC|DESC]</code></td><td>排序，默认升序</td><td>Q3（3 DESC）、Q4（1）、Q5（2）</td></tr>
+        <tr><td><code class="inline">WHERE</code></td><td>分组前筛行</td><td>Q6、§6</td></tr>
+        <tr><td><code class="inline">INNER / LEFT / RIGHT / FULL JOIN … ON</code></td><td>按匹配规则拼表</td><td>§4、§6</td></tr>
+        <tr><td><code class="inline">LIKE '%'</code></td><td>文本模式匹配</td><td>§6</td></tr>
+        <tr><td><code class="inline">HAVING</code></td><td>分组后筛结果（延伸补充）</td><td>§2</td></tr>
+      </tbody>
+    </table>
+
+    <h3>自测 8 问</h3>
+    <ul class="check">
+      <li>不加 GROUP BY 却同时 SELECT 普通列和 COUNT(*)，会怎样？</li>
+      <li>为什么 Q3 的 GROUP BY 要写两个列？</li>
+      <li><code class="inline">ORDER BY 3 DESC</code> 里的 3 指什么？改成在 SELECT 里插一列会有什么风险？</li>
+      <li>销售额这一列并不存在，Q2 和 Q7 分别怎么写表达式？</li>
+      <li>Q1、Q4、Q6 都用 COUNT(*)，三者的差别在哪？</li>
+      <li>INNER JOIN 与 LEFT JOIN 在结果行数上的差别是什么？</li>
+      <li>为什么必须先建 Student / Course 再建 Enrollment？</li>
+      <li><code class="inline">LIKE 'Safety%'</code> 里的 % 能不能换成 = ？</li>
+    </ul>
+    <details><summary>参考答案（点开对照）</summary><div class="ans">
+      <ol>
+        <li>SQL Server 会报错：普通列既不在 GROUP BY 里、也不在聚合函数里，无法决定取哪一行的值。</li>
+        <li>因为 SELECT 里选了 ProductID 与 ProductName 两个非聚合列，两者都必须出现在 GROUP BY 中。</li>
+        <li>指 SELECT 清单第 3 列（total_number）；一旦插入/调整列顺序，序号指向就变了，容易排错列，正式代码建议写别名或完整表达式。</li>
+        <li>都是 <code class="inline">QuantitySold * UnitPrice</code>，Q2 用 SUM 和 AVG 包它，Q7 用 MAX 包它。</li>
+        <li>Q1 全表一个数（12）；Q4 按客户分组、每组一个数；Q6 先 WHERE 筛出 CO1 再算一个数（4），无分组。</li>
+        <li>INNER 只留两表匹配行；LEFT 保留左表全部行，右表无匹配时补 NULL，所以 LEFT 的结果行数通常 ≥ INNER。</li>
+        <li>Enrollment 的外键引用前两张表的主键，被引用对象必须先存在，否则建表 / 插数会触发外键约束错误。</li>
+        <li>不能：<code class="inline">=</code> 只匹配完全相同的值；<code class="inline">%</code> 才能匹配 "Safety" 开头的各种课程名。</li>
+      </ol>
+    </div></details>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  资料来源：2026.10.29 课堂录音转写（<code>2026.10.29.5413.txt</code> 及其同名教学版，两份内容一致）。<br>
+  转写含大量语音识别噪声与串入的系统音，本页已按 SQL 语境做人工还原；SQL 示例为教学逻辑复现，表 / 列名请以课件与实际数据库为准。所有示意图均为页面内 SVG 代码绘制，可离线查看、可直接打印。
+</footer>
+
+<script>
+(function(){
+  /* ---- SQL 语法高亮（一次性扫描，避免重复替换） ---- */
+  var KW = /^(SELECT|FROM|WHERE|GROUP|BY|ORDER|HAVING|INNER|LEFT|RIGHT|FULL|JOIN|ON|AS|DESC|ASC|COUNT|SUM|AVG|MIN|MAX|LIKE|CREATE|TABLE|INSERT|INTO|VALUES|DROP|PRIMARY|KEY|FOREIGN|REFERENCES|DISTINCT|AND|OR|NOT|NULL|TOP)$/i;
+  var FUN = /^(COUNT|SUM|AVG|MIN|MAX)$/i;
+  var TOKEN = /(--[^\n]*|'(?:[^']|'')*'|\b[A-Za-z_][A-Za-z_0-9]*\b|\b\d+(?:\.\d+)?\b)/g;
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function highlight(raw){
+    return raw.replace(TOKEN, function(m){
+      if(m.slice(0,2) === '--') return '<span class="cm">' + esc(m) + '</span>';
+      if(m.charAt(0) === "'")  return '<span class="st">' + esc(m) + '</span>';
+      if(/^\d/.test(m))        return '<span class="nm">' + esc(m) + '</span>';
+      if(FUN.test(m))          return '<span class="fn2">' + esc(m) + '</span>';
+      if(KW.test(m))           return '<span class="kw">' + esc(m) + '</span>';
+      return esc(m);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('pre.sql'), function(pre){
+    pre.dataset.raw = pre.textContent;
+    pre.innerHTML = highlight(pre.textContent);
+  });
+
+  /* ---- 复制按钮 ---- */
+  function copyText(text, btn){
+    var done = function(){ var old = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = old; }, 1400); };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    }else{
+      fallback(text, done);
+    }
+  }
+  function fallback(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ /* 忽略 */ }
+    document.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      copyText(pre.dataset.raw || pre.textContent, btn);
+    });
+  });
+
+  /* ---- 展开 / 收起全部答案 ---- */
+  var toggle = document.getElementById('toggleAll');
+  toggle.addEventListener('click', function(){
+    var ds = document.querySelectorAll('details');
+    var anyClosed = Array.prototype.some.call(ds, function(d){ return !d.open; });
+    Array.prototype.forEach.call(ds, function(d){ d.open = anyClosed; });
+    toggle.textContent = anyClosed ? '收起全部答案' : '展开全部答案';
+  });
+
+  /* ---- 目录滚动高亮 ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[en.target.id];
+          if(a) a.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-12% 0px -78% 0px', threshold:0});
+    document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

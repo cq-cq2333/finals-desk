@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据库 ER 建模 · 课堂复习页</title>
+<style>
+:root{
+  --ink:#1f2a44; --muted:#64748b; --bg:#f5f8fd; --card:#ffffff; --line:#dbe4f2;
+  --blue:#2563eb; --cyan:#0e9f9e; --orange:#e8872b; --green:#16a34a;
+  --purple:#7c3aed; --red:#d9433f; --soft:#eef4ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei","Helvetica Neue",Arial,sans-serif;
+  font-size:15px; line-height:1.75;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(120deg,#152b52 0%,#1d4ed8 58%,#0e9f9e 100%);
+  color:#fff; padding:38px 48px 34px;
+}
+.hero .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.82;margin:0 0 10px}
+.hero h1{margin:0 0 10px;font-size:32px;line-height:1.3;font-weight:700}
+.hero p{margin:0;max-width:900px;opacity:.92;font-size:14px}
+.hero .chips{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .chips span{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:4px 12px;border-radius:999px;font-size:12px;
+}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:28px;max-width:1440px;margin:0 auto;padding:28px 32px 60px}
+.toc{
+  position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:18px 14px;box-shadow:0 4px 18px rgba(30,60,110,.05);max-height:calc(100vh - 40px);overflow:auto;
+}
+.toc h3{margin:0 0 12px;font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.toc a{
+  display:block;padding:6px 10px;margin:2px 0;border-radius:8px;color:var(--ink);
+  text-decoration:none;font-size:13.5px;border-left:3px solid transparent;transition:.15s;
+}
+.toc a:hover{background:var(--soft)}
+.toc a.active{background:var(--soft);border-left-color:var(--blue);color:var(--blue);font-weight:600}
+.toc .num{display:inline-block;width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+main{min-width:0}
+section{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:26px 30px 30px;margin-bottom:22px;box-shadow:0 4px 18px rgba(30,60,110,.045);
+  scroll-margin-top:20px;
+}
+section>h2{
+  margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px;
+}
+section>h2 .idx{
+  background:var(--blue);color:#fff;font-size:12px;width:26px;height:26px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;font-variant-numeric:tabular-nums;
+}
+.lead{color:var(--muted);margin:0 0 20px;font-size:14px}
+h3.sub{font-size:15.5px;margin:24px 0 10px;padding-left:10px;border-left:4px solid var(--cyan)}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 0;padding-left:22px}
+li{margin:5px 0}
+b,strong{color:#12213d}
+code{
+  background:#eef2f9;color:#1d4ed8;padding:1px 6px;border-radius:5px;
+  font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:12.5px;
+}
+.en{color:var(--muted);font-size:12.5px;font-style:normal}
+
+/* ---------- Figure ---------- */
+figure{margin:16px 0 6px}
+svg.diag{
+  display:block;width:100%;height:auto;background:#fbfdff;
+  border:1px solid var(--line);border-radius:12px;
+}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+svg text{font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",Arial,sans-serif;font-size:13px;fill:var(--ink)}
+svg .t{font-size:13px}
+svg .s{font-size:11.5px;fill:var(--muted)}
+svg .tiny{font-size:10.5px;fill:var(--muted)}
+svg .hd{font-size:14px;font-weight:700}
+svg .cardn{font-size:12px;font-weight:700;fill:var(--red)}
+svg .ent{fill:#eef4ff;stroke:var(--blue);stroke-width:2}
+svg .ent2{fill:#fff;stroke:var(--blue);stroke-width:1.6}
+svg .rel{fill:#fff5e8;stroke:var(--orange);stroke-width:2}
+svg .rel2{fill:#fff;stroke:var(--orange);stroke-width:1.4}
+svg .attr{fill:#effcf3;stroke:var(--green);stroke-width:1.6;stroke-dasharray:5 3}
+svg .assoc{fill:#f5f1ff;stroke:var(--purple);stroke-width:2}
+svg .dbms{fill:#e7efff;stroke:#1d4ed8;stroke-width:2.2}
+svg .app{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.6}
+svg .warnbox{fill:#fff4f2;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
+svg .grey{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.4;stroke-dasharray:4 3}
+svg line,svg path.wire{stroke:#64748b;stroke-width:1.8;fill:none}
+svg path.wired{stroke:#94a3b8;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+svg .lbl{fill:#475569;font-size:11.5px}
+svg .tag{fill:#1d4ed8;font-size:11px;font-weight:600}
+
+/* ---------- Cards / grids ---------- */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 8px;font-size:14px}
+.card p,.card ul{font-size:13.5px;color:#3b4a63;margin:4px 0}
+.card .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--blue);margin-bottom:8px}
+.card.warn{background:#fff8f6;border-color:#f4c9c2}
+.card.ok{background:#f4fcf7;border-color:#c8e9d3}
+.card.pur{background:#faf7ff;border-color:#ddd0f7}
+
+.callout{
+  border-left:4px solid var(--orange);background:#fff9f0;border-radius:0 10px 10px 0;
+  padding:12px 16px;margin:16px 0 0;font-size:13.5px;
+}
+.callout.blue{border-left-color:var(--blue);background:#f2f7ff}
+.callout.red{border-left-color:var(--red);background:#fff5f4}
+.callout b{color:inherit}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eff4fc;font-weight:600;color:#243b60}
+tbody tr:nth-child(even){background:#fafcff}
+td .en{display:block}
+
+details{
+  border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fbfdff;
+}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details[open] summary{color:var(--blue)}
+details .ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;color:#3b4a63}
+
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.terms span{background:#f1f5fb;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12.5px}
+.terms span i{font-style:normal;color:var(--muted)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:2px solid}
+.legend .l1{background:#eef4ff;border-color:var(--blue)}
+.legend .l2{background:#fff5e8;border-color:var(--orange)}
+.legend .l3{background:#effcf3;border-color:var(--green)}
+.legend .l4{background:#f5f1ff;border-color:var(--purple)}
+.legend .l5{background:#fff;border-color:#94a3b8}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 20px 40px}
+
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr;padding:18px}
+  .toc{position:static;max-height:none}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .hero{padding:28px 20px}
+}
+@media print{
+  .toc{display:none}
+  .layout{grid-template-columns:1fr;padding:0}
+  section{break-inside:avoid;box-shadow:none}
+  .hero{background:#152b52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true"><defs>
+  <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+  <marker id="arwO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8872b"/></marker>
+  <marker id="arwR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9433f"/></marker>
+</defs></svg>
+
+<header class="hero">
+  <p class="kicker">Database Systems · Lecture Review · CityU</p>
+  <h1>数据建模与 ER Diagram · 结构化复习页</h1>
+  <p>依据课堂录音转写整理：上周复习（数据库环境 / 两种开发方法 / 数据模型两层）+ 本周新课（实体、关系、属性三大构造，degree 与 cardinality，强/弱/关联实体）。所有示意图均为内联 SVG 代码绘制，不依赖外部图片。</p>
+  <div class="chips">
+    <span>SDLC vs Prototyping</span><span>Enterprise / Project level</span>
+    <span>Entity · Relationship · Attribute</span><span>Degree &amp; Cardinality</span>
+    <span>Associated Entity</span><span>课堂 Quiz 复盘</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <h3>目录 Contents</h3>
+  <a href="#overview"><span class="num">00</span>一页速记</a>
+  <a href="#env"><span class="num">01</span>数据库环境</a>
+  <a href="#sdlc"><span class="num">02</span>两种开发方法</a>
+  <a href="#levels"><span class="num">03</span>两层数据模型</a>
+  <a href="#constructs"><span class="num">04</span>三大构造</a>
+  <a href="#entities"><span class="num">05</span>实体类型</a>
+  <a href="#degree"><span class="num">06</span>关系：Degree</a>
+  <a href="#cardinality"><span class="num">07</span>关系：Cardinality</a>
+  <a href="#assoc"><span class="num">08</span>关联实体拆解</a>
+  <a href="#attributes"><span class="num">09</span>属性全分类</a>
+  <a href="#examples"><span class="num">10</span>课堂例题速查</a>
+  <a href="#quiz"><span class="num">11</span>课堂 Quiz 复盘</a>
+  <a href="#corrections"><span class="num">12</span>转写校正与待办</a>
+</nav>
+
+<main>
+
+<!-- 00 -->
+<section id="overview">
+  <h2><span class="idx">00</span>一页速记 · 考前口诀</h2>
+  <p class="lead">老师反复强调的两句话：<b>“depends on your need”</b>（基数约束没有标准答案，看业务政策）与 <b>“entity / relationship 都要分 type 和 instance 两层看”</b>。</p>
+  <div class="grid2">
+    <div class="card"><span class="badge">判定顺序</span><h4>从业务描述里挑三构造</h4>
+      <ul>
+        <li><b>名词且需要被系统管理</b> → Entity（如 Student、Order、Product）</li>
+        <li><b>动作 / 交互</b> → Relationship（place、contain、complete、manage）</li>
+        <li><b>描述实体或关系的特征</b> → Attribute（Name、Date Completed）</li>
+        <li>⚠️ <b>数据库系统的使用者</b>（agency、treasurer）与<b>系统输出</b>（report）都不作实体</li>
+      </ul>
+    </div>
+    <div class="card"><span class="badge">两个视角</span><h4>关系永远看两层</h4>
+      <ul>
+        <li>高层 / Entity level → <b>Degree</b>：unary(1) / binary(2) / ternary(3)，数「参与几个 entity type」</li>
+        <li>实例 / Instance level → <b>Cardinality</b>：1:1 / 1:M / M:N，数「几个 instance 参与」</li>
+        <li>Relationship <b>type 是模板</b>，每一条具体连线是 <b>instance</b></li>
+      </ul>
+    </div>
+    <div class="card pur"><span class="badge">拆解规则</span><h4>看到这三种就拆关联实体</h4>
+      <ul>
+        <li>M:N（或 M:N:N 三元）→ 拆成 2 / 3 个 1:M + Associated Entity</li>
+        <li><b>关系自带属性</b>（Date Completed、Shipping Mode、Unit Cost）→ 移到关联实体</li>
+        <li><b>多值属性 / 价格历史</b>（Skills、Price History）→ 属性升格为实体 + time stamp</li>
+      </ul>
+    </div>
+    <div class="card warn"><span class="badge">易错</span><h4>属性与标识符</h4>
+      <ul>
+        <li><b>Derived attribute 不存</b>：工龄 = 当前日 − 入职日，直接算</li>
+        <li><b>Composite 拆成分量</b>：Address → Street / City / Postal Code</li>
+        <li>Identifier 必须 <b>unique + required + 不随时间变化 + 尽量 simple</b>；Name / Phone / Address 都不合格</li>
+        <li>Cardinality 可写具体下限，如一门课 <code>2..*</code> 位教授（校方政策决定）</li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="sub">中英术语对照（考试为英文）</h3>
+  <div class="terms">
+    <span>实体类型 <i>Entity type</i></span><span>实体实例 <i>Entity instance</i></span>
+    <span>关系类型/实例 <i>Relationship type / instance</i></span><span>度 <i>Degree</i></span>
+    <span>基数 <i>Cardinality</i></span><span>强制/可选 <i>Mandatory / Optional</i></span>
+    <span>强实体 <i>Strong entity</i></span><span>弱实体 <i>Weak entity</i></span>
+    <span>标识关系 <i>Identifying relationship</i></span><span>部分标识符 <i>Partial identifier</i></span>
+    <span>关联实体 <i>Associated entity</i></span><span>组合属性 <i>Composite attribute</i></span>
+    <span>多值属性 <i>Multivalued attribute</i></span><span>派生属性 <i>Derived attribute</i></span>
+    <span>候选标识符 <i>Candidate identifier</i></span><span>组合标识符 <i>Composite identifier</i></span>
+    <span>概念设计 <i>Conceptual design</i></span><span>逻辑设计 <i>Logical design</i></span>
+    <span>物理设计 <i>Physical design</i></span><span>关系=表 <i>Relation = table</i></span>
+    <span>元数据 <i>Metadata</i></span><span>时间戳 <i>Time stamp</i></span>
+    <span>数据独立性 <i>Data independence</i></span><span>结构化逐步法 <i>SDLC</i></span>
+  </div>
+  <div class="legend">
+    <span><i class="l1"></i>实体 Entity</span><span><i class="l2"></i>关系 Relationship（菱形）</span>
+    <span><i class="l3"></i>属性 Attribute（虚线框）</span><span><i class="l4"></i>关联实体</span>
+    <span><i class="l5"></i>辅助/对照</span><span>▸ 红字 = cardinality 约束</span>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="env">
+  <h2><span class="idx">01</span>数据库环境 · DBMS 是中心</h2>
+  <p class="lead">上周内容回顾。课堂 Quiz 原题答案：<b>C — Database Management System 直接处理 database</b>；<b>F — separation of data description from the program = data independence</b>。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 340" role="img" aria-label="数据库环境示意图">
+    <text x="24" y="26" class="hd">With DBMS：中央控制器统一存取</text>
+    <rect x="24" y="52" width="140" height="44" rx="8" class="app"/><text x="94" y="79" text-anchor="middle" class="t">Application A</text>
+    <rect x="24" y="112" width="140" height="44" rx="8" class="app"/><text x="94" y="139" text-anchor="middle" class="t">Application B</text>
+    <rect x="24" y="172" width="140" height="44" rx="8" class="app"/><text x="94" y="199" text-anchor="middle" class="t">Application C</text>
+    <text x="94" y="238" text-anchor="middle" class="s">前端 / 各业务单位用户</text>
+
+    <line x1="164" y1="74" x2="252" y2="130" class="wire" marker-end="url(#arw)"/>
+    <line x1="164" y1="134" x2="252" y2="134" class="wire" marker-end="url(#arw)"/>
+    <line x1="164" y1="194" x2="252" y2="138" class="wire" marker-end="url(#arw)"/>
+
+    <rect x="256" y="66" width="212" height="150" rx="12" class="dbms"/>
+    <text x="362" y="98" text-anchor="middle" class="hd" style="fill:#1d4ed8">DBMS</text>
+    <text x="362" y="122" text-anchor="middle" class="s">central controller</text>
+    <text x="362" y="146" text-anchor="middle" class="t">create / insert / delete</text>
+    <text x="362" y="168" text-anchor="middle" class="t">manage &amp; maintain</text>
+    <text x="362" y="194" text-anchor="middle" class="s">SQL Server / MySQL</text>
+
+    <line x1="468" y1="110" x2="540" y2="102" class="wire" marker-end="url(#arw)"/>
+    <line x1="468" y1="170" x2="540" y2="212" class="wire" marker-end="url(#arw)"/>
+
+    <rect x="544" y="52" width="288" height="98" rx="10" class="ent2"/>
+    <text x="560" y="76" class="tag">Database 1</text>
+    <rect x="560" y="86" width="76" height="26" rx="4" class="app"/><text x="598" y="104" text-anchor="middle" class="tiny">table</text>
+    <rect x="644" y="86" width="76" height="26" rx="4" class="app"/><text x="682" y="104" text-anchor="middle" class="tiny">table</text>
+    <rect x="728" y="86" width="88" height="26" rx="4" class="app"/><text x="772" y="104" text-anchor="middle" class="tiny">table</text>
+    <text x="560" y="136" class="s">同一张表被所有应用共享、统一维护</text>
+
+    <rect x="544" y="166" width="288" height="98" rx="10" class="ent2"/>
+    <text x="560" y="190" class="tag">Database 2</text>
+    <rect x="560" y="200" width="76" height="26" rx="4" class="app"/><text x="598" y="218" text-anchor="middle" class="tiny">table</text>
+    <rect x="644" y="200" width="76" height="26" rx="4" class="app"/><text x="682" y="218" text-anchor="middle" class="tiny">table</text>
+    <rect x="728" y="200" width="88" height="26" rx="4" class="app"/><text x="772" y="218" text-anchor="middle" class="tiny">table</text>
+    <text x="560" y="250" class="s">DBMS 可创建多个 database</text>
+
+    <rect x="24" y="278" width="808" height="46" rx="10" class="warnbox"/>
+    <text x="40" y="298" class="t" style="fill:#b93733;font-weight:700">Without DBMS → 退回旧文件系统：</text>
+    <text x="40" y="316" class="s">每个应用各自维护自己的 file / table，产生 duplicated data &amp; duplicated files，无法共享同一份数据。</text>
+  </svg>
+  <figcaption>图 1　数据库环境：应用 → DBMS → 数据库/表；下方为无 DBMS 时的对照</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card"><h4>Database</h4><p>为业务目的组织起来的<b>相关数据的集合</b>（collection of correlated data）。存放的是 data。</p></div>
+    <div class="card"><h4>DBMS</h4><p>直接<b>处理 database</b>：建库、建表、增删改记录、维护；是环境里的中心 / agency。</p></div>
+    <div class="card"><h4>Data independence</h4><p>数据描述与程序分离；数据彼此 independent（转写中 “no relation” 指不要把描述硬编码进程序）。</p></div>
+  </div>
+  <div class="callout blue"><b>一句话记：</b>database 是「数据的集合」，DBMS 是「管这个集合的软件」；题目问 “directly handle the database” 选 DBMS，而不是 database 本身。</div>
+</section>
+
+<!-- 02 -->
+<section id="sdlc">
+  <h2><span class="idx">02</span>两种开发方法 · 本课采用 SDLC</h2>
+  <p class="lead">课堂配对题：<b>“A structural, step-by-step approach to system development” = Systems Development Life Cycle (SDLC)</b>；Prototyping 是另一套「先做出来再说」的迭代法。本课程做数据库用 <b>SDLC</b>。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 360" role="img" aria-label="SDLC 与 Prototyping 流程图">
+    <text x="24" y="26" class="hd" style="fill:#1d4ed8">SDLC：先有完善计划（well-established plan），再逐步设计</text>
+    <g>
+      <rect x="20" y="46" width="122" height="56" rx="9" class="ent"/><text x="81" y="70" text-anchor="middle" class="t">Planning</text><text x="81" y="90" text-anchor="middle" class="s">收集需求</text>
+      <rect x="154" y="46" width="122" height="56" rx="9" class="ent"/><text x="215" y="70" text-anchor="middle" class="t">Analysis</text><text x="215" y="90" text-anchor="middle" class="s">分析 / 概念设计</text>
+      <rect x="288" y="46" width="122" height="56" rx="9" class="rel"/><text x="349" y="70" text-anchor="middle" class="t">Conceptual</text><text x="349" y="90" text-anchor="middle" class="s">ER diagram</text>
+      <rect x="422" y="46" width="122" height="56" rx="9" class="ent"/><text x="483" y="70" text-anchor="middle" class="t">Logical</text><text x="483" y="90" text-anchor="middle" class="s">relations = tables</text>
+      <rect x="556" y="46" width="122" height="56" rx="9" class="ent"/><text x="617" y="70" text-anchor="middle" class="t">Physical</text><text x="617" y="90" text-anchor="middle" class="s">文件结构 / 硬件</text>
+      <rect x="690" y="46" width="146" height="56" rx="9" class="assoc"/><text x="763" y="70" text-anchor="middle" class="t">Implementation</text><text x="763" y="90" text-anchor="middle" class="s">SQL → Maintenance</text>
+    </g>
+    <line x1="142" y1="74" x2="152" y2="74" class="wire" marker-end="url(#arw)"/>
+    <line x1="276" y1="74" x2="286" y2="74" class="wire" marker-end="url(#arw)"/>
+    <line x1="410" y1="74" x2="420" y2="74" class="wire" marker-end="url(#arw)"/>
+    <line x1="544" y1="74" x2="554" y2="74" class="wire" marker-end="url(#arw)"/>
+    <line x1="678" y1="74" x2="688" y2="74" class="wire" marker-end="url(#arw)"/>
+    <text x="81" y="122" text-anchor="middle" class="tiny">耗时最多</text>
+    <text x="349" y="122" text-anchor="middle" class="tag">输出：ER diagram</text>
+    <text x="483" y="122" text-anchor="middle" class="tag">输出：多张表</text>
+    <text x="617" y="122" text-anchor="middle" class="tiny">list / tree 结构省内存</text>
+    <text x="763" y="122" text-anchor="middle" class="tiny">SQL Server / MySQL</text>
+
+    <line x1="20" y1="148" x2="836" y2="148" class="wired"/>
+    <text x="24" y="178" class="hd" style="fill:#e8872b">Prototyping：只要一个 initial idea，快速出原型，靠反馈迭代</text>
+    <g>
+      <rect x="20" y="196" width="140" height="54" rx="27" class="rel"/><text x="90" y="228" text-anchor="middle" class="t">initial idea</text>
+      <rect x="186" y="196" width="140" height="54" rx="27" class="rel"/><text x="256" y="228" text-anchor="middle" class="t">build prototype</text>
+      <rect x="352" y="196" width="140" height="54" rx="27" class="rel"/><text x="422" y="228" text-anchor="middle" class="t">user feedback</text>
+      <rect x="518" y="196" width="140" height="54" rx="27" class="rel"/><text x="588" y="228" text-anchor="middle" class="t">refine / revise</text>
+      <rect x="684" y="196" width="152" height="54" rx="27" class="assoc"/><text x="760" y="228" text-anchor="middle" class="t">good product</text>
+    </g>
+    <line x1="160" y1="223" x2="184" y2="223" class="wire" marker-end="url(#arwO)"/>
+    <line x1="326" y1="223" x2="350" y2="223" class="wire" marker-end="url(#arwO)"/>
+    <line x1="492" y1="223" x2="516" y2="223" class="wire" marker-end="url(#arwO)"/>
+    <line x1="658" y1="223" x2="682" y2="223" class="wire" marker-end="url(#arwO)"/>
+    <path d="M588 250 C588 310 256 310 256 252" class="wire" marker-end="url(#arwO)"/>
+    <text x="422" y="302" text-anchor="middle" class="tag">multiple iterations（implement → feedback → revise → implement …）</text>
+    <text x="24" y="338" class="s">对比：SDLC 需要 well plan / proposal；Prototyping 不需要，优点是快，可 A/B test、邀请用户试用、收集 comments 后反复修订。</text>
+  </svg>
+  <figcaption>图 2　SDLC 线性阶段与输出（上）／ Prototyping 迭代环（下）</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>阶段</th><th>做什么</th><th>输出</th></tr></thead>
+    <tbody>
+      <tr><td>Planning + Analysis</td><td>收集 client 需求，先画 big picture</td><td>Enterprise-level ER 的雏形</td></tr>
+      <tr><td>Conceptual database design</td><td>识别 entity / relationship / attribute</td><td><b>ER diagram</b></td></tr>
+      <tr><td>Logical design</td><td>把 ER 图映射（mapping）成表</td><td><b>relations = tables</b>（如 Student 实体 → 含 ID/Name/Email/Phone 的表）</td></tr>
+      <tr><td>Physical design</td><td>考虑硬件与内存：list / sequence / tree 结构存表，避免浪费空间、低效率</td><td>高效文件结构</td></tr>
+      <tr><td>Implementation</td><td>用 SQL 语句定义表与表间关系</td><td>可运行的数据库</td></tr>
+      <tr><td>Maintenance</td><td>用户使用后的维护</td><td>持续运维</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>考点：</b>「每个阶段方法不同、输出不同」是老师原话；-conceptual 出 ER 图，logical 出表，两者别混。ER 图 → 表的映射表（mapping table）课程会提供。</div>
+</section>
+
+<!-- 03 -->
+<section id="levels">
+  <h2><span class="idx">03</span>Enterprise level vs Project level</h2>
+  <p class="lead">上周学的两种 data model。课堂题：只画了 3 个实体、2 个关系、没有任何细节 → 答案是 <b>enterprise-level data model</b>。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 320" role="img" aria-label="两层数据模型对比图">
+    <text x="24" y="26" class="hd">Enterprise level — big picture（只有实体与关系）</text>
+    <rect x="24" y="52" width="360" height="230" rx="12" class="ent2"/>
+    <rect x="44" y="86" width="94" height="40" rx="6" class="ent"/><text x="91" y="111" text-anchor="middle" class="t">Customer</text>
+    <polygon points="176,86 216,106 176,126 136,106" class="rel"/><text x="176" y="110" text-anchor="middle" class="tiny">place</text>
+    <rect x="254" y="86" width="94" height="40" rx="6" class="ent"/><text x="301" y="111" text-anchor="middle" class="t">Order</text>
+    <line x1="138" y1="106" x2="134" y2="106" class="wire"/>
+    <line x1="216" y1="106" x2="252" y2="106" class="wire"/>
+    <polygon points="301,166 341,186 301,206 261,186" class="rel"/><text x="301" y="190" text-anchor="middle" class="tiny">contain</text>
+    <rect x="254" y="226" width="94" height="40" rx="6" class="ent"/><text x="301" y="251" text-anchor="middle" class="t">Product</text>
+    <line x1="301" y1="126" x2="301" y2="164" class="wire"/>
+    <line x1="301" y1="208" x2="301" y2="224" class="wire"/>
+    <text x="44" y="160" class="s">3 entities · 2 relationships</text>
+    <text x="44" y="180" class="s">无属性、无数据类型</text>
+    <text x="44" y="206" class="s">回答：系统里「大概有什么」</text>
+
+    <line x1="392" y1="166" x2="452" y2="166" class="wire" marker-end="url(#arw)"/>
+    <text x="422" y="152" text-anchor="middle" class="tag">+ details</text>
+
+    <text x="470" y="26" class="hd" style="fill:#7c3aed">Project level — 建在 enterprise 之上</text>
+    <rect x="470" y="52" width="366" height="230" rx="12" class="assoc"/>
+    <rect x="490" y="76" width="104" height="38" rx="6" class="ent"/><text x="542" y="100" text-anchor="middle" class="t">Employee</text>
+    <rect x="612" y="70" width="204" height="26" rx="5" class="attr"/><text x="714" y="88" text-anchor="middle" class="tiny">EmpID · char(10) · identifier</text>
+    <rect x="612" y="100" width="204" height="26" rx="5" class="attr"/><text x="714" y="118" text-anchor="middle" class="tiny">Name · char(20) · required</text>
+    <rect x="612" y="130" width="204" height="26" rx="5" class="attr"/><text x="714" y="148" text-anchor="middle" class="tiny">HireDate · date · stored</text>
+    <rect x="612" y="160" width="204" height="26" rx="5" class="attr"/><text x="714" y="178" text-anchor="middle" class="tiny">Address · composite</text>
+    <line x1="594" y1="95" x2="610" y2="83" class="wired"/>
+    <line x1="594" y1="95" x2="610" y2="113" class="wired"/>
+    <line x1="594" y1="95" x2="610" y2="143" class="wired"/>
+    <line x1="594" y1="95" x2="610" y2="173" class="wired"/>
+    <text x="490" y="140" class="s">不仅实体与关系，还标出：</text>
+    <text x="490" y="162" class="s">① 特征 / attributes</text>
+    <text x="490" y="184" class="s">② 每个特征的数据类型</text>
+    <text x="490" y="206" class="s">　char(10)=字符串长度10, date=日期</text>
+    <text x="490" y="232" class="s">③ 这些描述即 metadata</text>
+    <text x="490" y="258" class="tag">可继续展开更多细节</text>
+  </svg>
+  <figcaption>图 3　Enterprise 给大图，Project 给属性、数据类型与元数据</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h4>为什么要建模</h4><p>现实业务上下文非常复杂，无法直接管理；必须抽出 <b>pattern / rule / abstract model</b>（即数据模型），才能管理数据。ER diagram 就是建模的方法与工具。</p></div>
+    <div class="card"><h4>本课目标</h4><p>理解 data model 的重要性；掌握 entity / relationship / attribute 的命名与定义 guideline；从不同层次辨认关系类型；为 tutorial 画 ER 图、project 与 final exam 做准备。</p></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="constructs">
+  <h2><span class="idx">04</span>三大构造：Entity · Relationship · Attribute</h2>
+  <p class="lead">「Modeling the data — three constructs」。本节课最核心的一句：<b>本课说到 entity，指的都是 entity type（模板），不是某个具体 instance</b>。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 300" role="img" aria-label="三大构造与实体类型实例示意图">
+    <text x="24" y="26" class="hd">三个构造（图形约定）</text>
+    <rect x="30" y="52" width="120" height="46" rx="6" class="ent"/><text x="90" y="80" text-anchor="middle" class="t">Student</text>
+    <text x="90" y="116" text-anchor="middle" class="s">① Entity（矩形）</text>
+    <text x="90" y="136" text-anchor="middle" class="tiny">人/地/物/事件/概念</text>
+
+    <polygon points="270,52 320,75 270,98 220,75" class="rel"/><text x="270" y="80" text-anchor="middle" class="tiny">enroll</text>
+    <text x="270" y="116" text-anchor="middle" class="s">② Relationship（菱形）</text>
+    <text x="270" y="136" text-anchor="middle" class="tiny">动作 / 交互</text>
+
+    <rect x="452" y="52" width="140" height="46" rx="8" class="attr"/><text x="522" y="80" text-anchor="middle" class="t">Email</text>
+    <text x="522" y="116" text-anchor="middle" class="s">③ Attribute（虚线框）</text>
+    <text x="522" y="136" text-anchor="middle" class="tiny">描述实体，也能描述关系</text>
+
+    <rect x="640" y="46" width="196" height="100" rx="10" class="grey"/>
+    <text x="656" y="70" class="tag">实体不能是</text>
+    <text x="656" y="94" class="t">✘ 数据库系统的 user</text>
+    <text x="656" y="116" class="t">✘ 系统输出（report）</text>
+    <text x="656" y="136" class="tiny">例：agency / treasurer / expense report</text>
+
+    <line x1="24" y1="160" x2="836" y2="160" class="wired"/>
+    <text x="24" y="188" class="hd">Entity type（模板） vs Entity instance（具体一次出现）</text>
+    <rect x="30" y="208" width="196" height="72" rx="9" class="ent"/>
+    <text x="128" y="232" text-anchor="middle" class="t">Student · entity type</text>
+    <text x="128" y="254" text-anchor="middle" class="s">StudentID / Name / Email / Phone</text>
+    <text x="128" y="272" text-anchor="middle" class="tiny">a set / a template</text>
+    <line x1="226" y1="244" x2="278" y2="222" class="wire" marker-end="url(#arw)"/>
+    <line x1="226" y1="244" x2="278" y2="266" class="wire" marker-end="url(#arw)"/>
+    <rect x="282" y="200" width="250" height="40" rx="8" class="ent2"/><text x="407" y="225" text-anchor="middle" class="t">instance A：Chen · 5xxxxxxx · chen@... </text>
+    <rect x="282" y="248" width="250" height="40" rx="8" class="ent2"/><text x="407" y="273" text-anchor="middle" class="t">instance B：你 · 你的 ID · 你的 email</text>
+    <rect x="560" y="200" width="276" height="88" rx="9" class="card" style="fill:#f8fafc;stroke:#dbe4f2"/>
+    <text x="576" y="224" class="tag">同理：Relationship type / instance</text>
+    <text x="576" y="248" class="t">type = <tspan style="font-weight:700">Complete</tspan>（Student—Course 模板）</text>
+    <text x="576" y="270" class="t">instance = Chen—Java、Chen—C++ 每条连线</text>
+  </svg>
+  <figcaption>图 4　三构造图例、实体禁区，以及 type 与 instance 的区别</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card"><span class="badge">Entity</span><h4>可以代表一切你关心的对象</h4><p>person / place / object / event / concept；<b>取决于你想在数据库里管理什么</b>（depends on what you want to manage）。先抽象成 entity，再把特征存进去。</p></div>
+    <div class="card"><span class="badge">Relationship</span><h4>靠「动作」识别</h4><p> identify the action / interaction：Customer <b>place</b> Order、Order <b>contain</b> Product、Employee <b>manage</b> Department、Band <b>play for</b> Club。</p></div>
+    <div class="card"><span class="badge">Attribute</span><h4>虚线连的是属性</h4><p>老师特意区分：连到 box 的是 <b>solid line → 实体</b>，<b>dotted line → 关系的属性</b>（如 Date Completed、Shipping Mode、Unit Cost）。</p></div>
+  </div>
+  <div class="callout red"><b>高频陷阱（tutorial 原题）：</b>从 agency 视角做「乐队预订」系统，agency 是<b>用户/客户端</b>，不作实体；从 treasurer 例题看，<b>report 是系统输出</b>也不作实体 → 正确只识别 <b>Accounts</b> 与 <b>Expense</b> 两个实体（转写里 "treasurer / report / accounts / expense" 四个都画出来被判 inappropriate）。</div>
+</section>
+
+<!-- 05 -->
+<section id="entities">
+  <h2><span class="idx">05</span>三种实体：Strong / Weak / Associated</h2>
+  <p class="lead">判据只有一个：<b>有没有 unique identifier</b>。弱实体没有自己的唯一 Id，必须「跟着」强实体走（be carried by strong entity）。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 300" role="img" aria-label="强实体与弱实体示意图">
+    <text x="24" y="26" class="hd">Strong entity ↔ Weak entity（双线 = weak / partial identifier）</text>
+
+    <rect x="30" y="62" width="180" height="74" rx="8" class="ent"/>
+    <text x="120" y="90" text-anchor="middle" class="t">Employee</text>
+    <line x1="70" y1="104" x2="170" y2="104" class="wire" stroke="#2563eb"/>
+    <text x="120" y="124" text-anchor="middle" class="tiny">StaffID（unique identifier，下划线）</text>
+    <text x="120" y="158" text-anchor="middle" class="s">CityU 每位职员有唯一 Staff ID</text>
+    <text x="120" y="178" text-anchor="middle" class="s">= identifying owner</text>
+
+    <polygon points="278,74 328,99 278,124 228,99" class="rel"/>
+    <polygon points="278,80 322,99 278,118 234,99" class="rel2"/>
+    <text x="278" y="103" text-anchor="middle" class="tiny">has</text>
+    <line x1="210" y1="99" x2="226" y2="99" class="wire"/>
+    <line x1="330" y1="99" x2="350" y2="99" class="wire"/>
+    <text x="278" y="146" text-anchor="middle" class="tag">双菱形 = identifying relationship</text>
+
+    <rect x="354" y="58" width="196" height="82" rx="8" class="ent2"/>
+    <rect x="360" y="64" width="184" height="70" rx="6" class="ent2"/>
+    <text x="452" y="90" text-anchor="middle" class="t">Dependent（家属）</text>
+    <line x1="396" y1="104" x2="508" y2="104" class="wire" stroke="#7c3aed"/>
+    <line x1="396" y1="108" x2="508" y2="108" class="wire" stroke="#7c3aed"/>
+    <text x="452" y="126" text-anchor="middle" class="tiny">Name（partial identifier，双下划线）</text>
+    <text x="452" y="164" text-anchor="middle" class="s">没有独立唯一 Id，用姓名作部分标识</text>
+    <text x="452" y="184" text-anchor="middle" class="s">离职后家属记录随之消失</text>
+
+    <rect x="586" y="52" width="250" height="196" rx="10" class="grey"/>
+    <text x="602" y="78" class="tag">图形速记</text>
+    <rect x="602" y="92" width="52" height="26" rx="4" class="ent"/><text x="670" y="110" class="t">单框 → strong</text>
+    <rect x="602" y="126" width="52" height="26" rx="4" class="ent2"/><rect x="606" y="130" width="44" height="18" rx="3" class="ent2"/><text x="670" y="144" class="t">双框 → weak</text>
+    <polygon points="628,164 646,175 628,186 610,175" class="rel"/><text x="670" y="180" class="t">单菱形 → 普通关系</text>
+    <polygon points="628,198 646,209 628,220 610,209" class="rel"/><polygon points="628,202 642,209 628,216 614,209" class="rel2"/><text x="670" y="214" class="t">双菱形 → identifying</text>
+    <text x="602" y="240" class="tiny">虚线框 = 关系属性；紫色框 = 关联实体</text>
+  </svg>
+  <figcaption>图 5　Employee（强）携带 Dependent（弱）：双框、双下划线、双菱形</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card"><span class="badge">Strong</span><h4>有唯一标识符</h4><p>Student / Employee；Student ID、Staff ID。单线矩形 + 标识符下划线。</p></div>
+    <div class="card"><span class="badge">Weak</span><h4>无唯一标识符</h4><p>Dependent 只有 partial identifier（Name）；依赖 strong entity 存在，用 double line 表示；两者之间是 identifying relationship，强实体是 identifying owner。</p></div>
+    <div class="card pur"><span class="badge">Associated</span><h4>为拆解关系而造</h4><p>不是现实里「本来就有」的物，而是把 M:N、关系属性、多值属性变成可管理的实体（详见第 08 节）。</p></div>
+  </div>
+  <div class="callout"><b>老师举的第二个例子：</b>机票 / Flight 没有 Flight ID，但 <b>Flight Number + Date</b> 两个属性合起来可以唯一标识（同一航班号一天只飞一次）→ <b>composite identifier</b>。这也说明 identifier 未必是单个属性。</div>
+</section>
+
+<!-- 06 -->
+<section id="degree">
+  <h2><span class="idx">06</span>关系视角一：Degree（高层 / Entity level）</h2>
+  <p class="lead">Degree = 一个 relationship type 里<b>参与了几个 entity type</b>。只有三种：unary / binary / ternary。它和 1:1、M:N 不是同一层的事。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 290" role="img" aria-label="unary binary ternary 关系示意图">
+    <text x="24" y="26" class="hd">Degree：数「实体类型」的个数</text>
+
+    <rect x="24" y="48" width="258" height="216" rx="12" class="ent2"/>
+    <text x="40" y="74" class="tag">① Unary（1 个 entity type）</text>
+    <rect x="86" y="102" width="130" height="42" rx="6" class="ent"/><text x="151" y="128" text-anchor="middle" class="t">Person / Employee</text>
+    <path d="M100 102 C70 60 232 60 202 102" class="wire" marker-end="url(#arw)"/>
+    <polygon points="151,166 191,186 151,206 111,186" class="rel"/><text x="151" y="190" text-anchor="middle" class="tiny">married / manage</text>
+    <line x1="151" y1="144" x2="151" y2="164" class="wire"/>
+    <text x="40" y="234" class="s">例：人婚配(1:1)、主管管理员工(1:M)、</text>
+    <text x="40" y="252" class="s">物品组件(item)自关联(M:N)</text>
+
+    <rect x="296" y="48" width="258" height="216" rx="12" class="ent2"/>
+    <text x="312" y="74" class="tag">② Binary（2 个 entity type）</text>
+    <rect x="312" y="104" width="92" height="40" rx="6" class="ent"/><text x="358" y="129" text-anchor="middle" class="t">Student</text>
+    <polygon points="425,104 455,124 425,144 395,124" class="rel"/><text x="425" y="128" text-anchor="middle" class="tiny">enroll</text>
+    <rect x="472" y="104" width="68" height="40" rx="6" class="ent"/><text x="506" y="129" text-anchor="middle" class="t">Course</text>
+    <line x1="404" y1="124" x2="393" y2="124" class="wire"/>
+    <line x1="455" y1="124" x2="470" y2="124" class="wire"/>
+    <text x="312" y="180" class="s">最常见：Customer–Order、</text>
+    <text x="312" y="200" class="s">Employee–Parking Space、</text>
+    <text x="312" y="220" class="s">Employee–Department</text>
+    <text x="312" y="248" class="tag">两实体间可有多个关系：works / manages</text>
+
+    <rect x="568" y="48" width="268" height="216" rx="12" class="ent2"/>
+    <text x="584" y="74" class="tag">③ Ternary（3 个 entity type 同时参与）</text>
+    <rect x="584" y="96" width="82" height="36" rx="6" class="ent"/><text x="625" y="119" text-anchor="middle" class="t">Vendor</text>
+    <rect x="584" y="196" width="82" height="36" rx="6" class="ent"/><text x="625" y="219" text-anchor="middle" class="t">Part</text>
+    <rect x="748" y="146" width="72" height="36" rx="6" class="ent"/><text x="784" y="169" text-anchor="middle" class="t">Warehouse</text>
+    <polygon points="702,146 732,164 702,182 672,164" class="rel"/><text x="702" y="168" text-anchor="middle" class="tiny">supply</text>
+    <line x1="666" y1="120" x2="680" y2="152" class="wire"/>
+    <line x1="666" y1="200" x2="680" y2="176" class="wire"/>
+    <line x1="746" y1="164" x2="734" y2="164" class="wire"/>
+    <rect x="672" y="234" width="148" height="22" rx="5" class="attr"/><text x="746" y="249" text-anchor="middle" class="tiny">Shipping Mode / Unit Cost</text>
+    <text x="584" y="258" class="s">虚线框 = 该三元关系的属性</text>
+  </svg>
+  <figcaption>图 6　Unary 自环 / Binary 两实体 / Ternary 三实体共用一个菱形</figcaption>
+  </figure>
+  <div class="callout blue"><b>别混：</b>「unary / binary / ternary」答的是「几个 entity type」；「1:1 / 1:M / M:N」答的是「几个 instance」。老师原话：unary 是从 <b>type level</b> 看，many-to-many 是从 <b>instance level</b> 看，一个关系可以同时是 <b>unary + M:N</b>（item 组件例子）。</div>
+</section>
+
+<!-- 07 -->
+<section id="cardinality">
+  <h2><span class="idx">07</span>关系视角二：Cardinality（实例层）</h2>
+  <p class="lead">Cardinality = 「与一个 instance 关联的另一方 instance 有多少个」。四种约束：<b>mandatory one / optional one / mandatory many / optional many</b>；具体数字由业务需求决定，<b>没有标准答案</b>。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 410" role="img" aria-label="基数与四种约束示意图">
+    <text x="24" y="26" class="hd">从 instance 连线看 1:1 / 1:M / M:N（每个圆点 = 一个具体实例）</text>
+
+    <rect x="24" y="44" width="258" height="164" rx="12" class="ent2"/>
+    <text x="40" y="68" class="tag">1 : 1　Employee — Parking Space</text>
+    <circle cx="76" cy="106" r="9" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/><text x="76" y="110" text-anchor="middle" class="tiny">E1</text>
+    <circle cx="76" cy="152" r="9" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/><text x="76" y="156" text-anchor="middle" class="tiny">E2</text>
+    <circle cx="228" cy="106" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="228" y="110" text-anchor="middle" class="tiny">P1</text>
+    <circle cx="228" cy="152" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="228" y="156" text-anchor="middle" class="tiny">P2</text>
+    <line x1="86" y1="106" x2="218" y2="106" class="wire"/>
+    <line x1="86" y1="152" x2="218" y2="152" class="wire"/>
+    <text x="40" y="192" class="s">一个具体员工 ↔ 一个具体车位</text>
+
+    <rect x="296" y="44" width="258" height="164" rx="12" class="ent2"/>
+    <text x="312" y="68" class="tag">1 : M　Customer — Order（place）</text>
+    <circle cx="344" cy="128" r="9" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/><text x="344" y="132" text-anchor="middle" class="tiny">C1</text>
+    <circle cx="498" cy="96" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="498" y="100" text-anchor="middle" class="tiny">O1</text>
+    <circle cx="498" cy="128" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="498" y="132" text-anchor="middle" class="tiny">O2</text>
+    <circle cx="498" cy="160" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="498" y="164" text-anchor="middle" class="tiny">O3</text>
+    <line x1="354" y1="128" x2="488" y2="96" class="wire"/>
+    <line x1="354" y1="128" x2="488" y2="128" class="wire"/>
+    <line x1="354" y1="128" x2="488" y2="160" class="wire"/>
+    <text x="312" y="192" class="s">一个顾客可下多张订单；一张订单只属一个顾客</text>
+
+    <rect x="568" y="44" width="268" height="164" rx="12" class="ent2"/>
+    <text x="584" y="68" class="tag">M : N　Student — Course（complete）</text>
+    <circle cx="612" cy="100" r="9" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/><text x="612" y="104" text-anchor="middle" class="tiny">S1</text>
+    <circle cx="612" cy="152" r="9" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/><text x="612" y="156" text-anchor="middle" class="tiny">S2</text>
+    <circle cx="792" cy="96" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="792" y="100" text-anchor="middle" class="tiny">Java</text>
+    <circle cx="792" cy="128" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="792" y="132" text-anchor="middle" class="tiny">C++</text>
+    <circle cx="792" cy="160" r="9" fill="#fff5e8" stroke="#e8872b" stroke-width="2"/><text x="792" y="164" text-anchor="middle" class="tiny">SQL</text>
+    <line x1="622" y1="100" x2="782" y2="96" class="wire"/><line x1="622" y1="100" x2="782" y2="128" class="wire"/>
+    <line x1="622" y1="152" x2="782" y2="128" class="wire"/><line x1="622" y1="152" x2="782" y2="160" class="wire"/>
+    <text x="584" y="192" class="s">一个学生多门课；一门课多个学生 → 需拆</text>
+
+    <line x1="24" y1="226" x2="836" y2="226" class="wired"/>
+    <text x="24" y="252" class="hd">四种 cardinality constraint（min .. max）</text>
+    <rect x="24" y="266" width="196" height="60" rx="9" class="ent"/><text x="122" y="290" text-anchor="middle" class="t">Mandatory One</text><text x="122" y="312" text-anchor="middle" class="cardn">1 .. 1　必须有且仅有一个</text>
+    <rect x="232" y="266" width="196" height="60" rx="9" class="attr"/><text x="330" y="290" text-anchor="middle" class="t">Optional One</text><text x="330" y="312" text-anchor="middle" class="cardn">0 .. 1　可以没有，最多一个</text>
+    <rect x="440" y="266" width="196" height="60" rx="9" class="rel"/><text x="538" y="290" text-anchor="middle" class="t">Mandatory Many</text><text x="538" y="312" text-anchor="middle" class="cardn">1 .. *　至少一个</text>
+    <rect x="648" y="266" width="188" height="60" rx="9" class="assoc"/><text x="742" y="290" text-anchor="middle" class="t">Optional Many</text><text x="742" y="312" text-anchor="middle" class="cardn">0 .. *　零个或多个</text>
+    <rect x="24" y="340" width="812" height="56" rx="10" class="warnbox"/>
+    <text x="40" y="362" class="t" style="fill:#b93733;font-weight:700">下限可以不是 1：</text>
+    <text x="40" y="382" class="s">例：一门 Course 必须分配给至少 2 位 Professor → 写 2 .. *（校方政策）；Patient History 一条具体 visit 必须且只能对应一个 patient → 1 .. 1；Employee 可参与 0 个或多个 Project → 0 .. *。</text>
+  </svg>
+  <figcaption>图 7　上：三种 cardinality 的实例连线；下：四种约束与可自定义下限</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h4>图形符号</h4><p>两条竖线 / <code>||</code> 表示 mandatory；<code>O</code> +  crow's foot 表 optional many。老师用「两条竖线 + 数字 2」表示「每门课至少 2 位教授」。</p></div>
+    <div class="card warn"><h4>No standard answer</h4><p>不同领域、不同时期政策不同 → 设计不同。做题先问「现实业务需要什么」，再定 mandatory / optional 与具体数字，别背死答案。</p></div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="assoc">
+  <h2><span class="idx">08</span>Associated Entity · 把 M:N 拆成 1:M</h2>
+  <p class="lead">老师给的理由很实在：直接管 M:N <b>会丢信息、很难维护</b>；加一个关联实体后「easier to handle、more scientific」，关系属性也有了落脚处。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 360" role="img" aria-label="多对多拆解为关联实体示意图">
+    <text x="24" y="26" class="hd">Before：Employee ⟷ Course 是 M:N，且关系自带属性</text>
+    <rect x="60" y="56" width="160" height="48" rx="8" class="ent"/><text x="140" y="86" text-anchor="middle" class="t">Employee</text>
+    <polygon points="390,56 440,80 390,104 340,80" class="rel"/><text x="390" y="84" text-anchor="middle" class="tiny">complete</text>
+    <rect x="620" y="56" width="160" height="48" rx="8" class="ent"/><text x="700" y="86" text-anchor="middle" class="t">Course</text>
+    <line x1="220" y1="80" x2="338" y2="80" class="wire"/><text x="248" y="72" class="cardn">M</text>
+    <line x1="440" y1="80" x2="618" y2="80" class="wire"/><text x="566" y="72" class="cardn">N</text>
+    <rect x="326" y="120" width="188" height="34" rx="7" class="attr"/><text x="420" y="142" text-anchor="middle" class="tiny">Date Completed（关系属性）</text>
+    <line x1="390" y1="104" x2="390" y2="118" class="wired"/>
+    <text x="60" y="140" class="s">员工要完成多门培训课；</text><text x="60" y="158" class="s">一门课也有多名员工。</text>
+
+    <line x1="430" y1="170" x2="430" y2="200" class="wire" marker-end="url(#arwO)"/>
+    <text x="452" y="190" class="tag">transform：新增关联实体 + 两个 1:M</text>
+
+    <text x="24" y="222" class="hd" style="fill:#7c3aed">After：Employee — Certificate — Course（关联实体承接属性）</text>
+    <rect x="40" y="244" width="170" height="58" rx="8" class="ent"/><text x="125" y="268" text-anchor="middle" class="t">Employee</text><text x="125" y="288" text-anchor="middle" class="tiny">1（1 个员工 → 多张证书）</text>
+    <polygon points="262,244 292,273 262,302 232,273" class="rel"/><text x="262" y="277" text-anchor="middle" class="tiny">earn</text>
+    <rect x="308" y="238" width="230" height="70" rx="10" class="assoc"/>
+    <text x="423" y="262" text-anchor="middle" class="t" style="font-weight:700">Certificate（关联实体）</text>
+    <text x="423" y="282" text-anchor="middle" class="tiny">CertificateNo · unique identifier</text>
+    <text x="423" y="298" text-anchor="middle" class="tiny">Date Completed · 原关系属性</text>
+    <polygon points="586,244 616,273 586,302 556,273" class="rel"/><text x="586" y="277" text-anchor="middle" class="tiny">for</text>
+    <rect x="632" y="244" width="170" height="58" rx="8" class="ent"/><text x="717" y="268" text-anchor="middle" class="t">Course</text><text x="717" y="288" text-anchor="middle" class="tiny">1（1 门课 → 多张证书）</text>
+    <line x1="210" y1="273" x2="230" y2="273" class="wire"/>
+    <line x1="292" y1="273" x2="306" y2="273" class="wire"/><text x="216" y="264" class="cardn">1</text><text x="296" y="264" class="cardn">M</text>
+    <line x1="538" y1="273" x2="554" y2="273" class="wire"/>
+    <line x1="616" y1="273" x2="630" y2="273" class="wire"/><text x="542" y="264" class="cardn">M</text><text x="618" y="264" class="cardn">1</text>
+    <text x="40" y="336" class="s">同一套做法：Vendor / Part / Warehouse 三元 M:N:N → 1 个关联实体 + 3 个 1:M，Shipping Mode / Unit Cost 变为其属性。</text>
+  </svg>
+  <figcaption>图 8　M:N + 关系属性 → 关联实体 Certificate + 两个 1:M</figcaption>
+  </figure>
+  <div class="grid3">
+    <div class="card pur"><h4>触发条件 1：M:N</h4><p>Student–Course、Employee–Skill、Product–ProductLine、Course–Professor、Band–Club。包括 <b>unary + M:N</b>（item 组件）也一样拆。</p></div>
+    <div class="card pur"><h4>触发条件 2：关系属性</h4><p>Date Completed、Shipping Mode、Unit Cost、enrolled year 这类「描述这条关系」的信息，虚线框 → 关联实体的属性。</p></div>
+    <div class="card pur"><h4>触发条件 3：多值 / 历史</h4><p>Skills 多值、Product Price History（不同日期不同价）→ 升格为实体，加 <b>time stamp</b>，用「插入记录」代替改属性，便于透明报表。</p></div>
+  </div>
+  <div class="callout blue"><b>顺带记：</b>把 ER 图转成表时，1 个实体（如 Student）→ 1 张表，属性变成列（StudentID / Name / Email / Phone）；这一步属于 <b>logical design</b>，课程会提供 mapping table。</div>
+</section>
+
+<!-- 09 -->
+<section id="attributes">
+  <h2><span class="idx">09</span>Attribute 全分类 · 四组对照</h2>
+  <p class="lead">属性既描述实体，也描述关系。老师列了 require/optional、simple/composite、stored/derived、single/multivalued、identifier 系列，以及命名 guideline（自学）。</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge">① Required vs Optional</span>
+      <h4>创建 instance 时能不能留空</h4>
+      <svg class="diag" viewBox="0 0 400 130" role="img" aria-label="必填与可选属性">
+        <rect x="14" y="16" width="180" height="98" rx="9" class="ent2"/>
+        <text x="28" y="38" class="tag">Student 表（entity type）</text>
+        <text x="28" y="62" class="t">StudentID　required ✔</text>
+        <text x="28" y="84" class="t">Name　　　 required ✔</text>
+        <text x="28" y="106" class="t">Major　　　 optional ○</text>
+        <rect x="208" y="16" width="178" height="98" rx="9" class="attr"/>
+        <text x="222" y="38" class="tag">含义</text>
+        <text x="222" y="62" class="t">required = must have a value</text>
+        <text x="222" y="84" class="t">optional = 可为 NULL / 不填</text>
+        <text x="222" y="106" class="tiny">实例 2 的 Major 可留空</text>
+      </svg>
+      <p>required 是「必须有值」；optional 是「可选择填或不填」。</p>
+    </div>
+    <div class="card">
+      <span class="badge">② Simple vs Composite</span>
+      <h4>有没有有意义的分量</h4>
+      <svg class="diag" viewBox="0 0 400 130" role="img" aria-label="简单属性与组合属性">
+        <rect x="14" y="18" width="110" height="40" rx="7" class="attr"/><text x="69" y="43" text-anchor="middle" class="t">StudentID</text>
+        <text x="69" y="76" text-anchor="middle" class="s">simple：单值</text>
+        <rect x="150" y="18" width="110" height="40" rx="7" class="attr"/><text x="205" y="43" text-anchor="middle" class="t">Address</text>
+        <line x1="205" y1="58" x2="205" y2="72" class="wired"/>
+        <rect x="276" y="10" width="110" height="24" rx="5" class="attr"/><text x="331" y="27" text-anchor="middle" class="tiny">Street</text>
+        <rect x="276" y="38" width="110" height="24" rx="5" class="attr"/><text x="331" y="55" text-anchor="middle" class="tiny">City</text>
+        <rect x="276" y="66" width="110" height="24" rx="5" class="attr"/><text x="331" y="83" text-anchor="middle" class="tiny">Postal Code</text>
+        <line x1="260" y1="38" x2="274" y2="22" class="wired"/><line x1="260" y1="38" x2="274" y2="50" class="wired"/><line x1="260" y1="38" x2="274" y2="78" class="wired"/>
+        <text x="150" y="108" class="tiny">composite：一个变量，由多个 component 组成</text>
+      </svg>
+      <p>组合属性 ≠ 多值属性：前者是「一个值拆几块」，后者是「同一个属性有好几个值」。</p>
+    </div>
+    <div class="card ok">
+      <span class="badge">③ Stored vs Derived</span>
+      <h4>派生属性不要存进数据库</h4>
+      <svg class="diag" viewBox="0 0 400 130" role="img" aria-label="存储属性与派生属性">
+        <rect x="14" y="20" width="120" height="36" rx="7" class="attr"/><text x="74" y="43" text-anchor="middle" class="t">HireDate</text>
+        <rect x="14" y="66" width="120" height="36" rx="7" class="attr"/><text x="74" y="89" text-anchor="middle" class="t">Current Date</text>
+        <line x1="134" y1="38" x2="188" y2="56" class="wire" marker-end="url(#arw)"/>
+        <line x1="134" y1="84" x2="188" y2="62" class="wire" marker-end="url(#arw)"/>
+        <rect x="192" y="38" width="112" height="40" rx="7" class="rel"/><text x="248" y="63" text-anchor="middle" class="t">相减计算</text>
+        <line x1="304" y1="58" x2="326" y2="58" class="wire" marker-end="url(#arwR)"/>
+        <rect x="330" y="38" width="58" height="40" rx="7" class="warnbox"/><text x="359" y="63" text-anchor="middle" class="tiny">Years</text>
+        <text x="14" y="120" class="tiny">derived：可由已存属性算出 → 不存；同理 enrolled year、工作年限。</text>
+      </svg>
+      <p>存 HireDate（stored）就够，工龄每次算出来，避免冗余与不一致。</p>
+    </div>
+    <div class="card">
+      <span class="badge">④ Identifier 家族</span>
+      <h4>唯一、必填、不变、尽量简单</h4>
+      <svg class="diag" viewBox="0 0 400 130" role="img" aria-label="标识符类型">
+        <rect x="12" y="14" width="182" height="46" rx="8" class="ent"/>
+        <text x="24" y="34" class="t">Student ID → identifier ✔</text>
+        <text x="24" y="52" class="tiny">unique + required + 不变 + simple</text>
+        <rect x="206" y="14" width="182" height="46" rx="8" class="assoc"/>
+        <text x="218" y="34" class="t">Hong Kong ID → candidate</text>
+        <text x="218" y="52" class="tiny">也满足，可作候选标识符</text>
+        <rect x="12" y="68" width="182" height="46" rx="8" class="attr"/>
+        <text x="24" y="88" class="t">FlightNo + Date → composite</text>
+        <text x="24" y="106" class="tiny">两个属性合起来才唯一</text>
+        <rect x="206" y="68" width="182" height="46" rx="8" class="warnbox"/>
+        <text x="218" y="88" class="t">✘ Name / Phone / Address</text>
+        <text x="218" y="106" class="tiny">可重复或会变 → 不合格</text>
+      </svg>
+      <p>选 identifier 优先 simple，不选 long / composite；candidate identifier 是「具备资格但未被选中」的属性。</p>
+    </div>
+  </div>
+  <h3 class="sub">补充：Multivalued attribute 与 Time stamp</h3>
+  <div class="grid2">
+    <div class="card pur"><h4>Multivalued（多值）</h4><p>一个 instance 在同一属性上有多个值：Employee 的 <b>Skills</b>（Python / SQL Server / C++）。直接当属性存很难增删 → 把 Skill 升格为实体，再用关联实体连接，插入记录即可。</p></div>
+    <div class="card pur"><h4>Time stamp（时间戳）</h4><p>日期型属性，用来记录「某一时刻」：Product 的 Price History（今天一个价、明天另一个价）、Assignment 的 date range。做法是造关联实体，组件常为 <b>Date + Price</b>，让报表更透明。</p></div>
+  </div>
+  <div class="callout"><b>命名 guideline：</b>课堂给了 entity / relationship / attribute 的 good name &amp; good data definition 规范，老师说「不逐一讲，自己看」——复习时别漏掉这页课件。</div>
+</section>
+
+<!-- 10 -->
+<section id="examples">
+  <h2><span class="idx">10</span>课堂例题速查</h2>
+  <p class="lead">把转写里出现过的所有 case 汇总成一张表，画 ER 图前先对照一遍。</p>
+  <figure>
+  <svg class="diag" viewBox="0 0 860 220" role="img" aria-label="乐队俱乐部例题 ER 图">
+    <text x="24" y="26" class="hd">Tutorial 例题：Agency 为 Band 与 Club 处理 booking（从 agency 视角设计）</text>
+    <rect x="290" y="40" width="280" height="40" rx="9" class="grey"/>
+    <text x="430" y="65" text-anchor="middle" class="t" style="fill:#94a3b8">Agency = 系统用户 / client → 不作实体</text>
+    <line x1="430" y1="80" x2="430" y2="104" class="wired"/>
+    <rect x="80" y="112" width="170" height="50" rx="8" class="ent"/><text x="165" y="143" text-anchor="middle" class="t">Band</text>
+    <polygon points="400,112 450,137 400,162 350,137" class="rel"/><text x="400" y="141" text-anchor="middle" class="tiny">play for / book</text>
+    <rect x="610" y="112" width="170" height="50" rx="8" class="ent"/><text x="695" y="143" text-anchor="middle" class="t">Club</text>
+    <line x1="250" y1="137" x2="348" y2="137" class="wire"/><text x="272" y="129" class="cardn">M</text>
+    <line x1="450" y1="137" x2="608" y2="137" class="wire"/><text x="566" y="129" class="cardn">N</text>
+    <text x="80" y="192" class="s">一个乐队可为多个俱乐部演出；一个俱乐部可订多个乐队 → M:N，需关联实体承载 booking details。</text>
+  </svg>
+  <figcaption>图 9　Band–Club 例题：用户与输出不入图，关系取动作命名</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th style="width:22%">案例</th><th>识别结果</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>Customer / Order / Product</td><td>3 entities：Customer、Order、Product；2 relationships：<b>place</b>(1:M)、<b>contain</b>(M:N)</td><td>「一个顾客可下多单，一单只属一个顾客」；「一单含多品，一品可出现在多单」</td></tr>
+      <tr><td>Agency / Band / Club</td><td>只取 <b>Band、Club</b>；关系 play for / book，M:N</td><td>agency 是数据库用户；从用户视角判断要管理什么对象</td></tr>
+      <tr><td>Treasurer / Accounts / Expense / Report</td><td>正确只取 <b>Accounts、Expense</b></td><td>treasurer = user，expense report = output，都不能作实体</td></tr>
+      <tr><td>Employee / Dependent</td><td>strong + weak，identifying relationship，partial identifier = Name</td><td>双框 / 双菱形 / 双下划线</td></tr>
+      <tr><td>Flight 机票</td><td>无 Flight ID → <b>Flight Number + Date</b> 组合标识符</td><td>同一航班号一天只飞一次</td></tr>
+      <tr><td>Student / Course</td><td>binary + M:N；Complete 是 type，Chen—Java / Chen—C++ 是 instances</td><td>拆成 Certificate 关联实体，Date Completed 移入</td></tr>
+      <tr><td>Employee / Course（培训）</td><td>M:N → Certificate（CertificateNo + Date Completed）+ 两个 1:M</td><td>关系属性转关联实体属性的标准范例</td></tr>
+      <tr><td>Employee / Department</td><td>两个实体间<b>可有多条关系</b>：works、manages</td><td>别默认「一对实体只能画一条线」</td></tr>
+      <tr><td>Employee manages Employee</td><td>unary + 1:M（部门主管管多名下属）</td><td>degree 与 cardinality 可组合</td></tr>
+      <tr><td>Person married Person</td><td>unary + 1:1，<b>optional one</b>（0..1，可单身）</td><td>Mark &amp; Cathy 是一对 instance</td></tr>
+      <tr><td>Employee / Parking Space</td><td>binary + 1:1；某办公室如 6-231 分给特定员工</td><td>实例层看「一个对一个」</td></tr>
+      <tr><td>Professor / Course</td><td>M:N，下限可写 <b>2..*</b>（每门课至少 2 位教授）</td><td>depends on university policy</td></tr>
+      <tr><td>Patient / Patient History</td><td>1 个 patient 有 1..* 条 history；1 条具体 visit 必须对应 1 个 patient（1..1）</td><td>mandatory many vs mandatory one 同时出现</td></tr>
+      <tr><td>Vendor / Part / Warehouse</td><td>ternary，属性 Shipping Mode、Unit Cost → 关联实体 + 3 个 1:M</td><td>虚线框判属性，不判实体</td></tr>
+      <tr><td>Product / ProductLine / Price History</td><td>多值 + 时间维度 → 关联实体（Date + Price / date range）</td><td>time stamp 让价格历史可维护、报表透明</td></tr>
+      <tr><td>Employee / Skill</td><td>多值属性 Skills → Skill 实体 + 关联实体</td><td>插入一条记录即新增一项技能</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 11 -->
+<section id="quiz">
+  <h2><span class="idx">11</span>课堂 Quiz / 配对题复盘</h2>
+  <p class="lead">转写里老师当场公布的答案，先自测再展开。</p>
+  <details><summary>Q1　Which directly handles the <b>database</b>（insert / delete / manage records）?</summary>
+    <div class="ans"><b>C — Database Management System (DBMS)</b>。Database 本身是「相关数据的集合」；DBMS 才是直接处理它的中心控制器，可创建多个 database、多张 table。</div></details>
+  <details><summary>Q2　"Separation of data description from the program" 对应哪个概念？</summary>
+    <div class="ans"><b>F — Data independence</b>（数据独立性）。转写里另有一句 "the data is independent, no relation" 也是在讲描述与程序解耦，别理解成「数据之间没关系」。</div></details>
+  <details><summary>Q3　"A structural, step-by-step approach to system development" 是哪种方法？</summary>
+    <div class="ans"><b>Systems Development Life Cycle (SDLC)</b>，即「需要 well-established plan、按 proposal 逐步设计」的第一种方法；本课程用它开发数据库。</div></details>
+  <details><summary>Q4　只画了实体与关系、没有任何细节的 ER 图属于哪一层？</summary>
+    <div class="ans"><b>Enterprise-level data model</b>（big picture）。Project level 建在它之上，额外给出 features / attributes 与数据类型（char(10)、date 等 metadata）。</div></details>
+  <details><summary>Q5　Conceptual design 与 Logical design 的输出分别是什么？</summary>
+    <div class="ans">Conceptual database design → <b>ER diagram</b>；Logical design → <b>relations = tables</b>（把实体与属性映射成表）。Physical design 再管存储结构，Implementation 用 SQL。</div></details>
+  <details><summary>Q6　下列哪类对象不能作为 entity？</summary>
+    <div class="ans">① <b>数据库系统的 user</b>（agency、treasurer）；② <b>系统的 output</b>（report）。Treasurer 例题里画了 4 个框被判 inappropriate，正确只留 Accounts 与 Expense。</div></details>
+  <details><summary>Q7　Strong entity 与 Weak entity 的判据？</summary>
+    <div class="ans">是否有 <b>unique identifier</b>。Weak 只有 partial identifier，双线框表示，必须通过 identifying relationship 依附 identifying owner（strong entity）。</div></details>
+  <details><summary>Q8　关系可以有属性吗？怎么判断框里是属性还是实体？</summary>
+    <div class="ans">可以（Date Completed、Shipping Mode、Unit Cost）。看连线：<b>实线连的是实体，虚线(dotted)连的是关系属性</b>；随后这些属性会移入 associated entity。</div></details>
+  <details><summary>Q9　Cardinality 有标准答案吗？</summary>
+    <div class="ans"><b>没有。</b>「There's no standard answer… depends on your need / the business context / policy」。同一对实体在不同时期、不同领域可设计成不同约束，甚至写具体下限 2..*。</div></details>
+</section>
+
+<!-- 12 -->
+<section id="corrections">
+  <h2><span class="idx">12</span>转写校正 · 待办与考试提醒</h2>
+  <p class="lead">录音为自动转写，以下词明显失真，复习时请按课件原文理解（本页已按课程常识还原）。</p>
+  <table>
+    <thead><tr><th style="width:34%">转写中出现</th><th>应为</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>banks / Ben / playful / book any banks</td><td><b>Band / play for / book any bands</b></td><td>乐队–俱乐部预订例题；关系名 play for 或 book，非 "playful"</td></tr>
+      <tr><td>ration / rations</td><td><b>relation / relations (= tables)</b></td><td>Logical design 的输出</td></tr>
+      <tr><td>Ya diagram / yard I / erp / E.R.</td><td><b>ER diagram / ER model</b></td><td>全篇核心术语</td></tr>
+      <tr><td>City Ui / Ctu / Cpu / CTU</td><td><b>CityU</b></td><td>香港城市大学</td></tr>
+      <tr><td>stop / star attribute / right attribute</td><td><b>store / stored attribute / derived attribute</b></td><td>「不把派生属性存进库」整段都由此误识</td></tr>
+      <tr><td>composer / multi variable / multiple barrier</td><td><b>composite / multivalued</b></td><td>组合属性、多值属性</td></tr>
+      <tr><td>anti decent discussions / one cavins</td><td><b>anti-deception quiz / on Canvas</b></td><td>防骗测验</td></tr>
+      <tr><td>deadline "40 September this September"</td><td><b>9 月内（疑为 30 September）</b></td><td>数字失真，<b>请以 Canvas / 课件公告为准</b></td></tr>
+      <tr><td>is five four one three / Isi</td><td>课程编号（如 IS5413 一类）</td><td>编号类内容 ASR 失真，不影响概念</td></tr>
+      <tr><td>treasurer / accounts / expense / report</td><td>原题保留</td><td>四个候选框里只有 Accounts、Expense 成立</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card warn"><span class="badge">待办</span><h4>Anti-deception Quiz</h4><ul>
+      <li>全体新研究生 <b> compulsory</b>，在 <b>Canvas</b> 上完成</li>
+      <li>要求 <b>100% accuracy</b>（满分才算通过）</li>
+      <li>未完成可能影响使用 CityU 系统；deadline 见 Canvas 公告</li>
+    </ul></div>
+    <div class="card ok"><span class="badge">课程安排</span><h4>接下来</h4><ul>
+      <li>下周 tutorial：给 business context + 概念，练习<b>手画 ER diagram</b></li>
+      <li>老师准备了多道类似练习题，用于 project 与 <b>final exam</b></li>
+      <li>自学：entity / relationship / attribute 的 naming &amp; definition guidelines</li>
+    </ul></div>
+  </div>
+  <div class="callout red"><b>最后一遍自检清单：</b>① 用户和报表删掉了吗？② degree 与 cardinality 分开答了吗？③ M:N 拆了吗？④ 关系属性/多值属性升格了吗？⑤ derived 属性存了吗（不该存）？⑥ identifier 会不会变、唯不唯一？⑦ mandatory/optional 是按业务需要定的吗？</div>
+</section>
+
+</main>
+</div>
+
+<footer>依据课堂录音转写整理 · 全部示意图为内联 SVG 代码绘制 · 术语拼写、deadline 与课件细节请以官方课件 / Canvas 为准</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var i = secs.indexOf(e.target);
+      if(i < 0) return;
+      links.forEach(function(a){ a.classList.remove('active'); });
+      links[i].classList.add('active');
+    });
+  }, {rootMargin:'-12% 0px -72% 0px', threshold:0});
+  secs.forEach(function(s){ if(s) io.observe(s); });
+})();
+</script>
+</body>
+</html>

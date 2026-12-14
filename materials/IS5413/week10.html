@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS5413 · W10 图文复习页</title>
+<style>
+:root{
+  --bg:#f5f7fc; --card:#fff; --ink:#1e293b; --muted:#64748b; --line:#e4e9f2;
+  --blue:#2563eb; --blue-s:#eff6ff; --violet:#7c3aed; --violet-s:#f5f3ff;
+  --teal:#0d9488; --teal-s:#f0fdfa; --amber:#d97706; --amber-s:#fffbeb;
+  --rose:#e11d48; --rose-s:#fff1f2; --slate:#475569;
+  --shadow:0 2px 10px rgba(30,41,59,.06),0 12px 32px rgba(30,41,59,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 80px}
+
+/* ---------- header ---------- */
+.hero{margin:0 -16px 22px;padding:34px 20px 26px;color:#fff;
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 48%,#7c3aed 100%);
+  border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;
+  border-radius:50%;background:rgba(255,255,255,.09)}
+.hero:before{content:"";position:absolute;right:40px;bottom:-100px;width:180px;height:180px;
+  border-radius:50%;background:rgba(255,255,255,.07)}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.82;margin:0 0 8px}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.35;font-weight:800;position:relative;z-index:1}
+.hero p{margin:0;font-size:14px;opacity:.9;position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:4px 11px;border-radius:999px;font-size:12px;backdrop-filter:blur(4px)}
+
+/* ---------- progress ---------- */
+.progress{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;box-shadow:var(--shadow);margin-bottom:16px}
+.progress .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px}
+.bar{height:8px;background:#e8edf6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);transition:width .3s ease}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;margin:0 -16px 24px;padding:10px 16px;
+  background:rgba(245,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navscroll{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.navscroll::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--slate);background:#fff;border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;font-size:12px;white-space:nowrap;transition:.2s}
+nav a.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 10px rgba(37,99,235,.28)}
+
+/* ---------- section ---------- */
+section{margin:0 0 26px;scroll-margin-top:80px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.sec-no{font-size:12px;font-weight:800;color:#fff;background:var(--blue);
+  min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+h2{margin:0;font-size:19px;font-weight:800;letter-spacing:.01em}
+.sub{font-size:12px;color:var(--muted);font-weight:500;margin-left:auto;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card.tight{padding:12px}
+p{margin:0 0 10px;font-size:14px}
+p:last-child{margin-bottom:0}
+.lead{font-size:14px;color:var(--slate)}
+strong{font-weight:700}
+.hl{background:linear-gradient(transparent 62%,#fde68a 62%);font-weight:700}
+.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+code{background:#f1f5f9;padding:1px 5px;border-radius:5px;color:#0f172a}
+
+/* figure */
+figure{margin:0 0 12px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:14px 12px 10px;box-shadow:var(--shadow);overflow:hidden}
+figure svg{display:block;width:100%;height:auto;font-family:inherit}
+figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.svg-text{font-size:13px;fill:#334155}
+.svg-sm{font-size:11px;fill:#64748b}
+.svg-title{font-size:14px;font-weight:700;fill:#1e293b}
+.svg-w{font-size:13px;font-weight:700;fill:#fff}
+
+/* grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:600px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure svg{min-width:600px}
+  figure svg .svg-text{font-size:14px}
+  figure svg .svg-sm{font-size:12px}
+  figure svg .svg-title{font-size:15px}
+  figure svg .mono{font-size:13px}
+  figure:before{content:"← 左右滑动查看完整示意图 →";display:block;position:sticky;left:0;
+    font-size:11px;color:#94a3b8;text-align:center;margin-bottom:6px}
+  figcaption{width:100%}
+}
+.mini{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini h3{margin:0 0 6px;font-size:14px}
+.mini p{font-size:13px;color:var(--slate);margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+.t-blue{background:var(--blue-s);color:var(--blue)}
+.t-violet{background:var(--violet-s);color:var(--violet)}
+.t-teal{background:var(--teal-s);color:var(--teal)}
+.t-amber{background:var(--amber-s);color:var(--amber)}
+.t-rose{background:var(--rose-s);color:var(--rose)}
+
+ul.clean{margin:0;padding-left:18px;font-size:14px}
+ul.clean li{margin:4px 0}
+
+/* callout */
+.note{border-left:4px solid var(--amber);background:var(--amber-s);border-radius:0 10px 10px 0;
+  padding:10px 12px;font-size:13px;color:#78350f;margin:10px 0}
+.note.blue{border-color:var(--blue);background:var(--blue-s);color:#1e40af}
+.note.rose{border-color:var(--rose);background:var(--rose-s);color:#9f1239}
+.note.teal{border-color:var(--teal);background:var(--teal-s);color:#115e59}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+.tbl th{background:#f1f5f9;font-weight:700;font-size:12px}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+
+/* code block */
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;margin:0 0 10px}
+pre .k{color:#93c5fd;font-weight:700}
+pre .s{color:#86efac}
+pre .c{color:#64748b}
+
+/* details */
+details{background:#f8fafc;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+summary{cursor:pointer;padding:11px 13px;font-size:14px;font-weight:700;list-style:none;
+  display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋";color:var(--blue);font-weight:800}
+details[open] summary:before{content:"－"}
+details .body{padding:0 13px 12px;font-size:13px;color:var(--slate);border-top:1px dashed var(--line);padding-top:10px}
+
+/* checklist */
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.check:hover{border-color:#c7d2fe}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--blue);flex:none}
+.check span{font-size:13.5px}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.check.done{background:#f8fafc}
+
+/* footer / top */
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+#top{position:fixed;right:16px;bottom:18px;width:42px;height:42px;border:0;border-radius:50%;
+  background:var(--blue);color:#fff;font-size:18px;box-shadow:0 6px 18px rgba(37,99,235,.4);
+  cursor:pointer;display:none;z-index:30}
+@media print{
+  nav,#top,.progress{display:none!important}
+  .hero{background:#1e3a8a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  figure,.card{break-inside:avoid;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">IS5413 · Database · Week 10</p>
+  <h1>数据库应用开发<br>图文复习页</h1>
+  <p>本学期最后一讲 · 架构 → 云 → 网页 → 检索增强 → SQL 实操</p>
+  <div class="chips">
+    <span class="chip">2 个主题：Architecture / XML</span>
+    <span class="chip">2 个 Lab：子查询 · 视图</span>
+    <span class="chip">下周：Revision</span>
+    <span class="chip">图均由代码绘制</span>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="row"><span>考前自查完成度</span><span id="ptext">0 / 7</span></div>
+  <div class="bar"><i id="pbar"></i></div>
+</div>
+
+<nav><div class="navscroll" id="nav">
+  <a href="#s0">课程定位</a><a href="#s1">三层逻辑</a><a href="#s2">两层架构</a>
+  <a href="#s3">三层 / N 层</a><a href="#s4">静态 vs 动态</a><a href="#s5">云计算</a>
+  <a href="#s6">网页栈 &amp; XML</a><a href="#s7">RAG 向量库</a><a href="#s8">SQL 实验</a>
+  <a href="#s9">自查清单</a><a href="#s10">术语速查</a>
+</div></nav>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <div class="sec-head"><span class="sec-no">00</span><h2>本讲在课程里的位置</h2><span class="sub">先建立全局感</span></div>
+  <div class="card">
+    <p class="lead">老师说：概念设计 → 逻辑设计 → 物理设计 → <strong>数据库实现</strong>（建库、建表、增删改查）都已经走完，今天进入最后一块 <span class="hl">数据库应用开发</span>：数据库放在什么样的环境里、被谁调用。</p>
+    <figure>
+      <svg viewBox="0 0 760 130" role="img" aria-label="课程阶段时间线">
+        <defs><marker id="ar0" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#94a3b8" stroke-width="1.4"/></marker></defs>
+        <line x1="40" y1="62" x2="720" y2="62" stroke="#cbd5e1" stroke-width="2" marker-end="url(#ar0)"/>
+        <g text-anchor="middle">
+          <circle cx="60" cy="62" r="9" fill="#cbd5e1"/><text x="60" y="96" class="svg-sm">概念设计</text>
+          <circle cx="185" cy="62" r="9" fill="#cbd5e1"/><text x="185" y="96" class="svg-sm">逻辑设计</text>
+          <circle cx="310" cy="62" r="9" fill="#cbd5e1"/><text x="310" y="96" class="svg-sm">物理设计</text>
+          <circle cx="435" cy="62" r="9" fill="#cbd5e1"/><text x="435" y="96" class="svg-sm">实现 SQL</text>
+          <circle cx="570" cy="62" r="13" fill="#2563eb"/><text x="570" y="30" class="svg-title" style="fill:#2563eb">今天</text>
+          <text x="570" y="96" class="svg-sm" style="fill:#2563eb">应用开发 · 架构</text>
+          <circle cx="695" cy="62" r="9" fill="#7c3aed"/><text x="695" y="96" class="svg-sm" style="fill:#7c3aed">下周复习</text>
+        </g>
+        <text x="60" y="118" class="svg-sm" text-anchor="middle">已完成</text>
+      </svg>
+      <figcaption>图 0　数据库开发流程：今天补上「怎么用起来」的最后一环</figcaption>
+    </figure>
+    <div class="note blue">转写开场还提到：今日 2 个 Lab（Lab 3 多表查询、Lab 4 视图），本学期共 4 个 Lab，按 3 个计分；讲完就进入下周复习课。</div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-no">01</span><h2>三种逻辑：表示 / 处理 / 存储</h2><span class="sub">所有架构都在重新分配这三块</span></div>
+  <div class="card">
+    <p class="lead">Client–Server 的本质不是"两台机器"，而是把应用拆成三种职责，再决定每种职责放在哪一端。</p>
+    <figure>
+      <svg viewBox="0 0 760 250" role="img" aria-label="表示逻辑、处理逻辑、存储逻辑的数据流">
+        <defs>
+          <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#2563eb" stroke-width="1.6"/></marker>
+          <marker id="ar1b" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#0d9488" stroke-width="1.6"/></marker>
+        </defs>
+        <rect x="20" y="55" width="200" height="110" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+        <text x="120" y="84" class="svg-title" text-anchor="middle">表示逻辑 Presentation</text>
+        <text x="120" y="108" class="svg-text" text-anchor="middle">接收用户输入</text>
+        <text x="120" y="130" class="svg-text" text-anchor="middle">展示输出结果 · UI</text>
+        <text x="120" y="150" class="svg-sm" text-anchor="middle">client side</text>
+
+        <rect x="280" y="55" width="200" height="110" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+        <text x="380" y="84" class="svg-title" text-anchor="middle">处理逻辑 Processing</text>
+        <text x="380" y="108" class="svg-text" text-anchor="middle">业务规则 / 计算</text>
+        <text x="380" y="130" class="svg-text" text-anchor="middle">把输入算成答案</text>
+        <text x="380" y="150" class="svg-sm" text-anchor="middle">business rules</text>
+
+        <rect x="540" y="55" width="200" height="110" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+        <text x="640" y="84" class="svg-title" text-anchor="middle">存储逻辑 Storage</text>
+        <text x="640" y="108" class="svg-text" text-anchor="middle">数据库存取</text>
+        <text x="640" y="130" class="svg-text" text-anchor="middle">store &amp; retrieval</text>
+        <text x="640" y="150" class="svg-sm" text-anchor="middle">database server</text>
+
+        <line x1="222" y1="88" x2="276" y2="88" stroke="#2563eb" stroke-width="2" marker-end="url(#ar1)"/>
+        <line x1="482" y1="88" x2="536" y2="88" stroke="#0d9488" stroke-width="2" marker-end="url(#ar1b)"/>
+        <line x1="536" y1="132" x2="482" y2="132" stroke="#0d9488" stroke-width="2" marker-end="url(#ar1b)"/>
+        <line x1="276" y1="132" x2="222" y2="132" stroke="#2563eb" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="249" y="78" class="svg-sm" text-anchor="middle" style="fill:#2563eb">请求</text>
+        <text x="509" y="78" class="svg-sm" text-anchor="middle" style="fill:#0d9488">查数据</text>
+        <text x="509" y="150" class="svg-sm" text-anchor="middle" style="fill:#0d9488">回结果</text>
+        <text x="249" y="150" class="svg-sm" text-anchor="middle" style="fill:#2563eb">显示</text>
+
+        <text x="380" y="205" class="svg-sm" text-anchor="middle">输出既可以直接显示，也可以回写进数据库存储</text>
+        <rect x="120" y="218" width="520" height="2" fill="#e2e8f0"/>
+      </svg>
+      <figcaption>图 1　三种逻辑与双向数据流（箭头均由 SVG 绘制）</figcaption>
+    </figure>
+    <div class="grid3">
+      <div class="mini"><span class="tag t-blue">表示</span><h3>Presentation</h3><p>输入 + 输出 + 用户界面；浏览器、App 界面。</p></div>
+      <div class="mini"><span class="tag t-violet">处理</span><h3>Processing</h3><p>业务规则、聚合计算；决定"输入这个问题，答案怎么算"。</p></div>
+      <div class="mini"><span class="tag t-teal">存储</span><h3>Storage</h3><p>数据库负责持久化与检索；<strong>始终在 Server 端</strong>。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-no">02</span><h2>两层架构：胖 / 瘦 / 分布式</h2><span class="sub">Fat · Thin · Distributed</span></div>
+  <div class="card">
+    <p class="lead">同样三块逻辑，分配方式不同，就有了三种名字。判断口诀：<strong>谁干得多，就以谁命名</strong>。</p>
+    <figure>
+      <svg viewBox="0 0 760 340" role="img" aria-label="胖客户端、瘦客户端、分布式三种两层架构对比">
+        <text x="125" y="26" class="svg-title" text-anchor="middle">① 胖客户端 Fat Client</text>
+        <text x="380" y="26" class="svg-title" text-anchor="middle">② 瘦客户端 Thin Client</text>
+        <text x="635" y="26" class="svg-title" text-anchor="middle">③ 分布式 Distributed</text>
+
+        <!-- ① 胖客户端 -->
+        <rect x="25" y="40" width="200" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="125" y="58" class="svg-sm" text-anchor="middle">CLIENT</text>
+        <rect x="40" y="66" width="170" height="38" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="125" y="90" class="svg-text" text-anchor="middle">表示逻辑</text>
+        <rect x="40" y="108" width="170" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="125" y="132" class="svg-text" text-anchor="middle">处理逻辑</text>
+        <line x1="125" y1="160" x2="125" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="25" y="170" width="200" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="125" y="188" class="svg-sm" text-anchor="middle">SERVER</text>
+        <rect x="40" y="196" width="170" height="38" rx="8" fill="#ccfbf1" stroke="#0d9488"/><text x="125" y="220" class="svg-text" text-anchor="middle">存储逻辑 · 数据库</text>
+        <rect x="40" y="238" width="170" height="38" rx="8" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/><text x="125" y="262" class="svg-sm" text-anchor="middle">（不承担处理）</text>
+
+        <!-- ② 瘦客户端 -->
+        <rect x="280" y="40" width="200" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="380" y="58" class="svg-sm" text-anchor="middle">CLIENT</text>
+        <rect x="295" y="66" width="170" height="38" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="380" y="90" class="svg-text" text-anchor="middle">表示逻辑</text>
+        <rect x="295" y="108" width="170" height="38" rx="8" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/><text x="380" y="132" class="svg-sm" text-anchor="middle">（不承担处理）</text>
+        <line x1="380" y1="160" x2="380" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="280" y="170" width="200" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="380" y="188" class="svg-sm" text-anchor="middle">SERVER</text>
+        <rect x="295" y="196" width="170" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="380" y="220" class="svg-text" text-anchor="middle">处理逻辑</text>
+        <rect x="295" y="238" width="170" height="38" rx="8" fill="#ccfbf1" stroke="#0d9488"/><text x="380" y="262" class="svg-text" text-anchor="middle">存储逻辑 · 数据库</text>
+
+        <!-- ③ 分布式 -->
+        <rect x="535" y="40" width="200" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="635" y="58" class="svg-sm" text-anchor="middle">CLIENT</text>
+        <rect x="550" y="66" width="170" height="38" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="635" y="90" class="svg-text" text-anchor="middle">表示逻辑</text>
+        <rect x="550" y="108" width="170" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="635" y="132" class="svg-text" text-anchor="middle">处理逻辑 · 一半</text>
+        <line x1="635" y1="160" x2="635" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="535" y="170" width="200" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="635" y="188" class="svg-sm" text-anchor="middle">SERVER</text>
+        <rect x="550" y="196" width="170" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="635" y="220" class="svg-text" text-anchor="middle">处理逻辑 · 一半</text>
+        <rect x="550" y="238" width="170" height="38" rx="8" fill="#ccfbf1" stroke="#0d9488"/><text x="635" y="262" class="svg-text" text-anchor="middle">存储逻辑 · 数据库</text>
+
+        <line x1="255" y1="40" x2="255" y2="290" stroke="#e2e8f0"/>
+        <line x1="510" y1="40" x2="510" y2="290" stroke="#e2e8f0"/>
+        <text x="125" y="312" class="svg-sm" text-anchor="middle" style="fill:#2563eb">客户端多干 → Fat</text>
+        <text x="380" y="312" class="svg-sm" text-anchor="middle" style="fill:#0d9488">处理 + 存储都在 Server</text>
+        <text x="635" y="312" class="svg-sm" text-anchor="middle" style="fill:#7c3aed">两端分担处理 → Balanced</text>
+        <text x="125" y="332" class="svg-sm" text-anchor="middle">Server 只放数据库</text>
+        <text x="380" y="332" class="svg-sm" text-anchor="middle">浏览器＝典型 Thin</text>
+        <text x="635" y="332" class="svg-sm" text-anchor="middle">Application Partition 雏形</text>
+      </svg>
+      <figcaption>图 2　同一套 2-tier，三种职责分配；数据库始终在 SERVER 一侧（虚线框＝该端不承担）</figcaption>
+    </figure>
+    <div class="note">老师原话的重点：数据库<strong>永远在 Server 一侧</strong>；变的只是「处理逻辑」被搬到哪、或者被切成几段。</div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-no">03</span><h2>三层与 N 层架构</h2><span class="sub">现实中最常用的 Web 部署</span></div>
+  <div class="card">
+    <p class="lead">把「处理逻辑」单独搬出来做成一台服务器，就是 <strong>3-tier</strong>；再把它按协议切成两段，就是 <strong>4-tier / N-tier</strong>。</p>
+    <figure>
+      <svg viewBox="0 0 760 320" role="img" aria-label="三层与四层架构对照图">
+        <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#475569" stroke-width="1.6"/></marker></defs>
+        <text x="20" y="26" class="svg-title">三层 3-tier</text>
+        <rect x="20" y="40" width="190" height="72" rx="12" fill="#dbeafe" stroke="#2563eb"/><text x="115" y="68" class="svg-text" text-anchor="middle" font-weight="700">Client / Browser</text><text x="115" y="90" class="svg-sm" text-anchor="middle">表示：输入输出</text>
+        <rect x="285" y="40" width="190" height="72" rx="12" fill="#ede9fe" stroke="#7c3aed"/><text x="380" y="68" class="svg-text" text-anchor="middle" font-weight="700">Application / Web Server</text><text x="380" y="90" class="svg-sm" text-anchor="middle">处理：业务规则</text>
+        <rect x="550" y="40" width="190" height="72" rx="12" fill="#ccfbf1" stroke="#0d9488"/><text x="645" y="68" class="svg-text" text-anchor="middle" font-weight="700">Database Server</text><text x="645" y="90" class="svg-sm" text-anchor="middle">存储：Oracle / SQL Server</text>
+        <line x1="212" y1="76" x2="281" y2="76" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+        <line x1="477" y1="76" x2="546" y2="76" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+        <text x="247" y="66" class="svg-sm" text-anchor="middle">HTTP</text><text x="512" y="66" class="svg-sm" text-anchor="middle">SQL</text>
+        <line x1="546" y1="98" x2="477" y2="98" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+        <line x1="281" y1="98" x2="212" y2="98" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+        <text x="512" y="114" class="svg-sm" text-anchor="middle">结果回传</text>
+
+        <line x1="20" y1="140" x2="740" y2="140" stroke="#e2e8f0" stroke-dasharray="6 5"/>
+        <text x="20" y="170" class="svg-title">四层 4-tier：处理逻辑被再切一刀</text>
+        <g>
+          <rect x="20" y="186" width="150" height="80" rx="12" fill="#dbeafe" stroke="#2563eb"/><text x="95" y="216" class="svg-text" text-anchor="middle" font-weight="700">Web Browser</text><text x="95" y="238" class="svg-sm" text-anchor="middle">Presentation</text>
+          <rect x="200" y="186" width="160" height="80" rx="12" fill="#e0e7ff" stroke="#6366f1"/><text x="280" y="216" class="svg-text" text-anchor="middle" font-weight="700">Web Server</text><text x="280" y="238" class="svg-sm" text-anchor="middle">HTTP / TCP-IP</text>
+          <rect x="390" y="186" width="170" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed"/><text x="475" y="216" class="svg-text" text-anchor="middle" font-weight="700">Application Server</text><text x="475" y="238" class="svg-sm" text-anchor="middle">SQL / 业务规则</text>
+          <rect x="590" y="186" width="150" height="80" rx="12" fill="#ccfbf1" stroke="#0d9488"/><text x="665" y="216" class="svg-text" text-anchor="middle" font-weight="700">DB Server</text><text x="665" y="238" class="svg-sm" text-anchor="middle">Storage</text>
+          <line x1="172" y1="226" x2="196" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+          <line x1="362" y1="226" x2="386" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+          <line x1="562" y1="226" x2="586" y2="226" stroke="#475569" stroke-width="2" marker-end="url(#ar3)"/>
+        </g>
+        <rect x="198" y="178" width="364" height="96" rx="16" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="380" y="292" class="svg-sm" text-anchor="middle" style="fill:#b45309">虚线框 = Application Partition：把整段 processing 拆成多个部件</text>
+      </svg>
+      <figcaption>图 3　3-tier → 4-tier：分层越多，每层职责越单一、越灵活</figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="mini"><span class="tag t-blue">为什么要分层</span><h3>Benefits</h3><p>灵活拆分业务规则、长期降本、更贴合业务需求、改善客户服务体验。</p></div>
+      <div class="mini"><span class="tag t-violet">关键词</span><h3>Application Partition</h3><p>把一整块处理逻辑切成多个部分，分别交给不同服务器。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-no">04</span><h2>静态页 vs 动态页</h2><span class="sub">请求走多远，决定了怎么爬</span></div>
+  <div class="card">
+    <p class="lead">老师用「两种 page request」讲清 Web Server 什么情况下会去叫 Application Server 和数据库。</p>
+    <figure>
+      <svg viewBox="0 0 760 300" role="img" aria-label="静态页面与动态页面请求链对比">
+        <defs>
+          <marker id="aS" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#0d9488" stroke-width="1.8"/></marker>
+          <marker id="aD" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#e11d48" stroke-width="1.8"/></marker>
+        </defs>
+        <rect x="12" y="24" width="736" height="112" rx="14" fill="#f0fdfa" stroke="#99f6e4"/>
+        <text x="30" y="48" class="svg-title" style="fill:#0f766e">静态 Static</text>
+        <text x="30" y="68" class="svg-sm">Web Server 自己就能生成结果，不查库、不叫应用服务器</text>
+        <rect x="30" y="80" width="120" height="42" rx="9" fill="#fff" stroke="#0d9488"/><text x="90" y="106" class="svg-text" text-anchor="middle">Browser 请求</text>
+        <rect x="215" y="80" width="140" height="42" rx="9" fill="#fff" stroke="#0d9488"/><text x="285" y="106" class="svg-text" text-anchor="middle">Web Server</text>
+        <rect x="420" y="80" width="160" height="42" rx="9" fill="#ccfbf1" stroke="#0d9488"/><text x="500" y="106" class="svg-text" text-anchor="middle">直接返回页面</text>
+        <line x1="152" y1="101" x2="211" y2="101" stroke="#0d9488" stroke-width="2" marker-end="url(#aS)"/>
+        <line x1="357" y1="101" x2="416" y2="101" stroke="#0d9488" stroke-width="2" marker-end="url(#aS)"/>
+        <path d="M580 101 q60 0 60 -22 q0 -22 -60 -22 l-430 0" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aS)"/>
+        <text x="620" y="122" class="svg-sm" style="fill:#0f766e">全部信息已在页面上</text>
+
+        <rect x="12" y="150" width="736" height="128" rx="14" fill="#fff1f2" stroke="#fecdd3"/>
+        <text x="30" y="174" class="svg-title" style="fill:#be123c">动态 Dynamic</text>
+        <text x="30" y="194" class="svg-sm">Web Server 算不出来 → 调用应用服务器业务规则 → 查数据库 → 逐层回传</text>
+        <rect x="30" y="208" width="110" height="44" rx="9" fill="#fff" stroke="#e11d48"/><text x="85" y="235" class="svg-text" text-anchor="middle">Browser</text>
+        <rect x="170" y="208" width="120" height="44" rx="9" fill="#fff" stroke="#e11d48"/><text x="230" y="235" class="svg-text" text-anchor="middle">Web Server</text>
+        <rect x="320" y="208" width="150" height="44" rx="9" fill="#fff" stroke="#e11d48"/><text x="395" y="235" class="svg-text" text-anchor="middle">Application Server</text>
+        <rect x="500" y="208" width="120" height="44" rx="9" fill="#ffe4e6" stroke="#e11d48"/><text x="560" y="235" class="svg-text" text-anchor="middle">Database</text>
+        <line x1="142" y1="230" x2="166" y2="230" stroke="#e11d48" stroke-width="2" marker-end="url(#aD)"/>
+        <line x1="292" y1="230" x2="316" y2="230" stroke="#e11d48" stroke-width="2" marker-end="url(#aD)"/>
+        <line x1="472" y1="230" x2="496" y2="230" stroke="#e11d48" stroke-width="2" marker-end="url(#aD)"/>
+        <path d="M560 254 q0 18 -60 18 l-380 0" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#aD)"/>
+        <text x="640" y="236" class="svg-sm" style="fill:#be123c">结果逐层返回</text>
+      </svg>
+      <figcaption>图 4　静态 = 一跳返回；动态 = 走完 Browser→Web→App→DB 全链路</figcaption>
+    </figure>
+    <div class="note rose"><strong>爬虫延伸：</strong>静态网页加载后信息已全部显示在浏览器里，直接发页面请求即可；动态网页必须按这套架构设计爬虫，模拟整条请求链才能拿到数据。</div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-no">05</span><h2>云计算：IaaS / PaaS / SaaS</h2><span class="sub">不买机器，租算力</span></div>
+  <div class="card">
+    <p class="lead">老师的定义很朴素：腾讯、阿里这类大公司买一堆机器放一起像朵"云"，其他人<strong>付费租服务、拿 API 和权限</strong>去用，不必自己购置硬件。</p>
+    <figure>
+      <svg viewBox="0 0 760 330" role="img" aria-label="云计算 IaaS PaaS SaaS 分层及责任划分">
+        <g>
+          <circle cx="120" cy="52" r="26" fill="#dbeafe"/><circle cx="155" cy="42" r="32" fill="#dbeafe"/>
+          <circle cx="192" cy="55" r="24" fill="#dbeafe"/><rect x="96" y="52" width="112" height="26" rx="13" fill="#dbeafe"/>
+          <text x="150" y="100" class="svg-title" text-anchor="middle">Cloud 云</text>
+          <text x="150" y="118" class="svg-sm" text-anchor="middle">大厂集中机房 + 按量租用</text>
+        </g>
+        <g>
+          <rect x="270" y="20" width="460" height="76" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+          <text x="290" y="46" class="svg-title" style="fill:#6d28d9">SaaS　软件即服务</text>
+          <text x="290" y="68" class="svg-text">直接用成品软件（网页邮箱、问卷工具）</text>
+          <text x="290" y="88" class="svg-sm">面向：终端用户　·　你只需点界面</text>
+          <rect x="270" y="106" width="460" height="76" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="290" y="132" class="svg-title" style="fill:#1d4ed8">PaaS　平台即服务</text>
+          <text x="290" y="154" class="svg-text">租开发平台与 API（如云数据库服务）</text>
+          <text x="290" y="174" class="svg-sm">面向：开发者　·　你管应用和数据，不管底层</text>
+          <rect x="270" y="192" width="460" height="76" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+          <text x="290" y="218" class="svg-title" style="fill:#0f766e">IaaS　基础设施即服务</text>
+          <text x="290" y="240" class="svg-text">租虚拟机 / GPU / 存储等硬件资源</text>
+          <text x="290" y="260" class="svg-sm">面向：运维　·　OS、数据库都要自己装</text>
+        </g>
+        <path d="M240 60 L266 60" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M240 144 L266 144" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M240 230 L266 230" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <rect x="20" y="284" width="710" height="36" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+        <text x="375" y="307" class="svg-text" text-anchor="middle">公有云：按量付费、对外开放　｜　私有云：机构内部资源池（如系里 GPU 仅本系师生可用）</text>
+      </svg>
+      <figcaption>图 5　三层服务模型与「谁要管什么」</figcaption>
+    </figure>
+    <div class="grid3">
+      <div class="mini"><span class="tag t-teal">IaaS</span><h3>租毛坯</h3><p>拿到机器和算力，系统、中间件、数据库自己装。</p></div>
+      <div class="mini"><span class="tag t-blue">PaaS</span><h3>租精装办公室</h3><p>平台已备好，专心写应用、存数据。</p></div>
+      <div class="mini"><span class="tag t-violet">SaaS</span><h3>直接工位办公</h3><p>软件开箱即用，连部署都不用想。</p></div>
+    </div>
+    <div class="note">转写里老师明确点出「三种 cloud computing」并依次列了 IaaS、PaaS，第三项在录音截断处；此处按标准三层模型补全 SaaS，便于辨析记忆。</div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-no">06</span><h2>网页技术栈 &amp; XML</h2><span class="sub">课堂总结补充 · 拓展了解</span></div>
+  <div class="card">
+    <p class="lead">转写中这一节定位是「introduce another language, just extend our knowledge」——<strong>不深考</strong>，但要能说清各自分工，以及 XML 和关系表的类比。</p>
+    <figure>
+      <svg viewBox="0 0 760 190" role="img" aria-label="HTML CSS JavaScript XML 分工示意">
+        <rect x="20" y="24" width="165" height="130" rx="14" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="102" y="52" class="svg-title" text-anchor="middle">HTML</text>
+        <text x="102" y="76" class="svg-text" text-anchor="middle">结构 / 标签</text>
+        <text x="102" y="98" class="mono" text-anchor="middle" font-size="12" fill="#475569">&lt;h1&gt; &lt;p&gt;</text>
+        <text x="102" y="128" class="svg-sm" text-anchor="middle">页面里有什么</text>
+        <rect x="205" y="24" width="165" height="130" rx="14" fill="#f5f3ff" stroke="#7c3aed"/>
+        <text x="287" y="52" class="svg-title" text-anchor="middle">CSS</text>
+        <text x="287" y="76" class="svg-text" text-anchor="middle">样式 / 排版</text>
+        <text x="287" y="98" class="mono" text-anchor="middle" font-size="12" fill="#475569">color · layout</text>
+        <text x="287" y="128" class="svg-sm" text-anchor="middle">长什么样</text>
+        <rect x="390" y="24" width="165" height="130" rx="14" fill="#fffbeb" stroke="#d97706"/>
+        <text x="472" y="52" class="svg-title" text-anchor="middle">JavaScript</text>
+        <text x="472" y="76" class="svg-text" text-anchor="middle">交互 / 响应</text>
+        <text x="472" y="98" class="mono" text-anchor="middle" font-size="12" fill="#475569">input → event</text>
+        <text x="472" y="128" class="svg-sm" text-anchor="middle">点下去会怎样</text>
+        <rect x="575" y="24" width="165" height="130" rx="14" fill="#f0fdfa" stroke="#0d9488"/>
+        <text x="657" y="52" class="svg-title" text-anchor="middle">XML</text>
+        <text x="657" y="76" class="svg-text" text-anchor="middle">自定义标签存数据</text>
+        <text x="657" y="98" class="mono" text-anchor="middle" font-size="12" fill="#475569">&lt;student&gt;…</text>
+        <text x="657" y="128" class="svg-sm" text-anchor="middle">数据怎么描述</text>
+        <text x="380" y="178" class="svg-sm" text-anchor="middle">XML Schema ≈ CREATE TABLE：元素名≈列名，类型≈数据类型，约束≈主键/外键</text>
+      </svg>
+      <figcaption>图 6　四种技术在 Web 应用里的分工</figcaption>
+    </figure>
+    <details>
+      <summary>XML 数据存进数据库的常见思路</summary>
+      <div class="body">拆成关系表存储；整篇塞进大字段；用数据库提供的专用 XML 列类型；或直接使用原生 XML 数据库。理解方向即可：标记语言与关系模型之间需要一层映射。</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-no">07</span><h2>RAG 与向量数据库</h2><span class="sub">课堂总结补充 · 建议重点理解流程</span></div>
+  <div class="card">
+    <p class="lead"><strong>要解决的问题：</strong>大模型会「幻觉 Hallucination」——编出不存在的答案，难以根除，只能缓解。<strong>思路：</strong>先从真实资料里检索，再让模型基于检索到的片段作答。</p>
+    <figure>
+      <svg viewBox="0 0 760 340" role="img" aria-label="RAG 建库与问答两阶段流程">
+        <defs>
+          <marker id="aB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#2563eb" stroke-width="1.8"/></marker>
+          <marker id="aQ" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#e11d48" stroke-width="1.8"/></marker>
+        </defs>
+        <text x="20" y="26" class="svg-title" style="fill:#1d4ed8">阶段 A　建库（离线）</text>
+        <g>
+          <rect x="20" y="40" width="120" height="58" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="80" y="66" class="svg-text" text-anchor="middle">原始文档</text><text x="80" y="86" class="svg-sm" text-anchor="middle">PDF / 网页 / 笔记</text>
+          <rect x="175" y="40" width="130" height="58" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="240" y="66" class="svg-text" text-anchor="middle">切块 Chunking</text><text x="240" y="86" class="svg-sm" text-anchor="middle">受上下文长度限制</text>
+          <rect x="340" y="40" width="140" height="58" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="410" y="66" class="svg-text" text-anchor="middle">Embedding</text><text x="410" y="86" class="svg-sm" text-anchor="middle">文本 → 高维向量</text>
+          <ellipse cx="580" cy="55" rx="62" ry="14" fill="#dbeafe" stroke="#2563eb"/>
+          <path d="M518 55 v40 a62 14 0 0 0 124 0 v-40" fill="#f8fafc" stroke="#2563eb"/>
+          <text x="580" y="82" class="svg-text" text-anchor="middle">向量数据库</text>
+          <text x="580" y="102" class="svg-sm" text-anchor="middle">Vector DB</text>
+          <line x1="142" y1="69" x2="171" y2="69" stroke="#2563eb" stroke-width="2" marker-end="url(#aB)"/>
+          <line x1="307" y1="69" x2="336" y2="69" stroke="#2563eb" stroke-width="2" marker-end="url(#aB)"/>
+          <line x1="482" y1="69" x2="514" y2="69" stroke="#2563eb" stroke-width="2" marker-end="url(#aB)"/>
+        </g>
+        <line x1="20" y1="128" x2="740" y2="128" stroke="#e2e8f0" stroke-dasharray="6 5"/>
+        <text x="20" y="154" class="svg-title" style="fill:#be123c">阶段 B　问答（在线）</text>
+        <g>
+          <rect x="20" y="170" width="110" height="56" rx="10" fill="#fff1f2" stroke="#e11d48"/><text x="75" y="194" class="svg-text" text-anchor="middle">用户提问</text><text x="75" y="214" class="svg-sm" text-anchor="middle">→ 转成向量</text>
+          <rect x="165" y="170" width="140" height="56" rx="10" fill="#fff1f2" stroke="#e11d48"/><text x="235" y="194" class="svg-text" text-anchor="middle">相似度检索</text><text x="235" y="214" class="svg-sm" text-anchor="middle">Cosine · Top-K</text>
+          <rect x="340" y="170" width="140" height="56" rx="10" fill="#fff1f2" stroke="#e11d48"/><text x="410" y="194" class="svg-text" text-anchor="middle">相关片段</text><text x="410" y="214" class="svg-sm" text-anchor="middle">拼进 Prompt</text>
+          <rect x="515" y="170" width="100" height="56" rx="10" fill="#ffe4e6" stroke="#e11d48"/><text x="565" y="204" class="svg-text" text-anchor="middle">LLM 生成</text>
+          <rect x="650" y="170" width="90" height="56" rx="10" fill="#f0fdfa" stroke="#0d9488"/><text x="695" y="204" class="svg-text" text-anchor="middle">答案</text>
+          <line x1="132" y1="198" x2="161" y2="198" stroke="#e11d48" stroke-width="2" marker-end="url(#aQ)"/>
+          <line x1="307" y1="198" x2="336" y2="198" stroke="#e11d48" stroke-width="2" marker-end="url(#aQ)"/>
+          <line x1="482" y1="198" x2="511" y2="198" stroke="#e11d48" stroke-width="2" marker-end="url(#aQ)"/>
+          <line x1="617" y1="198" x2="646" y2="198" stroke="#e11d48" stroke-width="2" marker-end="url(#aQ)"/>
+        </g>
+        <path d="M235 170 C235 140 400 132 570 118" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+        <rect x="286" y="118" width="224" height="24" rx="8" fill="#ffffff"/>
+        <text x="398" y="135" class="svg-sm" style="fill:#6d28d9" text-anchor="middle">从向量库取回最相近的片段</text>
+        <rect x="20" y="252" width="720" height="64" rx="12" fill="#f5f3ff" stroke="#ddd6fe"/>
+        <text x="40" y="278" class="svg-text" font-weight="700">为什么能缓解幻觉？</text>
+        <text x="40" y="300" class="svg-text">回答被约束在「检索到的真实资料」上，而不是只靠模型记忆自由发挥；但只是缓解，不是彻底消除。</text>
+      </svg>
+      <figcaption>图 7　RAG 两阶段：先建向量库，再检索增强生成</figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="mini"><span class="tag t-blue">Chunking 为什么必要</span><h3>上下文窗口有限</h3><p>模型一次能读的文本长度有上限（例如一次几百词），长文档必须先切块。</p></div>
+      <div class="mini"><span class="tag t-rose">必背术语</span><h3>六件套</h3><p>Chunking · Embedding · Vector DB · Cosine Similarity · Top-K · Hallucination。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-no">08</span><h2>SQL 实验：子查询 &amp; 视图</h2><span class="sub">Lab 3 / Lab 4</span></div>
+  <div class="card">
+    <p class="lead">多表取数两条路：先把表 <code>JOIN</code> 成一张再查，或者用<strong>顺序/嵌套子查询</strong>。而 <code>SELECT</code> 的输出本身就是一张表——<span class="hl">视图就是把这张表"存成名字"的虚拟表</span>。</p>
+
+    <h3 style="font-size:15px;margin:14px 0 8px">① 子查询的三种位置</h3>
+    <pre><span class="c">-- WHERE：用 IN 接住子查询返回的一组值</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> Student
+<span class="k">WHERE</span> sid <span class="k">IN</span> (<span class="k">SELECT</span> sid <span class="k">FROM</span> Enroll <span class="k">WHERE</span> cid = <span class="s">'IS5413'</span>);
+
+<span class="c">-- FROM：子查询当临时表，必须起别名</span>
+<span class="k">SELECT</span> t.cid, t.n
+<span class="k">FROM</span> (<span class="k">SELECT</span> cid, <span class="k">COUNT</span>(*) <span class="k">AS</span> n <span class="k">FROM</span> Enroll <span class="k">GROUP BY</span> cid) <span class="k">AS</span> t
+<span class="k">WHERE</span> t.n &gt; 3;
+
+<span class="c">-- SELECT：标量子查询，每行只能返回一个值</span>
+<span class="k">SELECT</span> s.name,
+       (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> Enroll e <span class="k">WHERE</span> e.sid = s.sid) <span class="k">AS</span> cnt
+<span class="k">FROM</span> Student s;</pre>
+    <div class="note blue"><strong>相关子查询：</strong>内层引用了外层的列（上例 <code>e.sid = s.sid</code>），因此外层每读一行，内层就要重跑一次；普通子查询只执行一次、把结果交给外层。</div>
+
+    <h3 style="font-size:15px;margin:18px 0 8px">② 视图 View = 虚拟表</h3>
+    <figure>
+      <svg viewBox="0 0 760 210" role="img" aria-label="由基表经 SELECT 生成视图的示意">
+        <defs><marker id="aV" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="#7c3aed" stroke-width="1.8"/></marker></defs>
+        <text x="20" y="26" class="svg-title">基表（真实存数据）</text>
+        <rect x="20" y="40" width="150" height="76" rx="10" fill="#f0fdfa" stroke="#0d9488"/>
+        <text x="95" y="62" class="svg-text" text-anchor="middle" font-weight="700">Student</text>
+        <text x="95" y="84" class="svg-sm" text-anchor="middle">sid · name · major</text>
+        <text x="95" y="104" class="svg-sm" text-anchor="middle">真实行</text>
+        <rect x="20" y="126" width="150" height="60" rx="10" fill="#f0fdfa" stroke="#0d9488"/>
+        <text x="95" y="150" class="svg-text" text-anchor="middle" font-weight="700">Course</text>
+        <text x="95" y="170" class="svg-sm" text-anchor="middle">cid · credit …</text>
+
+        <line x1="174" y1="110" x2="250" y2="110" stroke="#7c3aed" stroke-width="2" marker-end="url(#aV)"/>
+        <text x="212" y="100" class="svg-sm" text-anchor="middle" style="fill:#6d28d9">SELECT / JOIN</text>
+        <rect x="256" y="76" width="200" height="68" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-dasharray="6 4"/>
+        <text x="356" y="102" class="svg-title" text-anchor="middle" style="fill:#6d28d9">VIEW（虚拟表）</text>
+        <text x="356" y="124" class="svg-sm" text-anchor="middle">只存查询定义，不存数据副本</text>
+
+        <line x1="460" y1="110" x2="530" y2="110" stroke="#7c3aed" stroke-width="2" marker-end="url(#aV)"/>
+        <rect x="536" y="76" width="200" height="68" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="636" y="102" class="svg-text" text-anchor="middle" font-weight="700">不同用户 / 不同授权</text>
+        <text x="636" y="124" class="svg-sm" text-anchor="middle">只看被允许的那几列</text>
+        <text x="380" y="196" class="svg-sm" text-anchor="middle">创建视图的核心目的：按用户权限控制可访问的数据</text>
+      </svg>
+      <figcaption>图 8　视图不复制数据，只是把一段 SELECT 命名并用于权限控制</figcaption>
+    </figure>
+    <pre><span class="k">CREATE VIEW</span> v_stu <span class="k">AS</span>
+  <span class="k">SELECT</span> s.sid, s.name, c.cname <span class="k">FROM</span> Student s <span class="k">JOIN</span> Enroll e <span class="k">ON</span> s.sid=e.sid
+  <span class="k">JOIN</span> Course c <span class="k">ON</span> e.cid=c.cid;
+<span class="k">ALTER VIEW</span> v_stu <span class="k">AS</span> <span class="k">SELECT</span> …;   <span class="c">-- 或 CREATE OR ALTER VIEW</span>
+<span class="k">UPDATE</span> v_stu <span class="k">SET</span> name = <span class="s">'…'</span> <span class="k">WHERE</span> sid = <span class="s">'…'</span>;  <span class="c">-- 单表字段通常可行</span>
+<span class="k">DROP VIEW</span> v_stu;</pre>
+    <div class="note rose"><strong>易错点：通过视图 INSERT 常失败。</strong>① 视图一行可能跨多张基表，SQL 不会自动把这一行拆回各表；② 基表有必填列（如 <code>credit</code>）而视图没提供。<strong>结论：改数据直接改基表，别绕视图。</strong></div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-no">09</span><h2>考前自查清单</h2><span class="sub">合上能答出来就算过关</span></div>
+  <div class="card" id="checklist">
+    <label class="check"><input type="checkbox"><span>两层「胖 / 瘦 / 分布式」分别把处理逻辑放在哪？三层和四层又多了什么？</span></label>
+    <label class="check"><input type="checkbox"><span>静态页与动态页的请求链差在哪一步？这对设计数据爬虫意味着什么？</span></label>
+    <label class="check"><input type="checkbox"><span>IaaS / PaaS / SaaS 各自交付给用户什么？各举一个数据库相关例子，并区分公有云与私有云。</span></label>
+    <label class="check"><input type="checkbox"><span>HTML / CSS / JavaScript 各管什么？XML Schema 为什么像 CREATE TABLE？</span></label>
+    <label class="check"><input type="checkbox"><span>RAG 为什么能缓解幻觉？从原始文档到向量库要经过哪几步，检索时又发生什么？</span></label>
+    <label class="check"><input type="checkbox"><span>Chunking 为什么必要？子查询能出现在哪三个位置？相关子查询和普通子查询的区别？</span></label>
+    <label class="check"><input type="checkbox"><span>视图为什么叫虚拟表？哪两类情况会导致通过视图 INSERT 失败？</span></label>
+  </div>
+  <div class="note teal">点击可勾选，完成度会自动记在顶部进度条，并保存在本机浏览器里，刷新不丢。</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-no">10</span><h2>术语速查</h2><span class="sub">一眼扫过即可</span></div>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>术语</th><th>一句话含义</th></tr>
+      <tr><td>Presentation Logic</td><td>表示逻辑：接收输入、展示输出、用户界面</td></tr>
+      <tr><td>Processing Logic</td><td>处理逻辑：业务规则与计算，把输入变成答案</td></tr>
+      <tr><td>Storage Logic</td><td>存储逻辑：数据库存取，始终在 Server 侧</td></tr>
+      <tr><td>Fat / Thin Client</td><td>胖客户端多干活 / 瘦客户端只管界面</td></tr>
+      <tr><td>Application Partition</td><td>把整段处理逻辑切成多块分给不同服务器</td></tr>
+      <tr><td>Static / Dynamic Page</td><td>Web Server 直接返回 / 需调用 App Server 与 DB</td></tr>
+      <tr><td>IaaS / PaaS / SaaS</td><td>租硬件 / 租平台 / 用成品软件</td></tr>
+      <tr><td>Chunking</td><td>把长文档切成模型一次读得下的小块</td></tr>
+      <tr><td>Embedding</td><td>把文本转成高维数字向量</td></tr>
+      <tr><td>Vector DB</td><td>存向量、按相似度检索片段的数据库</td></tr>
+      <tr><td>Cosine Similarity / Top-K</td><td>余弦相似度打分 / 取最相关的 K 个片段</td></tr>
+      <tr><td>Hallucination</td><td>大模型编造不存在内容的「幻觉」</td></tr>
+      <tr><td>Correlated Subquery</td><td>内层引用外层列，外层每行触发一次内层</td></tr>
+      <tr><td>View</td><td>存起来的 SELECT，虚拟表，常用于权限控制</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><strong>来源说明：</strong>架构、静态/动态页、云计算开篇、Lab 3/4 与视图等内容依据课堂实时转写整理；标注「课堂总结补充」的网页技术栈与 RAG 章节，依据录音配套总结衔接成完整知识框架。页面内所有示意图均为内联 SVG 代码绘制，无外部图片依赖。</p>
+  <p>IS5413 · Week 10 复习页　·　建议配合 Lab 手敲 SQL 与下周 Revision 使用</p>
+</footer>
+
+</div>
+<button id="top" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 自查清单进度
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input'));
+  var bar = document.getElementById('pbar'), txt = document.getElementById('ptext');
+  var KEY = 'is5413w10_check';
+  var saved = [];
+  try{ saved = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ saved = []; }
+  boxes.forEach(function(b,i){ if(saved[i]) b.checked = true; });
+  function sync(){
+    var n = boxes.filter(function(b){return b.checked;}).length;
+    bar.style.width = (n/boxes.length*100) + '%';
+    txt.textContent = n + ' / ' + boxes.length;
+    boxes.forEach(function(b){ b.closest('.check').classList.toggle('done', b.checked); });
+    try{ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(b){return b.checked;}))); }catch(e){}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', sync); });
+  sync();
+
+  // 目录高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var i = secs.indexOf(en.target);
+          links.forEach(function(a,j){ a.classList.toggle('on', i===j); });
+        }
+      });
+    },{rootMargin:'-72px 0px -70% 0px',threshold:0});
+    secs.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  // 回到顶部
+  var btn = document.getElementById('top');
+  window.addEventListener('scroll', function(){ btn.style.display = window.scrollY > 500 ? 'block' : 'none'; }, {passive:true});
+  btn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>

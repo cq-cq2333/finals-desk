@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>数据库环境与开发过程 · 结构化复习页</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#182230; --muted:#5d6b7d; --line:#e4eaf3;
+    --brand:#2f6df6; --brand-soft:#eaf1ff; --purple:#7c4dff; --purple-soft:#f1ecff;
+    --teal:#0f9d9b; --teal-soft:#e4f7f6; --orange:#e07b34; --orange-soft:#fff1e6;
+    --red:#d9534f; --shadow:0 6px 22px rgba(24,34,48,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+    line-height:1.75;font-size:15px}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(125deg,#152a55 0%,#2f4fa8 48%,#6b45d6 100%);color:#fff;padding:46px 0 38px}
+  .hero .wrap{position:relative}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:4px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{margin:0 0 10px;font-size:34px;line-height:1.3;letter-spacing:.01em}
+  .hero p{margin:0;color:rgba(255,255,255,.85);max-width:760px;font-size:15px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    border-radius:8px;padding:6px 12px;font-size:13px}
+  .hero .btn-print{position:absolute;right:0;top:4px;background:#fff;color:#22345e;border:0;
+    padding:9px 16px;border-radius:9px;font-weight:600;cursor:pointer;font-size:13px;
+    box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .hero .btn-print:hover{background:#eef3ff}
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 22px;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;font-size:13px;color:var(--muted);padding:7px 11px;border-radius:7px;font-weight:500}
+  nav a:hover{background:var(--brand-soft);text-decoration:none;color:var(--brand)}
+  nav a.active{background:var(--brand);color:#fff}
+  /* ---------- layout ---------- */
+  main{padding:34px 0 70px}
+  section{scroll-margin-top:64px;margin-bottom:42px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;padding-bottom:10px;
+    border-bottom:2px solid var(--line)}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--brand);
+    border-radius:7px;padding:2px 9px;letter-spacing:.05em}
+  .sec-head h2{margin:0;font-size:22px}
+  .sec-head .en{color:var(--muted);font-size:13px;font-weight:400}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:900px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  ul,ol{margin:8px 0 0;padding-left:20px}
+  li{margin:5px 0}
+  .en-term{font-weight:600;color:#22345e}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:6px;
+    background:var(--brand-soft);color:#2c5ac4;margin:0 4px 4px 0}
+  .tag.p{background:var(--purple-soft);color:#6241c4}
+  .tag.t{background:var(--teal-soft);color:#0b7e7c}
+  .tag.o{background:var(--orange-soft);color:#b85d1c}
+  .tag.r{background:#fdeaea;color:#b93b37}
+  .note{background:#fffaf0;border-left:4px solid #e9a23b;border-radius:0 10px 10px 0;
+    padding:11px 16px;margin:14px 0;font-size:14px;color:#6b5327}
+  .note b{color:#8a5a12}
+  .warn{background:#fdf0ef;border-left:4px solid var(--red);border-radius:0 10px 10px 0;
+    padding:11px 16px;margin:14px 0;font-size:14px;color:#7c3a37}
+  /* ---------- figure ---------- */
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px 12px;box-shadow:var(--shadow)}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);
+    margin-top:10px;padding-top:9px}
+  figcaption b{color:var(--ink)}
+  .fig-title{font-weight:700;font-size:14px;margin-bottom:6px;color:#22345e}
+  /* svg text defaults */
+  svg text{font-family:system-ui,"Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
+  .svg-t{font-size:13px;fill:#22345e}
+  .svg-ts{font-size:11px;fill:#5d6b7d}
+  .svg-h{font-size:14px;font-weight:700;fill:#22345e}
+  .svg-w{font-size:12px;fill:#fff;font-weight:600}
+  .svg-lbl{font-size:11px;fill:#7a8798}
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  .tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f4fb;color:#2b3d5c;font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fafcff}
+  td code{background:#f1f4fa;border-radius:4px;padding:1px 5px;font-size:12.5px;color:#3a4c6e}
+  /* ---------- checklist ---------- */
+  .chk{list-style:none;padding:0;margin:8px 0 0}
+  .chk li{position:relative;padding-left:26px;margin:7px 0}
+  .chk li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;
+    border:2px solid var(--brand);border-radius:4px}
+  .chk li.on::before{background:var(--brand);box-shadow:inset 0 0 0 2px #fff}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;color:#22345e}
+  details[open] summary{margin-bottom:8px}
+  .er-hint{font-size:13px;color:var(--muted);min-height:22px;margin-top:8px}
+  .er-hint b{color:var(--orange)}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+  @media (max-width:860px){
+    .g2,.g3{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    .hero .btn-print{position:static;margin-top:16px}
+  }
+  @media print{
+    nav,.hero .btn-print{display:none}
+    body{background:#fff;font-size:12px}
+    .hero{background:#22345e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,figure,.tbl-wrap{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<!-- 全局箭头定义：所有示意图共用，均为代码绘制 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5d6b7d"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f6df6"/>
+    </marker>
+    <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e07b34"/>
+    </marker>
+    <marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f9d9b"/>
+    </marker>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <button class="btn-print" onclick="window.print()">打印 / 存为 PDF</button>
+    <div class="kicker">Chapter 1 · Exam-oriented Review</div>
+    <h1>数据库环境与开发过程 · 结构化复习页</h1>
+    <p>Database Environment &amp; Development Process —— 从「为什么抛弃传统文件处理」出发，走通「抽象现实 → ER 模型 → 表与 SQL → 系统维护」这条主线。全页示意图均由内联 SVG 代码绘制，单文件离线可用。</p>
+    <div class="hero-meta">
+      <span>依据：课堂录音转写整理</span>
+      <span>口语重复与识别误差已归并</span>
+      <span>关键术语保留英文（考试卷面用语）</span>
+      <span>9 张代码绘制示意图</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap" id="nav">
+    <a href="#overview">0 · 一页总览</a>
+    <a href="#assessment">1 · 课程与考核</a>
+    <a href="#concepts">2 · 核心概念</a>
+    <a href="#compare">3 · 文件处理 vs 数据库</a>
+    <a href="#er">4 · 数据模型与 ERD</a>
+    <a href="#sdlc">5 · 三级模式与 SDLC</a>
+    <a href="#methods">6 · 三种开发方法论</a>
+    <a href="#evolution">7 · 演化与应用范围</a>
+    <a href="#cheatsheet">8 · 期末速查</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 0 总览 ================= -->
+<section id="overview">
+  <div class="sec-head"><span class="sec-num">00</span><h2>一页总览 <span class="en">/ The Big Picture</span></h2></div>
+  <p class="lead">整章其实只讲一件事：<b>现实太复杂，先用数据模型把它抽象出来，再用 DBMS 集中管理，最后按一套开发流程落成可运行的系统。</b>考试与项目都围绕这条链展开。</p>
+  <figure>
+    <div class="fig-title">图 0 · 全章主线（点击无效，仅作阅读地图）</div>
+    <svg viewBox="0 0 1080 200" role="img" aria-label="全章主线流程图">
+      <rect x="0" y="0" width="1080" height="200" fill="#fff"/>
+      <!-- chain -->
+      <g>
+        <rect x="18" y="52" width="164" height="76" rx="12" fill="#fdeaea" stroke="#e9b3b1"/>
+        <text class="svg-h" x="100" y="80" text-anchor="middle">现实 / 业务问题</text>
+        <text class="svg-ts" x="100" y="100" text-anchor="middle">reality is complex</text>
+        <text class="svg-ts" x="100" y="117" text-anchor="middle">传统文件处理难以为继</text>
+      </g>
+      <line x1="184" y1="90" x2="214" y2="90" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+      <g>
+        <rect x="216" y="52" width="164" height="76" rx="12" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-h" x="298" y="80" text-anchor="middle">抽象：Data Model</text>
+        <text class="svg-ts" x="298" y="100" text-anchor="middle">entity + relationship</text>
+        <text class="svg-ts" x="298" y="117" text-anchor="middle">输出 ER Diagram</text>
+      </g>
+      <line x1="382" y1="90" x2="412" y2="90" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+      <g>
+        <rect x="414" y="52" width="164" height="76" rx="12" fill="#f1ecff" stroke="#d2c2fb"/>
+        <text class="svg-h" x="496" y="80" text-anchor="middle">Logical / Physical</text>
+        <text class="svg-ts" x="496" y="100" text-anchor="middle">normalized relations</text>
+        <text class="svg-ts" x="496" y="117" text-anchor="middle">tables, PK / FK, files</text>
+      </g>
+      <line x1="580" y1="90" x2="610" y2="90" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+      <g>
+        <rect x="612" y="52" width="164" height="76" rx="12" fill="#e4f7f6" stroke="#a9dedb"/>
+        <text class="svg-h" x="694" y="80" text-anchor="middle">Implementation</text>
+        <text class="svg-ts" x="694" y="100" text-anchor="middle">SQL: CREATE / INSERT</text>
+        <text class="svg-ts" x="694" y="117" text-anchor="middle">UPDATE / DELETE</text>
+      </g>
+      <line x1="778" y1="90" x2="808" y2="90" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+      <g>
+        <rect x="810" y="52" width="164" height="76" rx="12" fill="#fff1e6" stroke="#f0c8a6"/>
+        <text class="svg-h" x="892" y="80" text-anchor="middle">Maintenance</text>
+        <text class="svg-ts" x="892" y="100" text-anchor="middle">运行中出错 → 修复</text>
+        <text class="svg-ts" x="892" y="117" text-anchor="middle">回到前面的阶段</text>
+      </g>
+      <!-- underneath band -->
+      <rect x="18" y="150" width="956" height="34" rx="9" fill="#f5f7fb" stroke="#e4eaf3"/>
+      <text class="svg-t" x="36" y="172">贯穿全程的管理者：</text>
+      <text class="svg-t" x="168" y="172" font-weight="700" fill="#2f6df6">DBMS（controlling agent）+ 中央数据库 → 一致性 / 共享 / program-data independence</text>
+      <path d="M892 130 C892 145 700 145 496 145 C330 145 298 142 298 130" fill="none" stroke="#e07b34" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arO)"/>
+      <text class="svg-lbl" x="560" y="160">迭代 / 反馈</text>
+    </svg>
+    <figcaption><b>读法：</b>前半段（红→蓝）是「分析与设计」，老师最看重你对业务环境的抽象能力；后半段（紫→绿→橙）是落地与运维。 DBMS 是横贯全程的中央控制者，也是本章与旧文件系统的分水岭。</figcaption>
+  </figure>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3><span class="dot"></span>三个必考动作</h3>
+      <p><span class="tag">写定义</span><span class="tag p">画 ERD</span><span class="tag t">手写 SQL</span></p>
+      <p style="color:var(--muted);font-size:14px">概念定义题类似 tutorial；期末要求手写 SQL，不能靠 AI。</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--purple)"></span>一个核心区分</h3>
+      <p><span class="en-term">Database</span> 是被管理的对象；<span class="en-term">DBMS</span> 是管理它的 agent。一个 DBMS 可以管多个 database。</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--teal)"></span>一条项目主线</h3>
+      <p>选题 → 分析（ERD）→ 设计 → SQL Server 实现 → 报告 + 5 分钟展示。展示重点永远是 <b>ER diagram 与故事</b>。</p></div>
+  </div>
+</section>
+
+<!-- ================= 1 考核 ================= -->
+<section id="assessment">
+  <div class="sec-head"><span class="sec-num">01</span><h2>课程与考核 <span class="en">/ Assessment &amp; Group Project</span></h2></div>
+  <p class="lead">先把分数结构记牢：项目 30%、期末 70%。期末是 2 小时闭卷，覆盖讲课材料与实践知识；项目是 4–5 人团队、用学校提供的 SQL Server 账号做一套可运行系统。</p>
+
+  <div class="grid g2">
+    <figure>
+      <div class="fig-title">图 1 · 分数结构与考核形式</div>
+      <svg viewBox="0 0 520 250" role="img" aria-label="分数占比环形图与考试形式">
+        <rect x="0" y="0" width="520" height="250" fill="#fff"/>
+        <!-- donut -->
+        <g transform="translate(112,118)">
+          <circle r="72" fill="none" stroke="#f8dcc0" stroke-width="26"/>
+          <!-- 70% -->
+          <circle r="72" fill="none" stroke="#2f6df6" stroke-width="26"
+            stroke-dasharray="316.7 452.4" transform="rotate(-90)"/>
+          <text x="0" y="-6" text-anchor="middle" font-size="26" font-weight="800" fill="#22345e">70%</text>
+          <text x="0" y="16" text-anchor="middle" class="svg-ts">Final Exam</text>
+        </g>
+        <rect x="214" y="44" width="292" height="42" rx="9" fill="#eaf1ff"/>
+        <text class="svg-t" x="228" y="70">■ 70%　Final：2h · close book · 闭卷</text>
+        <rect x="214" y="94" width="292" height="42" rx="9" fill="#fff1e6"/>
+        <text class="svg-t" x="228" y="120">■ 30%　Group Project：4–5 人团队</text>
+        <line x1="214" y1="150" x2="506" y2="150" stroke="#e4eaf3"/>
+        <text class="svg-ts" x="214" y="174">题型：概念/定义题（类似 tutorial，不评分）、</text>
+        <text class="svg-ts" x="214" y="194">画 ER diagram、手写 SQL code、conceptual 选择题</text>
+        <text class="svg-ts" x="214" y="216" fill="#b85d1c">例：decision making / understand data easier</text>
+        <text class="svg-ts" x="214" y="238">工具：MS SQL Server（学校分配账号，无需付费）</text>
+      </svg>
+      <figcaption><b>提醒：</b>tutorial 不评分，但老师明说「题型与期末非常相似」，务必认真做；lab / tutorial 会有 TA 教写 SQL。</figcaption>
+    </figure>
+
+    <figure>
+      <div class="fig-title">图 2 · Group Project 全流程与交付物</div>
+      <svg viewBox="0 0 520 250" role="img" aria-label="小组项目流程图">
+        <rect x="0" y="0" width="520" height="250" fill="#fff"/>
+        <g font-size="12">
+          <rect x="16" y="26" width="92" height="56" rx="10" fill="#eaf1ff" stroke="#b9cdfa"/>
+          <text class="svg-h" x="62" y="49" text-anchor="middle">① 组队</text>
+          <text class="svg-ts" x="62" y="67" text-anchor="middle">Canvas 注册</text>
+          <text class="svg-ts" x="62" y="78" text-anchor="middle">可跨早晚班</text>
+          <line x1="108" y1="54" x2="132" y2="54" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="134" y="26" width="92" height="56" rx="10" fill="#eaf1ff" stroke="#b9cdfa"/>
+          <text class="svg-h" x="180" y="49" text-anchor="middle">② 选题</text>
+          <text class="svg-ts" x="180" y="67" text-anchor="middle">真实生活 /</text>
+          <text class="svg-ts" x="180" y="78" text-anchor="middle">business issue</text>
+          <line x1="226" y1="54" x2="250" y2="54" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="252" y="26" width="92" height="56" rx="10" fill="#f1ecff" stroke="#d2c2fb"/>
+          <text class="svg-h" x="298" y="49" text-anchor="middle">③ 分析</text>
+          <text class="svg-ts" x="298" y="67" text-anchor="middle">Midterm report</text>
+          <text class="svg-ts" x="298" y="78" text-anchor="middle">ER diagram</text>
+          <line x1="344" y1="54" x2="368" y2="54" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="370" y="26" width="134" height="56" rx="10" fill="#e4f7f6" stroke="#a9dedb"/>
+          <text class="svg-h" x="437" y="49" text-anchor="middle">④ 实现</text>
+          <text class="svg-ts" x="437" y="67" text-anchor="middle">SQL Server 建库 + 10 条</text>
+          <text class="svg-ts" x="437" y="78" text-anchor="middle">SQL requirement 语句</text>
+          <path d="M437 84 L437 104 L62 104 L62 122" fill="none" stroke="#e07b34" stroke-width="2" marker-end="url(#arO)"/>
+          <rect x="16" y="124" width="232" height="56" rx="10" fill="#fff1e6" stroke="#f0c8a6"/>
+          <text class="svg-h" x="132" y="147" text-anchor="middle">⑤ Final report + Presentation</text>
+          <text class="svg-ts" x="132" y="165" text-anchor="middle">10min（可能只有 5min）· 现场跑代码</text>
+          <text class="svg-ts" x="132" y="176" text-anchor="middle">从 audience perspective 讲故事</text>
+          <rect x="264" y="124" width="240" height="56" rx="10" fill="#f5f7fb" stroke="#e4eaf3"/>
+          <text class="svg-h" x="384" y="147" text-anchor="middle">展示该讲什么 / 不该讲什么</text>
+          <text class="svg-ts" x="384" y="165" text-anchor="middle">✓ ER diagram + 业务抽象 + 系统可运行</text>
+          <text class="svg-ts" x="384" y="176" text-anchor="middle">✗ 不必细讲 logical / physical 细节</text>
+          <rect x="16" y="196" width="488" height="40" rx="9" fill="#eaf1ff" stroke="#b9cdfa"/>
+          <text class="svg-ts" x="30" y="214">拿分口诀：tell a good story · highlight the importance of the problem</text>
+          <text class="svg-ts" x="30" y="230">用简洁语言 · 从听众视角 · 5min is enough</text>
+        </g>
+      </svg>
+      <figcaption><b>老师原话倾向：</b>「I just want to see how you analyze your context — 也就是 ER model」。现场只需选 1–2 条 SQL 跑出结果即可。</figcaption>
+    </figure>
+  </div>
+
+  <div class="note"><b>资源清单：</b>课件全部放在 <b>Canvas</b>；教师/业界讲师信息在 <b>IS department website</b>（含 Professor of Practice、Adjunct Professor、Advisory Committee，多来自业界）；<b>SQL Server 账号由学校分配，lab 与小组项目都用它，不需付费</b>。老师明确鼓励用 AI 辅助学习（但期末 SQL 要手写）。</div>
+</section>
+
+<!-- ================= 2 概念 ================= -->
+<section id="concepts">
+  <div class="sec-head"><span class="sec-num">02</span><h2>核心概念 <span class="en">/ Data · Information · Metadata · Context · DBMS</span></h2></div>
+  <p class="lead">这一节几乎全是<b>定义题</b>。老师反复强调：想往下学，必须先把这些 term 完全搞清楚。用「上下文」把它们串起来，比孤立背诵有效得多。</p>
+
+  <figure>
+    <div class="fig-title">图 3 · 从原始数据到决策：四个概念的链条</div>
+    <svg viewBox="0 0 1080 300" role="img" aria-label="数据信息元数据上下文关系图">
+      <rect x="0" y="0" width="1080" height="300" fill="#fff"/>
+      <!-- top chain -->
+      <rect x="24" y="30" width="196" height="72" rx="12" fill="#f5f7fb" stroke="#d7dfeb"/>
+      <text class="svg-h" x="122" y="58" text-anchor="middle">Data 数据</text>
+      <text class="svg-ts" x="122" y="78" text-anchor="middle">representation of meaningful</text>
+      <text class="svg-ts" x="122" y="93" text-anchor="middle">objects and events</text>
+      <line x1="220" y1="66" x2="262" y2="66" stroke="#2f6df6" stroke-width="2.4" marker-end="url(#arB)"/>
+      <text class="svg-lbl" x="226" y="56">+ 加工</text>
+
+      <rect x="266" y="30" width="196" height="72" rx="12" fill="#e4f7f6" stroke="#a9dedb"/>
+      <text class="svg-h" x="364" y="58" text-anchor="middle">Information 信息</text>
+      <text class="svg-ts" x="364" y="78" text-anchor="middle">insight / pattern / rule</text>
+      <text class="svg-ts" x="364" y="93" text-anchor="middle">图形化：pie chart、trend</text>
+      <line x1="462" y1="66" x2="504" y2="66" stroke="#0f9d9b" stroke-width="2.4" marker-end="url(#arT)"/>
+      <text class="svg-lbl" x="468" y="56">+ 解读</text>
+
+      <rect x="508" y="30" width="220" height="72" rx="12" fill="#eaf1ff" stroke="#b9cdfa"/>
+      <text class="svg-h" x="618" y="58" text-anchor="middle">Decision Making</text>
+      <text class="svg-ts" x="618" y="78" text-anchor="middle">informed decision making</text>
+      <text class="svg-ts" x="618" y="93" text-anchor="middle">→ 更强大的决策支持平台</text>
+
+      <!-- two enablers -->
+      <rect x="756" y="18" width="300" height="96" rx="12" fill="#f1ecff" stroke="#d2c2fb"/>
+      <text class="svg-h" x="906" y="42" text-anchor="middle">两个「让数据有意义」的支点</text>
+      <text class="svg-ts" x="906" y="62" text-anchor="middle">① Context：把数据放回业务场景 / 表头</text>
+      <text class="svg-ts" x="906" y="82" text-anchor="middle">② Metadata：描述数据特征的数据</text>
+      <text class="svg-ts" x="906" y="102" text-anchor="middle">二者共同决定「这个数字到底是什么意思」</text>
+      <path d="M756 66 L732 66" stroke="#7c4dff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+      <path d="M756 86 L460 104" stroke="#7c4dff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+      <!-- lower example -->
+      <text class="svg-h" x="24" y="146">例：孤立的 2.9 没有意义 —— 放进表格上下文后才成为「某学生的 GPA」</text>
+      <rect x="24" y="160" width="466" height="112" rx="10" fill="#fbfcff" stroke="#d7dfeb"/>
+      <!-- mini table -->
+      <rect x="44" y="178" width="426" height="26" fill="#eaf1ff"/>
+      <text class="svg-ts" x="56" y="196" font-weight="700">Student ID</text>
+      <text class="svg-ts" x="176" y="196" font-weight="700">Name</text>
+      <text class="svg-ts" x="300" y="196" font-weight="700">GPA</text>
+      <text class="svg-ts" x="392" y="196" font-weight="700">Major</text>
+      <line x1="44" y1="204" x2="470" y2="204" stroke="#d7dfeb"/>
+      <line x1="166" y1="178" x2="166" y2="262" stroke="#e4eaf3"/>
+      <line x1="290" y1="178" x2="290" y2="262" stroke="#e4eaf3"/>
+      <line x1="382" y1="178" x2="382" y2="262" stroke="#e4eaf3"/>
+      <text class="svg-t" x="60" y="230">2024xxxx</text>
+      <text class="svg-t" x="180" y="230">Polanski</text>
+      <rect x="296" y="212" width="54" height="26" rx="5" fill="#fff1e6" stroke="#e07b34"/>
+      <text class="svg-t" x="323" y="230" text-anchor="middle" font-weight="800" fill="#b85d1c">2.9</text>
+      <text class="svg-t" x="392" y="230">IS</text>
+      <text class="svg-ts" x="56" y="256">字段名 + 行 + 业务语义 = context（像学英语不要孤立背单词）</text>
+
+      <!-- metadata card -->
+      <rect x="510" y="160" width="546" height="112" rx="10" fill="#fbfcff" stroke="#d7dfeb"/>
+      <text class="svg-h" x="526" y="184">Metadata 常见字段（考试举例用）</text>
+      <g font-size="11.5" fill="#3a4c6e">
+        <rect x="526" y="196" width="150" height="26" rx="6" fill="#f1ecff"/><text x="536" y="213">name / field name</text>
+        <rect x="684" y="196" width="164" height="26" rx="6" fill="#f1ecff"/><text x="694" y="213">type: alphanumeric…</text>
+        <rect x="856" y="196" width="184" height="26" rx="6" fill="#f1ecff"/><text x="866" y="213">integer / decimal</text>
+        <rect x="526" y="228" width="150" height="26" rx="6" fill="#f1ecff"/><text x="536" y="245">length / field size</text>
+        <rect x="684" y="228" width="164" height="26" rx="6" fill="#f1ecff"/><text x="694" y="245">range: min ~ max</text>
+        <rect x="856" y="228" width="184" height="26" rx="6" fill="#f1ecff"/><text x="866" y="245">description / source</text>
+      </g>
+      <text class="svg-ts" x="526" y="266">另一例：论文的 title、abstract、authors 都是描述论文本身的 metadata</text>
+    </svg>
+    <figcaption><b>Definition 速记：</b>Data = 对有意义对象/事件的表示（structured：number、date；unstructured：text、image、video、document）；Information = 从 raw data 中提炼出的 insight；Metadata = data about data，描述数据的 feature &amp; properties。</figcaption>
+  </figure>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot"></span>Database vs DBMS（课堂上举手问过）</h3>
+      <p><span class="en-term">Database</span>：<i>organized collection of logically related data</i>。围绕某个特定 business context / issue 组织，是被管理的<b>对象</b>；一个组织可以有多个 database。</p>
+      <p><span class="en-term">DBMS</span>（SQL Server、MySQL …）：<b>controlling agent</b>，负责 create / insert / update / delete / 权限控制。一个 DBMS 可以创建并管理<b>多个</b> database；其内部的 <b>repository</b> 专门存放 metadata。</p>
+      <div class="warn" style="margin-bottom:0">二者<b>不是</b>同一个东西：agent（管理者）≠ object（被管理的数据集合）。这是最容易被出成概念题的点。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>Database Environment 组成</h3>
+      <ul>
+        <li><b>Central database + DBMS</b>：核心</li>
+        <li><b>Application programs + User interface</b>：用户入口</li>
+        <li><b>Users / System developers</b>：不同用户有不同 view 与权限</li>
+        <li><b>DBA（Database Administrator）</b>：随数据库出现的<b>新岗位</b></li>
+        <li><b>Data modeling &amp; design tools、Repository</b>：建模工具与元数据仓库</li>
+      </ul>
+      <p style="color:var(--muted);font-size:14px;margin-top:10px">信息系统（workflow automation、digital transformation、intelligent systems）里，database 是核心：网站 = front end + back end + database，程序高度依赖数据。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 对比 ================= -->
+<section id="compare">
+  <div class="sec-head"><span class="sec-num">03</span><h2>传统文件处理 vs 数据库方法 <span class="en">/ File Processing vs Database Approach</span></h2></div>
+  <p class="lead">老师用家具公司（Furniture Company）的 Order Department 与 Accounting Department 举例：旧方法只能靠「拷贝一份 Customer Master File」来共享数据，改一个 email 就要对齐所有副本 —— 这正是 DBMS 出现的理由。</p>
+
+  <figure>
+    <div class="fig-title">图 4 · 两种架构对照（左：各自为政；右：中央控制）</div>
+    <svg viewBox="0 0 1080 340" role="img" aria-label="文件处理系统与数据库方法对比图">
+      <rect x="0" y="0" width="1080" height="340" fill="#fff"/>
+      <!-- left panel -->
+      <rect x="16" y="16" width="506" height="308" rx="12" fill="#fffafa" stroke="#f0c9c7"/>
+      <text class="svg-h" x="34" y="42" fill="#b93b37">❌ Traditional File Processing System</text>
+      <text class="svg-ts" x="34" y="60">每个部门：自己的 program + 自己的 data file，无中央控制</text>
+
+      <g>
+        <rect x="34" y="76" width="140" height="54" rx="9" fill="#fdeaea" stroke="#e9b3b1"/>
+        <text class="svg-t" x="104" y="98" text-anchor="middle" font-weight="700">Order Dept.</text>
+        <text class="svg-ts" x="104" y="116" text-anchor="middle">Program A</text>
+        <rect x="34" y="138" width="140" height="40" rx="7" fill="#fff" stroke="#e9b3b1"/>
+        <text class="svg-ts" x="104" y="163" text-anchor="middle">Customer Master File</text>
+      </g>
+      <g>
+        <rect x="192" y="76" width="140" height="54" rx="9" fill="#fdeaea" stroke="#e9b3b1"/>
+        <text class="svg-t" x="262" y="98" text-anchor="middle" font-weight="700">Accounting Dept.</text>
+        <text class="svg-ts" x="262" y="116" text-anchor="middle">Program B</text>
+        <rect x="192" y="138" width="140" height="40" rx="7" fill="#fff" stroke="#e9b3b1"/>
+        <text class="svg-ts" x="262" y="163" text-anchor="middle">Customer Master File（副本）</text>
+      </g>
+      <g>
+        <rect x="350" y="76" width="154" height="54" rx="9" fill="#fdeaea" stroke="#e9b3b1"/>
+        <text class="svg-t" x="427" y="98" text-anchor="middle" font-weight="700">Other Dept.</text>
+        <text class="svg-ts" x="427" y="116" text-anchor="middle">Program C / D …</text>
+        <rect x="350" y="138" width="154" height="40" rx="7" fill="#fff" stroke="#e9b3b1"/>
+        <text class="svg-ts" x="427" y="163" text-anchor="middle">又一份副本 / 格式不同</text>
+      </g>
+      <line x1="104" y1="130" x2="104" y2="138" stroke="#5d6b7d" stroke-width="1.5"/>
+      <line x1="262" y1="130" x2="262" y2="138" stroke="#5d6b7d" stroke-width="1.5"/>
+      <line x1="427" y1="130" x2="427" y2="138" stroke="#5d6b7d" stroke-width="1.5"/>
+      <path d="M174 158 C186 158 186 158 192 158" fill="none" stroke="#d9534f" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+      <text class="svg-lbl" x="34" y="200" fill="#b93b37">共享方式 = 直接 copy 一份文件 → 数据重复、格式不一致、更新要逐份对齐</text>
+
+      <rect x="34" y="212" width="470" height="94" rx="9" fill="#fff" stroke="#f0c9c7"/>
+      <text class="svg-h" x="48" y="234" fill="#b93b37">四大痛点</text>
+      <text class="svg-ts" x="48" y="254">① program-data dependency：写程序必须知道文件格式</text>
+      <text class="svg-ts" x="48" y="272">② no central control　③ limited data sharing　④ duplicated / inconsistent data</text>
+      <text class="svg-ts" x="48" y="292">→ 维护极难：改一处客户信息，所有副本都要同步</text>
+
+      <!-- right panel -->
+      <rect x="538" y="16" width="526" height="308" rx="12" fill="#f7fffe" stroke="#a9dedb"/>
+      <text class="svg-h" x="556" y="42" fill="#0b7e7c">✅ Database Approach</text>
+      <text class="svg-ts" x="556" y="60">central repository of shared data，由 DBMS 这个 agent 统一管理</text>
+
+      <!-- users -->
+      <g>
+        <rect x="556" y="76" width="120" height="42" rx="8" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-t" x="616" y="102" text-anchor="middle">Order Dept.</text>
+        <rect x="690" y="76" width="120" height="42" rx="8" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-t" x="750" y="102" text-anchor="middle">Accounting</text>
+        <rect x="824" y="76" width="120" height="42" rx="8" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-t" x="884" y="102" text-anchor="middle">Other / DBA</text>
+      </g>
+      <line x1="616" y1="118" x2="616" y2="146" stroke="#0f9d9b" stroke-width="2" marker-end="url(#arT)"/>
+      <line x1="750" y1="118" x2="750" y2="146" stroke="#0f9d9b" stroke-width="2" marker-end="url(#arT)"/>
+      <line x1="884" y1="118" x2="884" y2="146" stroke="#0f9d9b" stroke-width="2" marker-end="url(#arT)"/>
+      <text class="svg-lbl" x="946" y="136">不同权限</text>
+
+      <!-- DBMS box -->
+      <rect x="640" y="148" width="320" height="52" rx="10" fill="#0f9d9b"/>
+      <text x="800" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DBMS（controlling agent）</text>
+      <text x="800" y="189" text-anchor="middle" font-size="11" fill="#d9f4f2">SQL Server · 权限 · 增删改查 · repository(metadata)</text>
+
+      <!-- cylinder db -->
+      <g>
+        <ellipse cx="800" cy="222" rx="86" ry="16" fill="#e4f7f6" stroke="#0f9d9b" stroke-width="2"/>
+        <path d="M714 222 L714 272 A86 16 0 0 0 886 272 L886 222" fill="#eaf9f8" stroke="#0f9d9b" stroke-width="2"/>
+        <ellipse cx="800" cy="272" rx="86" ry="16" fill="#e4f7f6" stroke="#0f9d9b" stroke-width="2"/>
+        <text x="800" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#0b7e7c">Central Database</text>
+      </g>
+      <line x1="800" y1="200" x2="800" y2="206" stroke="#0f9d9b" stroke-width="2" marker-end="url(#arT)"/>
+
+      <rect x="556" y="292" width="490" height="24" rx="7" fill="#e4f7f6"/>
+      <text class="svg-ts" x="568" y="309" fill="#0b7e7c">收益：一致性 / 无重复 / 易共享 / program-data independence → 降低维护成本</text>
+    </svg>
+    <figcaption><b>一句话记住优势：</b>「有一个中央数据库 + 一个管它的 agent」就够了，不必背一长串。缺点只有两类：<b>cost</b>（软件部署、DBA 等专人、conversion cost）与 <b>risk</b>（组织冲突：部门不愿共享有价值数据、复杂度上升）；cloud service 只能部分缓解。</figcaption>
+  </figure>
+
+  <div class="tbl-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th style="width:22%">维度</th><th>File Processing System</th><th>Database Approach</th></tr></thead>
+      <tbody>
+        <tr><td><b>控制方式</b></td><td>各部门各自管理自己的文件，no central control</td><td>DBMS 作为 central agent 统一管理</td></tr>
+        <tr><td><b>共享方式</b></td><td>直接 copy 数据文件副本，limited data sharing</td><td>通过 DBMS 按授权访问同一份数据</td></tr>
+        <tr><td><b>数据状态</b></td><td>重复、格式不一、更新难以对齐</td><td>一份数据、标准格式、consistency</td></tr>
+        <tr><td><b>程序与数据</b></td><td>program-data dependency：改格式就要改程序</td><td>program-data independence：减少 maintenance</td></tr>
+        <tr><td><b>代价</b></td><td>维护困难、沟通成本高</td><td>成本、专人（DBA）、转换成本、组织冲突、复杂度</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 4 ER ================= -->
+<section id="er">
+  <div class="sec-head"><span class="sec-num">04</span><h2>数据模型与 ER Diagram <span class="en">/ Data Model · Enterprise vs Project · Associative Entity</span></h2></div>
+  <p class="lead">现实太复杂，无法直接处理，于是先建立<b>抽象模型（data model）</b>：识别 entity 与 relationship。老师用「做研究」类比 —— 从现实里找出 truth、rule、pattern。他反复强调：<b>ERD 没有标准答案，取决于 business context / requirement</b>。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>课堂示例：教务场景</h3>
+      <p>实体：<span class="tag">Student</span><span class="tag">Instructor</span><span class="tag">Course</span><span class="tag">Enrollment</span></p>
+      <p>关系（关系本身是 action）：<span class="tag p">teach</span><span class="tag p">have (class)</span><span class="tag p">enroll</span> —— 同一对实体之间可以存在<b>多种</b>关系，例如 Instructor 与 Course 既有 teach 也有 have class。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>两层数据模型</h3>
+      <p><b>Enterprise data model</b>：high-level / big picture，只需实体名与大致关系（Customer、Order、Product、Inventory、Employee）。</p>
+      <p><b>Project data model</b>：show more detail，加上 attributes / features，说明现实中究竟发生了什么。<b>Midterm 的 ERD 优先交 project level</b>。</p>
+    </div>
+  </div>
+
+  <figure style="margin-top:16px">
+    <div class="fig-title">图 5 · 从 Enterprise 大图到 Project 细节：M:N 如何用 Order Line 拆成两个 1:N</div>
+    <svg viewBox="0 0 1080 380" role="img" aria-label="ER 图：多对多拆分为两个一对多">
+      <rect x="0" y="0" width="1080" height="380" fill="#fff"/>
+      <!-- left: enterprise -->
+      <rect x="14" y="14" width="326" height="352" rx="12" fill="#fbfcff" stroke="#d7dfeb"/>
+      <text class="svg-h" x="30" y="40">① Enterprise Data Model</text>
+      <text class="svg-ts" x="30" y="58">高层大图：只标实体与关系</text>
+
+      <g>
+        <rect x="36" y="82" width="106" height="40" rx="7" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="89" y="107" text-anchor="middle" font-weight="700">Customer</text>
+        <rect x="212" y="82" width="106" height="40" rx="7" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="265" y="107" text-anchor="middle" font-weight="700">Order</text>
+        <rect x="124" y="164" width="106" height="40" rx="7" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="177" y="189" text-anchor="middle" font-weight="700">Product</text>
+        <line x1="142" y1="102" x2="212" y2="102" stroke="#5d6b7d" stroke-width="2"/>
+        <text class="svg-lbl" x="164" y="94">places 1:N</text>
+        <path d="M265 122 C265 150 200 150 190 164" fill="none" stroke="#d9534f" stroke-width="2.4" marker-end="url(#ar)"/>
+        <text class="svg-lbl" x="222" y="150" fill="#b93b37">M:N</text>
+        <path d="M142 122 C142 150 150 150 164 164" fill="none" stroke="#d9534f" stroke-width="2.4" marker-end="url(#ar)"/>
+      </g>
+      <rect x="36" y="224" width="282" height="60" rx="8" fill="#fdf0ef" stroke="#f0c9c7"/>
+      <text class="svg-ts" x="48" y="244" fill="#b93b37">问题：Order ↔ Product 是 many-to-many</text>
+      <text class="svg-ts" x="48" y="262" fill="#b93b37">无法直接说清「一个订单里买了几件什么」</text>
+      <text class="svg-ts" x="48" y="278" fill="#b93b37">→ 太复杂，需要引入一个新实体</text>
+      <rect x="36" y="296" width="282" height="54" rx="8" fill="#f5f7fb" stroke="#e4eaf3"/>
+      <text class="svg-ts" x="48" y="316">解法：associative entity = <tspan font-weight="700" fill="#b85d1c">Order Line</tspan></text>
+      <text class="svg-ts" x="48" y="336">把 M:N 转成两个 1:N，并显示更多细节</text>
+
+      <!-- arrow between panels -->
+      <line x1="342" y1="190" x2="372" y2="190" stroke="#e07b34" stroke-width="3" marker-end="url(#arO)"/>
+      <text class="svg-lbl" x="342" y="176" fill="#b85d1c">detail</text>
+
+      <!-- right: project -->
+      <rect x="376" y="14" width="690" height="352" rx="12" fill="#fffdf9" stroke="#f0c8a6"/>
+      <text class="svg-h" x="392" y="40">② Project Data Model（推荐交付粒度）</text>
+      <text class="svg-ts" x="392" y="58">加上 attributes；Order Line 作为关联实体承接数量等细节</text>
+
+      <!-- entities -->
+      <g>
+        <rect x="392" y="86" width="140" height="76" rx="8" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="462" y="108" text-anchor="middle" font-weight="700">Customer</text>
+        <line x1="392" y1="116" x2="532" y2="116" stroke="#b9cdfa"/>
+        <text class="svg-ts" x="402" y="134">CustomerID (PK)</text>
+        <text class="svg-ts" x="402" y="150">CustomerName</text>
+
+        <rect x="566" y="86" width="140" height="76" rx="8" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="636" y="108" text-anchor="middle" font-weight="700">Order</text>
+        <line x1="566" y1="116" x2="706" y2="116" stroke="#b9cdfa"/>
+        <text class="svg-ts" x="576" y="134">OrderID (PK)</text>
+        <text class="svg-ts" x="576" y="150">OrderDate · CustID (FK)</text>
+
+        <rect x="740" y="86" width="150" height="76" rx="8" fill="#fff1e6" stroke="#e07b34" stroke-width="2.2"/>
+        <text class="svg-t" x="815" y="108" text-anchor="middle" font-weight="700" fill="#b85d1c">Order Line</text>
+        <line x1="740" y1="116" x2="890" y2="116" stroke="#f0c8a6"/>
+        <text class="svg-ts" x="750" y="134">OrderID + LineNo (PK)</text>
+        <text class="svg-ts" x="750" y="150">Qty · ProductID (FK)</text>
+
+        <rect x="918" y="86" width="132" height="76" rx="8" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="984" y="108" text-anchor="middle" font-weight="700">Product</text>
+        <line x1="918" y1="116" x2="1050" y2="116" stroke="#b9cdfa"/>
+        <text class="svg-ts" x="928" y="134">ProductID (PK)</text>
+        <text class="svg-ts" x="928" y="150">Name · Price</text>
+      </g>
+      <!-- relations -->
+      <line x1="532" y1="124" x2="566" y2="124" stroke="#0f9d9b" stroke-width="2.2" marker-end="url(#arT)"/>
+      <text class="svg-lbl" x="536" y="116" fill="#0b7e7c">1</text>
+      <text class="svg-lbl" x="552" y="116" fill="#0b7e7c">N</text>
+      <text class="svg-ts" x="520" y="180" text-anchor="middle" fill="#0b7e7c">places</text>
+
+      <line x1="706" y1="124" x2="740" y2="124" stroke="#0f9d9b" stroke-width="2.2" marker-end="url(#arT)"/>
+      <text class="svg-lbl" x="710" y="116" fill="#0b7e7c">1</text>
+      <text class="svg-lbl" x="726" y="116" fill="#0b7e7c">N</text>
+      <text class="svg-ts" x="722" y="180" text-anchor="middle" fill="#0b7e7c">contains</text>
+
+      <line x1="890" y1="124" x2="918" y2="124" stroke="#0f9d9b" stroke-width="2.2" marker-end="url(#arT)"/>
+      <text class="svg-lbl" x="894" y="116" fill="#0b7e7c">N</text>
+      <text class="svg-lbl" x="908" y="116" fill="#0b7e7c">1</text>
+      <text class="svg-ts" x="904" y="180" text-anchor="middle" fill="#0b7e7c">refers</text>
+
+      <!-- explanation band -->
+      <rect x="392" y="202" width="658" height="76" rx="9" fill="#fff" stroke="#f0c8a6"/>
+      <text class="svg-h" x="406" y="224" fill="#b85d1c">为什么是 1:N → 1:N？</text>
+      <text class="svg-ts" x="406" y="244">一个 Customer 可有多个 Order；一个 Order 有多条 Order Line；每条 Order Line 只对应一个 Product。</text>
+      <text class="svg-ts" x="406" y="264">买 3 个苹果 = 订单里 3 条 line（不是把苹果拆成 3 个 Product 实体）。Product 可出现在多个订单的多条 line 中。</text>
+
+      <rect x="392" y="290" width="658" height="60" rx="9" fill="#f1ecff" stroke="#d2c2fb"/>
+      <text class="svg-h" x="406" y="312">好数据模型的判据</text>
+      <text class="svg-ts" x="406" y="332">充分理解现实中发生了什么 → 向用户提问识别问题 → 反复修订 → 识别 entity 及 relationship（含属性）</text>
+      <text class="svg-ts" x="406" y="346">没有标准答案：depends on business context / requirement；这也是 project 展示最想看到的能力</text>
+    </svg>
+    <figcaption><b>映射伏笔：</b>logical design 时，每个 entity → 一张 table，每个 attribute → 一列，1:N 靠 Foreign Key 表达；这一步在期末只需「会映射」，展示时不要求细讲。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 5 SDLC ================= -->
+<section id="sdlc">
+  <div class="sec-head"><span class="sec-num">05</span><h2>三级模式架构与 SDLC <span class="en">/ Three-Schema Architecture · System Development Life Cycle</span></h2></div>
+  <p class="lead">老师明确说：<b>本课程与 group project 都采用 SDLC（waterfall）这套开发哲学</b>。三级模式是「视角」，SDLC 是「步骤」，两者的对应关系几乎就是整门课的框架。</p>
+
+  <figure>
+    <div class="fig-title">图 6 · 三级模式 ↔ SDLC 六阶段 ↔ 各阶段输出</div>
+    <svg viewBox="0 0 1080 400" role="img" aria-label="三级模式与系统开发生命周期映射图">
+      <rect x="0" y="0" width="1080" height="400" fill="#fff"/>
+      <!-- schema row -->
+      <text class="svg-h" x="24" y="30">Three-Schema Architecture（视角层）</text>
+      <g>
+        <rect x="24" y="44" width="326" height="62" rx="10" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-t" x="187" y="68" text-anchor="middle" font-weight="700">External Schema</text>
+        <text class="svg-ts" x="187" y="88" text-anchor="middle">用户视图 / 收集需求：不同用户有不同 view</text>
+
+        <rect x="366" y="44" width="326" height="62" rx="10" fill="#f1ecff" stroke="#d2c2fb"/>
+        <text class="svg-t" x="529" y="68" text-anchor="middle" font-weight="700">Conceptual Schema</text>
+        <text class="svg-ts" x="529" y="88" text-anchor="middle">抽象理解：enterprise / project data model</text>
+
+        <rect x="708" y="44" width="348" height="62" rx="10" fill="#e4f7f6" stroke="#a9dedb"/>
+        <text class="svg-t" x="882" y="68" text-anchor="middle" font-weight="700">Internal Schema</text>
+        <text class="svg-ts" x="882" y="88" text-anchor="middle">logical design + physical design（存储与效率）</text>
+      </g>
+      <line x1="350" y1="75" x2="366" y2="75" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="692" y1="75" x2="708" y2="75" stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)"/>
+
+      <!-- sdlc stages -->
+      <text class="svg-h" x="24" y="140">SDLC / Waterfall（步骤层，本课采用）</text>
+      <g>
+        <rect x="24" y="154" width="158" height="66" rx="9" fill="#eaf1ff" stroke="#2f6df6" stroke-width="1.6"/>
+        <text class="svg-t" x="103" y="178" text-anchor="middle" font-weight="700">① Planning</text>
+        <text class="svg-ts" x="103" y="196" text-anchor="middle">collect requirements</text>
+        <text class="svg-ts" x="103" y="211" text-anchor="middle">初步理解业务</text>
+
+        <rect x="194" y="154" width="158" height="66" rx="9" fill="#f1ecff" stroke="#7c4dff" stroke-width="1.6"/>
+        <text class="svg-t" x="273" y="178" text-anchor="middle" font-weight="700">② Analysis</text>
+        <text class="svg-ts" x="273" y="196" text-anchor="middle">data model 工具</text>
+        <text class="svg-ts" x="273" y="211" text-anchor="middle">entity + relationship</text>
+
+        <rect x="364" y="154" width="158" height="66" rx="9" fill="#f1ecff" stroke="#7c4dff" stroke-width="1.6"/>
+        <text class="svg-t" x="443" y="178" text-anchor="middle" font-weight="700">③ Logical Design</text>
+        <text class="svg-ts" x="443" y="196" text-anchor="middle">ER → relational model</text>
+        <text class="svg-ts" x="443" y="211" text-anchor="middle">normalized relations</text>
+
+        <rect x="534" y="154" width="158" height="66" rx="9" fill="#e4f7f6" stroke="#0f9d9b" stroke-width="1.6"/>
+        <text class="svg-t" x="613" y="178" text-anchor="middle" font-weight="700">④ Physical Design</text>
+        <text class="svg-ts" x="613" y="196" text-anchor="middle">file organization</text>
+        <text class="svg-ts" x="613" y="211" text-anchor="middle">省 space / time</text>
+
+        <rect x="704" y="154" width="158" height="66" rx="9" fill="#fff1e6" stroke="#e07b34" stroke-width="1.6"/>
+        <text class="svg-t" x="783" y="178" text-anchor="middle" font-weight="700">⑤ Implementation</text>
+        <text class="svg-ts" x="783" y="196" text-anchor="middle">SQL: CREATE / INSERT</text>
+        <text class="svg-ts" x="783" y="211" text-anchor="middle">UPDATE / DELETE</text>
+
+        <rect x="874" y="154" width="182" height="66" rx="9" fill="#f5f7fb" stroke="#d7dfeb" stroke-width="1.6"/>
+        <text class="svg-t" x="965" y="178" text-anchor="middle" font-weight="700">⑥ Maintenance</text>
+        <text class="svg-ts" x="965" y="196" text-anchor="middle">运行出错 → 修复</text>
+        <text class="svg-ts" x="965" y="211" text-anchor="middle">回到前面阶段</text>
+      </g>
+      <g stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)">
+        <line x1="182" y1="187" x2="194" y2="187"/>
+        <line x1="352" y1="187" x2="364" y2="187"/>
+        <line x1="522" y1="187" x2="534" y2="187"/>
+        <line x1="692" y1="187" x2="704" y2="187"/>
+        <line x1="862" y1="187" x2="874" y2="187"/>
+      </g>
+      <path d="M965 220 C965 252 103 252 103 222" fill="none" stroke="#e07b34" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arO)"/>
+      <rect x="386" y="230" width="348" height="22" rx="6" fill="#ffffff" opacity="0.94"/>
+      <text class="svg-lbl" x="560" y="245" text-anchor="middle" fill="#b85d1c">维护阶段的反馈可回流到任一前期阶段（life cycle = 循环）</text>
+
+      <!-- mapping lines -->
+      <path d="M187 106 L187 154" stroke="#2f6df6" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.55" marker-end="url(#arB)"/>
+      <path d="M529 106 C529 120 273 120 273 154" fill="none" stroke="#7c4dff" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.55" marker-end="url(#ar)"/>
+      <path d="M882 106 C882 120 613 120 613 154" fill="none" stroke="#0f9d9b" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.55" marker-end="url(#arT)"/>
+
+      <!-- outputs -->
+      <text class="svg-h" x="24" y="278">各阶段输出（考试常问）</text>
+      <g>
+        <rect x="24" y="292" width="158" height="46" rx="8" fill="#fbfcff" stroke="#d7dfeb"/>
+        <text class="svg-ts" x="103" y="311" text-anchor="middle">meeting report</text>
+        <text class="svg-ts" x="103" y="327" text-anchor="middle">（需求与计划）</text>
+        <rect x="194" y="292" width="158" height="46" rx="8" fill="#fbfcff" stroke="#d7dfeb"/>
+        <text class="svg-ts" x="273" y="311" text-anchor="middle" font-weight="700" fill="#6241c4">ER diagram</text>
+        <text class="svg-ts" x="273" y="327" text-anchor="middle">enterprise → project</text>
+        <rect x="364" y="292" width="158" height="46" rx="8" fill="#fbfcff" stroke="#d7dfeb"/>
+        <text class="svg-ts" x="443" y="311" text-anchor="middle">tables / PK / FK</text>
+        <text class="svg-ts" x="443" y="327" text-anchor="middle">mapping table</text>
+        <rect x="534" y="292" width="158" height="46" rx="8" fill="#fbfcff" stroke="#d7dfeb"/>
+        <text class="svg-ts" x="613" y="311" text-anchor="middle">文件组织方式</text>
+        <text class="svg-ts" x="613" y="327" text-anchor="middle">提升计算效率</text>
+        <rect x="704" y="292" width="158" height="46" rx="8" fill="#fbfcff" stroke="#d7dfeb"/>
+        <text class="svg-ts" x="783" y="311" text-anchor="middle" font-weight="700" fill="#b85d1c">SQL statements</text>
+        <text class="svg-ts" x="783" y="327" text-anchor="middle">期末要求手写</text>
+        <rect x="874" y="292" width="182" height="46" rx="8" fill="#fbfcff" stroke="#d7dfeb"/>
+        <text class="svg-ts" x="965" y="311" text-anchor="middle">修正 / 版本更新</text>
+        <text class="svg-ts" x="965" y="327" text-anchor="middle">operational system</text>
+      </g>
+
+      <rect x="24" y="352" width="1032" height="36" rx="9" fill="#fffaf0" stroke="#f0dcb6"/>
+      <text class="svg-t" x="38" y="375">注：SQL 像标签语言一样门槛低、user friendly；但 final exam 明确要求手写 SQL，不能用 AI。Project 展示可跳过 logical / physical 细节。</text>
+    </svg>
+    <figcaption><b>两个易混点：</b>① External ≠ Conceptual：前者是各用户的原始需求视图，后者是分析后得到的统一抽象（ERD）。② Logical → Physical：先把 ER 映射成「表/关系」，再决定这些表在机器上如何组织（省内存、省空间、省时间）。</figcaption>
+  </figure>
+
+  <div class="note"><b>映射规则速记（logical design）：</b>entity → table；attribute → column；1:N 关系 → 在 N 端加 Foreign Key；M:N → 引入 associative entity 再映射；输出是 <b>normalized relations + constraints</b>（数据类型、约束都要考虑）。老师会给 mapping table，照着映射即可，「very easy」。</div>
+</section>
+
+<!-- ================= 6 方法论 ================= -->
+<section id="methods">
+  <div class="sec-head"><span class="sec-num">06</span><h2>三种开发方法论 <span class="en">/ SDLC · Prototyping · Agile (RAD)</span></h2></div>
+  <p class="lead">考试会要求<b>比较差异</b>。核心分水岭只有一个：<b>是否需要一份 well-established plan</b>，以及<b>用户从什么时候开始介入</b>。</p>
+
+  <figure>
+    <div class="fig-title">图 7 · 三条泳道对比：瀑布 / 原型循环 / 敏捷多轮迭代</div>
+    <svg viewBox="0 0 1080 356" role="img" aria-label="三种开发方法论对比泳道图">
+      <rect x="0" y="0" width="1080" height="356" fill="#fff"/>
+      <!-- lane 1 SDLC -->
+      <rect x="16" y="12" width="1048" height="100" rx="11" fill="#f7faff" stroke="#dbe6fb"/>
+      <text class="svg-h" x="30" y="36">① SDLC / Waterfall　</text>
+      <text class="svg-ts" x="212" y="36">well-established plan → step by step → 最后产出很完善的产品；时间主要花在 plan &amp; design</text>
+      <g>
+        <rect x="30" y="48" width="146" height="40" rx="7" fill="#eaf1ff" stroke="#b9cdfa"/><text class="svg-ts" x="103" y="73" text-anchor="middle">Planning / Define</text>
+        <rect x="192" y="48" width="146" height="40" rx="7" fill="#eaf1ff" stroke="#b9cdfa"/><text class="svg-ts" x="265" y="73" text-anchor="middle">Analysis / Design</text>
+        <rect x="354" y="48" width="146" height="40" rx="7" fill="#eaf1ff" stroke="#b9cdfa"/><text class="svg-ts" x="427" y="73" text-anchor="middle">Build / Implement</text>
+        <rect x="516" y="48" width="146" height="40" rx="7" fill="#eaf1ff" stroke="#b9cdfa"/><text class="svg-ts" x="589" y="73" text-anchor="middle">Release</text>
+        <rect x="678" y="48" width="146" height="40" rx="7" fill="#2f6df6"/><text class="svg-w" x="751" y="73" text-anchor="middle">Business Value</text>
+      </g>
+      <g stroke="#2f6df6" stroke-width="2" marker-end="url(#arB)">
+        <line x1="176" y1="68" x2="192" y2="68"/><line x1="338" y1="68" x2="354" y2="68"/>
+        <line x1="500" y1="68" x2="516" y2="68"/><line x1="662" y1="68" x2="678" y2="68"/>
+      </g>
+      <text class="svg-lbl" x="840" y="66">单向、无回环（示意）</text>
+      <text class="svg-lbl" x="840" y="86">本课 group project 采用它</text>
+
+      <!-- lane 2 prototyping -->
+      <rect x="16" y="122" width="1048" height="100" rx="11" fill="#fffaf5" stroke="#f0dcb6"/>
+      <text class="svg-h" x="30" y="146">② Prototyping　</text>
+      <text class="svg-ts" x="176" y="146">不需要好计划，一个 initial idea（even bad idea is OK）→ AI / vibe coding 快速出原型 → 用户反馈 → 迭代</text>
+      <g>
+        <rect x="40" y="160" width="130" height="40" rx="7" fill="#fff1e6" stroke="#e07b34"/><text class="svg-ts" x="105" y="185" text-anchor="middle">Initial idea</text>
+        <rect x="212" y="160" width="130" height="40" rx="7" fill="#fff1e6" stroke="#e07b34"/><text class="svg-ts" x="277" y="185" text-anchor="middle">AI 生成 prototype</text>
+        <rect x="384" y="160" width="130" height="40" rx="7" fill="#fff1e6" stroke="#e07b34"/><text class="svg-ts" x="449" y="185" text-anchor="middle">邀请用户使用</text>
+        <rect x="556" y="160" width="130" height="40" rx="7" fill="#fff1e6" stroke="#e07b34"/><text class="svg-ts" x="621" y="185" text-anchor="middle">收集 feedback</text>
+        <rect x="728" y="160" width="130" height="40" rx="7" fill="#e07b34"/><text class="svg-w" x="793" y="185" text-anchor="middle">refine 迭代</text>
+      </g>
+      <g stroke="#e07b34" stroke-width="2" marker-end="url(#arO)">
+        <line x1="170" y1="180" x2="212" y2="180"/><line x1="342" y1="180" x2="384" y2="180"/>
+        <line x1="514" y1="180" x2="556" y2="180"/><line x1="686" y1="180" x2="728" y2="180"/>
+      </g>
+      <path d="M793 200 C793 214 105 214 105 202" fill="none" stroke="#e07b34" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arO)"/>
+      <text class="svg-lbl" x="880" y="178">几轮后得到</text>
+      <text class="svg-lbl" x="880" y="196" fill="#b85d1c">"not bad product"</text>
+
+      <!-- lane 3 agile -->
+      <rect x="16" y="232" width="1048" height="112" rx="11" fill="#f8fffe" stroke="#c9e8e5"/>
+      <text class="svg-h" x="30" y="256">③ Agile（RAD 的一类）　</text>
+      <text class="svg-ts" x="238" y="256">同样多轮迭代，但独特性：从最开始就贯穿大量 interaction / collaboration / negotiation</text>
+      <g>
+        <rect x="30" y="270" width="150" height="56" rx="8" fill="#e4f7f6" stroke="#0f9d9b"/>
+        <text class="svg-ts" x="105" y="290" text-anchor="middle" font-weight="700">Iteration 1</text>
+        <text class="svg-ts" x="105" y="308" text-anchor="middle">req→design→build→test</text>
+        <rect x="196" y="270" width="150" height="56" rx="8" fill="#e4f7f6" stroke="#0f9d9b"/>
+        <text class="svg-ts" x="271" y="290" text-anchor="middle" font-weight="700">Iteration 2</text>
+        <text class="svg-ts" x="271" y="308" text-anchor="middle">多人协作 · 反馈 · 修订</text>
+        <rect x="362" y="270" width="150" height="56" rx="8" fill="#e4f7f6" stroke="#0f9d9b"/>
+        <text class="svg-ts" x="437" y="290" text-anchor="middle" font-weight="700">Iteration 3 …</text>
+        <text class="svg-ts" x="437" y="308" text-anchor="middle">respond to change</text>
+      </g>
+      <g stroke="#0f9d9b" stroke-width="2" marker-end="url(#arT)">
+        <line x1="180" y1="298" x2="196" y2="298"/><line x1="346" y1="298" x2="362" y2="298"/>
+      </g>
+      <rect x="530" y="268" width="516" height="72" rx="9" fill="#fff" stroke="#c9e8e5"/>
+      <text class="svg-ts" x="544" y="284" font-weight="700" fill="#0b7e7c">Agile 宣言式的三条「over」</text>
+      <text class="svg-ts" x="544" y="302">individuals &amp; interactions over process and tools</text>
+      <text class="svg-ts" x="544" y="316">customer collaboration over contract negotiation</text>
+      <text class="svg-ts" x="544" y="332">respond to change over following a plan（连合同谈判阶段也要协作）</text>
+    </svg>
+    <figcaption><b>对比题答题模板：</b>SDLC = 计划驱动、阶段单向、前期耗时、最终产品完善；Prototyping = 想法驱动、AI 快速出 demo、靠负面反馈迭代、计划弱、适合日常与 AI 时代；Agile = 迭代驱动 + <b>全程</b>高频人员互动与协商。RAD（rapid application development）是包含 agile 的更大类。</figcaption>
+  </figure>
+
+  <div class="tbl-wrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th>比较维度</th><th>SDLC / Waterfall</th><th>Prototyping</th><th>Agile</th></tr></thead>
+      <tbody>
+        <tr><td><b>计划</b></td><td>必须有 well-established plan</td><td>只要 initial idea，坏点子也行</td><td>有计划但欢迎变更</td></tr>
+        <tr><td><b>用户介入</b></td><td>主要在需求收集与验收</td><td>做出原型后才邀请使用</td><td><b>从最开始到结束全程协作</b></td></tr>
+        <tr><td><b>节奏</b></td><td>阶段顺序执行</td><td>use → feedback → refine 循环</td><td>多轮 iteration，每轮含完整小周期</td></tr>
+        <tr><td><b>结果</b></td><td>very good / established product</td><td>not bad product</td><td>持续交付、响应变化</td></tr>
+        <tr><td><b>本课用法</b></td><td><b>group project 采用</b></td><td>课堂讲解 + 鼓励用 AI 实践</td><td>只作比较</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 7 演化 ================= -->
+<section id="evolution">
+  <div class="sec-head"><span class="sec-num">07</span><h2>数据库演化与应用范围 <span class="en">/ Evolution · 4 Objectives · Range of Applications</span></h2></div>
+  <p class="lead">演化回答「为什么数据库一直在变」；范围回答「一套数据库能服务多少人」。两处都容易出概念选择题。</p>
+
+  <figure>
+    <div class="fig-title">图 8 · 技术演化路线（上）与四个驱动目标（中）、应用范围阶梯（下）</div>
+    <svg viewBox="0 0 1080 440" role="img" aria-label="数据库演化路线、驱动目标与应用范围">
+      <rect x="0" y="0" width="1080" height="440" fill="#fff"/>
+      <text class="svg-h" x="24" y="30">A · 技术演化：从简单结构到能表达复杂现实</text>
+      <g>
+        <rect x="24" y="44" width="150" height="52" rx="9" fill="#f5f7fb" stroke="#d7dfeb"/>
+        <text class="svg-t" x="99" y="66" text-anchor="middle" font-weight="700">Hierarchical</text>
+        <text class="svg-ts" x="99" y="84" text-anchor="middle">层次结构</text>
+        <rect x="196" y="44" width="150" height="52" rx="9" fill="#f5f7fb" stroke="#d7dfeb"/>
+        <text class="svg-t" x="271" y="66" text-anchor="middle" font-weight="700">Network</text>
+        <text class="svg-ts" x="271" y="84" text-anchor="middle">更复杂的关联</text>
+        <rect x="368" y="40" width="176" height="60" rx="10" fill="#2f6df6"/>
+        <text class="svg-w" x="456" y="64" text-anchor="middle" font-size="13">Relational</text>
+        <text x="456" y="84" text-anchor="middle" font-size="11" fill="#dbe8ff">本课重点 · 使用最广</text>
+        <rect x="566" y="44" width="192" height="52" rx="9" fill="#f1ecff" stroke="#d2c2fb"/>
+        <text class="svg-t" x="662" y="66" text-anchor="middle" font-weight="700">Object-oriented / OR</text>
+        <text class="svg-ts" x="662" y="84" text-anchor="middle">class / agent 协作模拟现实</text>
+        <rect x="780" y="44" width="276" height="52" rx="9" fill="#e4f7f6" stroke="#a9dedb"/>
+        <text class="svg-t" x="918" y="66" text-anchor="middle" font-weight="700">Multidimensional</text>
+        <text class="svg-ts" x="918" y="84" text-anchor="middle">cube · star schema → 决策支持 / 数据仓库</text>
+      </g>
+      <g stroke="#5d6b7d" stroke-width="2" marker-end="url(#ar)">
+        <line x1="174" y1="70" x2="196" y2="70"/><line x1="346" y1="70" x2="368" y2="70"/>
+        <line x1="544" y1="70" x2="566" y2="70"/><line x1="758" y1="70" x2="780" y2="70"/>
+      </g>
+
+      <text class="svg-h" x="24" y="132">B · 推动演化的四个主要目标（为什么需要更好的数据库）</text>
+      <g>
+        <rect x="24" y="146" width="250" height="66" rx="9" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-t" x="38" y="168" font-weight="700">① Program-data independence</text>
+        <text class="svg-ts" x="38" y="188">程序与数据解耦 → 减少 maintenance</text>
+        <text class="svg-ts" x="38" y="204">（旧系统改格式就要改所有程序）</text>
+        <rect x="286" y="146" width="250" height="66" rx="9" fill="#f1ecff" stroke="#d2c2fb"/>
+        <text class="svg-t" x="300" y="168" font-weight="700">② 管理更复杂的数据类型与结构</text>
+        <text class="svg-ts" x="300" y="188">满足客户越来越复杂的 requirement</text>
+        <text class="svg-ts" x="300" y="204">关系型能处理更复杂 relation</text>
+        <rect x="548" y="146" width="250" height="66" rx="9" fill="#e4f7f6" stroke="#a9dedb"/>
+        <text class="svg-t" x="562" y="168" font-weight="700">③ 降低技术门槛 / user friendly</text>
+        <text class="svg-ts" x="562" y="188">less technical personnel 也能访问</text>
+        <text class="svg-ts" x="562" y="204">像用自然语言指挥生成式 AI</text>
+        <rect x="810" y="146" width="246" height="66" rx="9" fill="#fff1e6" stroke="#f0c8a6"/>
+        <text class="svg-t" x="824" y="168" font-weight="700">④ 更强大的决策支持平台</text>
+        <text class="svg-ts" x="824" y="188">不只管数据，还提供分析工具</text>
+        <text class="svg-ts" x="824" y="204">大数据 / AI 预测 / 外部工具</text>
+      </g>
+
+      <text class="svg-h" x="24" y="246">C · 应用范围：按用户规模与组织层级递增</text>
+      <g>
+        <rect x="24" y="296" width="220" height="52" rx="9" fill="#f5f7fb" stroke="#d7dfeb"/>
+        <text class="svg-t" x="134" y="318" text-anchor="middle" font-weight="700">Personal DB</text>
+        <text class="svg-ts" x="134" y="336" text-anchor="middle">only one user</text>
+        <rect x="256" y="270" width="240" height="78" rx="9" fill="#eaf1ff" stroke="#b9cdfa"/>
+        <text class="svg-t" x="376" y="292" text-anchor="middle" font-weight="700">Two-tier / N-tier Client-Server</text>
+        <text class="svg-ts" x="376" y="312" text-anchor="middle">网站：front end + back end + database</text>
+        <text class="svg-ts" x="376" y="330" text-anchor="middle">client / application / enterprise tier</text>
+        <rect x="508" y="244" width="250" height="104" rx="9" fill="#f1ecff" stroke="#d2c2fb"/>
+        <text class="svg-t" x="633" y="266" text-anchor="middle" font-weight="700">Enterprise Application</text>
+        <text class="svg-ts" x="633" y="286" text-anchor="middle">ERP：支撑整个组织的运营</text>
+        <text class="svg-ts" x="633" y="304" text-anchor="middle">不再只解决某个 specific issue</text>
+        <text class="svg-ts" x="633" y="322" text-anchor="middle">架构复杂、用户为全体员工</text>
+        <rect x="770" y="218" width="286" height="130" rx="9" fill="#e4f7f6" stroke="#a9dedb"/>
+        <text class="svg-t" x="913" y="240" text-anchor="middle" font-weight="700">Data Warehousing / Multi-tier</text>
+        <text class="svg-ts" x="913" y="260" text-anchor="middle">组织级分析与决策支持</text>
+        <text class="svg-ts" x="913" y="278" text-anchor="middle">cube / star schema</text>
+        <text class="svg-ts" x="913" y="300" text-anchor="middle">multi-tier client-server 可满足</text>
+        <text class="svg-ts" x="913" y="318" text-anchor="middle">全组织运作，而非单一业务问题</text>
+      </g>
+      <line x1="24" y1="360" x2="1056" y2="360" stroke="#d7dfeb" stroke-width="2" marker-end="url(#ar)"/>
+      <text class="svg-lbl" x="24" y="378">用户数 / 覆盖范围 / 架构复杂度　→　递增</text>
+
+      <rect x="24" y="386" width="1032" height="48" rx="9" fill="#fffaf0" stroke="#f0dcb6"/>
+      <text class="svg-ts" x="38" y="405">业务趋势：information systems（workflow automation · digital transformation · intelligent systems）以 database 为核心。</text>
+      <text class="svg-ts" x="38" y="423">业界例：Apple / Alphabet(SEO) / Meta / Baidu / Alibaba / Tencent；搜索类业务正受 Gen AI 挑战。</text>
+    </svg>
+    <figcaption><b>关系型为什么是重点：</b>使用最广泛，且能表达更复杂的 relationship；object-oriented 用 class / agent 互相协作来模拟现实；multidimensional（cube、star schema）服务于数据仓库与决策支持。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 8 速查 ================= -->
+<section id="cheatsheet">
+  <div class="sec-head"><span class="sec-num">08</span><h2>期末速查 <span class="en">/ Definition List · Checklist · Pitfalls · Transcript Corrections</span></h2></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>必背定义（英文 + 一句话）</h3>
+      <ul style="font-size:14px">
+        <li><b>Data</b> — representation of meaningful objects and events；structured / unstructured</li>
+        <li><b>Information</b> — insight / pattern / rule 从 raw data 加工而来，支持决策</li>
+        <li><b>Metadata</b> — data that describes data's features &amp; properties</li>
+        <li><b>Database</b> — organized collection of logically related data，为特定 business purpose</li>
+        <li><b>DBMS</b> — controlling agent，管理一个或多个 database（SQL Server、MySQL）</li>
+        <li><b>Repository</b> — 存放 metadata 的仓库</li>
+        <li><b>Data model</b> — 对复杂现实的抽象；识别 entity 与 relationship</li>
+        <li><b>Enterprise / Project data model</b> — big picture / 带属性的细节</li>
+        <li><b>Associative entity</b> — 把 M:N 拆成两个 1:N 的中间实体（Order Line）</li>
+        <li><b>Three-schema</b> — external / conceptual / internal</li>
+        <li><b>SDLC</b> — planning → analysis → logical → physical → implementation → maintenance</li>
+        <li><b>Program-data independence</b> — 数据结构变化不必重写程序，降低维护</li>
+        <li><b>DBA</b> — 随数据库出现的新岗位；<b>Normalized relation</b> — 逻辑设计输出的表</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--orange)"></span>考前 / 展示前 Checklist</h3>
+      <ul class="chk">
+        <li>能不看资料写出上面每个 term 的英文定义</li>
+        <li>能手画 ER diagram：实体、属性、1:N / M:N、associative entity</li>
+        <li>能做 ER → table 映射：PK / FK / column</li>
+        <li>能<b>手写</b> SQL：CREATE / INSERT / UPDATE / DELETE + 查询语句</li>
+        <li>设计 10 条 SQL requirement，并准备现场跑 1–2 条</li>
+        <li>5 分钟故事：问题重要性 → 如何抽象业务 → ERD → 系统可运行</li>
+        <li>tutorial 全部做过一遍（题型≈期末，不计分）</li>
+      </ul>
+      <div class="warn" style="margin-bottom:0"><b>高频坑：</b>DBMS ≠ Database；期末 close book、SQL 要手写；ERD 没有标准答案（取决于业务语境）；展示从 audience perspective，别堆 logical / physical 细节。</div>
+    </div>
+  </div>
+
+  <details style="margin-top:16px">
+    <summary>📝 录音转写校正对照表（识别误差 → 课程语境中的正确术语）</summary>
+    <div class="tbl-wrap" style="box-shadow:none">
+      <table>
+        <thead><tr><th style="width:34%">转写中出现</th><th>按课程语境应为</th><th style="width:30%">说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>Sdl C</code> / <code>Lsd Lc</code> / <code>Sclc</code> / <code>Ld</code></td><td><b>SDLC</b> (System Development Life Cycle)</td><td>多处顺序颠倒，均为同一术语</td></tr>
+          <tr><td><code>er代管</code> / <code>draw the yard</code> / <code>Yam model</code> / <code>啊大 ram</code></td><td><b>ER diagram / ERD / ER model</b></td><td>「yard」「代管」为 ERD 的误识别</td></tr>
+          <tr><td><code>Circle Server</code> / <code>My circle</code> / <code>Sql</code></td><td><b>SQL Server / MySQL / SQL</b></td><td>课程指定工具为 MS SQL Server</td></tr>
+          <tr><td><code>cabins</code> / <code>cabins eight</code></td><td><b>Canvas</b></td><td>课件与分组注册平台</td></tr>
+          <tr><td><code>Three Skin Market Architecture</code></td><td><b>Three-Schema Architecture</b></td><td>external / conceptual / internal</td></tr>
+          <tr><td><code>Water four shapes</code> / <code>waterfall shades</code></td><td><b>Waterfall（瀑布模型）</b></td><td>SDLC 的阶段式形态</td></tr>
+          <tr><td><code>mament</code> / <code>maxment</code> / <code>allowable varrier</code></td><td><b>min / max / allowable range</b></td><td>metadata 的取值范围</td></tr>
+          <tr><td><code>order life</code> / <code>product life</code></td><td><b>Order Line</b>（associative entity）</td><td>与 "light / line" 混识别</td></tr>
+          <tr><td><code>Seo</code>（Alphabet / Baidu 提供）</td><td><b>SEO / 搜索服务</b></td><td>课堂举例，非本章考点</td></tr>
+          <tr><td><code>Drp</code> / <code>Ttonto</code> / <code>Ctu</code> / <code>Ata</code></td><td><b>ERP / client-server / CityU / a TA</b>（疑似）</td><td>按上下文推断，以课件为准</td></tr>
+          <tr><td><code>pollen snake</code> / <code>Passover</code> / <code>好 what's the next</code></td><td>学生姓名、下课问候等口语噪声</td><td>与考点无关，复习时可忽略</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="note" style="margin-top:14px"><b>使用建议：</b>先按图 0 建立主线，再按图 4 / 图 5 / 图 6 三张重点图复习（它们覆盖「为什么用数据库 → 怎么建模 → 怎么开发」这条最可能出综合题的链），最后用第 8 节清单自测。页面右上角可「打印 / 存为 PDF」带去考场外复习。</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    本页依据用户提供的课堂录音转写整理；原文为口语授课、存在重复与语音识别误差，已按课程语境归并、去重与校正，术语以英文卷面用语为准。<b>考核安排、题型与工具请以教师最终说明及 Canvas 课件为准。</b><br/>
+    全部示意图为内联 SVG 代码绘制，无外部图片依赖，可离线打开、可打印。
+  </div>
+</footer>
+
+<script>
+  // 滚动高亮导航
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+    var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    function update(){
+      var y = window.scrollY + 90, idx = 0;
+      secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+      links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>

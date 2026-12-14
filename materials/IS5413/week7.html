@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL 与数据库实现 · 课堂复习页</title>
+<style>
+  :root{
+    --blue:#2563eb; --blue-l:#eff6ff;
+    --teal:#0f766e; --teal-l:#f0fdfa;
+    --amber:#b45309; --amber-l:#fffbeb;
+    --purple:#7c3aed; --purple-l:#f5f3ff;
+    --red:#dc2626; --red-l:#fef2f2;
+    --ink:#0f172a; --body:#334155; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+    line-height:1.75;font-size:15.5px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 80px}
+
+  /* 顶部 */
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#0f766e);color:#fff;padding:34px 0 30px;margin-bottom:0}
+  header .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.82;margin:0 0 8px}
+  header h1{margin:0 0 10px;font-size:27px;line-height:1.3;letter-spacing:.5px}
+  header p.sub{margin:0;opacity:.92;font-size:14px;max-width:720px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:5px 11px;font-size:12px;backdrop-filter:blur(4px)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:20px;line-height:1.2;color:#fff}
+  .stat span{font-size:11px;opacity:.85}
+
+  /* 导航 */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);margin-bottom:26px}
+  .navin{max-width:960px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:9px 16px;scrollbar-width:none}
+  .navin::-webkit-scrollbar{display:none}
+  .navin a{white-space:nowrap;font-size:12.5px;color:var(--muted);text-decoration:none;
+    padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+  .navin a:hover{color:var(--blue);border-color:var(--blue);background:var(--blue-l)}
+
+  /* 区块 */
+  section{margin:0 0 34px;scroll-margin-top:64px}
+  h2{font-size:20px;color:var(--ink);margin:0 0 6px;display:flex;align-items:center;gap:10px;line-height:1.4}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:0 0 27px;
+    border-radius:8px;background:var(--blue);color:#fff;font-size:13px}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  h3{font-size:16px;color:var(--ink);margin:22px 0 8px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  strong{color:var(--ink)}
+  code.inl{background:#eef2f7;border:1px solid #e2e8f0;border-radius:5px;padding:1px 5px;
+    font-size:.9em;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .en{color:var(--muted);font-size:.88em;font-weight:400}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;
+    box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .mini b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+  .mini p{font-size:13px;margin:0;color:var(--body)}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:5px;font-weight:600}
+  .t-blue{background:var(--blue-l);color:var(--blue)}
+  .t-teal{background:var(--teal-l);color:var(--teal)}
+  .t-amber{background:var(--amber-l);color:var(--amber)}
+  .t-purple{background:var(--purple-l);color:var(--purple)}
+  .t-red{background:var(--red-l);color:var(--red)}
+
+  /* 图 */
+  figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;overflow:hidden}
+  .figbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure svg{display:block;width:100%;height:auto;min-width:600px}
+  figcaption{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-top:6px}
+  figcaption b{color:var(--ink)}
+  .sv-t{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#0f172a}
+  .sv-s{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#64748b}
+  .sv-b{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#0f172a;font-weight:700}
+  .sv-m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:#334155}
+  .sv-w{font-family:-apple-system,"PingFang SC",sans-serif;font-size:12px;fill:#ffffff;font-weight:700}
+  .sv-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:#7dd3fc}
+  .sv-green{font-family:-apple-system,"PingFang SC",sans-serif;font-size:11px;fill:#0f766e}
+  .sv-blue{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;fill:#2563eb;font-weight:700}
+  .sv-red{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;fill:#dc2626;font-weight:700}
+
+  /* 代码 */
+  pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;margin:12px 0;
+    -webkit-overflow-scrolling:touch}
+  pre code{white-space:pre}
+  .k{color:#7dd3fc;font-weight:600}
+  .s{color:#fca5a5}
+  .n{color:#fcd34d}
+  .c{color:#94a3b8;font-style:italic}
+  .fn{color:#c4b5fd}
+
+  /* 表格 */
+  .tw{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;min-width:420px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;color:var(--ink);font-weight:700}
+  td:first-child{white-space:nowrap}
+
+  /* 提示 */
+  .note{border-left:4px solid var(--blue);background:var(--blue-l);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .warn{border-left:4px solid var(--amber);background:var(--amber-l);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .exam{border-left:4px solid var(--red);background:var(--red-l);padding:11px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .note b,.warn b,.exam b{color:var(--ink)}
+
+  /* 阶梯 */
+  .steps{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+  .step{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px}
+  .step i{font-style:normal;width:22px;height:22px;flex:0 0 22px;border-radius:6px;background:var(--purple);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .step span{color:var(--muted);font-size:12px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:20px}
+  @media(max-width:700px){
+    header h1{font-size:22px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .card{padding:14px}
+    body{font-size:15px}
+  }
+  @media print{nav{display:none}figure svg{min-width:0}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Database Management Systems · Lecture + Lab 01</p>
+    <h1>SQL 与数据库实现 · 一页复习</h1>
+    <p class="sub">从业务需求分析、ER 图、关系模型，到 DDL 建表、DML 维护与 SELECT 查询；含实验课 Student / Course / Enrollment 全流程复盘。所有示意图均由页面内 SVG 代码绘制。</p>
+    <div class="badges">
+      <span class="badge">DDL / DML / DCL</span>
+      <span class="badge">主键 · 外键 · 参照完整性</span>
+      <span class="badge">WHERE vs HAVING</span>
+      <span class="badge">GROUP BY / 聚合 / VIEW</span>
+      <span class="badge">SQL Server 实验</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>设计→维护阶段</span></div>
+      <div class="stat"><b>4</b><span>课堂示例表</span></div>
+      <div class="stat"><b>4</b><span>参照完整性策略</span></div>
+      <div class="stat"><b>4~5</b><span>期末 SELECT 题量</span></div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="navin">
+  <a href="#s1">① 设计流程</a><a href="#s2">② ER→关系模型</a><a href="#s3">③ SQL 语言地图</a>
+  <a href="#s4">④ DDL 建表</a><a href="#s5">⑤ 完整性策略</a><a href="#s6">⑥ DML 增删改</a>
+  <a href="#s7">⑦ SELECT 全景</a><a href="#s8">⑧ VIEW</a><a href="#s9">⑨ 实验复盘</a>
+  <a href="#s10">⑩ 考场速查</a><a href="#s11">⑪ 转写校正</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>数据库从 0 到 1：六个阶段</h2>
+  <p class="lead">老师反复强调：<strong>难的不是语法，是逻辑</strong>。SQL 像「标签/命令式语言」，关键字固定，先想清楚结构再写。</p>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 200" role="img" aria-label="数据库设计六阶段流程图">
+      <title>数据库设计与实现流程</title>
+      <desc>业务需求分析、概念设计、逻辑设计、物理设计、DDL 实现、DML 维护六步依次推进</desc>
+      <defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+      <g>
+        <rect x="8"   y="42" width="132" height="86" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+        <rect x="158" y="42" width="132" height="86" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+        <rect x="308" y="42" width="132" height="86" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+        <rect x="458" y="42" width="132" height="86" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+        <rect x="608" y="42" width="132" height="86" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+        <rect x="758" y="42" width="132" height="86" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+      </g>
+      <g class="sv-b" text-anchor="middle">
+        <text x="74"  y="72">需求分析</text><text x="224" y="72">概念设计</text>
+        <text x="374" y="72">逻辑设计</text><text x="524" y="72">物理设计</text>
+        <text x="674" y="72">实现 DDL</text><text x="824" y="72">维护 DML</text>
+      </g>
+      <g class="sv-s" text-anchor="middle">
+        <text x="74"  y="94">business need</text><text x="224" y="94">ER Diagram</text>
+        <text x="374" y="94">关系模型 / 3NF</text><text x="524" y="94">内存·存储组织</text>
+        <text x="674" y="94">CREATE TABLE</text><text x="824" y="94">INSERT/SELECT</text>
+        <text x="74"  y="113">要存什么</text><text x="224" y="113">实体与联系</text>
+        <text x="374" y="113">表 + PK/FK</text><text x="524" y="113">索引/硬件</text>
+        <text x="674" y="113">建 4 张表</text><text x="824" y="113">增删改查</text>
+      </g>
+      <g stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar1)">
+        <line x1="141" y1="85" x2="156" y2="85"/><line x1="291" y1="85" x2="306" y2="85"/>
+        <line x1="441" y1="85" x2="456" y2="85"/><line x1="591" y1="85" x2="606" y2="85"/>
+        <line x1="741" y1="85" x2="756" y2="85"/>
+      </g>
+      <rect x="8" y="150" width="882" height="34" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text class="sv-s" x="24" y="172">本节课定位：物理设计之后 → 用 DDL 把逻辑模型落成真实的表，再用 DML 往表里放数据、取数据。</text>
+    </svg>
+    </div>
+    <figcaption><b>图 1</b>　设计流程。课堂示例的 ER 图含 Customer、Order、Product 与关联实体 Ordered by，最终转成 <b>4 张表 / 3 个关系</b>。</figcaption>
+  </figure>
+
+  <div class="grid3">
+    <div class="mini"><b>概念设计 <span class="en">Conceptual</span></b><p>ER 图：实体、属性、联系。多对多必须引入<strong>关联实体</strong>（Order ↔ Product → OrderLine）。</p></div>
+    <div class="mini"><b>逻辑设计 <span class="en">Logical</span></b><p>转关系模型 + 规范化到 <strong>3NF</strong>：去多值属性、去部分依赖、去传递依赖。判断口诀：<em>一个关系只描述一个实体的信息</em>。</p></div>
+    <div class="mini"><b>实现 <span class="en">Implementation</span></b><p>本课任务是<strong>开发数据库</strong>，不是开发 DBMS。SQL Server / MySQL 是「中央控制器」，可管理多个数据库。</p></div>
+  </div>
+  <div class="note"><b>环境提醒</b>　Windows 与 Mac 安装包不同；登录实验系统需要校园网 / 虚拟桌面（课堂口述为 CityU network）。讲义代码可直接复制进 SQL Server 执行，<strong>执行后必须 Refresh 才能看到新表/新数据</strong>。</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>从 ER 图到 4 张表：PK / FK</h2>
+  <p class="lead">ER 模型里叫「实体 / 属性」，落到关系表里叫「表 / 列（column）」；属性有数据类型与域约束（domain constraint）。</p>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 320" role="img" aria-label="四张表的主键外键关系图">
+      <title>Customer、Orders、OrderLine、Product 四表关系</title>
+      <desc>父表 Customer 与 Product 通过外键被 Orders 与 OrderLine 引用，OrderLine 使用复合主键</desc>
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#0f766e"/></marker></defs>
+      <!-- 表框 -->
+      <g>
+        <rect x="24"  y="30" width="196" height="94" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+        <rect x="680" y="30" width="196" height="94" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+        <rect x="330" y="150" width="240" height="94" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+        <rect x="330" y="266" width="240" height="48" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+      </g>
+      <g class="sv-b">
+        <text x="40"  y="52">Customer <tspan class="sv-s">父表 / parent</tspan></text>
+        <text x="696" y="52">Product <tspan class="sv-s">父表 / parent</tspan></text>
+        <text x="346" y="172">Orders <tspan class="sv-s">子表 / dependent</tspan></text>
+        <text x="346" y="288">OrderLine <tspan class="sv-s">关联实体 · 复合主键</tspan></text>
+      </g>
+      <g class="sv-m">
+        <text x="40"  y="74">PK  CustomerID</text><text x="40"  y="92">Name / City / State</text><text x="40" y="110">PostCode …</text>
+        <text x="696" y="74">PK  ProductID</text><text x="696" y="92">Name / Finish</text><text x="696" y="110">StandardPrice …</text>
+        <text x="346" y="194">PK  OrderID</text><text x="346" y="212">FK  CustomerID → Customer</text><text x="346" y="230">OrderDate DEFAULT 系统日期</text>
+        <text x="346" y="306">PK (OrderID, ProductID) ＋ 两者各自又是 FK</text>
+      </g>
+      <!-- 连线 -->
+      <g stroke="#0f766e" stroke-width="1.7" fill="none" marker-end="url(#ar2)">
+        <path d="M150,124 C150,140 300,150 328,168"/>
+        <path d="M778,124 C778,220 640,288 572,290"/>
+        <path d="M500,244 L500,262"/>
+      </g>
+      <g class="sv-green" stroke="none">
+        <text x="176" y="146">1 : N　一个客户多张订单</text>
+        <text x="596" y="214">1 : N　一个产品多行订单明细</text>
+        <text x="512" y="256">1 : N</text>
+      </g>
+      <rect x="24" y="150" width="270" height="94" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+      <text class="sv-b" x="40" y="172">怎么建立关系？</text>
+      <text class="sv-s" x="40" y="194">CONSTRAINT ... FOREIGN KEY (子表列)</text>
+      <text class="sv-s" x="40" y="212">REFERENCES 父表(主键)</text>
+      <text class="sv-s" x="40" y="230">REFERENCES 就是那根「箭头」</text>
+    </svg>
+    </div>
+    <figcaption><b>图 2</b>　四表关系。<span class="tag t-blue">PK</span>主键唯一标识一行且不可为 NULL；<span class="tag t-teal">FK</span>外键指向父表主键。OrderLine 两个 ID 组合成<strong>复合主键</strong>，同时各自又是外键 —— 同一学生/同一课程不能重复出现。</figcaption>
+  </figure>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 200" role="img" aria-label="建表与删表顺序对比图">
+      <title>建表顺序与删表顺序相反</title>
+      <desc>创建时先父表后子表，删除时先子表后父表</desc>
+      <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2563eb"/></marker>
+            <marker id="ar3r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#dc2626"/></marker></defs>
+      <text class="sv-blue" x="20" y="30">CREATE：父表 → 子表</text>
+      <g fill="#eff6ff" stroke="#93c5fd">
+        <rect x="20"  y="44" width="220" height="42" rx="9"/><rect x="330" y="44" width="220" height="42" rx="9"/><rect x="640" y="44" width="220" height="42" rx="9"/>
+      </g>
+      <g class="sv-t" text-anchor="middle"><text x="130" y="70">① Customer / Product / Student / Course</text>
+        <text x="440" y="70">② Orders</text><text x="750" y="70">③ OrderLine / Enrollment</text></g>
+      <g stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar3)">
+        <line x1="242" y1="65" x2="326" y2="65"/><line x1="552" y1="65" x2="636" y2="65"/></g>
+      <line x1="20" y1="106" x2="880" y2="106" stroke="#e2e8f0" stroke-dasharray="5 5"/>
+      <text class="sv-red" x="20" y="134">DROP / DELETE：子表 → 父表</text>
+      <g fill="#fef2f2" stroke="#fca5a5">
+        <rect x="20"  y="148" width="220" height="42" rx="9"/><rect x="330" y="148" width="220" height="42" rx="9"/><rect x="640" y="148" width="220" height="42" rx="9"/>
+      </g>
+      <g class="sv-t" text-anchor="middle"><text x="130" y="174">① 先删 Enrollment / OrderLine</text>
+        <text x="440" y="174">② 再删 Orders</text><text x="750" y="174">③ 最后删父表</text></g>
+      <g stroke="#dc2626" stroke-width="1.8" marker-end="url(#ar3r)">
+        <line x1="242" y1="169" x2="326" y2="169"/><line x1="552" y1="169" x2="636" y2="169"/></g>
+    </svg>
+    </div>
+    <figcaption><b>图 3</b>　老师原话：「<em>no parent, no child</em>」。有外键引用时直接 <code class="inl">DROP TABLE Customer</code> 会报错；实验中删除 IS5740 课程，也必须<strong>先删 enrollment 记录，再删 course 记录</strong>。</figcaption>
+  </figure>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>SQL 语言地图：DDL / DML / DCL</h2>
+  <p class="lead">SQL 标准全称 <strong>Structured Query Language</strong>（课堂口述常读作 structural）。三类都是「标签式命令语言」，关键字不能改。</p>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 268" role="img" aria-label="SQL 语言分类树">
+      <title>SQL 的 DDL、DML、DCL 分类</title>
+      <desc>DDL 定义结构，DML 维护数据，DCL 分配权限</desc>
+      <rect x="360" y="10" width="180" height="44" rx="10" fill="#0f172a"/>
+      <text class="sv-w" x="450" y="38" text-anchor="middle">SQL 语言</text>
+      <g stroke="#cbd5e1" stroke-width="1.6" fill="none">
+        <path d="M450,54 L450,76 M150,76 L750,76 M150,76 L150,96 M450,76 L450,96 M750,76 L750,96"/></g>
+      <g>
+        <rect x="40"  y="96" width="220" height="40" rx="9" fill="#eff6ff" stroke="#60a5fa"/>
+        <rect x="340" y="96" width="220" height="40" rx="9" fill="#f0fdfa" stroke="#5eead4"/>
+        <rect x="640" y="96" width="220" height="40" rx="9" fill="#f5f3ff" stroke="#c4b5fd"/>
+      </g>
+      <g class="sv-b" text-anchor="middle"><text x="150" y="122">DDL 定义结构</text><text x="450" y="122">DML 维护数据</text><text x="750" y="122">DCL 权限控制</text></g>
+      <g class="sv-s" text-anchor="middle"><text x="150" y="150">Data Definition</text><text x="450" y="150">Data Manipulation</text><text x="750" y="150">Data Control</text></g>
+      <g class="sv-m">
+        <text x="46"  y="176">CREATE TABLE / VIEW / INDEX</text><text x="46" y="196">ALTER TABLE（加列、改列）</text><text x="46" y="216">DROP TABLE / VIEW / CONSTRAINT</text>
+        <text x="346" y="176">INSERT INTO ... VALUES</text><text x="346" y="196">UPDATE ... SET ... WHERE</text><text x="346" y="216">DELETE FROM ... WHERE ＋ SELECT</text>
+        <text x="646" y="176">GRANT 授予权限</text><text x="646" y="196">REVOKE 收回权限</text><text x="646" y="216">不同用户不同 authority</text>
+      </g>
+      <rect x="40" y="232" width="820" height="28" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+      <text class="sv-s" x="56" y="251">今天主线：先用 DDL 把表建好 → 再用 DML 插入、查询、更新、删除；SELECT 是期末最重要的一块。</text>
+    </svg>
+    </div>
+    <figcaption><b>图 4</b>　两类语言性质相同（都是 SQL 命令），区别只在作用对象：<strong>DDL 改结构，DML 改数据</strong>。CREATE INDEX 用于加速访问，CREATE VIEW 创建虚拟表。</figcaption>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>DDL：建表时要写清楚的四件事</h2>
+  <div class="grid2">
+    <div class="mini"><b>① 列名 + 数据类型</b><p><code class="inl">VARCHAR(n)</code> 字符串（长度超限插不进）、<code class="inl">INT</code> / 浮点、<code class="inl">DATE</code>/<code class="inl">DATETIME</code>（时分秒可视为复合属性）、<code class="inl">Boolean</code>（T / F / unknown）。</p></div>
+    <div class="mini"><b>② NULL 规则</b><p>主键列必须 <code class="inl">NOT NULL</code>；其他列可留空。老师口述的「not now / now」就是 NOT NULL / NULL。</p></div>
+    <div class="mini"><b>③ 域约束 CHECK / DEFAULT</b><p>ProductFinish 只能从给定列表里选；可设默认值，如 CustomerType 默认 <code class="inl">'Commercial'</code>，订单日期默认系统日期。</p></div>
+    <div class="mini"><b>④ PK / FK 约束</b><p>用 <code class="inl">CONSTRAINT ... PRIMARY KEY</code>、<code class="inl">FOREIGN KEY ... REFERENCES</code>；复合主键把两列一起写进括号。</p></div>
+  </div>
+
+<pre><code><span class="k">CREATE TABLE</span> Customer (
+  CustomerID   <span class="k">INT</span>          <span class="k">NOT NULL</span>,
+  CustomerName <span class="k">VARCHAR</span>(50)  <span class="k">NOT NULL</span>,
+  City         <span class="k">VARCHAR</span>(50),
+  <span class="k">CONSTRAINT</span> pk_customer <span class="k">PRIMARY KEY</span> (CustomerID)
+);
+
+<span class="k">CREATE TABLE</span> Orders (
+  OrderID    <span class="k">INT</span>  <span class="k">NOT NULL</span>,
+  OrderDate  <span class="k">DATE</span> <span class="k">DEFAULT</span> <span class="fn">GETDATE</span>(),      <span class="c">-- 课堂按 Oracle 语法讲 SYSDATE / SYSTEM_DATE</span>
+  CustomerID <span class="k">INT</span>  <span class="k">NOT NULL</span>,
+  <span class="k">CONSTRAINT</span> pk_order <span class="k">PRIMARY KEY</span> (OrderID),
+  <span class="k">CONSTRAINT</span> fk_order_customer <span class="k">FOREIGN KEY</span> (CustomerID)
+      <span class="k">REFERENCES</span> Customer(CustomerID)
+);
+
+<span class="c">-- 关联实体：复合主键 = 两个外键组合</span>
+<span class="k">CREATE TABLE</span> OrderLine (
+  OrderID   <span class="k">INT</span> <span class="k">NOT NULL</span>,
+  ProductID <span class="k">INT</span> <span class="k">NOT NULL</span>,
+  <span class="k">CONSTRAINT</span> pk_orderline <span class="k">PRIMARY KEY</span> (OrderID, ProductID),
+  <span class="k">CONSTRAINT</span> fk_ol_order   <span class="k">FOREIGN KEY</span> (OrderID)   <span class="k">REFERENCES</span> Orders(OrderID),
+  <span class="k">CONSTRAINT</span> fk_ol_product <span class="k">FOREIGN KEY</span> (ProductID) <span class="k">REFERENCES</span> Product(ProductID)
+);</code></pre>
+
+<pre><code><span class="k">ALTER TABLE</span> Customer <span class="k">ADD</span> CustomerType <span class="k">VARCHAR</span>(20) <span class="k">DEFAULT</span> <span class="s">'Commercial'</span>;
+<span class="k">ALTER TABLE</span> Product  <span class="k">ALTER COLUMN</span> ProductName <span class="k">VARCHAR</span>(100);
+<span class="k">ALTER TABLE</span> Course   <span class="k">DROP CONSTRAINT</span> df_credit;   <span class="c">-- 删默认值 / 约束</span>
+
+<span class="k">DROP TABLE</span> OrderLine;   <span class="c">-- 先子表</span>
+<span class="k">DROP TABLE</span> Customer;    <span class="c">-- 后父表</span></code></pre>
+
+  <div class="warn"><b>易错</b>　<code class="inl">DROP</code> 是删整张表/约束（转写常听成 "draw"），<code class="inl">DELETE</code> 只删行；<code class="inl">ALTER</code> 是改结构（转写常听成 "alert"）。改完结构刷新对象资源管理器才看得见。</div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span>数据完整性：父表改动时，子表怎么办？</h2>
+  <p class="lead">目的：保证主键与外键始终对得上，不能出现「不知道这张订单属于谁」的孤儿记录。课堂给了 <strong>4 条规则</strong>。</p>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 250" role="img" aria-label="四种参照完整性策略对比">
+      <title>Restrict、Cascade、Set Null、Set Default 四种策略</title>
+      <desc>父表 CustomerID 被删除或修改时，子表 Orders 的四种处理方式</desc>
+      <rect x="330" y="8" width="240" height="38" rx="9" fill="#0f172a"/>
+      <text class="sv-w" x="450" y="33" text-anchor="middle">父表 Customer：删 / 改 CustomerID = 201</text>
+      <g stroke="#cbd5e1" stroke-width="1.4" fill="none"><path d="M450,46 L450,62 M112,62 L788,62 M112,62 L112,78 M338,62 L338,78 M564,62 L564,78 M788,62 L788,78"/></g>
+      <g>
+        <rect x="14"  y="78" width="196" height="152" rx="11" fill="#fef2f2" stroke="#fca5a5"/>
+        <rect x="240" y="78" width="196" height="152" rx="11" fill="#f0fdfa" stroke="#5eead4"/>
+        <rect x="466" y="78" width="196" height="152" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+        <rect x="692" y="78" width="196" height="152" rx="11" fill="#f5f3ff" stroke="#c4b5fd"/>
+      </g>
+      <g class="sv-b" text-anchor="middle">
+        <text x="112" y="102">RESTRICT</text><text x="338" y="102">CASCADE</text>
+        <text x="564" y="102">SET NULL</text><text x="788" y="102">SET DEFAULT</text></g>
+      <g class="sv-s" text-anchor="middle">
+        <text x="112" y="122">限制 / 拒绝</text><text x="338" y="122">级联同步</text>
+        <text x="564" y="122">置空</text><text x="788" y="122">置默认值</text></g>
+      <g class="sv-m">
+        <text x="28"  y="148">子表还有订单 →</text><text x="28" y="168">禁止删除该客户</text><text x="28" y="188">无订单才允许删</text><text x="28" y="214">最安全、最常用</text>
+        <text x="254" y="148">父表 ID 改成 202 →</text><text x="254" y="168">子表 FK 自动 202</text><text x="254" y="188">关系继续成立</text><text x="254" y="214">仍知道归属</text>
+        <text x="480" y="148">父表 ID 变 →</text><text x="480" y="168">子表 FK 全部 NULL</text><text x="480" y="188">关系被断开</text><text x="480" y="214">不知谁拥有订单</text>
+        <text x="706" y="148">父表 ID 变 →</text><text x="706" y="168">子表填默认值</text><text x="706" y="188">如 'Commercial'</text><text x="706" y="214">而非垃圾 NULL</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>图 5</b>　<code class="inl">ON DELETE / ON UPDATE</code> 的四种选择。Restricted 的判断依据很朴素：<strong>只要 order 表里还能查到这个 CustomerID，就不能删 customer 里的这条记录</strong>。</figcaption>
+  </figure>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6</span>DML：增删改 + 每步用 SELECT 验证</h2>
+<pre><code><span class="k">INSERT INTO</span> Course (Cid, Name, Credit) <span class="k">VALUES</span> (<span class="s">'IS5413'</span>, <span class="s">'Data Management'</span>, <span class="n">3</span>);
+<span class="k">INSERT INTO</span> Course <span class="k">VALUES</span> (<span class="s">'IS5740'</span>, <span class="s">'...'</span>, <span class="n">3</span>);   <span class="c">-- 文本要加引号；一次可写多组括号</span>
+
+<span class="k">UPDATE</span> Course <span class="k">SET</span> Credit = <span class="n">1</span> <span class="k">WHERE</span> Credit = <span class="n">3</span>;      <span class="c">-- SET 新值，WHERE 定位旧值</span>
+<span class="k">UPDATE</span> Course <span class="k">SET</span> Credit = <span class="n">3</span> <span class="k">WHERE</span> Credit = <span class="n">1</span>;      <span class="c">-- 改回去</span>
+<span class="k">UPDATE</span> Enrollment <span class="k">SET</span> Status = <span class="s">'S'</span> <span class="k">WHERE</span> Cid = <span class="s">'IS5740'</span>;  <span class="c">-- ISP → S (successful)</span>
+
+<span class="k">DELETE FROM</span> Enrollment <span class="k">WHERE</span> Cid = <span class="s">'IS5740'</span>;  <span class="c">-- 先删子表记录</span>
+<span class="k">DELETE FROM</span> Course     <span class="k">WHERE</span> Cid = <span class="s">'IS5740'</span>;  <span class="c">-- 再删父表记录</span>
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> Course;   <span class="c">-- 每个动作后都 SELECT 一次，确认结果</span></code></pre>
+  <div class="grid2">
+    <div class="mini"><b>INSERT 的两种写法</b><p>① 按顺序列出全部列的值；② 只写 <code class="inl">NOT NULL</code> 的列，其余留 NULL / 走 DEFAULT。还可 <code class="inl">INSERT ... SELECT</code> 从别的表搬运数据。</p></div>
+    <div class="mini"><b>UPDATE / DELETE 别漏 WHERE</b><p>漏掉 WHERE 会整表生效：所有学分被改成 1、整张表被清空。课堂演示「删光记录后表还在，只是 empty table」。</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">7</span>SELECT 全景：本节课的核心</h2>
+  <p class="lead">单表查询很容易；<strong>下周多表查询才难</strong> —— 第一步不是查，而是先把两张/三张表 JOIN 起来。</p>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 236" role="img" aria-label="SELECT 语句逻辑执行顺序">
+      <title>SELECT 各子句的逻辑执行顺序</title>
+      <desc>FROM、WHERE、GROUP BY、HAVING、SELECT、ORDER BY 六步，WHERE 作用于行，HAVING 作用于组</desc>
+      <defs><marker id="ar7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+      <g>
+        <rect x="8"   y="44" width="132" height="76" rx="11" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="158" y="44" width="132" height="76" rx="11" fill="#eff6ff" stroke="#93c5fd"/>
+        <rect x="308" y="44" width="132" height="76" rx="11" fill="#f0fdfa" stroke="#5eead4"/>
+        <rect x="458" y="44" width="132" height="76" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+        <rect x="608" y="44" width="132" height="76" rx="11" fill="#f5f3ff" stroke="#c4b5fd"/>
+        <rect x="758" y="44" width="132" height="76" rx="11" fill="#f1f5f9" stroke="#cbd5e1"/>
+      </g>
+      <g class="sv-b" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12">
+        <text x="74"  y="68">FROM</text><text x="224" y="68">WHERE</text><text x="374" y="68">GROUP BY</text>
+        <text x="524" y="68">HAVING</text><text x="674" y="68">SELECT</text><text x="824" y="68">ORDER BY</text></g>
+      <g class="sv-s" text-anchor="middle">
+        <text x="74"  y="88">① 定位表/别名</text><text x="224" y="88">② 行级过滤</text><text x="374" y="88">③ 分桶</text>
+        <text x="524" y="88">④ 组级过滤</text><text x="674" y="88">⑤ 选列/聚合</text><text x="824" y="88">⑥ 排序 ASC/DESC</text>
+        <text x="74"  y="107">多表先 JOIN</text><text x="224" y="107">row level</text><text x="374" y="107">category</text>
+        <text x="524" y="107">group level</text><text x="674" y="107">列别名 AS</text><text x="824" y="107">默认升序</text></g>
+      <g stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar7)">
+        <line x1="141" y1="82" x2="156" y2="82"/><line x1="291" y1="82" x2="306" y2="82"/>
+        <line x1="441" y1="82" x2="456" y2="82"/><line x1="591" y1="82" x2="606" y2="82"/>
+        <line x1="741" y1="82" x2="756" y2="82"/></g>
+      <rect x="8" y="140" width="424" height="80" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+      <rect x="458" y="140" width="432" height="80" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+      <text class="sv-b" x="24" y="162">WHERE = 逐行判断</text>
+      <text class="sv-s" x="24" y="182">每条记录单独过筛：price &gt; 275、credit = 3、</text>
+      <text class="sv-s" x="24" y="200">OrderID = '1O4'、description LIKE '%DESK'</text>
+      <text class="sv-b" x="474" y="162">HAVING = 对每个分组判断</text>
+      <text class="sv-s" x="474" y="182">GROUP BY State 之后，只保留</text>
+      <text class="sv-s" x="474" y="200">COUNT(*) &gt; 1 的组 → 结果只剩 2 行</text>
+    </svg>
+    </div>
+    <figcaption><b>图 6</b>　书写顺序 ≠ 执行顺序。<strong>HAVING 必须配合 GROUP BY 理解</strong>：它筛的是「桶」，WHERE 筛的是「行」。</figcaption>
+  </figure>
+
+<pre><code><span class="k">SELECT</span>   C.State, <span class="fn">COUNT</span>(*) <span class="k">AS</span> N          <span class="c">-- ⑤ 显示什么</span>
+<span class="k">FROM</span>     Customer C                        <span class="c">-- ① 取哪张表（别名 C）</span>
+<span class="k">WHERE</span>    C.State <span class="k">IS NOT NULL</span>               <span class="c">-- ② 行级条件</span>
+<span class="k">GROUP BY</span> C.State                           <span class="c">-- ③ 按 State 分桶</span>
+<span class="k">HAVING</span>   <span class="fn">COUNT</span>(*) &gt; <span class="n">1</span>                        <span class="c">-- ④ 组级条件</span>
+<span class="k">ORDER BY</span> N <span class="k">DESC</span>;                          <span class="c">-- ⑥ 排序（ASC 默认 / DESC 降序）</span></code></pre>
+
+  <h3>条件表达式：比较、LIKE、复合条件与优先级</h3>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <b>比较 & 模式</b>
+      <p style="font-size:13.5px">= 、&gt; 、&lt; 、&gt;= 、&lt;= 、&lt;&gt;；<code class="inl">LIKE '%DESK'</code> 表示以 DESK 结尾，<code class="inl">LIKE '%TABLE'</code> 同理；<code class="inl">BETWEEN</code>、<code class="inl">IN</code>、<code class="inl">IS NULL</code> 也常配 WHERE。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <b>布尔组合</b>
+      <p style="font-size:13.5px"><code class="inl">AND</code> / <code class="inl">OR</code> / <code class="inl">NOT</code> 把多个条件合成 compound condition；<strong>AND 优先级高于 OR</strong>，括号最优先，别指望默认顺序。</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 220" role="img" aria-label="运算符优先级阶梯与复合条件计算顺序">
+      <title>运算符优先级</title>
+      <desc>括号优先，其次 NOT、AND、OR；右侧展示复合条件的结合方式</desc>
+      <text class="sv-b" x="20" y="28">优先级阶梯（由高到低）</text>
+      <g>
+        <rect x="20"  y="42" width="170" height="34" rx="8" fill="#7c3aed"/>
+        <rect x="20"  y="84" width="220" height="34" rx="8" fill="#8b5cf6"/>
+        <rect x="20"  y="126" width="270" height="34" rx="8" fill="#a78bfa"/>
+        <rect x="20"  y="168" width="320" height="34" rx="8" fill="#c4b5fd"/>
+      </g>
+      <g class="sv-w" font-size="12">
+        <text x="34" y="64">( ) 括号</text><text x="34" y="106">NOT</text>
+        <text x="34" y="148">AND　高于 OR</text><text x="34" y="190" fill="#0f172a">OR　最低</text></g>
+      <line x1="370" y1="20" x2="370" y2="205" stroke="#e2e8f0"/>
+      <text class="sv-b" x="392" y="28">例子：先算括号，再 AND，最后 OR</text>
+      <rect x="392" y="42" width="488" height="66" rx="10" fill="#0f172a"/>
+      <text class="sv-code" x="406" y="66">WHERE (Desc LIKE '%DESK' OR Desc LIKE '%TABLE')</text>
+      <text class="sv-code" x="406" y="88">  AND Price &gt; 275  AND NOT Finish = 'Cherry'</text>
+      <g class="sv-s">
+        <text x="392" y="134">① 括号内两个 LIKE 先合并（OR）</text>
+        <text x="392" y="156">② 与 Price、NOT Finish 逐个 AND</text>
+        <text x="392" y="178">③ 若没有括号：AND 会先于 OR 结合，结果可能完全不同</text>
+        <text x="392" y="200">④ ORDER BY 只改变显示顺序，不改变表结构；别名 AS 也只改查询结果的标签</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>图 7</b>　老师用中学数学类比 precedence。写复合条件时<strong>主动加括号</strong>最稳。</figcaption>
+  </figure>
+
+  <h3>聚合函数与别名</h3>
+  <div class="tw"><table>
+    <tr><th>函数</th><th>作用 / 课堂例子</th></tr>
+    <tr><td>COUNT(*)</td><td>数行数：统计订单 1O4 里的产品总数；统计 IS5413 的选课人数（只要一个数字，不列明细）</td></tr>
+    <tr><td>AVG / SUM</td><td>平均值 / 求和</td></tr>
+    <tr><td>MAX / MIN</td><td>最大 / 最小值</td></tr>
+    <tr><td>别名 AS</td><td><code class="inl">Student S</code>、<code class="inl">Course C</code> → <code class="inl">S.Name</code> / <code class="inl">C.Name</code>，避免两张表都有 name 时写全名</td></tr>
+  </table></div>
+  <div class="note"><b>多表预告</b>　当 student 与 course 都有 <code class="inl">Name</code> 列时，必须加表前缀区分；下周先 JOIN 再查询，期末最后一题要求写 <strong>4~5 条跨表 SELECT</strong>。</div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">8</span>VIEW：虚拟表与数据安全</h2>
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 220" role="img" aria-label="视图虚拟表示意图">
+      <title>从真实表通过 SELECT 投影生成只读视图</title>
+      <desc>真实表包含多列，SELECT 选取三列打包为视图，用户仅可查看</desc>
+      <defs><marker id="ar8" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#7c3aed"/></marker></defs>
+      <text class="sv-b" x="20" y="28">真实表 Course（物理存在）</text>
+      <rect x="20" y="40" width="230" height="150" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+      <g class="sv-m"><text x="36" y="66">Cid</text><text x="36" y="90">Name</text><text x="36" y="114">Credit</text>
+        <text x="36" y="138" fill="#94a3b8">TeacherID（内部）</text><text x="36" y="162" fill="#94a3b8">Cost（内部）</text></g>
+      <g stroke="#7c3aed" stroke-width="2" marker-end="url(#ar8)" fill="none"><path d="M252,115 L390,115"/></g>
+      <rect x="266" y="82" width="118" height="66" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+      <text class="sv-b" x="325" y="108" text-anchor="middle">SELECT</text>
+      <text class="sv-s" x="325" y="128" text-anchor="middle">只取 3 列</text>
+      <g stroke="#7c3aed" stroke-width="2" marker-end="url(#ar8)" fill="none"><path d="M386,115 L524,115"/></g>
+      <text class="sv-b" x="530" y="28">视图 V_Course_Public（虚拟表）</text>
+      <rect x="530" y="40" width="230" height="150" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-dasharray="6 4"/>
+      <g class="sv-m"><text x="546" y="66">Cid</text><text x="546" y="90">Name</text><text x="546" y="114">Credit</text>
+        <text x="546" y="146" fill="#7c3aed">🔒 只看，不改</text><text x="546" y="170" fill="#7c3aed">无 INSERT / UPDATE 权限</text></g>
+      <rect x="776" y="40" width="104" height="150" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+      <text class="sv-b" x="828" y="66" text-anchor="middle">好处</text>
+      <text class="sv-s" x="790" y="92">① 数据安全</text><text class="sv-s" x="790" y="114">② 隐藏敏感列</text>
+      <text class="sv-s" x="790" y="136">③ 简化查询</text><text class="sv-s" x="790" y="164">部分场景也可</text><text class="sv-s" x="790" y="182">通过视图更新</text>
+    </svg>
+    </div>
+    <figcaption><b>图 8</b>　<code class="inl">CREATE VIEW 名 AS SELECT ...</code>：把 SELECT 的结果「打包」成一张虚拟表。用户有查看授权，但不直接触碰真实数据。DDL 里 CREATE VIEW / CREATE INDEX 与 CREATE TABLE 并列。</figcaption>
+  </figure>
+<pre><code><span class="k">CREATE VIEW</span> V_Course_Public <span class="k">AS</span>
+<span class="k">SELECT</span> Cid, Name, Credit <span class="k">FROM</span> Course;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> V_Course_Public;   <span class="c">-- 像查普通表一样查视图</span></code></pre>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">9</span>实验课复盘：三张表 · 四个任务</h2>
+  <p class="lead">TA（Jessie）第一节 lab：把 lecture 的 DDL / DML 在 SQL Server 里跑一遍。三张表分别存课程、学生、选课信息。</p>
+
+  <figure>
+    <div class="figbox">
+    <svg viewBox="0 0 900 288" role="img" aria-label="实验三表结构与数据插入顺序">
+      <title>Student、Course、Enrollment 三表及实验四步骤</title>
+      <desc>两张父表在上，Enrollment 通过 Sid 与 Cid 两个外键汇合，并使用复合主键</desc>
+      <defs><marker id="ar9" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#0f766e"/></marker></defs>
+      <g>
+        <rect x="20"  y="24" width="250" height="96" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+        <rect x="330" y="24" width="250" height="96" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+        <rect x="270" y="168" width="360" height="96" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+      </g>
+      <g class="sv-b"><text x="36" y="46">Student</text><text x="346" y="46">Course</text><text x="286" y="190">Enrollment（关联实体）</text></g>
+      <g class="sv-m">
+        <text x="36" y="68">PK  Sid VARCHAR(10)</text><text x="36" y="88">Name VARCHAR(100)</text><text x="36" y="108">Phone</text>
+        <text x="346" y="68">PK  Cid VARCHAR(6)</text><text x="346" y="88">Name VARCHAR(100)</text><text x="346" y="108">Credit INT（默认 3）</text>
+        <text x="286" y="212">PK  (Sid, Cid) 复合主键：同一学生＋同一课程不可重复</text>
+        <text x="286" y="232">FK  Sid → Student　｜　FK  Cid → Course</text>
+        <text x="286" y="252">EDate 默认系统日期　｜　Status：ISP(pending) → S(successful)</text></g>
+      <g stroke="#0f766e" stroke-width="1.7" fill="none" marker-end="url(#ar9)">
+        <path d="M145,120 C145,150 300,150 320,166"/><path d="M455,120 C455,150 570,150 580,166"/></g>
+      <text class="sv-green" x="150" y="148">1 : N</text><text class="sv-green" x="492" y="148">1 : N</text>
+      <rect x="650" y="24" width="230" height="240" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+      <text class="sv-b" x="666" y="46">Lab 四个任务</text>
+      <g class="sv-s">
+        <text x="666" y="72">① CREATE 三表（先父后子）</text>
+        <text x="666" y="96">　 执行后 Refresh 看新表</text>
+        <text x="666" y="124">② INSERT：先 Student / Course</text>
+        <text x="666" y="148">　 再 Enrollment（示例 5→8 行）</text>
+        <text x="666" y="176">③ SELECT + WHERE 检索</text>
+        <text x="666" y="200">　 学分=3、选课人数 COUNT、按日期</text>
+        <text x="666" y="228">④ UPDATE 状态 / DELETE 停开课程</text>
+        <text x="666" y="252">　 先删 enrollment 再删 course</text></g>
+    </svg>
+    </div>
+    <figcaption><b>图 9</b>　插入顺序 = 建表顺序（父表数据先有，外键才指得到）。删除顺序相反。实验还演示了图形界面建表（填列名、设 PK、Apply）与 <code class="inl">DROP TABLE</code> 两种方式。</figcaption>
+  </figure>
+
+<pre><code><span class="k">CREATE TABLE</span> Enrollment (
+  Sid    <span class="k">VARCHAR</span>(10) <span class="k">NOT NULL</span>,
+  Cid    <span class="k">VARCHAR</span>(6)  <span class="k">NOT NULL</span>,
+  EDate  <span class="k">DATE</span> <span class="k">DEFAULT</span> <span class="fn">GETDATE</span>(),
+  Status <span class="k">VARCHAR</span>(10),
+  <span class="k">CONSTRAINT</span> pk_enroll <span class="k">PRIMARY KEY</span> (Sid, Cid),
+  <span class="k">CONSTRAINT</span> fk_e_s <span class="k">FOREIGN KEY</span> (Sid) <span class="k">REFERENCES</span> Student(Sid),
+  <span class="k">CONSTRAINT</span> fk_e_c <span class="k">FOREIGN KEY</span> (Cid) <span class="k">REFERENCES</span> Course(Cid)
+);
+
+<span class="c">-- 查询：IS5413 有多少人选？只要一个数字，用 COUNT</span>
+<span class="k">SELECT</span> <span class="fn">COUNT</span>(Sid) <span class="k">FROM</span> Enrollment <span class="k">WHERE</span> Cid = <span class="s">'IS5413'</span>;
+
+<span class="c">-- 列出 3 学分课程的 Cid、Name、Credit</span>
+<span class="k">SELECT</span> Cid, Name, Credit <span class="k">FROM</span> Course <span class="k">WHERE</span> Credit = <span class="n">3</span>;
+
+<span class="c">-- 指定日期之后的选课记录（比较运算符 + 日期）</span>
+<span class="k">SELECT</span> Sid, Cid <span class="k">FROM</span> Enrollment <span class="k">WHERE</span> EDate &gt; <span class="s">'2026-01-01'</span>;</code></pre>
+
+  <div class="warn"><b>实验常见报错</b>　① 没先建 Student / Course 就插 Enrollment → 外键找不到父记录；② 重复执行同一条 INSERT → 主键冲突（"try to add the same record again"）；③ 忘点<strong>执行（Execute）</strong>或忘 Refresh，以为代码没生效；④ 用 GUI 建表时漏设主键。</div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10</span>考场速查 & 高频易错点</h2>
+  <div class="exam"><b>期末提示</b>　最后一题是 SQL 题，要求写 <strong>4~5 条 SELECT</strong>，从多张表里取指定信息。复习重心：JOIN → WHERE 行级条件 → GROUP BY / HAVING → ORDER BY → 别名。</div>
+
+  <div class="tw"><table>
+    <tr><th>易错点</th><th>正确做法</th></tr>
+    <tr><td>WHERE / HAVING 混用</td><td>单条记录条件用 WHERE；分组后的「每组数量 &gt; 1」用 HAVING</td></tr>
+    <tr><td>漏写 WHERE</td><td>UPDATE / DELETE 会作用于整张表</td></tr>
+    <tr><td>删表顺序反了</td><td>先子表（有 FK 的）后父表；删数据同理</td></tr>
+    <tr><td>AND / OR 不加括号</td><td>AND 优先于 OR，用 ( ) 明确意图</td></tr>
+    <tr><td>复合主键写成两个 PK</td><td>一个表只能有一个主键声明：PRIMARY KEY (Sid, Cid)</td></tr>
+    <tr><td>别名改了表结构？</td><td>AS / 别名只影响查询结果的显示标签，不改表</td></tr>
+    <tr><td>建完表看不见</td><td>执行语句后 Refresh 表文件夹</td></tr>
+  </table></div>
+
+  <h3>一页命令卡</h3>
+  <div class="grid2">
+    <div class="mini"><b>结构 DDL</b><p><code class="inl">CREATE TABLE / VIEW / INDEX</code> · <code class="inl">ALTER TABLE ... ADD / ALTER COLUMN / DROP CONSTRAINT</code> · <code class="inl">DROP TABLE / VIEW</code></p></div>
+    <div class="mini"><b>数据 DML</b><p><code class="inl">INSERT INTO ... VALUES</code> · <code class="inl">UPDATE ... SET ... WHERE</code> · <code class="inl">DELETE FROM ... WHERE</code> · <code class="inl">SELECT ... FROM</code></p></div>
+    <div class="mini"><b>约束</b><p><code class="inl">PRIMARY KEY</code> · <code class="inl">FOREIGN KEY ... REFERENCES</code> · <code class="inl">NOT NULL</code> · <code class="inl">DEFAULT</code> · <code class="inl">CHECK</code> · <code class="inl">UNIQUE</code></p></div>
+    <div class="mini"><b>查询子句</b><p><code class="inl">WHERE</code> · <code class="inl">GROUP BY</code> · <code class="inl">HAVING</code> · <code class="inl">ORDER BY ASC/DESC</code> · <code class="inl">LIKE</code> · <code class="inl">COUNT/AVG/SUM/MAX/MIN</code> · <code class="inl">AS</code></p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="num">11</span>转写术语校正（复习别背错）</h2>
+  <p class="lead">录音自动转写把不少术语听岔了，下表按课堂语境还原成标准写法。</p>
+  <div class="tw"><table>
+    <tr><th>转写里听到</th><th>实际应为</th></tr>
+    <tr><td>Circle Server / my cycle</td><td>SQL Server / MySQL（实验用 SQL Server；Mac 可装 MySQL）</td></tr>
+    <tr><td>structural query language</td><td>Structured Query Language (SQL)</td></tr>
+    <tr><td>not now / now / none</td><td>NOT NULL / NULL</td></tr>
+    <tr><td>draw the table / alert table</td><td>DROP TABLE / ALTER TABLE</td></tr>
+    <tr><td>heavy / wheel / will</td><td>HAVING / VIEW</td></tr>
+    <tr><td>label language</td><td>标记式 / 命令式语言（关键字固定，如 CREATE、SELECT）</td></tr>
+    <tr><td>vatcher / varcha / Va 50</td><td>VARCHAR(50)，50 是最大长度</td></tr>
+    <tr><td>colon / role / instant</td><td>column 列 / row 行 / instance 实例（一行＝一个实例）</td></tr>
+    <tr><td>clawdbot / comma / label</td><td>clause 子句 / command 命令 / keyword 关键字</td></tr>
+    <tr><td>restricted update / Cascade / set the now</td><td>RESTRICT / CASCADE / SET NULL（另有 SET DEFAULT）</td></tr>
+    <tr><td>operator president</td><td>operator precedence 运算符优先级</td></tr>
+    <tr><td>system day / default variable</td><td>系统日期默认值（SQL Server 用 GETDATE()，Oracle 用 SYSDATE）</td></tr>
+    <tr><td>Ctu / CPU network</td><td>校园网 / 虚拟桌面登录（按本校实验环境为准）</td></tr>
+    <tr><td>IS five four one three / ISP</td><td>课程号 IS5413、IS5740；状态 ISP = pending approval → S = successful</td></tr>
+    <tr><td>three legs / three weeks</td><td>连续 3 次 lab（week 8/9/10 起），逐步完成建库 → 自己设计</td></tr>
+  </table></div>
+  <div class="note"><b>关于示例代码</b>　课堂按 Oracle 语法讲 DDL（SYSDATE / SYSTEM_DATE），实验环境是 SQL Server，故默认日期写作 <code class="inl">GETDATE()</code>；两者概念一致，具体函数名以 lab 讲义为准。所有 SQL 均为教学示意，表名/列名按录音复原。</div>
+</section>
+
+<footer>依据课堂录音转写整理 · 示意图全部由页面内 SVG 代码绘制 · 建议配合 lab 讲义与教材核对语法细节</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ER 建模 · 课堂录音结构化复习页</title>
+<style>
+  :root{
+    --ink:#1f2740; --ink2:#4a5573; --muted:#7c86a3; --line:#e2e6f0;
+    --bg:#f5f7fc; --card:#ffffff; --brand:#3b5bdb; --brand-soft:#edf1ff;
+    --warm:#e8590c; --warm-soft:#fff2e8; --green:#2b8a3e; --green-soft:#eaf7ed;
+    --purple:#7048e8; --purple-soft:#f1ecff;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .hero{background:linear-gradient(135deg,#233a8f 0%,#3b5bdb 55%,#5f7ce8 100%);color:#fff;padding:38px 0 34px}
+  .hero-in{max-width:1240px;margin:0 auto;padding:0 28px}
+  .hero h1{margin:0 0 8px;font-size:30px;letter-spacing:.5px}
+  .hero .sub{font-size:15px;opacity:.9;margin:0 0 18px}
+  .badges{display:flex;gap:10px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;font-size:12.5px}
+
+  .layout{max-width:1240px;margin:0 auto;padding:26px 28px 80px;display:grid;grid-template-columns:228px minmax(0,1fr);gap:26px;align-items:start}
+  .toc{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;box-shadow:0 4px 18px rgba(30,45,90,.05)}
+  .toc h4{margin:0 0 10px;font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+  .toc a{display:block;padding:6px 9px;border-radius:8px;color:var(--ink2);font-size:13.5px;line-height:1.45}
+  .toc a:hover,.toc a.active{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+  .toc .tiny{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;font-size:12px;color:var(--muted)}
+
+  main{min-width:0}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px;box-shadow:0 4px 18px rgba(30,45,90,.045);scroll-margin-top:18px}
+  h2{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;font-size:14px;font-weight:700}
+  h3{margin:24px 0 8px;font-size:16px;color:var(--ink)}
+  h3::before{content:'';display:inline-block;width:4px;height:14px;background:var(--brand);border-radius:2px;margin-right:8px;vertical-align:-2px}
+  .lead{color:var(--ink2);margin:0 0 16px;font-size:14.5px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 4px;padding-left:20px}
+  li{margin:5px 0}
+  code{font-family:var(--mono);background:#f0f2f9;border:1px solid #e3e7f2;border-radius:5px;padding:1px 5px;font-size:12.8px;color:#2c3a75}
+  strong{color:var(--ink)}
+  .hl{background:linear-gradient(transparent 62%,#ffe6a8 62%);padding:0 2px}
+
+  .callout{border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:14px;color:#2b3a72}
+  .callout.warn{border-color:var(--warm);background:var(--warm-soft);color:#8a4300}
+  .callout.ok{border-color:var(--green);background:var(--green-soft);color:#1d6330}
+  .callout .t{font-weight:700;display:block;margin-bottom:2px}
+
+  .quote{border:1px dashed #cdd5ea;background:#fafbff;border-radius:10px;padding:11px 15px;margin:12px 0;color:var(--ink2);font-size:13.6px}
+  .quote b{color:var(--brand);font-weight:600}
+
+  figure{margin:18px 0 6px;border:1px solid var(--line);border-radius:12px;background:#fcfdff;overflow:hidden}
+  .figure-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:#f8faff}
+  .figure-bar .cap{font-size:13px;font-weight:650;color:var(--ink)}
+  .figure-bar .tag{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+  .svg-scroll{overflow-x:auto;padding:8px}
+  .svg-scroll svg{display:block;min-width:640px;width:100%;height:auto}
+  figcaption{padding:9px 14px 12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f4f6fd;color:var(--ink);font-weight:650}
+  tr:nth-child(even) td{background:#fcfdff}
+  td .k{font-family:var(--mono);font-size:12.5px;color:var(--brand)}
+
+  .legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
+  .lg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:11px;align-items:center;background:#fff}
+  .lg svg{flex:0 0 62px;height:44px}
+  .lg .tx b{display:block;font-size:13.5px}
+  .lg .tx span{font-size:12.3px;color:var(--muted);line-height:1.45;display:block}
+
+  .flow-note{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+  .step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcff}
+  .step .n{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;margin-right:7px}
+  .step b{font-size:14px}
+  .step p{margin:6px 0 0;font-size:13px;color:var(--ink2)}
+
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:9px 0;background:#fbfcff}
+  summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
+  details[open] summary{color:var(--brand)}
+  details .ans{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:13.6px;color:var(--ink2)}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink2);cursor:pointer}
+  .btn:hover{border-color:var(--brand);color:var(--brand)}
+
+  .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;margin-right:6px}
+  .pill.b{background:var(--brand-soft);color:var(--brand)}
+  .pill.o{background:var(--warm-soft);color:var(--warm)}
+  .pill.g{background:var(--green-soft);color:var(--green)}
+  .pill.p{background:var(--purple-soft);color:var(--purple)}
+
+  footer{max-width:1240px;margin:0 auto;padding:0 28px 46px;color:var(--muted);font-size:12.8px}
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;padding:18px 14px 60px}
+    .toc{position:static;order:2}
+    main{order:1}
+    section{padding:20px 16px}
+    .hero-in{padding:0 16px}
+  }
+  @media print{
+    body{background:#fff}
+    .toc,.btn{display:none}
+    .layout{display:block;padding:0}
+    section{box-shadow:none;break-inside:avoid;border-color:#ccc;margin-bottom:12px}
+    .hero{background:#233a8f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-in">
+    <h1>ER 建模 · 课堂录音结构化复习页</h1>
+    <p class="sub">从业务模型到实体关系图 —— Tutorial 习题课（航空订票 / 在线书店 / 会员制平台 / 社交与共享经济 / 医院 / 成绩单）系统整理</p>
+    <div class="badges">
+      <span class="badge">依据课堂录音转写重组</span>
+      <span class="badge">已剔除闲聊与重复口语</span>
+      <span class="badge">全部图示由内联 SVG 代码绘制</span>
+      <span class="badge">单文件 · 离线可用</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" id="toc">
+    <h4>目录</h4>
+    <a href="#s0">0 · 一页速览</a>
+    <a href="#s1">1 · 记号与基数</a>
+    <a href="#s2">2 · 航空订票</a>
+    <a href="#s3">3 · 在线书店</a>
+    <a href="#s4">4 · 会员制知识平台</a>
+    <a href="#s5">5 · 三模型对比与决策</a>
+    <a href="#s6">6 · 关系属性 / 弱实体</a>
+    <a href="#s7">7 · 关联实体与成绩单</a>
+    <a href="#s8">8 · 一元关系 / 子类型</a>
+    <a href="#s9">9 · 易错点与自测</a>
+    <a href="#s10">10 · 课程事务提醒</a>
+    <div class="tiny">转写中夹杂的汇率、刷单、午餐、小红书等对话与重复口头语未纳入本页；前后口径不一致处已在正文标注。</div>
+  </nav>
+
+  <main>
+    <!-- 0 -->
+    <section id="s0">
+      <h2><span class="num">0</span>一页速览：这堂课到底在练什么</h2>
+      <p class="lead">整堂课只练一件事：<strong>把一段业务描述，翻译成一张 ER 图</strong>。老师反复强调，难点不在画图，而在「先读懂业务模型」。</p>
+
+      <div class="callout">
+        <span class="t">核心工作流（老师原话提炼）</span>
+        "How to identify the entity? You need to learn the model, learn the business model fully, understand this business context." —— 先把钱怎么赚、谁和谁发生关系搞清楚，再落实体、关系、基数。
+      </div>
+
+      <div class="flow-note">
+        <div class="step"><span class="n">1</span><b>读盈利模式</b><p>免费注册＋按次下单？还是先付会员费？这一步决定要不要 <code>Order</code> 实体。</p></div>
+        <div class="step"><span class="n">2</span><b>找实体 / 参与方</b><p>谁在平台上行动：Member、Organization、Author、Driver、Physician……先数「有几方」。</p></div>
+        <div class="step"><span class="n">3</span><b>定关系</b><p>同一对实体之间可以有 <strong>两个以上</strong> 关系（如 departure / arrival、post / buy、join / create）。</p></div>
+        <div class="step"><span class="n">4</span><b>定基数 (min,max)</b><p>逐端问「最少几个、最多几个」：0 还是 1，1 还是 N。</p></div>
+        <div class="step"><span class="n">5</span><b>判属性归属</b><p>描述实体？描述关系？还是干脆升级成实体？这是最高频考点。</p></div>
+        <div class="step"><span class="n">6</span><b>套特殊结构</b><p>复合属性、关系属性、弱实体、一元关系、超/子类型、关联实体。</p></div>
+      </div>
+
+      <table>
+        <tr><th>练习</th><th>业务模型</th><th>关键结论</th><th>本页图</th></tr>
+        <tr><td>Ex.2 航空订票</td><td>免费注册 → 下单 → 订单含航班</td><td>Flight 与 Airport 有 <strong>两条</strong>关系；日期时间是<strong>关系属性</strong></td><td>图 2</td></tr>
+        <tr><td>Ex.3 在线书店</td><td>免费注册 → 下单 → 订单含书</td><td>与航空「同构」，只是把 Flight 换成 Book；Publisher 可实体可属性</td><td>图 3</td></tr>
+        <tr><td>Ex.4 出版平台</td><td>付会员费 → 免费读全部教材</td><td><strong>没有 Order</strong>；Author 有 co-author 一元关系</td><td>图 4</td></tr>
+        <tr><td>社交 / 电商</td><td>C2C 与 B2C</td><td>业务方不同决定实体集合；Member 内部还有 follow 一元关系</td><td>图 9</td></tr>
+        <tr><td>共享经济</td><td>Uber / Airbnb</td><td>共享经济平台模型高度相似；Member 拆成可重叠子类型</td><td>图 10</td></tr>
+        <tr><td>医院 / 成绩单</td><td>业务描述 → 属性与结构</td><td>关系也能带属性；多对多用关联实体拆解</td><td>图 6 / 图 8</td></tr>
+      </table>
+    </section>
+
+    <!-- 1 -->
+    <section id="s1">
+      <h2><span class="num">1</span>记号与基数：先把「语言」统一</h2>
+      <p class="lead">基数标注的是<strong>某一端的实体实例，在一个关系里最少/最多出现几次</strong>。本页所有图统一把 <code>(min,max)</code> 写在靠近该实体的连线端。</p>
+
+      <div class="legend-grid" id="legend"></div>
+
+      <h3>四种基数约束</h3>
+      <figure>
+        <div class="figure-bar"><span class="cap">图 1 · 基数四象限：纵轴是 min，横轴是 max</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="cardinality"></div></div>
+        <figcaption>读法：先问「能不能没有」（min=0 → optional），再问「能不能多个」（max=N → many）。老师课堂上把 0 说成 optional、把 1 说成 mandatory。</figcaption>
+      </figure>
+
+      <div class="callout warn">
+        <span class="t">别被 "at least one" 绕进去</span>
+        "At least one means it can be greater than one. It can be two right now in this exercise." —— 这里说的是<strong>两个实体之间可以有两条关系</strong>（Flight–Airport 的 departure 与 arrival），不是基数写成 2。
+      </div>
+
+      <table>
+        <tr><th>课堂用语</th><th>记号</th><th>触发句式</th></tr>
+        <tr><td>mandatory one</td><td><span class="k">(1,1)</span></td><td>must / exactly one / a specific …</td></tr>
+        <tr><td>optional one</td><td><span class="k">(0,1)</span></td><td>may or may not, at most one</td></tr>
+        <tr><td>mandatory many</td><td><span class="k">(1,N)</span></td><td>one or more / at least one / must have many</td></tr>
+        <tr><td>optional many</td><td><span class="k">(0,N)</span></td><td>may have zero or many / optional many</td></tr>
+      </table>
+
+      <h3>属性归属三条判据</h3>
+      <ul>
+        <li><strong>描述实体本身</strong> → 椭圆用虚线连到实体（Physician 的 Id、name）。</li>
+        <li><strong>描述「一次交互」</strong> → 是<strong>关系的属性</strong>，虚线连到<strong>菱形</strong>，不是连实体：航班的 departure day/time、选课的 grade 与 semester year、treatment detail。</li>
+        <li><strong>想拿它去筛选/管理</strong> → 可以升级成<strong>实体</strong>：Publisher 若只当分类条件就是 Book 的属性；若要维护出版社目录，就变成实体并与 Book 建关系。老师原话："It depends on you how to manage this information."</li>
+      </ul>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <h2><span class="num">2</span>案例 A｜航空订票系统（Exercise 2）</h2>
+      <p class="lead">业务：注册成为 Member（免费）→ 创建 Order → 一个订单包含一个或多个 Flight（长途需中转）；每个 Flight 有出发机场与到达机场。</p>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 2 · 航空订票 ER 图（含两条 Airport 关系与关系属性）</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="airline"></div></div>
+        <figcaption>菱形是关系，矩形是实体，椭圆是属性。<code>day / time</code> 用虚线连到 departure 菱形 —— 它描述的是「这次起飞」，不是 Airport 或 Flight 自身。</figcaption>
+      </figure>
+
+      <h3>逐条基数（照着业务句子推）</h3>
+      <table>
+        <tr><th>关系</th><th>业务依据</th><th>两端基数</th></tr>
+        <tr><td>Member — create — Order</td><td>「新注册会员一开始 0 个订单」「一个订单必须属于某个特定会员」</td><td>Member <span class="k">(0,N)</span> ／ Order <span class="k">(1,1)</span></td></tr>
+        <tr><td>Order — contain — Flight</td><td>「订单必须含 1 个或多个航班」「同一航班会被全班同学各自下单」</td><td>Order <span class="k">(1,N)</span> ／ Flight <span class="k">(1,N)</span> → 多对多</td></tr>
+        <tr><td>Flight — departure / arrival — Airport</td><td>「一个航班必须指定一个具体机场」「某机场某时段可以没有航班，一天也可以有很多航班」</td><td>Flight <span class="k">(1,1)</span> ／ Airport <span class="k">(0,N)</span>，两条关系各自成立</td></tr>
+      </table>
+
+      <div class="quote">
+        <b>老师强调的两句话：</b>① "We know the departure and arrival airport, the day and the time… the day and the time is the feature of this relation." ② "Between the relation between two entities it can have at least one relationship… in this case they have two relationship between the flight and the airport."
+      </div>
+
+      <div class="callout ok">
+        <span class="t">可迁移的套路</span>
+        Member → Order → 商品/服务 → 资源方（Airport / Publisher）。后面所有「免费注册＋下单」的平台，都是这张图换名词。
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <h2><span class="num">3</span>案例 B｜在线书店（Exercise 3）</h2>
+      <p class="lead">业务：客户在官网免费注册 Member → 创建 Order → 订单含多本 Book；书店要维护书目，可按 Publisher / country / reader level 分类；累计消费 &gt; 500 美元后未来购物享折扣（老师说明属企业级规则，本练习不展开）。</p>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 3 · 在线书店 ER 图（与航空订票同构）</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="bookstore"></div></div>
+        <figcaption>下方三个椭圆演示「Publisher 作为 Book 属性」的另一种画法；右侧演示「Publisher 升级为实体」。同一份需求，两种管理粒度都成立。</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>关系</th><th>两端基数</th><th>说明</th></tr>
+        <tr><td>Member — create — Order</td><td><span class="k">(0,N)</span> ／ <span class="k">(1,1)</span></td><td>与航空完全一致</td></tr>
+        <tr><td>Order — contain — Book</td><td><span class="k">(1,N)</span> ／ <span class="k">(1,N)</span></td><td>一本书可出现在多个订单里（多人买同一本书）</td></tr>
+        <tr><td>Book — published by — Publisher</td><td>Book <span class="k">(1,1)</span> ／ Publisher <span class="k">(1,N)</span></td><td>「书已上架 ⇒ 出版社至少已出一本书」，所以是 mandatory many</td></tr>
+      </table>
+
+      <div class="callout">
+        <span class="t">为什么老师说 "It's very similar"</span>
+        "Similar business model with different products — one for flights, one for boat / book." 航空、船票、在线书店共享同一个骨架；<strong>产品换了，ER 图不换</strong>。这也是小组项目可以复用参考模型的依据。
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <h2><span class="num">4</span>案例 C｜会员制知识 / 出版平台（Exercise 4）</h2>
+      <p class="lead">业务：平台把作者与读者直接连起来，注册时<strong>付会员费</strong>，之后平台上的教材<strong>免费读</strong>。老师把它和前两个练习放在一起，就是为了逼你发现「Order 不见了」。</p>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 4 · 会员制出版平台 ER 图（无 Order，含 co-author 一元关系）</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="publishing"></div></div>
+        <figcaption>Author 上的回环是 <strong>unary relation</strong>：作者可以独著，也可以与一位或多位作者合作；Member 与 Textbook 之间直接多对多，不再经过订单。</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>关系</th><th>两端基数</th><th>依据</th></tr>
+        <tr><td>Member — read — Textbook</td><td><span class="k">(0,N)</span> ／ <span class="k">(0,N)</span></td><td>会员可以不读；一本教材也可能暂时无人读</td></tr>
+        <tr><td>Textbook — written by — Author</td><td><span class="k">(1,N)</span> ／ <span class="k">(1,N)</span></td><td>教材可由多作者合著；能出现在平台上的 Author 至少已出版一本</td></tr>
+        <tr><td>Author — co-author — Author</td><td><span class="k">(0,N)</span> ／ <span class="k">(0,N)</span></td><td>一元关系；"It can be the single author… and can also collaborate with one or two or more authors"</td></tr>
+      </table>
+
+      <div class="quote">
+        <b>关键问答：</b>"Do you think whether there is order the entity? … No. If you become the member because you have already paid this membership fee, then you can read all of the material on this platform for free." 赚钱方式从「每单抽成」变成「预收会员费」，<span class="hl">数据模型里就少一个实体</span>。
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <h2><span class="num">5</span>三模型对比与「要不要 Order」决策</h2>
+
+      <table>
+        <tr><th>维度</th><th>航空订票 (Ex.2)</th><th>在线书店 (Ex.3)</th><th>会员制出版 (Ex.4)</th></tr>
+        <tr><td>注册</td><td>免费</td><td>免费</td><td><strong>付会员费</strong></td></tr>
+        <tr><td>盈利点</td><td>按订单/航班</td><td>按订单/书</td><td>会员费</td></tr>
+        <tr><td>Order 实体</td><td>需要</td><td>需要</td><td><strong>不需要</strong></td></tr>
+        <tr><td>核心实体</td><td>Member / Order / Flight / Airport</td><td>Member / Order / Book / Publisher</td><td>Member / Textbook / Author</td></tr>
+        <tr><td>成员访问内容</td><td>下单后获得航班</td><td>下单后获得书</td><td>付费后直接全部可读</td></tr>
+        <tr><td>特殊结构</td><td>双关系 + 关系属性</td><td>属性/实体二选一</td><td>一元 co-author 关系</td></tr>
+      </table>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 5 · 从盈利模式推导实体集合的决策流程</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="decision"></div></div>
+        <figcaption>「先读懂 business model，再画 ER」的可执行版本。老师原话："Different profit model… may have a different ER model."</figcaption>
+      </figure>
+
+      <div class="callout warn">
+        <span class="t">转写中一处需要留意的口径</span>
+        老师在对比 Ex.2 与 Ex.3 时说过 "I just regard it as an entity, it depends on your name" —— Publisher 的处理是<strong>建模选择</strong>而非唯一答案；但 Book 必须连到某个 Publisher 这一点，在「已上架」的前提下是 <span class="k">(1,1)</span>。
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <h2><span class="num">6</span>关系属性、复合属性与弱实体（医院案例）</h2>
+      <p class="lead">业务：医院有大量 Physician 与 Patient；病人入院必须由恰好一位医师收治（admit），之后进入治疗阶段（treat），每次治疗要记录治疗明细。另有 Employee 的家属 Dependent 需要管理。</p>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 6 · 医院 ER 图：两条关系 + 关系的复合属性</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="hospital"></div></div>
+        <figcaption><code>TreatmentDetail</code> 是<strong>复合属性</strong>（由 Date / Time / Result 组成），用<strong>虚线</strong>连到 <code>treat</code> 菱形；它既不是实体，也不是 Physician 或 Patient 的属性。</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>关系</th><th>Patient 端</th><th>Physician 端</th><th>依据</th></tr>
+        <tr><td>admit（入院）</td><td><span class="k">(1,1)</span> mandatory one</td><td><span class="k">(0,N)</span> optional many</td><td>"A patient who is admitted must have exactly one admitting physician"</td></tr>
+        <tr><td>treat（治疗）</td><td><span class="k">(1,N)</span> mandatory many</td><td><span class="k">(0,N)</span> optional many</td><td>"A given patient must be treated by at least one… a physician may treat any number or may not treat any"</td></tr>
+      </table>
+
+      <div class="quote">
+        <b>画法口诀：</b>"Not only the entity have the attributes, relationship can also have the attributes… We use the dotted line, not the solid line. It's not an entity." 复合属性先用括号/圆括号包住组件，再把组件逐个挂上去。
+      </div>
+
+      <h3>弱实体：Dependent</h3>
+      <figure>
+        <div class="figure-bar"><span class="cap">图 7 · 强实体 Employee 与弱实体 Dependent</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="weak"></div></div>
+        <figcaption>双线矩形 = 弱实体；它<strong>没有唯一标识符</strong>，只有 partial identifier（dependent name），必须依附于特定 Employee。Employee <span class="k">(0,N)</span> ／ Dependent <span class="k">(1,1)</span>。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <h2><span class="num">7</span>关联实体与成绩单（Great Report / Transcript）</h2>
+      <p class="lead">业务描述里能挑出 Student、Course、Instructor 三个实体；grade、semester / year 属于「选课」这个关系；员工完成课程后发 Certificate。</p>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 8 · 多对多 → 关联实体 Certificate 的拆解</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="certificate"></div></div>
+        <figcaption>上半部：Student 与 Course 的 <code>enroll</code> 多对多，带关系属性 <code>grade / semester year</code>。下半部：<code>Certificate</code> 作为 <strong>associate entity</strong>，把多对多转成两条一对多；每张证书必须连到一个 Employee 与一个 Course。</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>关系</th><th>基数</th><th>要点</th></tr>
+        <tr><td>Student — enroll — Course</td><td><span class="k">(0,N)</span> ／ <span class="k">(0,N)</span></td><td>学生可不选课；课程可无人选。grade / semester year 是<strong>关系属性</strong></td></tr>
+        <tr><td>Course — teach — Instructor</td><td>Course <span class="k">(1,1)</span> ／ Instructor <span class="k">(0,N)</span></td><td>老师先写 mandatory many，随后更正："A course only teach by a specific instructor, not many. So here we can replace with mandatory one."</td></tr>
+        <tr><td>Employee / Course — Certificate</td><td>两侧 <span class="k">(0,N)</span>，Certificate 端 <span class="k">(1,1)</span> ×2</td><td>「没学生 ⇒ 0 张证书，很多学生 ⇒ 很多张证书」；证书必须归属特定员工与特定课程</td></tr>
+      </table>
+
+      <div class="callout warn">
+        <span class="t">本讲最值得记的一处「答案修正」</span>
+        转写里 Course–Instructor 先后出现 <code>mandatory many</code> 与 <code>mandatory one</code> 两种说法，老师最终按讲义报告<strong>改为 mandatory one</strong>。复习时以「一门课由一位特定讲师授课」为准；若你的小组项目允许多讲师，需在需求里写明，否则按单一讲师建模。
+      </div>
+
+      <div class="callout">
+        <span class="t">老师停在这里</span>
+        "We can convert this many to many relation… but the question doesn't require us to complete the transformations. We will stop here." —— 本讲只要求识别关系属性与关联实体，不要求完成全部逻辑转换。
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <h2><span class="num">8</span>一元关系、超/子类型、C2C 与 B2C、共享经济</h2>
+
+      <h3>社交平台：同一对实体，多个关系</h3>
+      <p class="lead">LinkedIn / Facebook / scholarly 平台：Member 可以关注其他 Member（follow / friendship，一元关系）、发布或购买 Product（post / buy 两条关系）、加入或创建 Group（join / create 又是两条关系）。</p>
+
+      <figure>
+        <div class="figure-bar"><span class="cap">图 9 · C2C 社交平台：一元 follow + post / buy + join / create</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="social"></div></div>
+        <figcaption>注意 Member–Product 与 Member–Group 各自有<strong>两条独立关系</strong>，含义不同、基数也不同：join 时 Group 至少要有创建者 <span class="k">(1,N)</span>，而 create 时一个 Group 只能由 <span class="k">(1,1)</span> 个 Member 创建。</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>关系</th><th>基数（Member 端 ／ 对端）</th><th>说明</th></tr>
+        <tr><td>follow（Member–Member，unary）</td><td><span class="k">(0,N)</span> ／ <span class="k">(0,N)</span></td><td>可不关注、可关注多人；也可能没人关注你</td></tr>
+        <tr><td>post（seller → Product）</td><td><span class="k">(0,N)</span> ／ <span class="k">(1,1)</span></td><td>一件二手商品必须由某个特定会员发布</td></tr>
+        <tr><td>buy（buyer → Product）</td><td><span class="k">(0,N)</span> ／ <span class="k">(1,1)</span></td><td>简化假设「一份商品只有一个副本」；可不买</td></tr>
+        <tr><td>join（Member → Group）</td><td><span class="k">(0,N)</span> ／ <span class="k">(1,N)</span></td><td>Group 至少含创建者一人</td></tr>
+        <tr><td>create（Member → Group）</td><td><span class="k">(0,N)</span> ／ <span class="k">(1,1)</span></td><td>一个 Group 恰好由一位创建者建立 —— 与 join 是不同关系</td></tr>
+      </table>
+
+      <h3>C2C vs B2C：谁在卖，决定实体表</h3>
+      <table>
+        <tr><th></th><th>C2C（Facebook 式二手）</th><th>B2C（Taobao / Amazon 式）</th></tr>
+        <tr><td>卖方</td><td>Member 自己</td><td><strong>Organization</strong></td></tr>
+        <tr><td>实体</td><td>Member、Product</td><td>Organization、Member、<strong>Order</strong>、Product</td></tr>
+        <tr><td>要不要 Order</td><td>不需要，直接 post / buy</td><td>需要，Member 创建 Order，Order 含 <span class="k">(1,N)</span> 个 Product</td></tr>
+        <tr><td>组织相关</td><td>与组织业务无关</td><td>Organization 发布 Product；可发布 0..N 个 Job Description / Page</td></tr>
+      </table>
+
+      <div class="quote">
+        <b>LinkedIn 补充：</b>Member 可创建 Personal Page 展示技能 / 教育 / 工作经历；Organization（如 CityU）也有账号、可建组织页、发布 Job Description（0..N），Member 可关注多个 JD 或组织（0..N）。老师提醒："Actually, there are many entities we can identify… if you are interested, you can identify other entities." —— <strong>先抓 big picture</strong>。
+      </div>
+
+      <h3>共享经济：Uber / Airbnb</h3>
+      <figure>
+        <div class="figure-bar"><span class="cap">图 10 · Uber：Member 超类型 + 可重叠子类型 + Car / Order</span><span class="tag">SVG / code-drawn</span></div>
+        <div class="svg-scroll"><div class="svg-host" data-diagram="uber"></div></div>
+        <figcaption>圆圈是超/子类型判别符；<strong>双线</strong>表示 overlap —— "A specific people can be driver and customer at the same time"。Driver 至少拥有 1 辆车；Car 必须属于特定 Driver；Order 必须属于特定 Customer 与特定 Car。</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Driver — owns — Car</strong>：Driver <span class="k">(1,N)</span> ／ Car <span class="k">(1,1)</span>（平台政策：司机至少登记一辆车）。</li>
+        <li><strong>Customer — create — Order</strong>：Customer <span class="k">(0,N)</span> ／ Order <span class="k">(1,1)</span>。</li>
+        <li><strong>Car — use — Order</strong>：Car <span class="k">(0,N)</span> ／ Order <span class="k">(1,1)</span>（一辆车可无订单，也可被多次下单）。</li>
+        <li><strong>Airbnb 同构映射</strong>：Driver → Owner，Customer → Tenant，Car → Property，Order → Order；Property 可有多个 room 分别租给不同 tenant，所以 Order 与 Property 也能是多对多。老师："Actually they have the very similar model… all sharing economic platforms."</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <h2><span class="num">9</span>易错点清单 + 自测</h2>
+
+      <table>
+        <tr><th>#</th><th>易错点</th><th>正确做法</th></tr>
+        <tr><td>1</td><td>一看到「日期/时间」就挂到 Flight 或 Airport 上</td><td>它描述的是 departure / arrival <strong>这一次关系</strong>，虚线连菱形</td></tr>
+        <tr><td>2</td><td>以为两实体间只能有一条关系</td><td>可以有多条：departure/arrival、post/buy、join/create、admit/treat</td></tr>
+        <tr><td>3</td><td>会员制平台照样画 Order</td><td>先问钱怎么收；预付会员费 ⇒ 无 Order，直接访问内容</td></tr>
+        <tr><td>4</td><td>把 Publisher 当成必选实体</td><td>取决于是否要单独管理；不管理就当 Book 的属性</td></tr>
+        <tr><td>5</td><td>把治疗明细画成实体</td><td>是关系的<strong>复合属性</strong>，虚线 + 组件椭圆；转关联实体是后面才做的事</td></tr>
+        <tr><td>6</td><td>新会员 0 订单却写成 (1,N)</td><td>起始状态为 0 ⇒ min=0，写 <span class="k">(0,N)</span> optional many</td></tr>
+        <tr><td>7</td><td>Course 由「很多讲师」教</td><td>按老师最终修正：一门课 <span class="k">(1,1)</span> 位特定讲师；讲师可教 0..N 门</td></tr>
+        <tr><td>8</td><td>同一人不能既是司机又是乘客</td><td>overlap：判别圆 + 双线，允许一个实例落入两个子类型</td></tr>
+        <tr><td>9</td><td>命名随意</td><td>实体名首字母大写（老师："The first letter will be the upper case letter"），关系名用动词：create / contain / admit / treat / follow</td></tr>
+      </table>
+
+      <h3>自测 <button class="btn" id="toggleAll" type="button">展开 / 收起全部答案</button></h3>
+      <details><summary>1. Flight 与 Airport 之间为什么是「两条关系」？day / time 属于谁？</summary><div class="ans">因为一个航班同时有出发机场和到达机场，两者语义不同，必须建成 departure 与 arrival 两个独立关系（每条都是 Flight (1,1) : Airport (0,N)）。day / time 描述的是「这次起飞/降落」，属于<strong>关系的属性</strong>，用虚线连到对应菱形。</div></details>
+      <details><summary>2. 新注册 Member 一个订单都没有，Member–Order 两端怎么写？</summary><div class="ans">Member 端 <code>(0,N)</code> optional many（现在 0，以后可创建多个）；Order 端 <code>(1,1)</code> mandatory one（每个订单必须属于一个特定 Member）。</div></details>
+      <details><summary>3. 会员制出版平台为什么不需要 Order 实体？实体有哪三个？</summary><div class="ans">因为注册时已付会员费，之后所有教材免费读，不存在「逐次下单」这个业务事件。三个核心实体：Member（Reader）、Textbook、Author；另有 Author 自关联的 co-author 一元关系。</div></details>
+      <details><summary>4. TreatmentDetail 该画成什么？用什么线连？</summary><div class="ans">画成 <strong>treat 关系的复合属性</strong>，用虚线连到 treat 菱形；复合属性本身再分出 Date、Time、Result 三个组件椭圆。它不是实体，也不是 Physician / Patient 的属性。</div></details>
+      <details><summary>5. grade 和 semester year 是 Student 的属性、Course 的属性，还是别的？</summary><div class="ans">是 Student–Course 选课<strong>关系</strong>的属性：脱离了「某学生选了某门课」这件事，成绩和学期就没有意义。同理，semester year 也不是 Course 自身属性。</div></details>
+      <details><summary>6. Certificate 在模型里起什么作用？两端基数如何？</summary><div class="ans">它是 <strong>associate entity（关联实体）</strong>，把 Employee–Course 的多对多拆成两条一对多。Certificate 必须连到 <code>(1,1)</code> 个 Employee 和 <code>(1,1)</code> 个 Course；Employee 与 Course 各自可有 <code>(0,N)</code> 张证书（没学生就 0 张）。</div></details>
+      <details><summary>7. 一个人同时是 Driver 和 Customer，用什么符号表示？</summary><div class="ans">Member 作为超类型，Driver / Customer 作为子类型，中间画判别圆；用<strong>双线</strong>表示 overlap（一个实例可同时属于两个子类型），区别于 disjoint。</div></details>
+      <details><summary>8. 小组项目对模型规模有什么硬约束？课程安排上有什么变动？</summary><div class="ans">实体数 <strong>不超过 10 个</strong>（"no more than ten… do not be very complex"）。下周因课程与国庆公共假期冲突停课一次，<strong>不补课</strong>（无可用教室、学校也不支持Zoom线上课）；课间休息 10 分钟；"See you two weeks later"。</div></details>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <h2><span class="num">10</span>课程事务提醒</h2>
+      <div class="flow-note">
+        <div class="step"><span class="n">!</span><b>下周停课一次</b><p>课程与国庆（香港公共假期）冲突；<strong>无补课</strong>：没有可用教室，学校也不支持 Zoom 线上授课。</p></div>
+        <div class="step"><span class="n">≤</span><b>小组项目规模</b><p>实体数量 <strong>≤ 10</strong>，不要过度复杂化；可复用本页「相似业务模型」的骨架。</p></div>
+        <div class="step"><span class="n">10</span><b>课堂节奏</b><p>中途 "Let's take 10 min" 休息；最后一次 "finish the tutorial in advance… enjoy the lunch in advance"。</p></div>
+        <div class="step"><span class="n">2</span><b>下一次见面</b><p>"Ok, I think we have finished the questions today and see you two weeks later."</p></div>
+      </div>
+      <div class="callout ok">
+        <span class="t">复习建议</span>
+        先默写图 2（航空）与图 4（出版平台）两张骨架，再用「换名词」的方式推出书店、B2C 电商、Airbnb；最后单独攻关系属性（图 6）与关联实体（图 8）这两个高频考点。
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  本页由课堂录音转写按主题重组，图形全部由页面内联 SVG / JavaScript 代码绘制，无外部图片与网络依赖。转写含大量与课程无关的闲聊、重复口语与识别误差，已剔除；个别前后矛盾的口径（如 Course–Instructor 基数）已在正文明确标注。
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const NS='http://www.w3.org/2000/svg';
+  function E(tag,attrs,txt){
+    const e=document.createElementNS(NS,tag);
+    if(attrs) for(const k in attrs) e.setAttribute(k,attrs[k]);
+    if(txt!=null) e.textContent=txt;
+    return e;
+  }
+  function ctr(n){return {x:n.x+n.w/2,y:n.y+n.h/2};}
+  function boundary(n,tx,ty){
+    const c=ctr(n); let dx=tx-c.x,dy=ty-c.y;
+    const L=Math.hypot(dx,dy)||1; dx/=L; dy/=L;
+    let t;
+    if(n.shape==='ellipse') t=1/Math.hypot(dx/(n.w/2),dy/(n.h/2));
+    else if(n.shape==='circle') t=n.w/2;
+    else if(n.shape==='diamond') t=1/(Math.abs(dx)/(n.w/2)+Math.abs(dy)/(n.h/2));
+    else t=Math.min((n.w/2)/(Math.abs(dx)||1e-6),(n.h/2)/(Math.abs(dy)||1e-6));
+    return {x:c.x+dx*t,y:c.y+dy*t};
+  }
+  function estW(s){
+    let w=0; for(const ch of String(s)) w += /[\u2E80-\u9FFF]/.test(ch)?8.2:7.1;
+    return w+14;
+  }
+  const C={ink:'#2b3556',ink2:'#4a5573',line:'#46527a',fill:'#ffffff',soft:'#f4f6fd',brand:'#3b5bdb',warm:'#e8590c',green:'#2b8a3e',purple:'#7048e8',muted:'#7c86a3',dash:'#8b95b5'};
+
+  function textBlock(parent,x,y,label,size,color,weight){
+    const lines=String(label).split('|');
+    const fs=size||12.5, lh=fs*1.25;
+    const t=E('text',{x:x,y:y-(lines.length-1)*lh/2+fs*0.34,'text-anchor':'middle','font-size':fs,
+      'font-family':'-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif',
+      fill:color||C.ink,'font-weight':weight||600});
+    lines.forEach((ln,i)=>{
+      const ts=E('tspan',{x:x,dy:i===0?0:lh}); ts.textContent=ln; t.appendChild(ts);
+    });
+    parent.appendChild(t);
+  }
+  function drawNode(svg,n){
+    const g=E('g',{}); svg.appendChild(g);
+    const cx=n.x+n.w/2, cy=n.y+n.h/2;
+    const stroke=n.tone==='warm'?C.warm:n.tone==='green'?C.green:n.tone==='purple'?C.purple:C.line;
+    if(n.shape==='diamond'){
+      g.appendChild(E('polygon',{points:`${cx},${n.y} ${n.x+n.w},${cy} ${cx},${n.y+n.h} ${n.x},${cy}`,
+        fill:n.tone==='brand'?C.soft:(n.fill||'#fbfcff'),stroke:stroke,'stroke-width':1.7}));
+    } else if(n.shape==='ellipse'){
+      g.appendChild(E('ellipse',{cx:cx,cy:cy,rx:n.w/2,ry:n.h/2,fill:n.fill||'#fff',stroke:stroke,'stroke-width':1.5,'stroke-dasharray':n.dashed?'5 4':''}));
+    } else if(n.shape==='circle'){
+      g.appendChild(E('circle',{cx:cx,cy:cy,r:n.w/2,fill:n.fill||'#fff',stroke:stroke,'stroke-width':1.7}));
+    } else if(n.shape==='weak'){
+      g.appendChild(E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:5,fill:'#fff',stroke:stroke,'stroke-width':1.7}));
+      g.appendChild(E('rect',{x:n.x+4,y:n.y+4,width:n.w-8,height:n.h-8,rx:3,fill:'#fff',stroke:stroke,'stroke-width':1.3}));
+    } else if(n.shape==='assoc'){
+      g.appendChild(E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:5,fill:'#f7f4ff',stroke:C.purple,'stroke-width':2}));
+      g.appendChild(E('polygon',{points:`${n.x+11},${cy} ${n.x+18},${cy-7} ${n.x+25},${cy} ${n.x+18},${cy+7}`,fill:C.purple,opacity:.75}));
+    } else {
+      g.appendChild(E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:6,
+        fill:n.fill||'#fff',stroke:stroke,'stroke-width':n.tone==='brand'?2:1.7}));
+      if(n.tone==='brand') g.appendChild(E('rect',{x:n.x+3,y:n.y+3,width:n.w-6,height:n.h-6,rx:4,fill:'none',stroke:stroke,'stroke-width':.7,opacity:.45}));
+    }
+    textBlock(g,cx,cy,n.label,n.fs||12.5,n.tone==='warm'?C.warm:n.tone==='green'?C.green:n.tone==='purple'?C.purple:C.ink,600);
+    if(n.sub) textBlock(g,cx,n.y+n.h+15,n.sub,10.5,C.muted,400);
+  }
+  function tag(parent,x,y,s,tone){
+    const w=estW(s),h=19;
+    const col=tone==='warm'?C.warm:tone==='green'?C.green:tone==='purple'?C.purple:C.brand;
+    const g=E('g',{}); parent.appendChild(g);
+    g.appendChild(E('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:9,fill:'#fff',stroke:col,'stroke-width':1,opacity:.97}));
+    const t=E('text',{x:x,y:y+3.6,'text-anchor':'middle','font-size':11.5,'font-family':'SFMono-Regular,Consolas,monospace',fill:col,'font-weight':700});
+    t.textContent=s; g.appendChild(t);
+  }
+  function drawEdge(svg,A,B,e,overlay){
+    if(e.loop){
+      const c=ctr(A);
+      const down=e.loop==='down', sgn=down?1:-1;
+      const x1=c.x+A.w/2-8,y1=c.y+sgn*4,x2=c.x-A.w/2+8,y2=c.y+sgn*4;
+      const d=`M ${x1} ${y1} C ${x1+70} ${y1+sgn*95}, ${x2-70} ${y2+sgn*95}, ${x2} ${y2}`;
+      svg.appendChild(E('path',{d:d,fill:'none',stroke:C.purple,'stroke-width':1.8}));
+      if(e.ca) tag(overlay,c.x,c.y+sgn*78,e.ca,'purple');
+      const lab=E('text',{x:c.x,y:c.y+sgn*96+(down?10:-2),'text-anchor':'middle','font-size':11.5,fill:C.purple,'font-family':'sans-serif','font-weight':650});
+      lab.textContent=e.label||'unary'; overlay.appendChild(lab);
+      return;
+    }
+    const cA=ctr(A),cB=ctr(B);
+    const p1=boundary(A,cB.x,cB.y),p2=boundary(B,cA.x,cA.y);
+    const dx=p2.x-p1.x,dy=p2.y-p1.y,L=Math.hypot(dx,dy)||1;
+    const ux=dx/L,uy=dy/L, ox=-uy*3, oy=ux*3;
+    const base={fill:'none',stroke:e.kind==='dashed'?C.dash:C.line,'stroke-width':e.kind==='double'?1.5:1.7};
+    if(e.kind==='dashed') base['stroke-dasharray']='6 5';
+    if(e.kind==='double'){
+      svg.appendChild(E('line',{x1:p1.x+ox,y1:p1.y+oy,x2:p2.x+ox,y2:p2.y+oy,...base}));
+      svg.appendChild(E('line',{x1:p1.x-ox,y1:p1.y-oy,x2:p2.x-ox,y2:p2.y-oy,...base}));
+    } else {
+      svg.appendChild(E('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,...base}));
+    }
+    const off=Math.min(20,L*0.35);
+    if(e.ca) tag(overlay,p1.x+ux*off,p1.y+uy*off,e.ca,e.tone);
+    if(e.cb) tag(overlay,p2.x-ux*off,p2.y-uy*off,e.cb,e.tone);
+    if(e.label){
+      const lx=p1.x+dx*(e.labelAt||0.5),ly=p1.y+dy*(e.labelAt||0.5)-8;
+      const w=estW(e.label);
+      overlay.appendChild(E('rect',{x:lx-w/2,y:ly-12,width:w,height:17,rx:5,fill:'#fff',opacity:.9}));
+      const t=E('text',{x:lx,y:ly+0.5,'text-anchor':'middle','font-size':11,fill:C.muted,'font-family':'sans-serif'});
+      t.textContent=e.label; overlay.appendChild(t);
+    }
+  }
+  function note(svg,x,y,s,color,size){
+    const t=E('text',{x:x,y:y,'font-size':size||11.5,fill:color||C.muted,'font-family':'sans-serif'});
+    t.textContent=s; svg.appendChild(t);
+  }
+  function render(host,cfg){
+    const svg=E('svg',{viewBox:`0 0 ${cfg.w} ${cfg.h}`,role:'img','aria-label':cfg.alt||'ER diagram'});
+    svg.appendChild(E('rect',{x:0,y:0,width:cfg.w,height:cfg.h,fill:'#fcfdff'}));
+    for(let x=40;x<cfg.w;x+=40) svg.appendChild(E('line',{x1:x,y1:0,x2:x,y2:cfg.h,stroke:'#eef1f9','stroke-width':.6}));
+    for(let y=40;y<cfg.h;y+=40) svg.appendChild(E('line',{x1:0,y1:y,x2:cfg.w,y2:y,stroke:'#eef1f9','stroke-width':.6}));
+    const nodes={}; cfg.nodes.forEach(n=>{nodes[n.id]=n;});
+    const overlay=E('g',{});
+    cfg.edges.forEach(e=>drawEdge(svg,nodes[e.a],nodes[e.b],e,overlay));
+    cfg.nodes.forEach(n=>drawNode(svg,n));
+    svg.appendChild(overlay);
+    (cfg.notes||[]).forEach(nt=>note(svg,nt.x,nt.y,nt.t,nt.c,nt.s));
+    host.appendChild(svg);
+  }
+
+  /* ---------- 图例（小型 inline SVG） ---------- */
+  const legendData=[
+    {t:'实体 Entity',d:'矩形；首字母大写，如 Member / Order',k:'rect'},
+    {t:'关系 Relationship',d:'菱形；用动词命名，可有多个',k:'diamond'},
+    {t:'属性 Attribute',d:'椭圆；虚线连到实体或关系',k:'ellipse'},
+    {t:'复合属性',d:'一个椭圆拆出多个组件',k:'composite'},
+    {t:'弱实体 / 关联实体',d:'双线矩形 = 弱实体；粗紫框 = 关联实体',k:'weak'},
+    {t:'超 / 子类型判别',d:'圆圈 + 双线表示 overlap',k:'circle'},
+    {t:'实线 / 虚线',d:'实线连实体与关系；虚线连属性',k:'lines'},
+    {t:'基数标签 (min,max)',d:'写在靠近该实体的一端',k:'card'}
+  ];
+  const lgHost=document.getElementById('legend');
+  legendData.forEach(it=>{
+    const box=document.createElement('div'); box.className='lg';
+    const s=E('svg',{viewBox:'0 0 62 44'});
+    if(it.k==='rect') s.appendChild(E('rect',{x:8,y:12,width:46,height:20,rx:3,fill:'#fff',stroke:C.line,'stroke-width':1.7}));
+    if(it.k==='diamond') s.appendChild(E('polygon',{points:'31,6 57,22 31,38 5,22',fill:'#f7f9ff',stroke:C.line,'stroke-width':1.7}));
+    if(it.k==='ellipse'){
+      s.appendChild(E('line',{x1:31,y1:22,x2:31,y2:4,stroke:C.dash,'stroke-width':1.4,'stroke-dasharray':'4 3'}));
+      s.appendChild(E('ellipse',{cx:31,cy:10,rx:16,ry:7,fill:'#fff',stroke:C.line,'stroke-width':1.4}));
+    }
+    if(it.k==='composite'){
+      s.appendChild(E('ellipse',{cx:31,cy:13,rx:17,ry:8,fill:'#fff',stroke:C.line,'stroke-width':1.4}));
+      [13,31,49].forEach(x=>{ s.appendChild(E('line',{x1:31,y1:20,x2:x,y2:30,stroke:C.dash,'stroke-width':1.2,'stroke-dasharray':'3 3'}));
+        s.appendChild(E('ellipse',{cx:x,cy:34,rx:7,ry:5,fill:'#fff',stroke:C.line,'stroke-width':1.2})); });
+    }
+    if(it.k==='weak'){
+      s.appendChild(E('rect',{x:6,y:11,width:24,height:22,rx:2,fill:'#fff',stroke:C.line,'stroke-width':1.6}));
+      s.appendChild(E('rect',{x:9,y:14,width:18,height:16,rx:1,fill:'#fff',stroke:C.line,'stroke-width':1.2}));
+      s.appendChild(E('rect',{x:34,y:11,width:22,height:22,rx:2,fill:'#f7f4ff',stroke:C.purple,'stroke-width':2}));
+    }
+    if(it.k==='circle'){
+      s.appendChild(E('circle',{cx:31,cy:22,r:11,fill:'#fff',stroke:C.line,'stroke-width':1.6}));
+      s.appendChild(E('line',{x1:8,y1:22,x2:19,y2:20,stroke:C.line,'stroke-width':1.5}));
+      s.appendChild(E('line',{x1:8,y1:24,x2:19,y2:26,stroke:C.line,'stroke-width':1.5}));
+      s.appendChild(E('line',{x1:42,y1:22,x2:56,y2:22,stroke:C.line,'stroke-width':1.5}));
+    }
+    if(it.k==='lines'){
+      s.appendChild(E('line',{x1:4,y1:14,x2:58,y2:14,stroke:C.line,'stroke-width':1.8}));
+      s.appendChild(E('line',{x1:4,y1:30,x2:58,y2:30,stroke:C.dash,'stroke-width':1.8,'stroke-dasharray':'6 4'}));
+    }
+    if(it.k==='card'){
+      s.appendChild(E('line',{x1:4,y1:22,x2:58,y2:22,stroke:C.line,'stroke-width':1.6}));
+      s.appendChild(E('rect',{x:18,y:12,width:26,height:20,rx:9,fill:'#fff',stroke:C.brand,'stroke-width':1}));
+      const t=E('text',{x:31,y:26,'text-anchor':'middle','font-size':9,fill:C.brand,'font-family':'monospace','font-weight':700}); t.textContent='(1,N)'; s.appendChild(t);
+    }
+    box.appendChild(s);
+    const tx=document.createElement('div'); tx.className='tx';
+    tx.innerHTML='<b>'+it.t+'</b><span>'+it.d+'</span>';
+    box.appendChild(tx); lgHost.appendChild(box);
+  });
+
+  /* ---------- 图 1：基数四象限 ---------- */
+  (function(){
+    const host=document.querySelector('[data-diagram="cardinality"]');
+    const w=900,h=330;
+    const svg=E('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':'基数四象限'});
+    svg.appendChild(E('rect',{x:0,y:0,width:w,height:h,fill:'#fcfdff'}));
+    const cells=[
+      {x:150,y:60,lab:'(0,1)',name:'optional one',cn:'可有可无，最多一个',ex:'会员创建个人页',col:C.brand},
+      {x:480,y:60,lab:'(0,N)',name:'optional many',cn:'可以没有，也可以很多',ex:'新会员的订单',col:C.brand},
+      {x:150,y:195,lab:'(1,1)',name:'mandatory one',cn:'恰好一个',ex:'订单必须属于某会员',col:C.warm},
+      {x:480,y:195,lab:'(1,N)',name:'mandatory many',cn:'至少一个，可以很多',ex:'订单至少含一个航班',col:C.warm}
+    ];
+    cells.forEach(c=>{
+      svg.appendChild(E('rect',{x:c.x,y:c.y,width:270,height:105,rx:10,fill:'#fff',stroke:'#e2e6f0','stroke-width':1.3}));
+      svg.appendChild(E('rect',{x:c.x,y:c.y,width:5,height:105,rx:2,fill:c.col}));
+      const t=E('text',{x:c.x+20,y:c.y+38,'font-size':25,fill:c.col,'font-family':'SFMono-Regular,Consolas,monospace','font-weight':700}); t.textContent=c.lab; svg.appendChild(t);
+      const t2=E('text',{x:c.x+130,y:c.y+35,'font-size':13,fill:C.ink,'font-family':'sans-serif','font-weight':650}); t2.textContent=c.name; svg.appendChild(t2);
+      const t3=E('text',{x:c.x+20,y:c.y+66,'font-size':13,fill:C.ink2||'#4a5573','font-family':'sans-serif'}); t3.textContent=c.cn; svg.appendChild(t3);
+      const t4=E('text',{x:c.x+20,y:c.y+90,'font-size':12,fill:C.muted,'font-family':'sans-serif'}); t4.textContent='例：'+c.ex; svg.appendChild(t4);
+    });
+    const ax=E('text',{x:24,y:35,'font-size':12.5,fill:C.muted,'font-family':'sans-serif'}); ax.textContent='min ↓   /   max →'; svg.appendChild(ax);
+    const h1=E('text',{x:285,y:52,'font-size':12,fill:C.muted,'text-anchor':'middle','font-family':'sans-serif'}); h1.textContent='max = 1'; svg.appendChild(h1);
+    const h2=E('text',{x:615,y:52,'font-size':12,fill:C.muted,'text-anchor':'middle','font-family':'sans-serif'}); h2.textContent='max = N'; svg.appendChild(h2);
+    const v1=E('text',{x:118,y:120,'font-size':12,fill:C.muted,'text-anchor':'end','font-family':'sans-serif'}); v1.textContent='min = 0'; svg.appendChild(v1);
+    const v2=E('text',{x:118,y:255,'font-size':12,fill:C.muted,'text-anchor':'end','font-family':'sans-serif'}); v2.textContent='min = 1'; svg.appendChild(v2);
+    host.appendChild(svg);
+  })();
+
+  /* ---------- 图 5：决策流程（手绘 SVG） ---------- */
+  (function(){
+    const host=document.querySelector('[data-diagram="decision"]');
+    const w=900,h=350;
+    const svg=E('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':'业务模式决策流程'});
+    const defs=E('defs',{}); const mk=E('marker',{id:'arw',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'});
+    mk.appendChild(E('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:C.brand})); defs.appendChild(mk); svg.appendChild(defs);
+    svg.appendChild(E('rect',{x:0,y:0,width:w,height:h,fill:'#fcfdff'}));
+    function box(x,y,bw,bh,label,fill,stroke,fs){
+      svg.appendChild(E('rect',{x:x,y:y,width:bw,height:bh,rx:9,fill:fill,stroke:stroke,'stroke-width':1.6}));
+      textBlock(svg,x+bw/2,y+bh/2,label,fs||13,C.ink,650);
+    }
+    function arrow(x1,y1,x2,y2){
+      svg.appendChild(E('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:C.brand,'stroke-width':1.8,'marker-end':'url(#arw)'}));
+    }
+    box(30,140,150,56,'注册成为 Member','#eef2ff',C.brand);
+    box(230,140,170,56,'钱怎么收？','#fff7ed',C.warm,14);
+    arrow(180,168,230,168);
+    box(455,25,205,52,'按次购买（免费注册）','#fff',C.line,12.5);
+    box(455,100,205,52,'需要 Order 实体','#eef2ff',C.brand);
+    box(455,175,205,52,'Order 含 1..N 商品 / 航班 / 书','#fff',C.line,12);
+    box(700,100,175,52,'Member→Order→Product','#eef2ff',C.brand,11.5);
+    box(455,265,205,52,'预付会员费 → 直接访问内容','#eaf7ed',C.green,12);
+    box(700,265,175,52,'无 Order 实体','#eaf7ed',C.green,12);
+    arrow(400,155,455,51); arrow(400,168,455,126); arrow(400,182,455,291);
+    arrow(557,77,557,100); arrow(557,152,557,175);
+    arrow(660,126,700,126); arrow(660,291,700,291);
+    const t1=E('text',{x:408,y:18,'font-size':11.5,fill:C.muted,'font-family':'sans-serif'}); t1.textContent='免费注册'; svg.appendChild(t1);
+    const t2=E('text',{x:408,y:335,'font-size':11.5,fill:C.muted,'font-family':'sans-serif'}); t2.textContent='会员费制'; svg.appendChild(t2);
+    const t3=E('text',{x:30,y:28,'font-size':12,fill:C.brand,'font-family':'sans-serif','font-weight':650}); t3.textContent='先读 business model，再决定实体集合'; svg.appendChild(t3);
+    host.appendChild(svg);
+  })();
+
+  /* ---------- 数据驱动的 ER 图 ---------- */
+  const D={};
+
+  D.airline={
+    w:980,h:420,alt:'航空订票 ER 图',
+    nodes:[
+      {id:'member',x:35,y:175,w:120,h:56,shape:'rect',label:'Member'},
+      {id:'create',x:190,y:175,w:110,h:56,shape:'diamond',label:'create'},
+      {id:'order',x:335,y:175,w:120,h:56,shape:'rect',label:'Order'},
+      {id:'contain',x:490,y:175,w:110,h:56,shape:'diamond',label:'contain'},
+      {id:'flight',x:635,y:175,w:120,h:56,shape:'rect',label:'Flight'},
+      {id:'dep',x:775,y:65,w:115,h:52,shape:'diamond',label:'departure'},
+      {id:'arr',x:775,y:275,w:115,h:52,shape:'diamond',label:'arrival'},
+      {id:'airport',x:870,y:175,w:95,h:56,shape:'rect',label:'Airport'},
+      {id:'daytime',x:755,y:8,w:155,h:38,shape:'ellipse',label:'day / time',fs:11}
+    ],
+    edges:[
+      {a:'member',b:'create',ca:'0,N'},
+      {a:'create',b:'order',cb:'1,1'},
+      {a:'order',b:'contain',ca:'1,N'},
+      {a:'contain',b:'flight',cb:'1,N'},
+      {a:'flight',b:'dep',ca:'1,1'},
+      {a:'dep',b:'airport',cb:'0,N'},
+      {a:'flight',b:'arr',ca:'1,1'},
+      {a:'arr',b:'airport',cb:'0,N'},
+      {a:'dep',b:'daytime',kind:'dashed'}
+    ],
+    notes:[
+      {x:35,y:35,t:'免费注册 → 下单 → 订单含航班；同一对 Flight / Airport 有两条独立关系',c:C.brand,s:12.5},
+      {x:35,y:390,t:'day / time 是 departure 关系的属性（虚线连菱形），不是 Flight 或 Airport 的属性',c:C.warm,s:12}
+    ]
+  };
+
+  D.bookstore={
+    w:980,h:400,alt:'在线书店 ER 图',
+    nodes:[
+      {id:'member',x:30,y:150,w:120,h:56,shape:'rect',label:'Member'},
+      {id:'create',x:185,y:150,w:110,h:56,shape:'diamond',label:'create'},
+      {id:'order',x:330,y:150,w:120,h:56,shape:'rect',label:'Order'},
+      {id:'contain',x:485,y:150,w:110,h:56,shape:'diamond',label:'contain'},
+      {id:'book',x:630,y:150,w:120,h:56,shape:'rect',label:'Book'},
+      {id:'pubrel',x:775,y:150,w:110,h:56,shape:'diamond',label:'published|by',fs:10.5},
+      {id:'publisher',x:895,y:150,w:78,h:56,shape:'rect',label:'Publisher',fs:10.5},
+      {id:'a1',x:560,y:265,w:110,h:36,shape:'ellipse',label:'publisher',fs:10.5},
+      {id:'a2',x:680,y:265,w:110,h:36,shape:'ellipse',label:'country',fs:10.5},
+      {id:'a3',x:800,y:265,w:110,h:36,shape:'ellipse',label:'reader level',fs:10.5}
+    ],
+    edges:[
+      {a:'member',b:'create',ca:'0,N'},
+      {a:'create',b:'order',cb:'1,1'},
+      {a:'order',b:'contain',ca:'1,N'},
+      {a:'contain',b:'book',cb:'1,N'},
+      {a:'book',b:'pubrel',ca:'1,1'},
+      {a:'pubrel',b:'publisher',cb:'1,N'},
+      {a:'book',b:'a1',kind:'dashed'},
+      {a:'book',b:'a2',kind:'dashed'},
+      {a:'book',b:'a3',kind:'dashed'}
+    ],
+    notes:[
+      {x:30,y:32,t:'与图 2 同构：Flight → Book，Airport → Publisher；产品换了，骨架不换',c:C.brand,s:12.5},
+      {x:560,y:330,t:'下方三个椭圆：若不单独管理出版社，就把它们当作 Book 的属性',c:C.muted,s:11.5},
+      {x:30,y:375,t:'企业级规则（累计消费 > $500 享折扣）本练习不展开建模',c:C.warm,s:11.5}
+    ]
+  };
+
+  D.publishing={
+    w:960,h:390,alt:'会员制出版平台 ER 图',
+    nodes:[
+      {id:'member',x:50,y:165,w:145,h:56,shape:'rect',label:'Member|(Reader)',fs:12},
+      {id:'read',x:240,y:165,w:110,h:56,shape:'diamond',label:'read'},
+      {id:'book',x:395,y:165,w:140,h:56,shape:'rect',label:'Textbook'},
+      {id:'write',x:580,y:165,w:110,h:56,shape:'diamond',label:'written by',fs:11},
+      {id:'author',x:735,y:165,w:130,h:56,shape:'rect',label:'Author'}
+    ],
+    edges:[
+      {a:'member',b:'read',ca:'0,N'},
+      {a:'read',b:'book',cb:'0,N'},
+      {a:'book',b:'write',ca:'1,N'},
+      {a:'write',b:'author',cb:'1,N'},
+      {a:'author',b:'author',loop:true,ca:'0,N',label:'co-author (unary)'}
+    ],
+    notes:[
+      {x:50,y:35,t:'付会员费 → 免费读全部教材 ⇒ 没有 Order 实体（与图 2 / 图 3 最大差别）',c:C.brand,s:12.5},
+      {x:50,y:355,t:'Author 至少出版过一本教材；Textbook 可由一位或多位作者合著；author 之间可合作（0..N）',c:C.warm,s:11.5}
+    ]
+  };
+
+  D.hospital={
+    w:960,h:450,alt:'医院 ER 图',
+    nodes:[
+      {id:'phy',x:70,y:160,w:140,h:56,shape:'rect',label:'Physician'},
+      {id:'admit',x:265,y:55,w:110,h:54,shape:'diamond',label:'admit'},
+      {id:'treat',x:265,y:265,w:110,h:54,shape:'diamond',label:'treat'},
+      {id:'pat',x:430,y:160,w:140,h:56,shape:'rect',label:'Patient'},
+      {id:'phyid',x:35,y:45,w:110,h:36,shape:'ellipse',label:'physician Id',fs:10.5},
+      {id:'phyname',x:165,y:45,w:110,h:36,shape:'ellipse',label:'name',fs:10.5},
+      {id:'patid',x:400,y:45,w:110,h:36,shape:'ellipse',label:'patient Id',fs:10.5},
+      {id:'patname',x:530,y:45,w:110,h:36,shape:'ellipse',label:'patient name',fs:10.5},
+      {id:'detail',x:640,y:265,w:180,h:46,shape:'ellipse',label:'TreatmentDetail',fs:11.5},
+      {id:'d1',x:570,y:365,w:100,h:36,shape:'ellipse',label:'Date',fs:10.5},
+      {id:'d2',x:690,y:365,w:100,h:36,shape:'ellipse',label:'Time',fs:10.5},
+      {id:'d3',x:810,y:365,w:100,h:36,shape:'ellipse',label:'Result',fs:10.5}
+    ],
+    edges:[
+      {a:'phy',b:'admit',ca:'0,N'},
+      {a:'admit',b:'pat',cb:'1,1'},
+      {a:'phy',b:'treat',ca:'0,N'},
+      {a:'treat',b:'pat',cb:'1,N'},
+      {a:'phy',b:'phyid',kind:'dashed'},
+      {a:'phy',b:'phyname',kind:'dashed'},
+      {a:'pat',b:'patid',kind:'dashed'},
+      {a:'pat',b:'patname',kind:'dashed'},
+      {a:'treat',b:'detail',kind:'dashed'},
+      {a:'detail',b:'d1',kind:'dashed'},
+      {a:'detail',b:'d2',kind:'dashed'},
+      {a:'detail',b:'d3',kind:'dashed'}
+    ],
+    notes:[
+      {x:35,y:25,t:'两阶段：admission stage → treatment stage；同一对实体有两条关系',c:C.brand,s:12.5},
+      {x:640,y:240,t:'复合属性用虚线连到「关系」',c:C.warm,s:11.5},
+      {x:35,y:430,t:'admit: Patient (1,1) / Physician (0,N)    ·    treat: Patient (1,N) / Physician (0,N)',c:C.muted,s:11.5}
+    ]
+  };
+
+  D.weak={
+    w:640,h:250,alt:'弱实体示例',
+    nodes:[
+      {id:'emp',x:45,y:85,w:145,h:56,shape:'rect',label:'Employee|(strong)',fs:12},
+      {id:'has',x:225,y:85,w:95,h:56,shape:'diamond',label:'has',fs:11.5},
+      {id:'dep',x:355,y:85,w:165,h:56,shape:'weak',label:'Dependent|(weak)',fs:12},
+      {id:'dname',x:375,y:180,w:145,h:38,shape:'ellipse',label:'dependent name',fs:10.5}
+    ],
+    edges:[
+      {a:'emp',b:'has',ca:'0,N'},
+      {a:'has',b:'dep',cb:'1,1'},
+      {a:'dep',b:'dname',kind:'dashed'}
+    ],
+    notes:[
+      {x:45,y:30,t:'没有唯一标识符，只有 partial identifier ⇒ 弱实体（双线矩形）',c:C.brand,s:12},
+      {x:45,y:230,t:'每个 Dependent 必须依附于特定 Employee：Dependent 端 (1,1)',c:C.warm,s:11.5}
+    ]
+  };
+
+  D.certificate={
+    w:960,h:420,alt:'关联实体拆解多对多',
+    nodes:[
+      {id:'stu',x:35,y:175,w:135,h:56,shape:'rect',label:'Student'},
+      {id:'enroll',x:255,y:60,w:120,h:56,shape:'diamond',label:'enroll'},
+      {id:'course',x:445,y:175,w:135,h:56,shape:'rect',label:'Course'},
+      {id:'teach',x:625,y:175,w:105,h:56,shape:'diamond',label:'teach'},
+      {id:'inst',x:780,y:175,w:140,h:56,shape:'rect',label:'Instructor'},
+      {id:'grade',x:245,y:8,w:140,h:38,shape:'ellipse',label:'grade',fs:10.5},
+      {id:'sem',x:390,y:8,w:150,h:38,shape:'ellipse',label:'semester / year',fs:10.5},
+      {id:'cert',x:255,y:285,w:190,h:60,shape:'assoc',label:'Certificate',fs:13,tone:'purple'}
+    ],
+    edges:[
+      {a:'stu',b:'enroll',ca:'0,N'},
+      {a:'enroll',b:'course',cb:'0,N'},
+      {a:'enroll',b:'grade',kind:'dashed'},
+      {a:'enroll',b:'sem',kind:'dashed'},
+      {a:'course',b:'teach',ca:'1,1'},
+      {a:'teach',b:'inst',cb:'0,N'},
+      {a:'stu',b:'cert',ca:'0,N',cb:'1,1'},
+      {a:'course',b:'cert',ca:'0,N',cb:'1,1'}
+    ],
+    notes:[
+      {x:255,y:375,t:'Certificate = associate entity：把多对多拆成两条一对多；每张证书连到 1 个 Employee 与 1 个 Course',c:C.purple,s:11.5},
+      {x:625,y:255,t:'老师最终修正：一门课由一位特定讲师 (1,1)',c:C.warm,s:11}
+    ]
+  };
+
+  D.social={
+    w:920,h:400,alt:'C2C 社交平台 ER 图',
+    nodes:[
+      {id:'member',x:390,y:165,w:140,h:56,shape:'rect',label:'Member'},
+      {id:'post',x:200,y:20,w:100,h:50,shape:'diamond',label:'post',fs:11.5},
+      {id:'buy',x:200,y:250,w:100,h:50,shape:'diamond',label:'buy',fs:11.5},
+      {id:'product',x:30,y:135,w:140,h:56,shape:'rect',label:'Product'},
+      {id:'join',x:620,y:20,w:100,h:50,shape:'diamond',label:'join',fs:11.5},
+      {id:'create',x:620,y:250,w:100,h:50,shape:'diamond',label:'create',fs:11.5},
+      {id:'group',x:750,y:135,w:140,h:56,shape:'rect',label:'Group'}
+    ],
+    edges:[
+      {a:'member',b:'post',ca:'0,N'},
+      {a:'post',b:'product',cb:'1,1'},
+      {a:'member',b:'buy',ca:'0,N'},
+      {a:'buy',b:'product',cb:'1,1'},
+      {a:'member',b:'join',ca:'0,N'},
+      {a:'join',b:'group',cb:'1,N'},
+      {a:'member',b:'create',ca:'0,N'},
+      {a:'create',b:'group',cb:'1,1'},
+      {a:'member',b:'member',loop:'down',ca:'0,N',label:'follow / friendship (unary)'}
+    ],
+    notes:[
+      {x:30,y:20,t:'C2C：卖方就是 Member；同一对实体之间可以有多条关系',c:C.brand,s:12},
+      {x:30,y:370,t:'post / buy 针对 Product，join / create 针对 Group；follow 是 Member 自关联的一元关系 (0,N):(0,N)',c:C.warm,s:11.5}
+    ]
+  };
+
+  D.uber={
+    w:980,h:430,alt:'Uber 超类型子类型 ER 图',
+    nodes:[
+      {id:'member',x:30,y:175,w:125,h:56,shape:'rect',label:'Member|(supertype)',fs:11.5},
+      {id:'disc',x:195,y:188,w:36,h:36,shape:'circle',label:'o',fs:12},
+      {id:'driver',x:285,y:65,w:125,h:56,shape:'rect',label:'Driver',tone:'green'},
+      {id:'customer',x:285,y:290,w:125,h:56,shape:'rect',label:'Customer',tone:'green'},
+      {id:'owns',x:445,y:65,w:95,h:56,shape:'diamond',label:'owns',fs:11.5},
+      {id:'car',x:575,y:65,w:125,h:56,shape:'rect',label:'Car'},
+      {id:'create',x:445,y:290,w:95,h:56,shape:'diamond',label:'create',fs:11},
+      {id:'order',x:575,y:290,w:125,h:56,shape:'rect',label:'Order'},
+      {id:'use',x:745,y:175,w:100,h:56,shape:'diamond',label:'use',fs:11.5}
+    ],
+    edges:[
+      {a:'member',b:'disc',kind:'double'},
+      {a:'disc',b:'driver'},
+      {a:'disc',b:'customer'},
+      {a:'driver',b:'owns',ca:'1,N'},
+      {a:'owns',b:'car',cb:'1,1'},
+      {a:'customer',b:'create',ca:'0,N'},
+      {a:'create',b:'order',cb:'1,1'},
+      {a:'car',b:'use',ca:'0,N'},
+      {a:'use',b:'order',cb:'1,1'}
+    ],
+    notes:[
+      {x:30,y:30,t:'双线 = overlap：同一个人可以同时是 Driver 与 Customer',c:C.brand,s:12.5},
+      {x:30,y:405,t:'Airbnb 同构映射：Driver→Owner，Customer→Tenant，Car→Property，Order→Order',c:C.warm,s:11.5},
+      {x:745,y:25,t:'共享经济平台骨架一致',c:C.muted,s:11}
+    ]
+  };
+
+  document.querySelectorAll('.svg-host[data-diagram]').forEach(host=>{
+    const key=host.getAttribute('data-diagram');
+    if(D[key]) render(host,D[key]);
+  });
+
+  /* ---------- 交互 ---------- */
+  const btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',()=>{
+    const ds=[...document.querySelectorAll('details')];
+    const open=ds.some(d=>!d.open);
+    ds.forEach(d=>d.open=open);
+    btn.textContent=open?'收起全部答案':'展开全部答案';
+  });
+  const links=[...document.querySelectorAll('.toc a')];
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));
+      }
+    });
+  },{rootMargin:'-10% 0px -75% 0px'});
+  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+})();
+</script>
+</body>
+</html>
