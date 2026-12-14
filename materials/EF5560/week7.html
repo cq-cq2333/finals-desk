@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 7 复习页｜加密货币下行如何传导到相关企业</title>
+<style>
+:root{
+  --ink:#16243b; --sub:#5b6b82; --line:#e3e9f2; --bg:#eef2f8; --card:#fff;
+  --blue:#2b6cb0; --deep:#132a4a; --btc:#f7931a; --eth:#627eea;
+  --red:#dc4c4c; --green:#2f9e44; --amber:#e8a33d; --soft:#f6f9fe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+ background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+.layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;padding:0 18px 70px}
+/* ---------- 侧栏 ---------- */
+aside{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:22px 4px 30px 0}
+.brand{background:var(--deep);color:#fff;border-radius:14px;padding:15px 15px 13px;margin-bottom:12px}
+.brand .t{font-size:15px;font-weight:800;line-height:1.45}
+.brand .s{font-size:11.5px;opacity:.78;margin-top:6px;letter-spacing:.4px}
+nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;box-shadow:0 2px 12px rgba(19,42,74,.05)}
+nav h4{font-size:11px;color:#8a97a9;letter-spacing:1.2px;margin:9px 8px 5px;font-weight:700}
+nav a{display:block;font-size:13px;color:#45566e;text-decoration:none;padding:5px 9px;border-radius:8px;border-left:3px solid transparent;transition:.15s}
+nav a:hover{background:#f0f5fc;color:var(--blue)}
+nav a.on{background:#eaf2fd;border-left-color:var(--blue);color:#17457e;font-weight:700}
+.tip{font-size:11.5px;color:#8a97a9;padding:10px 8px;line-height:1.6}
+/* ---------- 头部 ---------- */
+main{min-width:0}
+.hero{background:linear-gradient(118deg,#132a4a 0%,#204b7e 58%,#3a6ea5 100%);color:#fff;border-radius:20px;padding:28px 30px 24px;margin:18px 0 18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:290px;height:290px;border:38px solid rgba(247,147,26,.16);border-radius:50%}
+.hero h1{font-size:27px;font-weight:800;letter-spacing:.4px;line-height:1.4;position:relative}
+.hero .sub{font-size:13.5px;opacity:.9;margin-top:8px;position:relative;max-width:820px;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;position:relative}
+.tag{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:3px 10px;border-radius:20px}
+.tag.hot{background:rgba(220,76,76,.22);border-color:rgba(255,160,160,.45)}
+/* ---------- 通用 ---------- */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px;margin-bottom:16px;box-shadow:0 2px 12px rgba(19,42,74,.045);scroll-margin-top:14px}
+.sec-h{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;color:var(--deep);padding-bottom:11px;border-bottom:2px solid #eef2f8;margin-bottom:14px}
+.sec-h .n{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--deep);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sec-h small{margin-left:auto;font-size:11.5px;color:#98a4b5;font-weight:500;letter-spacing:.5px}
+h3{font-size:15.5px;color:var(--deep);margin:18px 0 8px;font-weight:800;border-left:4px solid var(--btc);padding-left:9px}
+h3.e{border-left-color:var(--eth)} h3.r{border-left-color:var(--red)} h3.b{border-left-color:var(--blue)}
+p{margin:7px 0}
+ul,ol{margin:7px 0 7px 2px;padding-left:21px}
+li{margin-bottom:5px}
+b.k{color:var(--deep)}
+.hl{background:#fff3e0;color:#8a4b00;padding:1px 5px;border-radius:4px;font-weight:700}
+.hl2{background:#eaf0ff;color:#2c3f8f;padding:1px 5px;border-radius:4px;font-weight:700}
+.hlr{background:#fdecec;color:#a92c2c;padding:1px 5px;border-radius:4px;font-weight:700}
+.hlg{background:#e8f7ee;color:#1e7a45;padding:1px 5px;border-radius:4px;font-weight:700}
+.en{color:#7b8aa0;font-size:12.5px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{background:var(--soft);border:1px solid #e6edf7;border-radius:12px;padding:12px 14px}
+.box h4{font-size:14px;color:var(--deep);margin-bottom:6px;font-weight:800}
+.box.btc{border-top:3px solid var(--btc)} .box.eth{border-top:3px solid var(--eth)}
+.box.red{border-top:3px solid var(--red)} .box.green{border-top:3px solid var(--green)}
+.box.blue{border-top:3px solid var(--blue)}
+.note,.warn,.good{font-size:13.6px;border-radius:0 10px 10px 0;padding:10px 13px;margin:11px 0}
+.note{background:#eaf3ff;border-left:4px solid var(--blue)}
+.warn{background:#fdeceb;border-left:4px solid var(--red)}
+.good{background:#e9f7ee;border-left:4px solid var(--green)}
+.formula{background:#102a4c;color:#dce9fb;border-radius:11px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.9;margin:10px 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.formula .y{color:#ffc46b;font-weight:700} .formula .g{color:#7ee0a8} .formula .c{color:#8fb6e8}
+table{width:100%;border-collapse:collapse;font-size:13.4px;margin:10px 0}
+th,td{border:1px solid #e5ebf3;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f6fc;color:var(--deep);font-weight:700}
+tr:nth-child(even) td{background:#fafcff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.kpi{background:linear-gradient(160deg,#fff,#f4f8fe);border:1px solid #e3ebf6;border-radius:12px;padding:11px 12px}
+.kpi .v{font-size:20px;font-weight:800;color:var(--deep);line-height:1.3}
+.kpi .v.r{color:var(--red)} .kpi .v.o{color:#d97a0b} .kpi .v.g{color:var(--green)}
+.kpi .l{font-size:11.8px;color:#71819a;line-height:1.55;margin-top:3px}
+/* ---------- 图 ---------- */
+.fig{background:#fbfdff;border:1px solid #e6edf7;border-radius:13px;padding:14px 12px 11px;margin:13px 0;overflow:hidden}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.cap{font-size:12.3px;color:#6e7d92;line-height:1.65;text-align:left;padding:2px 6px 0;border-top:1px dashed #e3eaf4;margin-top:9px}
+.cap b{color:var(--deep)}
+.stamp{display:inline-block;font-size:10.5px;color:#8a6a2f;background:#fff5e2;border:1px solid #f2ddb0;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px}
+/* ---------- 练习 ---------- */
+details{border:1px solid #e0e8f3;border-radius:11px;margin:9px 0;background:#fff;overflow:hidden}
+summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;color:var(--deep);background:#f5f9ff;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";color:var(--blue);font-size:15px}
+details[open] summary:before{content:"▾"}
+details .ans{padding:11px 15px 13px;font-size:13.7px;border-top:1px solid #e8eef7;background:#fcfdff}
+.qbadge{font-size:11px;background:#eaf0ff;color:#2c3f8f;border-radius:5px;padding:1px 7px;font-weight:700}
+footer{font-size:12px;color:#8a97a9;text-align:center;padding:6px 0 20px;line-height:1.8}
+@media(max-width:1000px){.layout{grid-template-columns:1fr;padding:0 12px 50px}aside{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}.hero{padding:22px 18px}.hero h1{font-size:22px}.sec{padding:16px 14px}}
+@media print{aside{display:none}.layout{display:block;max-width:none}.sec,.hero{box-shadow:none;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+  <marker id="ar5" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#dc4c4c"/></marker>
+  <marker id="ar5b" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2b6cb0"/></marker>
+</defs></svg>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="t">Week 7 · 课堂复习页</div><div class="s">BITCOIN &amp; ETHEREUM<br>CRYPTO DOWNTURN → FIRMS</div></div>
+  <nav id="nav">
+    <h4>速览与基础</h4>
+    <a href="#overview">00 一页速览与主线</a>
+    <a href="#why">01 为什么持有 Bitcoin</a>
+    <a href="#supply">02 供给上限与减半</a>
+    <a href="#consensus">03 PoW 与 PoS</a>
+    <a href="#custody">04 自托管、钱包与监管</a>
+    <h4>本讲核心：下行传导</h4>
+    <a href="#downturn">05 下行如何传导（主线）</a>
+    <a href="#strategy">06 持币公司 / Strategy</a>
+    <a href="#miners">07 矿企与转型 AI</a>
+    <a href="#stakers">08 ETH 质押者</a>
+    <a href="#platforms">09 交易平台与 AML</a>
+    <h4>机制与考前</h4>
+    <a href="#amm">10 AMM、Layer2、分叉</a>
+    <a href="#fees">11 费用与合法用途</a>
+    <a href="#contracts">12 智能合约 / NFT / ICO</a>
+    <a href="#quiz">13 课堂计算题速练</a>
+    <a href="#glossary">14 易错点与术语表</a>
+    <div class="tip">图全部由内联 SVG / JS 代码绘制，无外部图片依赖。带「课堂口径」的数字为讲师当周举例，不作为实时行情。</div>
+  </nav>
+</aside>
+
+<main>
+<div class="hero">
+  <h1>加密货币下行，为什么会把相关企业一起拖下水？</h1>
+  <div class="sub">从「2100 万枚的稀缺性」出发，穿过挖矿、质押、自托管与链上交易机制，最后落到本讲重点：币价下行如何经由<b>溢价、融资、币种风险与交易量</b>传导到矿企、持币公司、质押者和交易平台。</div>
+  <div class="tags">
+    <span class="tag">Bitcoin / Ethereum</span><span class="tag">Halving &amp; PoW / PoS</span>
+    <span class="tag">Self-custody</span><span class="tag">NAV Premium</span>
+    <span class="tag hot">Downturn Amplifier</span><span class="tag">AMM / Smart Contract</span>
+    <span class="tag">SFC / PBOC</span>
+  </div>
+</div>
+
+<!-- ============ 00 ============ -->
+<section class="sec" id="overview">
+  <div class="sec-h"><span class="n">00</span>一页速览：本讲主线<small>OVERVIEW</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 190" role="img" aria-label="本讲主线概念图">
+      <defs><marker id="ar0" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 z" fill="#2b6cb0"/></marker>
+      <marker id="ar0r" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 z" fill="#dc4c4c"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+      <rect x="14" y="58" width="160" height="72" rx="12" fill="#fff3e0" stroke="#f7931a" stroke-width="1.6"/>
+      <text x="94" y="86" font-weight="700" fill="#8a4b00">稀缺性 / 数字黄金</text><text x="94" y="107" font-size="11.5" fill="#96652a">21M 上限 · 减半 · 自托管</text>
+      <rect x="212" y="58" width="160" height="72" rx="12" fill="#eaf2fd" stroke="#2b6cb0" stroke-width="1.6"/>
+      <text x="292" y="86" font-weight="700" fill="#17457e">三大持有理由</text><text x="292" y="107" font-size="11.5" fill="#4a6d96">分散化 · 自控 · 绕开限制</text>
+      <rect x="410" y="58" width="160" height="72" rx="12" fill="#eef0fe" stroke="#627eea" stroke-width="1.6"/>
+      <text x="490" y="86" font-weight="700" fill="#39479c">企业把它「证券化」</text><text x="490" y="107" font-size="11.5" fill="#5a63a8">持币公司·矿企·质押·平台</text>
+      <rect x="608" y="58" width="160" height="72" rx="12" fill="#fdecec" stroke="#dc4c4c" stroke-width="1.6"/>
+      <text x="688" y="86" font-weight="700" fill="#a92c2c">下行 = 放大器</text><text x="688" y="107" font-size="11.5" fill="#b45a5a">溢价消失 + 融资收缩</text>
+      <line x1="176" y1="94" x2="208" y2="94" stroke="#2b6cb0" stroke-width="2" marker-end="url(#ar0)"/>
+      <line x1="374" y1="94" x2="406" y2="94" stroke="#2b6cb0" stroke-width="2" marker-end="url(#ar0)"/>
+      <line x1="572" y1="94" x2="604" y2="94" stroke="#dc4c4c" stroke-width="2" marker-end="url(#ar0r)"/>
+      <path d="M688 134 C 688 176, 470 180, 420 142" fill="none" stroke="#dc4c4c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar0r)"/>
+      <text x="600" y="182" font-size="11.5" fill="#a92c2c">反身性回环：被迫卖币 → 币价再跌</text>
+      <text x="430" y="26" font-size="12" fill="#7b8aa0">同一个「稀缺资产」，被不同商业模型包装后，风险敞口被层层放大</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 0　主线：</b>先理解 BTC 为何被持有（供给与自托管），再看企业如何把它变成股票、算力、质押收益和交易量；币价一下行，这些中间层就成了放大器。</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v o">21,000,000</div><div class="l">BTC 最大供给（Max supply）；ETH / USDT 只有 total supply，无硬顶</div></div>
+    <div class="kpi"><div class="v">210,000 块</div><div class="l">约每 4 年补贴减半，约 2140 年不再新增 BTC</div></div>
+    <div class="kpi"><div class="v r">−6.8% / −3% / −24%</div><div class="l">课堂口径：BTC / MSTR / Coinbase 年内跌幅，同一币价下行影响不同</div></div>
+    <div class="kpi"><div class="v">100M → 150M</div><div class="l">持币公司净资产 vs 市值：溢价 50%，按市值买入隐含 33% 折损</div></div>
+    <div class="kpi"><div class="v r">−16.8%</div><div class="l">10 ETH 质押 4% 奖励、币价跌 20% 后的美元回报（币种风险）</div></div>
+    <div class="kpi"><div class="v g">$2 / 0.4%</div><div class="l">0.001 ETH 网络费（ETH=$2000）；转 $500 时仅占 0.4%</div></div>
+    <div class="kpi"><div class="v">0.9998</div><div class="l">USDC 兑美元报价，故称稳定币；课堂另提人民币 7.1 → 6.6 升值</div></div>
+    <div class="kpi"><div class="v o">≈80%</div><div class="l">课堂引用的研究：2017 年 ICO 中约 80% 为骗局</div></div>
+  </div>
+  <div class="note"><b>怎么用这页：</b>若时间紧，先吃透 <a href="#downturn">§05 下行传导图</a>、<a href="#strategy">§06 NAV 溢价</a>、<a href="#stakers">§08 币种风险</a> 与 <a href="#quiz">§13 计算题</a>；其余章节是这些结论的机制铺垫。</div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section class="sec" id="why">
+  <div class="sec-h"><span class="n">01</span>为什么有人要持有 Bitcoin：三大理由与三项代价<small>WHY HOLD BTC</small></div>
+  <div class="grid3">
+    <div class="box btc"><h4>① 分散化 / 数字黄金</h4><p>黄金不派息，近五年黄金 ETF 约 <span class="hl">167 → 378</span>（翻倍以上），人们仍持有它，是为了不把房产、股票、债券全押在单一货币上。法币 M2 逐年扩张，一旦本币贬值，组合里的一切都跟着贬值；BTC 与政府发行货币不相关，被用来对冲单一货币风险。<span class="en">diversify portfolio / digital gold</span></p></div>
+    <div class="box blue"><h4>② 自托管 / 控制权</h4><p>银行、支付宝、微信、券商本质都是 <b class="k">custody（托管）</b>：它们掌握你每一笔消费与持仓细节。链上资产只由<b class="k">私钥</b>控制，钱包只负责保管私钥与签名，不需要中介。<span class="en">self custody / private key</span></p></div>
+    <div class="box green"><h4>③ 做传统金融做不到的事</h4><p>更低费率、7×24 转账、绕开对受制裁国家（俄罗斯、伊朗）的 SWIFT / CIPS 限制。这是「除非法用途之外」的合法需求，也是链上交易所能从传统机构手里抢收入的原因。<span class="en">bypass sanctions / 24-7</span></p></div>
+  </div>
+  <div class="warn"><b>代价（讲师反复强调）：</b>不可追踪带来<b>负外部性</b>——犯罪与非法转移大量使用加密货币，这是许多国家不推广、甚至禁止交易的首要原因；私钥一丢财富永久消失；授权后的诈骗交易<b>无法撤销</b>（香港诈骗案多，讲师特别提醒）。<span class="en">negative externality / no undo</span></div>
+  <h3>法币「印钱」与 BTC 硬顶的对照</h3>
+  <div class="fig">
+    <svg viewBox="0 0 860 300" role="img" aria-label="法币 M2 扩张与 BTC 供给硬顶对比示意">
+      <g font-size="12" fill="#334155">
+      <rect x="20" y="24" width="400" height="252" rx="12" fill="#fff" stroke="#e3e9f2"/>
+      <rect x="440" y="24" width="400" height="252" rx="12" fill="#fff" stroke="#e3e9f2"/>
+      <text x="40" y="48" font-size="13.5" font-weight="700" fill="#132a4a">法币：M1 / M2 无上限</text>
+      <text x="460" y="48" font-size="13.5" font-weight="700" fill="#132a4a">Bitcoin：Max supply = 21M</text>
+      <!-- grid -->
+      <g stroke="#eef2f8" stroke-width="1">
+        <line x1="60" y1="90" x2="400" y2="90"/><line x1="60" y1="140" x2="400" y2="140"/>
+        <line x1="60" y1="190" x2="400" y2="190"/><line x1="60" y1="240" x2="400" y2="240"/>
+        <line x1="480" y1="90" x2="820" y2="90"/><line x1="480" y1="140" x2="820" y2="140"/>
+        <line x1="480" y1="190" x2="820" y2="190"/><line x1="480" y1="240" x2="820" y2="240"/>
+      </g>
+      <line x1="60" y1="240" x2="60" y2="70" stroke="#94a3b8"/><line x1="60" y1="240" x2="400" y2="240" stroke="#94a3b8"/>
+      <line x1="480" y1="240" x2="480" y2="70" stroke="#94a3b8"/><line x1="480" y1="240" x2="820" y2="240" stroke="#94a3b8"/>
+      <!-- M2 curve -->
+      <path d="M60 232 C 140 228, 190 205, 240 186 S 320 132, 395 82" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+      <path d="M60 232 C 140 228, 190 205, 240 186 S 320 132, 395 82 L395 240 L60 240 Z" fill="#2b6cb0" opacity=".08"/>
+      <text x="300" y="112" fill="#2b6cb0" font-weight="700">M2 逐年扩张</text>
+      <text x="66" y="262" font-size="11" fill="#7b8aa0">十年前</text><text x="350" y="262" font-size="11" fill="#7b8aa0">现在</text>
+      <text x="66" y="66" font-size="11.5" fill="#7b8aa0">流通量（示意）</text>
+      <!-- BTC curve approaching cap -->
+      <line x1="480" y1="104" x2="820" y2="104" stroke="#f7931a" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="640" y="97" fill="#d97a0b" font-size="11.5" font-weight="700">21,000,000 上限（虚线）</text>
+      <path d="M480 236 C 560 228, 610 190, 670 152 S 770 116, 818 110" fill="none" stroke="#f7931a" stroke-width="3"/>
+      <path d="M480 236 C 560 228, 610 190, 670 152 S 770 116, 818 110 L818 240 L480 240 Z" fill="#f7931a" opacity=".09"/>
+      <text x="560" y="205" fill="#d97a0b" font-weight="700">新币只能靠区块补贴</text>
+      <text x="486" y="262" font-size="11" fill="#7b8aa0">2009</text><text x="770" y="262" font-size="11" fill="#7b8aa0">≈2140</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 1　两条完全不同的供给曲线（示意）：</b>左：央行「印钱」通常指央行直接从财政部买国债，多国立法禁止（历史上曾触发恶性通胀），但 M2 仍逐年增长。右：BTC 供给曲线趋近 2100 万硬顶，且遗失私钥使实际流通量<b>远低于</b> 2100 万。<span class="stamp">课堂口径：讲师口述中曾出现 "21 billion"，按上下文与全课一致口径应为 21 million</span></div>
+  </div>
+  <div class="note"><b>关键辨析：</b>ETH 与 USDT 有 <b class="k">total supply</b>（课堂提到 ETH 约 1.20–1.22 亿），但<b>没有 max supply</b>；讲师因此说 BTC「不像货币，更像商品」。不过稀缺性<b>只限制供给，不保证需求或价格上涨</b>——这是后面所有下行风险的起点。黄金近五年 167→378 也是同样的分散化逻辑，不是现金流逻辑。</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="sec" id="supply">
+  <div class="sec-h"><span class="n">02</span>供给机制：减半、矿工收入与费率市场<small>HALVING &amp; FEE MARKET</small></div>
+  <div class="grid2">
+    <div>
+      <h3>新币从哪来</h3>
+      <ul>
+        <li>矿工（miner）验证交易、竞争打包新区块，靠<b class="k">算力</b>解密码学难题（Proof of Work）。</li>
+        <li>胜出者获得 <b class="k">区块补贴 block subsidy</b> + <b class="k">交易手续费</b>，且<b>都以 BTC 支付</b>，不是美元或人民币 → 天生带币种风险。</li>
+        <li>补贴是新增 BTC 的<b>唯一</b>来源；每 <span class="hl">210,000 个区块（约 4 年）</span>减半，约 2140 年归零。</li>
+        <li>补贴越薄，越需要手续费来维持矿工激励 → 未来手续费可能越来越高。</li>
+      </ul>
+      <div class="formula"><span class="c">矿工收入</span> = 区块补贴(每 4 年 ×0.5) + 交易手续费
+<span class="c">期望奖励</span> ≈ 自身算力占全网比例 × (全网补贴 + 手续费) − 电力/硬件成本
+<span class="y">结论</span>：补贴减半而币价、手续费、区块数不变 → 总收入下降 <span class="g">40%</span>（80%→40%，20% 不变）</div>
+    </div>
+    <div>
+      <h3>区块容量 → 拥堵与费率</h3>
+      <ul>
+        <li>每个区块能装的交易数据<b>很少</b>（讲师：装不下一千、一万笔），这是 BTC 效率低、2017 年 BCH 分叉的根源。</li>
+        <li>拥堵时用户只有两个选择：<b class="k">付更高手续费</b>插队，或<b class="k">等更久</b>；费太低可能没有矿工愿意打包。</li>
+        <li>用户提交交易 → 矿工按算力竞争 → 胜出者收手续费与补贴，这就是<b class="k">fee market（费率市场）</b>。</li>
+        <li>网络使用人数越多（活跃地址），费用越高；讲师提到当前 BTC 活跃地址约 <span class="hl2">600,000</span>，低于一年前、五年前。</li>
+      </ul>
+      <div class="note" style="margin-top:10px">十年前大量资金砸在电力与硬件上做「算力军备竞赛」，近年补贴变薄，挖矿激励结构改变——这正是矿企转型 AI 云的经济动因（见 §07）。</div>
+    </div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 860 330" role="img" aria-label="比特币区块补贴减半阶梯图">
+      <g font-size="12" fill="#334155">
+      <text x="24" y="26" font-size="13.5" font-weight="700" fill="#132a4a">每个区块的 BTC 补贴（线性刻度，非对数）</text>
+      <g stroke="#eef2f8"><line x1="70" y1="80" x2="820" y2="80"/><line x1="70" y1="130" x2="820" y2="130"/><line x1="70" y1="180" x2="820" y2="180"/><line x1="70" y1="230" x2="820" y2="230"/></g>
+      <line x1="70" y1="270" x2="820" y2="270" stroke="#94a3b8" stroke-width="1.4"/>
+      <line x1="70" y1="60" x2="70" y2="270" stroke="#94a3b8" stroke-width="1.4"/>
+      <text x="30" y="84" font-size="11" fill="#7b8aa0">50</text><text x="30" y="184" font-size="11" fill="#7b8aa0">25</text><text x="36" y="274" font-size="11" fill="#7b8aa0">0</text>
+      <!-- bars: 50 -> 210px -->
+      <g>
+        <rect x="95" y="60" width="82" height="210" rx="4" fill="#f7931a" opacity=".85"/>
+        <rect x="215" y="165" width="82" height="105" rx="4" fill="#f7931a" opacity=".78"/>
+        <rect x="335" y="217.5" width="82" height="52.5" rx="4" fill="#f7931a" opacity=".72"/>
+        <rect x="455" y="243.75" width="82" height="26.25" rx="4" fill="#f7931a" opacity=".66"/>
+        <rect x="575" y="256.9" width="82" height="13.1" rx="3" fill="#f7931a" opacity=".6"/>
+        <rect x="695" y="263.4" width="82" height="6.6" rx="3" fill="#f7931a" opacity=".55"/>
+      </g>
+      <g text-anchor="middle" font-weight="700" fill="#a35a06">
+        <text x="136" y="52">50</text><text x="256" y="157">25</text><text x="376" y="210">12.5</text>
+        <text x="496" y="236">6.25</text><text x="616" y="249">3.125</text><text x="736" y="256">1.5625</text>
+      </g>
+      <g text-anchor="middle" fill="#5b6b82" font-size="11.5">
+        <text x="136" y="288">2009</text><text x="256" y="288">2012</text><text x="376" y="288">2016</text>
+        <text x="496" y="288">2020</text><text x="616" y="288">2024</text><text x="736" y="288">≈2028</text>
+      </g>
+      <path d="M136 56 L256 161 L376 213.5 L496 239.75 L616 252.9 L736 259.4" fill="none" stroke="#132a4a" stroke-width="1.6" stroke-dasharray="4 4" opacity=".45"/>
+      <text x="24" y="312" font-size="11.5" fill="#7b8aa0">每 210,000 块 ≈ 4 年减半；2009 年每日约 7,200 BTC 新增，到后期每日新增只剩数百枚量级；≈2140 年后新增为 0，只能交易存量池。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 2　减半阶梯：</b>课堂给出的每块补贴序列 50 → 25 → 12.5 → 6.25 → 3.125 → 1.5625，柱高按数值等比绘制（代码线性映射）。<b>补贴下降 ≠ 币价必涨</b>，它只说明新增供给变少。<span class="stamp">课堂口径：日新增数字为讲师口述近似值，此处仅作趋势示意</span></div>
+  </div>
+  <div class="warn"><b>丢私钥的资产去哪了？</b>不会转给别人，而是<b>永久卡在链上</b>。银行忘记密码可以找回（ centralized intermediary 帮你重置），去中心化系统没有这个选项。加上「有人长期持有从不交易」，<b>实际可流通 BTC 远小于 21M</b>。柬埔寨陈某 / 约 127,000 枚 BTC、约 150 亿美元被美方取得的案例，讲师用来说明：若真用自有硬件钱包自托管，政府几乎不可能拿到；所谓「半自托管」才留下了突破口。</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="sec" id="consensus">
+  <div class="sec-h"><span class="n">03</span>BTC 的 PoW 与 ETH 的 PoS：两套共识、同一种币种风险<small>PoW vs PoS</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 340" role="img" aria-label="PoW 与 PoS 流程对比图">
+      <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 z" fill="#8fa2bd"/></marker></defs>
+      <g font-size="12.5" text-anchor="middle">
+      <rect x="20" y="20" width="400" height="286" rx="14" fill="#fffaf2" stroke="#f7931a" stroke-width="1.5"/>
+      <rect x="440" y="20" width="400" height="286" rx="14" fill="#f6f7ff" stroke="#627eea" stroke-width="1.5"/>
+      <text x="220" y="46" font-size="14" font-weight="800" fill="#a35a06">Bitcoin · Proof of Work</text>
+      <text x="640" y="46" font-size="14" font-weight="800" fill="#39479c">Ethereum · Proof of Stake</text>
+      <g fill="#fff" stroke="#f0c48a">
+        <rect x="60" y="62" width="320" height="42" rx="9"/><rect x="60" y="122" width="320" height="42" rx="9"/>
+        <rect x="60" y="182" width="320" height="42" rx="9"/><rect x="60" y="242" width="320" height="42" rx="9"/>
+      </g>
+      <g fill="#fff" stroke="#c3caf5">
+        <rect x="480" y="62" width="320" height="42" rx="9"/><rect x="480" y="122" width="320" height="42" rx="9"/>
+        <rect x="480" y="182" width="320" height="42" rx="9"/><rect x="480" y="242" width="320" height="42" rx="9"/>
+      </g>
+      <g fill="#132a4a" font-weight="600">
+        <text x="220" y="88">① 投入算力 / 电力，解密码学难题</text>
+        <text x="220" y="148">② 算力越大，越有机会抢到打包权</text>
+        <text x="220" y="208">③ 胜出矿工创建新区块、收补贴+手续费</text>
+        <text x="220" y="268">④ 历史靠哈希串联，几乎无法篡改</text>
+        <text x="640" y="88">① 质押 ETH 成为验证者（不耗电力算力）</text>
+        <text x="640" y="148">② 质押越多，越有机会提议有效区块</text>
+        <text x="640" y="208">③ 获奖励；持续故障/作弊 → 罚没 penalties</text>
+        <text x="640" y="268">④ 用户手续费含 validator tips，部分 ETH 被 burn</text>
+      </g>
+      <g stroke="#8fa2bd" stroke-width="1.8" marker-end="url(#ar3)">
+        <line x1="220" y1="106" x2="220" y2="119"/><line x1="220" y1="166" x2="220" y2="179"/><line x1="220" y1="226" x2="220" y2="239"/>
+        <line x1="640" y1="106" x2="640" y2="119"/><line x1="640" y1="166" x2="640" y2="179"/><line x1="640" y1="226" x2="640" y2="239"/>
+      </g>
+      <text x="430" y="326" font-size="12" fill="#7b8aa0">共同点：奖励都以<tspan font-weight="700">代币本身</tspan>支付 → 换成美元/港币/人民币时都要承担 currency risk</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 3　两套共识：</b>PoW 用算力与电力做承诺，PoS 用「押钱」做承诺（stake＝质押）。奖励都不是法币现金流，因此 §08 的币种风险对矿工和质押者同样成立。</div>
+  </div>
+  <div class="grid3">
+    <div class="box eth"><h4>ETH 的净发行</h4><p><b class="k">供给变化 = 新增发行（给验证者） − 被燃烧的 ETH</b>。用户付的 ETH 手续费会被 burn（移除），因此课堂观察到「今年的 ETH 比过去更少」。手续费中还包含 validator tips，<b>用户付的费 ≠ 验证者全部收入</b>。</p></div>
+    <div class="box blue"><h4>供给规则差异</h4><p>BTC 预定发行 2100 万、约 2140 年停止；ETH 没有这个上限，但也没有 BTC 那种「只能靠挖矿产出」的绝对说法——课堂强调二者是<b>不同的网络定位</b>：BTC 是稀缺数字资产与支付网络，ETH 是可编程的金融应用网络。</p></div>
+    <div class="box green"><h4>网络效应与费用</h4><p>越多人用网络 → 活跃地址与同时交易越多 → 手续费越高、需要燃烧更多 ETH 来完成交易。反过来说，活跃度下滑会削弱费率市场，这也是下行期的隐性压力。</p></div>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="sec" id="custody">
+  <div class="sec-h"><span class="n">04</span>自托管、钱包与监管边界<small>SELF CUSTODY &amp; REGULATION</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 330" role="img" aria-label="中介托管与自托管链路对比">
+      <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 z" fill="#2b6cb0"/></marker>
+      <marker id="ar4r" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 z" fill="#dc4c4c"/></marker></defs>
+      <g font-size="12.5" text-anchor="middle">
+      <text x="20" y="26" font-size="13" font-weight="700" fill="#2b6cb0" text-anchor="start">A · 中心化托管（银行 / 支付宝 / 微信 / 券商 / Coinbase）</text>
+      <rect x="40" y="46" width="140" height="56" rx="10" fill="#eaf2fd" stroke="#2b6cb0"/><text x="110" y="70" font-weight="700">用户</text><text x="110" y="89" font-size="11" fill="#5b6b82">账号 + 密码</text>
+      <rect x="290" y="46" width="180" height="56" rx="10" fill="#eaf2fd" stroke="#2b6cb0"/><text x="380" y="70" font-weight="700">金融中介</text><text x="380" y="89" font-size="11" fill="#5b6b82">掌握每笔消费/持仓明细</text>
+      <rect x="580" y="46" width="220" height="56" rx="10" fill="#eaf2fd" stroke="#2b6cb0"/><text x="690" y="70" font-weight="700">可找回密码 / 可撤销 / 可申诉</text><text x="690" y="89" font-size="11" fill="#5b6b82">但受营业时间、KYC、牌照约束</text>
+      <g stroke="#2b6cb0" stroke-width="2" marker-end="url(#ar4)"><line x1="182" y1="74" x2="284" y2="74"/><line x1="472" y1="74" x2="574" y2="74"/></g>
+      <line x1="20" y1="126" x2="840" y2="126" stroke="#e3e9f2" stroke-dasharray="6 5"/>
+      <text x="20" y="156" font-size="13" font-weight="700" fill="#a35a06" text-anchor="start">B · 自托管（硬件钱包 / Ledger）</text>
+      <rect x="40" y="174" width="140" height="60" rx="10" fill="#fff3e0" stroke="#f7931a"/><text x="110" y="199" font-weight="700">用户</text><text x="110" y="218" font-size="11" fill="#8a6a2f">自己掌握私钥</text>
+      <rect x="290" y="174" width="180" height="60" rx="10" fill="#fff3e0" stroke="#f7931a"/><text x="380" y="199" font-weight="700">钱包 = 签名工具</text><text x="380" y="218" font-size="11" fill="#8a6a2f">只保护私钥、降低联网暴露</text>
+      <rect x="580" y="174" width="220" height="60" rx="10" fill="#fff3e0" stroke="#f7931a"/><text x="690" y="199" font-weight="700">资产在区块链上</text><text x="690" y="218" font-size="11" fill="#8a6a2f">网络更新账本，无中介</text>
+      <g stroke="#f7931a" stroke-width="2" marker-end="url(#ar4)"><line x1="182" y1="204" x2="284" y2="204"/><line x1="472" y1="204" x2="574" y2="204"/></g>
+      <rect x="40" y="258" width="760" height="52" rx="10" fill="#fdecec" stroke="#dc4c4c"/>
+      <text x="420" y="280" font-weight="700" fill="#a92c2c">丢私钥 = 财富永久消失；授权后的诈骗交易不可撤销，没有人帮你 undo</text>
+      <text x="420" y="299" font-size="11.5" fill="#b45a5a">地址只负责「接收」，私钥 / 助记词才控制资产；资产并不「登记在你的钱包里」</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 4　两条链路：</b>钱包不是「银行式登录」，没有客服、没有忘记密码按钮。签名（signature）就是你批准交易的那一步；硬件设备把签名与联网隔离，代价是全部责任转移到自己身上。</div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3 class="b">交易加密资产的三种入口（课堂归纳）</h3>
+      <ol>
+        <li><b class="k">硬件钱包自托管</b>：自己拿私钥；</li>
+        <li><b class="k">交易平台</b>：Coinbase、香港 OSL / HashKey，讲师戏称「semi self-custody」，仍是金融中介，收服务费、负责托管与运营；</li>
+        <li><b class="k">现货 ETF</b>：把加密资产包装成可交易的基金，但有年度管理费（恒指 ETF 约 0.1%、沪深 300 约 0.3%–0.5%，主动 ETF 更高）。</li>
+      </ol>
+      <div class="note">同一家公司在上海 100 元人民币、香港 46 港元（课堂举例）：<b>同股不同价</b>；港股还有大量「老股」几乎无成交、买卖价差大、易被操纵，所以投资者通常看的是回报而不是绝对价格。</div>
+    </div>
+    <div>
+      <h3 class="r">监管与政策（考试易混）</h3>
+      <table>
+        <tr><th>地区 / 事项</th><th>课堂要点</th></tr>
+        <tr><td>香港</td><td>中心化交易平台需 <b class="k">SFC 牌照</b>，改变托管与行为准则；OSL、HashKey 持牌；2024 年 4 月起有 BTC / ETH 现货 ETF；KYC 会拦下部分护照持有人。<b>监管不消除价格风险</b>。</td></tr>
+        <tr><td>中国内地</td><td>央行年初明确：禁止境内虚拟货币交易所与代币发行融资；与香港之间有「good Chinese wall」，故香港可做稳定币 / 加密交易的新实验。</td></tr>
+        <tr><td>美国</td><td><b class="k">CLARITY Act</b> 因民主党反对未通过，涉及加密机构能否向投资者派息等规则；讲师据此判断第四季度可能不是好季度（第三季度表现很好）。</td></tr>
+        <tr><td>合规科技</td><td>持牌平台有交易历史与账户特征，可训练 ML 模型预测可疑活动，再由人工复核（见 §09 漏斗）。</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="sec" id="downturn">
+  <div class="sec-h"><span class="n">05</span>本讲核心：一次币价下行，怎样传导到四类企业<small>DOWNTURN TRANSMISSION</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 400" role="img" aria-label="加密下行传导与放大器示意图">
+      <g font-size="12.5" text-anchor="middle">
+      <ellipse cx="430" cy="94" rx="152" ry="46" fill="#fdecec" stroke="#dc4c4c" stroke-width="2"/>
+      <text x="430" y="90" font-size="15" font-weight="800" fill="#a92c2c">BTC / 加密价格下行</text>
+      <text x="430" y="110" font-size="11.5" fill="#b45a5a">溢价、融资、奖励、交易量同时受压</text>
+      <g fill="#fff" stroke="#e3e9f2" stroke-width="1.5">
+        <rect x="24" y="196" width="186" height="96" rx="12"/><rect x="238" y="196" width="186" height="96" rx="12"/>
+        <rect x="452" y="196" width="186" height="96" rx="12"/><rect x="666" y="196" width="186" height="96" rx="12"/>
+      </g>
+      <g font-weight="800" fill="#132a4a" font-size="13.5">
+        <text x="117" y="222">持币公司</text><text x="331" y="222">矿企 / 矿工</text>
+        <text x="545" y="222">ETH 质押者</text><text x="759" y="222">交易平台 / AMM</text>
+      </g>
+      <g font-size="11.3" fill="#5b6b82">
+        <text x="117" y="245">NAV 溢价消失</text><text x="117" y="263">融资变难、被迫卖币</text><text x="117" y="281">股价跌幅 ≠ 币价跌幅</text>
+        <text x="331" y="245">奖励变薄但电力刚性</text><text x="331" y="263">算力竞赛不能停</text><text x="331" y="281">→ 转 AI / 云计算</text>
+        <text x="545" y="245">「更多 ETH、更少美元」</text><text x="545" y="263">4% 奖励抵不过价格</text><text x="545" y="281">再投资反而加大敞口</text>
+        <text x="759" y="245">成交量 / 费率承压</text><text x="759" y="263">但可抢传统所收入</text><text x="759" y="281">牌照不消除价格风险</text>
+      </g>
+      <g stroke="#dc4c4c" stroke-width="2" fill="none" marker-end="url(#ar5)">
+        <path d="M360 132 C 260 150, 150 160, 117 192"/>
+        <path d="M400 140 C 370 160, 340 170, 331 192"/>
+        <path d="M460 140 C 490 160, 520 170, 545 192"/>
+        <path d="M500 132 C 600 150, 720 160, 759 192"/>
+      </g>
+      <!-- feedback loop -->
+      <path d="M117 296 C 117 360, 430 380, 700 340 C 790 326, 800 240, 762 180" fill="none" stroke="#dc4c4c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ar5)"/>
+      <rect x="286" y="330" width="330" height="44" rx="10" fill="#fff" stroke="#f3c9c9"/>
+      <text x="451" y="348" font-weight="700" fill="#a92c2c">放大器 / 反身性回环</text>
+      <text x="451" y="366" font-size="11.5" fill="#b45a5a">持币公司若被迫卖 BTC → 卖压再压低币价 → 更多公司受损</text>
+      <text x="430" y="26" font-size="12.5" fill="#7b8aa0">同一冲击，经由不同商业模型变成不同幅度、不同方向的股价/收入结果</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 5　下行传导主线（本讲题眼）：</b>讲师原话「A crypto downturn affect all these companies differently」。四类主体都持有或依赖加密资产，但传导链条不同：储备公司靠<b>溢价+融资</b>，矿企靠<b>奖励−成本</b>，质押者靠<b>币种折算</b>，平台靠<b>交易量×费率</b>。</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 860 260" role="img" aria-label="课堂口径年内跌幅对比与回本数学">
+      <g font-size="12.5">
+      <text x="24" y="26" font-size="13.5" font-weight="700" fill="#132a4a">同一年内，跌幅并不相同 <tspan font-size="11" fill="#8a97a9" font-weight="400">（课堂口径，非实时行情）</tspan></text>
+      <line x1="250" y1="46" x2="250" y2="176" stroke="#94a3b8"/>
+      <g text-anchor="end" font-weight="700" fill="#132a4a">
+        <text x="234" y="72">Bitcoin</text><text x="234" y="112">MicroStrategy (MSTR)</text><text x="234" y="152">Coinbase</text>
+      </g>
+      <rect x="250" y="56" width="54" height="22" rx="4" fill="#f7931a"/><text x="312" y="72" fill="#a35a06" font-weight="700">−6.8%</text>
+      <rect x="250" y="96" width="24" height="22" rx="4" fill="#627eea"/><text x="282" y="112" fill="#39479c" font-weight="700">−3%</text>
+      <rect x="250" y="136" width="190" height="22" rx="4" fill="#dc4c4c"/><text x="448" y="152" fill="#a92c2c" font-weight="700">−24%</text>
+      <text x="24" y="200" font-size="11.8" fill="#7b8aa0">条长按相对比例绘制：Coinbase 跌幅约为 BTC 的 3.5 倍；持币公司股价并不机械跟随币价（课堂另举：BTC −2% 当日，MSTR 盘前 −5%）。</text>
+      <line x1="580" y1="40" x2="580" y2="210" stroke="#e3e9f2" stroke-dasharray="5 5"/>
+      <text x="606" y="62" font-size="13" font-weight="700" fill="#a92c2c">跌 50% ≠ 涨 50% 回本</text>
+      <g fill="#fff" stroke="#e3e9f2">
+        <rect x="606" y="80" width="66" height="30" rx="7"/><rect x="690" y="80" width="66" height="30" rx="7"/><rect x="774" y="80" width="66" height="30" rx="7"/>
+      </g>
+      <g text-anchor="middle" font-weight="700" fill="#132a4a"><text x="639" y="100">100</text><text x="723" y="100">50</text><text x="807" y="100">75</text></g>
+      <g fill="#7b8aa0" font-size="11" text-anchor="middle"><text x="639" y="126">起点</text><text x="723" y="126">−50%</text><text x="807" y="126">+50% 后</text></g>
+      <path d="M672 95 L686 95" stroke="#dc4c4c" stroke-width="1.8" marker-end="url(#ar5)"/>
+      <path d="M756 95 L770 95" stroke="#2f9e44" stroke-width="1.8" marker-end="url(#ar5b)"/>
+      <text x="606" y="162" font-size="11.8" fill="#a92c2c" font-weight="700">仍亏 25%；要回本需要 +100%</text>
+      <text x="606" y="184" font-size="11.5" fill="#7b8aa0">放大器使股权跌幅与币价不可直接比较。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 6　跌幅对比与回本数学：</b>课堂用这组数字说明「同一冲击、不同结果」；右侧是讲师强调的复利不对称性。<span class="stamp">课堂口径</span></div>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="sec" id="strategy">
+  <div class="sec-h"><span class="n">06</span>比特币储备公司（Strategy / MicroStrategy）：溢价、融资与反身性<small>BITCOIN TREASURY</small></div>
+  <div class="grid2">
+    <div>
+      <h3 class="r">商业模型：不经营业务，只「买币并持有」</h3>
+      <ul>
+        <li>公司唯一资产就是 BTC，靠<b class="k">不断融资 → 不断买币</b>运转；<b>几乎每个月都在融资</b>。</li>
+        <li>三条融资渠道：<b class="k">发债、优先股（preferred stock，介于股债之间）、普通股</b>；不同融资给投资者对公司不同的求偿权（claims）。</li>
+        <li>为什么机构愿意买它的股票？<b class="k">养老金、部分共同基金被限制不能直接买加密资产</b>，只能借这只股票获得 BTC 敞口，于是愿意付出高于 NAV 的市价。</li>
+        <li>课堂视频提到 Stretch 约 11% 固定股息、公司有 40 多亿美元现金可支撑数年、Saylor 持股足以阻止强制重估；也有「Ponzi-like / circular」的公开质疑。讲师口径：只有 BTC 长期年涨约 2% 才玩得转。</li>
+      </ul>
+      <div class="formula"><span class="c">NAV / share</span> = (BTC 市值 − 负债 − 优先股) ÷ 普通股股数
+<span class="c">溢价</span> = (股权市值 − BTC 净资产) ÷ BTC 净资产
+<span class="y">案例</span>：100M / 150M → 溢价 50%；按市值买入的隐含折损 = 1 − 100/150 = <span class="g">33%</span>
+<span class="y">股息来源</span>：BTC 不生息、不派息 → 靠<b>增发新股/融资</b>，新投资者的钱付给老投资者</div>
+    </div>
+    <div>
+      <h3 class="r">下行时发生什么（本讲重点）</h3>
+      <ul>
+        <li>BTC 价格跌 → 持仓原值跌 → 股价跌、<b class="hlr">溢价与 NAV 一起塌</b>；原先「新股民溢价买入让老股民更富」的逻辑反转为负向。</li>
+        <li>股价低了，就<b>很难再用普通股融到钱</b>；但要付股息、员工、税、办公室，就需要现金。</li>
+        <li>若被迫<b class="hlr">卖出 BTC</b>：它本是全球最大持币方之一，卖压会让币价跌得更狠 → 其余储备公司同步下跌（图 5 的回环）。</li>
+        <li>课堂提到 7 月曾卖出约 3,000 枚 BTC，几乎对应过去一年 BTC 的最低价格区域；剩余持仓仍超 54 万枚，公司市值约 640 亿美元（口径为当周举例）。</li>
+      </ul>
+      <div class="warn"><b>与 BTC 本身的区别：</b>持有 BTC 只承担币价风险；持有储备公司股票则额外承担<b>溢价波动、融资能力、股息可持续性、被迫抛售</b>四层风险。讲师还观察到日度回报常不严格跟随 BTC（BTC −2%，MSTR −5%）。</div>
+    </div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 860 300" role="img" aria-label="NAV 溢价与融资循环图">
+      <g font-size="12.5">
+      <text x="24" y="26" font-size="13.5" font-weight="700" fill="#132a4a">NAV 溢价：账面 100M，市场却给 150M</text>
+      <line x1="70" y1="240" x2="430" y2="240" stroke="#94a3b8"/>
+      <rect x="110" y="120" width="100" height="120" rx="6" fill="#627eea"/>
+      <rect x="270" y="60" width="100" height="180" rx="6" fill="#dc4c4c"/>
+      <g text-anchor="middle" font-weight="700" fill="#132a4a"><text x="160" y="112">100M</text><text x="320" y="52">150M</text></g>
+      <g text-anchor="middle" font-size="11.5" fill="#5b6b82"><text x="160" y="262">BTC 净资产 (NAV)</text><text x="320" y="262">股权市值</text></g>
+      <line x1="212" y1="60" x2="368" y2="60" stroke="#dc4c4c" stroke-dasharray="5 4"/>
+      <text x="290" y="82" fill="#a92c2c" font-weight="700" text-anchor="middle">+50M 溢价 = +50%</text>
+      <path d="M212 120 L368 120" stroke="#94a3b8" stroke-dasharray="4 4"/>
+      <text x="290" y="140" fill="#a92c2c" font-weight="700" text-anchor="middle">按市值买入 → 立刻隐含 −33%</text>
+      <text x="24" y="290" font-size="11.5" fill="#7b8aa0">市值溢价在牛市由「新股民溢价认购」推高：老股民 NAV 从 10 → 10.45；下行时溢价消失，逻辑反向。</text>
+      <line x1="452" y1="30" x2="452" y2="280" stroke="#e3e9f2" stroke-dasharray="5 5"/>
+      <text x="480" y="52" font-size="13.5" font-weight="700" fill="#132a4a">融资循环（上行期）</text>
+      <g fill="#fff" stroke="#e3e9f2" stroke-width="1.5">
+        <rect x="480" y="70" width="340" height="40" rx="9"/><rect x="480" y="130" width="340" height="40" rx="9"/>
+        <rect x="480" y="190" width="340" height="40" rx="9"/>
+      </g>
+      <g font-weight="600" fill="#132a4a" text-anchor="middle">
+        <text x="650" y="95">发债 / 优先股 / 普通股 → 融资</text>
+        <text x="650" y="155">用融资资金继续买 BTC → 持仓与 NAV 上升</text>
+        <text x="650" y="215">股价高于 NAV → 更容易再融资（自我强化）</text>
+      </g>
+      <g stroke="#2f9e44" stroke-width="2" marker-end="url(#ar5b)"><line x1="650" y1="112" x2="650" y2="126"/><line x1="650" y1="172" x2="650" y2="186"/></g>
+      <rect x="480" y="244" width="340" height="36" rx="9" fill="#fdecec" stroke="#dc4c4c"/>
+      <text x="650" y="267" font-size="11.8" font-weight="700" fill="#a92c2c" text-anchor="middle">下行反转：溢价消失 + 融资难 + 需要现金 → 卖币</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 7　NAV 溢价与融资循环：</b>柱高按 100 : 150 等比绘制。理解「市值 ≠ 净资产」是回答课堂 premium 计算题的关键，也是理解下行放大器的钥匙。</div>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section class="sec" id="miners">
+  <div class="sec-h"><span class="n">07</span>矿企：成本刚性、算力份额与「转型 AI 云」<small>MINERS &amp; AI PIVOT</small></div>
+  <div class="grid2">
+    <div>
+      <h3>下行期的矿工经济学</h3>
+      <ul>
+        <li>BTC 价格下跌 → 挖矿激励下降，但<b class="k">电费、硬件、算力竞赛</b>照旧要付；别人加算力，你也得跟着加。</li>
+        <li>矿工通常是<b>公司</b>而非个人；拥有全网 1% 算力，大致只能拿到<b>约 1% 的期望奖励份额</b>，而实际奖励随竞争变化。</li>
+        <li>课堂计算：在网络奖励与手续费合计约 1000 万美元/月的口径下，1% 份额约 10 万美元，若月运营成本约 12 万美元，则<b class="hlr">期望利润 −2 万美元</b>。</li>
+        <li>算力/电力投入曲线多年持续上升（2012→2016→2020→2024），近年趋势改变的原因是「发现还能做别的事」。</li>
+      </ul>
+      <div class="formula"><span class="c">矿工期望利润</span> = (自身算力 ÷ 全网算力) × (补贴 + 手续费) − 电力/硬件/运维
+<span class="y">减半题</span>：补贴占 80%、手续费 20%；补贴减半、币价/费收/块数不变
+        → 新总收入 = 40% + 20% = <span class="g">60%</span>，即总收入 <span class="g">−40%</span></div>
+    </div>
+    <div>
+      <h3 class="b">IRIS Energy / IREN：成功转型样本</h3>
+      <ul>
+        <li>澳洲比特币矿企，原本有<b class="k">电力基础设施 + GPU</b>；挖矿行情差时意识到这些资产正好能用于 AI。</li>
+        <li>把算力租给 OpenAI、Microsoft 等做 AI 基础设施：课堂提到<b class="hlg">5 年 97 亿美元合同</b>，而当时公司市值约 109 亿美元——合同额几乎等于市值。</li>
+        <li>股价长期在 1–5 美元徘徊，转型后才改变叙事；市面上还有一批「Leo Cloud computing」类转型公司与相应 ETF，也有市场担心它们还不上债务。</li>
+      </ul>
+      <div class="good"><b>与储备公司的对照：</b>同样是「币价下行受损」，矿企手里有<b>可重新部署的实物资产</b>（电、GPU、场地），因此存在第二条出路；只持有 BTC 的公司没有现金流资产可转。</div>
+    </div>
+  </div>
+  <div class="note"><b>讲师的态度：</b>「I really appreciate this kind of effort to transform themselves」——把矿企转型当作理解企业如何在技术周期中重估自己的案例；同时提醒新技术叙事（十年前 Blockchain、五年前 Metaverse、现在 AI）会轮换，不必把任何一次叙事当成终局。</div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section class="sec" id="stakers">
+  <div class="sec-h"><span class="n">08</span>ETH 质押者：更多 ETH，更少美元<small>CURRENCY RISK</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 300" role="img" aria-label="ETH 质押奖励与币价下跌的美元价值瀑布">
+      <g font-size="12.5">
+      <text x="24" y="26" font-size="13.5" font-weight="700" fill="#132a4a">课堂例题：10 ETH 质押，4% 奖励，ETH 从 $2,000 跌 20% 到 $1,600</text>
+      <line x1="70" y1="238" x2="820" y2="238" stroke="#94a3b8"/>
+      <rect x="110" y="88" width="120" height="150" rx="6" fill="#627eea"/>
+      <rect x="330" y="76" width="120" height="162" rx="6" fill="#7b91ef"/>
+      <rect x="600" y="126" width="120" height="112" rx="6" fill="#dc4c4c"/>
+      <g text-anchor="middle" font-weight="800" fill="#132a4a" font-size="14">
+        <text x="170" y="78">$20,000</text><text x="390" y="66">10.4 ETH</text><text x="660" y="116">$16,640</text>
+      </g>
+      <g text-anchor="middle" font-size="11.5" fill="#5b6b82">
+        <text x="170" y="260">起点 10 ETH × $2,000</text><text x="390" y="260">+4% 质押奖励（ETH 计价）</text><text x="660" y="260">× $1,600 → 美元回报 −16.8%</text>
+      </g>
+      <g stroke="#2f9e44" stroke-width="2" marker-end="url(#ar5b)"><path d="M232 100 C 280 88, 288 84, 326 82"/></g>
+      <text x="280" y="70" fill="#1e7a45" font-size="11.5" font-weight="700" text-anchor="middle">ETH 数量 +4%</text>
+      <g stroke="#dc4c4c" stroke-width="2" marker-end="url(#ar5)"><path d="M452 100 C 520 100, 540 112, 596 120"/></g>
+      <text x="524" y="94" fill="#a92c2c" font-size="11.5" font-weight="700" text-anchor="middle">币价 −20%</text>
+      <rect x="110" y="272" width="610" height="22" rx="6" fill="#fdecec" opacity=".7"/>
+      <text x="415" y="287" font-size="11.5" fill="#a92c2c" text-anchor="middle" font-weight="700">−$3,360 ≈ −16.8%　（即使不做质押，只要持有 ETH 也承担同样的币种风险）</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 8　币种风险瀑布：</b>柱高按美元价值等比绘制。10 × 1.04 × 1600 = 16,640；<b>代币数量增加 ≠ 投资赚钱</b>。课堂选择题中「guarantees」「自动抵消价格波动」「再投资能移除风险」三个说法都被判错：再投资只是买到更多同一种代币，反而<b>加大</b>对 ETH 价格的暴露。</div>
+  </div>
+  <div class="grid2">
+    <div class="box eth"><h4>同源风险：矿工 / 验证者 / 持有人</h4><p>奖励以 BTC 或 ETH 支付，不以美元、人民币支付；最终总要换回法币，而汇率每天大幅波动 → <b class="k">currency risk</b>。可自行跑验证者，也可用服务商（会有费用与运营暴露）。</p></div>
+    <div class="box blue"><h4>现实世界的汇率风险</h4><p>课堂补充：过去一年人民币兑美元从约 <span class="hl2">7.1 → 6.6</span> 升值。把人民币换成港币/美元去投资港股美股，即使资产不跌，换汇这一层也可能亏——<b>同样的 currency risk，只是货币是法币</b>。</p></div>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section class="sec" id="platforms">
+  <div class="sec-h"><span class="n">09</span>交易平台：收入公式、Hyperliquid 与 AML 漏斗<small>EXCHANGES &amp; AML</small></div>
+  <div class="grid2">
+    <div>
+      <h3 class="b">它们赚的是什么钱</h3>
+      <ul>
+        <li><b class="k">Coinbase / OSL / HashKey</b>：中心化金融中介，收服务费、负责托管与运营；香港需 SFC 牌照，Coinbase 不向部分香港用户开放。</li>
+        <li><b class="k">Hyperliquid</b>：Jeff Yan 创立，约 <b>11 人</b>团队，做<b>链上永续合约</b>（on-chain futures），无 KYC，占据 Binance 难以竞争的细分；靠验证者、LP、外部开发者共同支撑。讲师提醒：视频里吹 HYPE「18 美元是底」的人本身持币，别信。</li>
+        <li>为什么能赚这么多：从<b>传统交易所 / 投行 / 银行手里「抢收入」</b>——做传统平台做不到的事。费率被竞争压得很低（0.03%、0.02% 甚至 0.01%），否则用户随时换平台。</li>
+      </ul>
+      <div class="formula"><span class="c">gross fees</span> = 日交易量 × 费率 = 1B × 0.03% = 300,000
+<span class="c">after rebate</span> ≈ 240,000（还要给交易者返佣）
+<span class="c">再扣</span> 员工 / 技术 / 合规 → 利润 ≈ 交易量 ÷ 10000（讲师估计）
+<span class="y">AMM 的 LP</span>：2M 交易额 × 0.3% = 6,000 手续费；占池 5% → 最多 <span class="g">$300</span>（是 fee income，不是投资利润）</div>
+    </div>
+    <div>
+      <h3 class="b">合规侧：AI/ML 识别可疑交易</h3>
+      <p>持牌平台拥有<b class="k">交易历史与账户特征</b>，可训练机器学习模型给可疑活动打标，再由人类分析师复核 flagged cases；存在 <b class="k">false alarms（误报）</b>。</p>
+      <div class="fig" style="margin-top:8px">
+        <svg viewBox="0 0 420 220" role="img" aria-label="可疑交易识别漏斗">
+          <g font-size="12" text-anchor="middle">
+          <path d="M30 26 L390 26 L300 84 L120 84 Z" fill="#eaf2fd" stroke="#2b6cb0"/>
+          <text x="210" y="58" font-weight="700" fill="#17457e">10,000 笔交易（挖掘全量）</text>
+          <path d="M120 90 L300 90 L262 146 L158 146 Z" fill="#dbe8fb" stroke="#2b6cb0"/>
+          <text x="210" y="122" font-weight="700" fill="#17457e">100 笔被模型标记</text>
+          <path d="M158 152 L262 152 L236 204 L184 204 Z" fill="#fdecec" stroke="#dc4c4c"/>
+          <text x="210" y="182" font-weight="700" fill="#a92c2c">20 笔确认可疑</text>
+          <text x="210" y="216" font-size="11" fill="#7b8aa0">中间 80 笔即 false alarms，靠人工复核剔除</text>
+          </g>
+        </svg>
+        <div class="cap"><b>图 9　AML 漏斗：</b>10,000 → 100 → 20，模型把人工工作量压到 1%，但「被标记」不等于「确认犯罪」。</div>
+      </div>
+      <div class="note">香港可做这类新实验（稳定币、加密交易数据建模），内地因监管隔离不可做；这正是课堂上对比两地案例的用意。</div>
+    </div>
+  </div>
+  <div class="warn"><b>下行时平台的两面：</b>交易活跃度下降 → 成交量与费率收入承压；但链上平台因「抢传统机构收入」的结构性优势，未必与币价同幅下跌。牌照、KYC、机器学习风控改变的是<b>合规与运营风险</b>，讲师明确说：监管<b>不消除</b>加密资产的价格风险。</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="sec" id="amm">
+  <div class="sec-h"><span class="n">10</span>AMM 恒定乘积、Layer 2 与 2017 分叉<small>AMM / L2 / FORK</small></div>
+  <div class="grid2">
+    <div>
+      <h3>从订单簿到自动做市</h3>
+      <p>股票交易所靠 ask / bid（如 101 / 99）撮合，要等待对手方；港股大量股票几乎没有流动性、价差巨大、易被操纵。加密市场有上万种币，靠 <b class="k">AMM（automated market maker）</b> 与<b class="k">流动性池</b>直接按定价规则成交：交易者投入 token A、付手续费、拿到 token B，<b>无需等待</b>。LP 提供两种资产赚取手续费，但承担池内资产价值变化的风险，可随时撤出。</p>
+      <div class="formula"><span class="c">恒定乘积</span> x · y = k　（x = ETH 储备，y = USDC 储备）
+<span class="c">初始</span> x=100 ETH, y=200,000 USDC → k=20,000,000；边际价 = 2,000 USDC/ETH
+<span class="y">买 10 ETH</span> x'=90 → y'=k/90=222,222.22 → 支付 <span class="g">22,222.22 USDC</span>，均价 2,222.22
+<span class="y">成交后边际价</span> = y'/x' ≈ <span class="g">2,469 USDC/ETH</span>（价格被推高）
+<span class="y">深池 1,000 ETH</span>：买 10 ETH 均价仅 <span class="g">2,020.20</span> → 滑点几乎消失</div>
+      <p>池越浅，单笔交易越容易改变价格；一旦偏离外部价格，<b class="k">套利者 arbitrageurs</b> 就会反向交易把价格拉回，即「一价定理」。开发者/接口提供接入，另有 protocol fee 与 interface fee。</p>
+    </div>
+    <div>
+      <h3 class="e">效率升级与分叉</h3>
+      <ul>
+        <li><b class="k">Layer 2 / batching / rollups</b>：把多笔交易打包成一批处理，摊薄每笔的数据与处理成本，提升以太坊效率、降低费用（用户仍需为处理与数据付费）。</li>
+        <li>对照 BTC：区块容量小、效率低，想快就加费；这正是 2017 年 <b class="k">BCH 分叉</b> 的起因——一群人主张改交易处理规则、提高吞吐。</li>
+        <li>分叉后两条链<b class="k">共享此前全部历史</b>（改历史要让前后哈希一致，长链几乎不可能篡改），但遵循不同规则、形成<b>完全独立的价格</b>；课堂展示 BCH 交易量约 340 万、价格很低，「你几乎听不到 BCH 了」。</li>
+        <li>Solana 等新链主打更高的交易效率；<b>token sale ≠ 股权发行</b>（见 §12）。</li>
+      </ul>
+      <div class="note">智能合约若写错地址（oracle / data 出错），依然会「按错误数据正确付款」，且去中心化系统里没人能帮你找包裹或撤销——与京东 / 滴滴由中心化组织者兜底形成对照。</div>
+    </div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 860 390" role="img" aria-label="AMM 恒定乘积曲线与池深滑点对比" id="ammSvg">
+      <g font-size="12" fill="#334155">
+      <text x="24" y="24" font-size="13.5" font-weight="700" fill="#132a4a">恒定乘积曲线 x · y = k = 20,000,000</text>
+      <g stroke="#eef2f8"><line x1="70" y1="80" x2="540" y2="80"/><line x1="70" y1="140" x2="540" y2="140"/><line x1="70" y1="200" x2="540" y2="200"/><line x1="70" y1="260" x2="540" y2="260"/></g>
+      <line x1="70" y1="320" x2="540" y2="320" stroke="#94a3b8"/><line x1="70" y1="46" x2="70" y2="320" stroke="#94a3b8"/>
+      <text x="30" y="50" font-size="11" fill="#7b8aa0">1.0M</text><text x="30" y="187" font-size="11" fill="#7b8aa0">0.5M</text><text x="44" y="324" font-size="11" fill="#7b8aa0">0</text>
+      <text x="76" y="42" font-size="11" fill="#7b8aa0" >USDC 储备 y</text>
+      <text x="470" y="340" font-size="11" fill="#7b8aa0">ETH 储备 x</text>
+      <polyline id="ammCurve" fill="none" stroke="#627eea" stroke-width="3"/>
+      <circle cx="279" cy="265" r="6" fill="#2b6cb0"/><text x="291" y="288" font-size="11.5" fill="#17457e" font-weight="700">初始 (100, 200k)</text>
+      <circle cx="253" cy="259" r="6" fill="#dc4c4c"/><text x="120" y="238" font-size="11.5" fill="#a92c2c" font-weight="700">买 10 ETH 后 (90, 222k)</text>
+      <path d="M273 263 L259 260" stroke="#dc4c4c" stroke-width="2" marker-end="url(#ar5)"/>
+      <text x="100" y="370" font-size="11.3" fill="#7b8aa0">曲线由 JS 按 y = k / x 逐点计算绘制；沿曲线左移即「ETH 变少、USDC 变多」＝价格被推高，套利者再把它拉回外部价。</text>
+      <!-- 右侧滑点对比 -->
+      <line x1="566" y1="40" x2="566" y2="350" stroke="#e3e9f2" stroke-dasharray="5 5"/>
+      <text x="592" y="60" font-size="13" font-weight="700" fill="#132a4a">同样买 10 ETH，池深决定滑点</text>
+      <g font-size="11.5" fill="#5b6b82"><text x="592" y="98">浅池 100 ETH</text><text x="592" y="168">深池 1,000 ETH</text><text x="592" y="238">基准边际价</text></g>
+      <rect x="592" y="108" width="222" height="22" rx="4" fill="#dc4c4c"/><text x="806" y="124" text-anchor="end" font-weight="700" style="fill:#fff">均价 2,222.22</text>
+      <rect x="592" y="178" width="202" height="22" rx="4" fill="#627eea"/><text x="786" y="194" text-anchor="end" font-weight="700" style="fill:#fff">均价 2,020.20</text>
+      <rect x="592" y="248" width="200" height="22" rx="4" fill="#94a3b8"/><text x="784" y="264" text-anchor="end" font-weight="700" style="fill:#fff">2,000</text>
+      <text x="592" y="308" font-size="11.5" fill="#7b8aa0">条长按相对价格绘制；深池单笔交易几乎不改价。</text>
+      <text x="592" y="330" font-size="11.5" fill="#7b8aa0">LP 收入 = 交易额 × 费率 × 池份额（$300）。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 10　AMM 曲线与滑点（代码按 x·y=k 计算）：</b>自动定价规则替代订单撮合；池越深，价格越稳，套利空间越小。<span class="stamp">课堂口径：成交后边际价按恒定乘积推算 ≈2,469；讲师口述数字有 ASR 含混处</span></div>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="sec" id="fees">
+  <div class="sec-h"><span class="n">11</span>手续费、7×24 与「合法用途」<small>FEES &amp; USE CASES</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 250" role="img" aria-label="链上手续费占比与银行电汇成本对比">
+      <g font-size="12.5">
+      <text x="24" y="26" font-size="13.5" font-weight="700" fill="#132a4a">固定 $2 网络费（0.001 ETH × $2,000），占转账金额的比例</text>
+      <g fill="#5b6b82"><text x="24" y="72">转 $20</text><text x="24" y="122">转 $500</text><text x="24" y="172">银行电汇（≥203 HKD）</text></g>
+      <rect x="200" y="54" width="600" height="26" rx="5" fill="#f0f4fa"/>
+      <rect x="200" y="54" width="600" height="26" rx="5" fill="#dc4c4c"/>
+      <text x="790" y="72" font-weight="700" text-anchor="end" font-size="11.5" style="fill:#fff">10% · 小额不划算</text>
+      <rect x="200" y="104" width="600" height="26" rx="5" fill="#f0f4fa"/>
+      <rect x="200" y="104" width="24" height="26" rx="4" fill="#2f9e44"/>
+      <text x="234" y="122" fill="#1e7a45" font-weight="700">0.4% · 大额优势明显</text>
+      <rect x="200" y="154" width="600" height="26" rx="5" fill="#f0f4fa"/>
+      <rect x="200" y="154" width="312" height="26" rx="5" fill="#f7931a" opacity=".8"/>
+      <text x="522" y="172" fill="#a35a06" font-weight="700">约 $26 起的固定成本 + 只在工作日 9–5</text>
+      <text x="24" y="216" font-size="11.8" fill="#7b8aa0">结论：链上费率仍远低于银行电汇，尤其适合高频、跨境、小额以上的频繁国际贸易结算（USDC / USDT 稳定币）。</text>
+      <text x="24" y="238" font-size="11.8" fill="#7b8aa0">另有两项优势：7×24 随时转账；绕过 SWIFT / CIPS 对受制裁地区（俄罗斯、伊朗）的限制。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 11　费用结构：</b>链上费用是「按笔近似固定」，银行电汇是「固定高成本 + 营业时间限制」；所以金额越大、频次越高，链上越有优势。<span class="stamp">课堂口径：203 港元为讲师举例</span></div>
+  </div>
+  <div class="grid3">
+    <div class="box blue"><h4>低成本</h4><p>频繁跨境收付款的贸易商，最适合用稳定币结算；稳定币 USDC 报价约 <b class="k">0.9998</b> 美元，1 USDC ≈ 1 USD。</p></div>
+    <div class="box green"><h4>全天候</h4><p>银行只在工作日 9–5（甚至 9–4）运转；链上周末、夜里都能转。</p></div>
+    <div class="box red"><h4>绕开制裁 / 非法用途</h4><p>既能是「合法需求」，也是犯罪与非法转移的通道；不可追踪是去中心化金融的<b>负外部性</b>，也是各国监管与禁令的核心理由。</p></div>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="sec" id="contracts">
+  <div class="sec-h"><span class="n">12</span>智能合约、NFT、ICO 与 Trump Memecoin<small>CONTRACTS / NFT / ICO</small></div>
+  <div class="fig">
+    <svg viewBox="0 0 860 260" role="img" aria-label="智能合约条件支付时序图">
+      <defs><marker id="ar12" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 z" fill="#2b6cb0"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+      <text x="24" y="24" font-size="13.5" font-weight="700" fill="#132a4a" text-anchor="start">条件触发的供应商付款：买家预存 10,000 USDC → 打勾确认收货 → 合约自动放款</text>
+      <g fill="#7b8aa0" font-size="11.5" text-anchor="start"><text x="24" y="72">买家</text><text x="24" y="132">智能合约</text><text x="24" y="192">供应商</text></g>
+      <g stroke="#e3e9f2"><line x1="100" y1="66" x2="830" y2="66"/><line x1="100" y1="126" x2="830" y2="126"/><line x1="100" y1="186" x2="830" y2="186"/></g>
+      <g fill="#eaf2fd" stroke="#2b6cb0">
+        <rect x="120" y="52" width="150" height="28" rx="7"/><rect x="330" y="52" width="150" height="28" rx="7"/>
+        <rect x="190" y="112" width="180" height="28" rx="7"/><rect x="520" y="112" width="180" height="28" rx="7"/>
+        <rect x="380" y="172" width="150" height="28" rx="7"/><rect x="620" y="172" width="150" height="28" rx="7"/>
+      </g>
+      <g fill="#132a4a" font-size="11.3" font-weight="600">
+        <text x="195" y="71">预存 10,000 USDC</text><text x="405" y="71">收货打勾（触发条件）</text>
+        <text x="280" y="131">托管资金 / 检查条件</text><text x="610" y="131">条件满足 → 自动转账</text>
+        <text x="455" y="191">发货 / 交付</text><text x="695" y="191">收到 10,000 USDC</text>
+      </g>
+      <g stroke="#2b6cb0" stroke-width="1.8" marker-end="url(#ar12)" fill="none">
+        <line x1="195" y1="82" x2="250" y2="110"/><line x1="455" y1="172" x2="420" y2="142"/>
+        <line x1="405" y1="82" x2="560" y2="110"/><line x1="630" y1="142" x2="690" y2="170"/>
+      </g>
+      <rect x="120" y="216" width="700" height="32" rx="8" fill="#fff3e0" stroke="#f7931a"/>
+      <text x="470" y="237" font-size="11.5" fill="#8a4b00" font-weight="700">京东 / 滴滴：中心化组织者担保「几天后一定付款」；去中心化合约：无人可申诉、无人帮查件</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 12　智能合约时序：</b>可编程账本上的程序，条件满足即执行（如「明天下雨就付你 1 ETH」的打赌、拍卖结算）。<b>「正确执行」不等于「结果正确」</b>：数据/地址写错，付款照样发生。</div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>NFT、股权与代币的界线</h3>
+      <ul>
+        <li>NFT 拍卖例题：Alex 出 100 → Bob 出 120（Alex 撤回）→ Charlie 出 110 被拒；到期结算交易把 NFT 转给 Bob、120 USDC 给卖家。卖家<b>不能</b>收钱不交货，合约自动执行。</li>
+        <li>但 Bob 拿到的是<b class="k">链上所有权</b>：现实世界谁都能用那张猴子图，<b>不授予链外版权</b>。「谁拥有？Bob；谁能用？所有人」。</li>
+        <li><b class="k">股权</b>不止是所有权，还附带对公司的合同权利与现金流；<b>NFT / 服务型代币 / 治理代币</b>要看它买的是什么服务、能影响什么决策、有无现金流。<b>token sale ≠ share issue</b>。</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="r">ICO 与迷因币：叙事的代价</h3>
+      <ul>
+        <li><b class="k">ICO（Initial Coin Offering）</b>＝加密版 IPO，2017–2018 募资数十亿美元；课堂引用研究：约 <b class="hlr">80%</b> 的 2017 年 ICO 是骗局，创始人卷款消失（exit scam）。</li>
+        <li>讲师的「电影梦」类比：发行一枚币，承诺未来能坐第一排看我主演的电影并拿签名——若电影永不存在，就是骗局；即便存在，你也不拥有电影、不分享收入。</li>
+        <li>Trump 家族相关迷因币：课堂口径<b>从 $73 跌到 $1.76</b>，被用于「变相给 Trump 家族送钱」；反观 Elon Musk 推的狗狗币跌幅小得多。CLARITY Act 未通过也曾影响第四季度预期。</li>
+        <li>技术叙事轮换：十年前 Blockchain、五年前 Metaverse、现在 AI；讲师提醒「nothing will change your life」，看公司仍要看交易量、现金流与能持续多久（他甚至猜 Hyperliquid 两三年后可能消失）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="sec" id="quiz">
+  <div class="sec-h"><span class="n">13</span>课堂计算题速练（点开看答案）<small>QUICK DRILL</small></div>
+  <details><summary><span class="qbadge">Q1</span>持币公司溢价：持 1 亿美元 BTC，股权市值 1.5 亿美元，无其他资产负债。股东相对其 BTC 持仓付了多少溢价？</summary>
+  <div class="ans">溢价 = (150 − 100) / 100 = <b class="hl">50%</b>（相对净资产）；换个问法「按市值买入隐含多少折损」＝ 1 − 100/150 = <b class="hlr">33%</b>。NAV/share 例题：100M ÷ 10M 股 = 10 美元/股；新股民以 15 美元溢价认购，把老股民 NAV 抬到 10.45。愿意付溢价的原因：<b>机构受限不能直接买 BTC</b>，只能买这只股票获得敞口。</div></details>
+  <details><summary><span class="qbadge">Q2</span>减半与矿工收入：补贴占矿工收入 80%、手续费占 20%；补贴减半，币价、手续费收入、区块数不变，总收入变化多少？</summary>
+  <div class="ans">补贴变为 40%，手续费仍 20%，新总收入 = 60%，即 <b class="hlr">下降 40%</b>。延伸：矿工为何仍愿意做？因为拒绝就没有份额；但需覆盖电力/硬件，若期望利润为负就会退出或转型（§07）。</div></details>
+  <details><summary><span class="qbadge">Q3</span>质押题：10 ETH（$2,000/枚），质押奖励 4%，同期 ETH 跌 20% 到 $1,600，以美元计的投资表现？</summary>
+  <div class="ans">ETH 数量 10 × 1.04 = 10.4（+4%）；美元价值 10.4 × 1,600 = <b class="hlr">$16,640</b>，相对起点 $20,000 约 <b class="hlr">−16.8%</b>（讲师口径「negative 16%」）。错误选项辨析：奖励<b>不保证</b>正回报；ETH 计价的固定奖励<b>不会自动抵消</b>价格波动；再投资奖励只是买入更多同一代币，<b>加大</b>而非移除 ETH 价格敞口。即使不质押，持币本身也承担币种风险。</div></details>
+  <details><summary><span class="qbadge">Q4</span>挖矿期望：某矿工维持全网 1% 算力，全网奖励+手续费约 1,000 万美元/月，月运营成本约 12 万美元，期望利润？</summary>
+  <div class="ans">期望奖励份额 ≈ 1% × 10M = 10 万美元；10 − 12 = <b class="hlr">−2 万美元</b>。要点：算力份额只决定<b>期望</b>份额，实际奖励随他人算力变化而变动，且成本刚性。<span class="stamp">课堂口径：转写中成本数字有 ASR 含混，按讲师结论 −20,000 记</span></div></details>
+  <details><summary><span class="qbadge">Q5</span>AMM：池内 100 ETH + 200,000 USDC，有人买 10 ETH，需付多少 USDC？成交后价格如何？</summary>
+  <div class="ans">k = 100 × 200,000 = 20,000,000；x′ = 90 → y′ = 20,000,000 / 90 = 222,222.22；支付 = 222,222.22 − 200,000 = <b class="hl">22,222.22 USDC</b>，均价 2,222.22；成交后边际价 = y′/x′ ≈ <b class="hl">2,469 USDC/ETH</b>。若池深 1,000 ETH（y=2,000,000），同样买 10 ETH 均价仅 2,020.20。价格偏离外部价时套利者会把价格拉回（一价定理）。LP 例题：2M × 0.3% = 6,000，占池 5% → 最多 $300，且是<b>费收入</b>不是投资利润。</div></details>
+  <details><summary><span class="qbadge">Q6</span>手续费占比：网络费 0.001 ETH、ETH=$2,000，转 $20 与 $500 各占比多少？</summary>
+  <div class="ans">美元费用 ≈ $2；转 $20 → <b class="hlr">10%</b>；转 $500 → <b class="hlg">0.4%</b>。结论：链上费用按笔近似固定，金额越大越划算，且仍低于银行电汇（课堂举例 ≥203 港元 + 仅工作日营业）。</div></details>
+  <details><summary><span class="qbadge">Q7</span>概念快问：NFT 买到的是什么？BCH 分叉后两条链什么相同、什么不同？</summary>
+  <div class="ans">NFT 只给<b>链上所有权</b>，不授予链外版权，也不像股权那样附带公司现金流与合同权利；「谁拥有？Bob；谁能用？所有人」。BCH 分叉后两条链<b>共享此前的历史</b>（长链哈希几乎无法篡改），但<b>交易规则不同、价格各自独立</b>；BCH 主张提高吞吐，如今交易量与价格都很低。</div></details>
+  <div class="note"><b>考试形式提示（课堂口述）：</b>计算题数字都很简单、不用计算器；短答题（short answer）讲师明说<b>没有标准答案</b>，写要点即可、不要写太长。</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="sec" id="glossary">
+  <div class="sec-h"><span class="n">14</span>易错点清单与术语表<small>PITFALLS &amp; GLOSSARY</small></div>
+  <div class="grid2">
+    <div>
+      <h3 class="r">最容易丢分的 8 个判断</h3>
+      <ol>
+        <li>稀缺性限制供给，<b>不保证</b>需求或价格上涨。</li>
+        <li>BTC 有 max supply；<b>ETH、USDT 只有 total supply</b>。</li>
+        <li>丢私钥 = 资产永久卡在链上，<b>不会转移给别人</b>；银行密码可找回。</li>
+        <li>奖励以代币支付 → <b>币种风险</b>；ETH 数量变多 ≠ 美元赚钱。</li>
+        <li>用户付的手续费 ≠ 验证者全部收入（含 tips；部分 ETH 被 burn）。</li>
+        <li>监管 / 牌照 / KYC / ML 风控<b>不消除价格风险</b>。</li>
+        <li>市值 ≠ NAV；溢价会消失，跌 50% 后涨 50% 仍亏 25%。</li>
+        <li>NFT 是链上所有权，<b>不是</b>版权，<b>也不是</b>股权；token sale ≠ share issue。</li>
+      </ol>
+    </div>
+    <div>
+      <h3>术语速查</h3>
+      <table>
+        <tr><th>术语</th><th>一句话</th></tr>
+        <tr><td>Max / Total supply</td><td>最大供给上限 / 当前总供给（ETH 约 1.20–1.22 亿）</td></tr>
+        <tr><td>Block subsidy</td><td>区块补贴，新增 BTC 唯一来源，每 210,000 块减半</td></tr>
+        <tr><td>Self custody</td><td>自托管：私钥控制资产，钱包只是签名工具</td></tr>
+        <tr><td>PoW / PoS</td><td>算力解难题 / 质押 ETH 当验证者（可罚没）</td></tr>
+        <tr><td>Burn / Tips</td><td>燃烧移除 ETH / 给验证者的小费</td></tr>
+        <tr><td>NAV / Premium</td><td>每股净资产 / 市值相对净资产的溢价</td></tr>
+        <tr><td>Currency risk</td><td>以另一种货币衡量收益时的汇率风险</td></tr>
+        <tr><td>AMM / LP / Arbitrageur</td><td>自动做市 / 流动性提供者 / 把价格拉回外部价的套利者</td></tr>
+        <tr><td>Layer 2 / Rollups</td><td>打包批处理多笔交易以降费提速</td></tr>
+        <tr><td>ICO / NFT / USDC</td><td>首次代币发行 / 链上所有权凭证 / ≈1 美元的稳定币</td></tr>
+        <tr><td>SFC / PBOC / CLARITY Act</td><td>香港牌照监管 / 内地禁令 / 美国未通过的加密规则法案</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="warn"><b>口径说明：</b>本页全部数据、价格、跌幅、公司案例与法案状态均来自该次课堂转写，属<b>讲师当周举例与口述口径</b>，不是实时行情或投资建议；转写中的 ASR 明显误差（如 "21 billion"、"24/40 年"、部分金额）已按全课一致逻辑统一为 21 million、约 2140 年等，并在相应图注中标出。图表均为示意或按课堂数字等比绘制的代码图形。</div>
+</section>
+
+<footer>基于《week7 加密货币下行影响相关企业》课堂录音转写整理 · 图由内联 SVG / JavaScript 代码绘制 · 单文件离线可用</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  // 图 10：按 x*y=k 逐点计算并绘制恒定乘积曲线（代码绘图）
+  var poly=document.getElementById('ammCurve');
+  if(poly){
+    var k=20000000, pts=[];
+    var X=function(x){return 70+(x-20)/(200-20)*470;};
+    var Y=function(y){return 320-y/1000000*274;};
+    for(var x=20;x<=200;x+=1.5){var y=k/x;pts.push(X(x).toFixed(1)+','+Y(y).toFixed(1));}
+    poly.setAttribute('points',pts.join(' '));
+  }
+  // 目录高亮
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('on');});
+          var a=map[e.target.id];if(a){a.classList.add('on');}
+        }
+      });
+    },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+    document.querySelectorAll('section.sec').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>

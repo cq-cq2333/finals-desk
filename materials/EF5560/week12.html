@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12 复习页｜借贷、智能投顾与安全</title>
+<style>
+:root{
+  --ink:#1b2738; --muted:#5c6b81; --bg:#f4f6fb; --card:#ffffff;
+  --brand:#17497e; --brand2:#2f6fb5; --orange:#e07a3f; --teal:#0d8b87;
+  --red:#c0453b; --purple:#6b52b0; --line:#dde4ee; --soft:#eef3fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--brand2);text-decoration:none}
+a:hover{text-decoration:underline}
+/* 进度条 */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand2),var(--teal));z-index:99}
+/* 页头 */
+.hero{background:linear-gradient(135deg,#12365f 0%,#17497e 55%,#186a7a 100%);color:#fff;padding:38px 40px 32px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 65%)}
+.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.8;text-transform:uppercase}
+.hero h1{margin:8px 0 6px;font-size:30px;letter-spacing:.5px}
+.hero p{margin:0;opacity:.9;max-width:820px;font-size:14px}
+.chips{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+  padding:3px 12px;font-size:12px}
+/* 布局 */
+.wrap{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:238px 1fr;gap:28px;padding:26px 28px 80px}
+.toc{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:16px 12px;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 2px 12px rgba(20,40,80,.04)}
+.toc h3{margin:2px 8px 10px;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.toc a{display:block;padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted);border-left:3px solid transparent}
+.toc a:hover{background:var(--soft);text-decoration:none;color:var(--brand)}
+.toc a.on{background:var(--soft);color:var(--brand);font-weight:700;border-left-color:var(--brand2)}
+.toc .sub{padding-left:22px;font-size:12px}
+main{min-width:0}
+section{margin:0 0 34px;scroll-margin-top:18px}
+h2{font-size:22px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--brand);color:#fff;font-size:13px;width:28px;height:28px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+h3{font-size:16px;margin:22px 0 8px;color:var(--brand)}
+h3:before{content:"";display:inline-block;width:5px;height:15px;background:var(--orange);border-radius:3px;margin-right:8px;vertical-align:-2px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;
+  box-shadow:0 2px 12px rgba(20,40,80,.04)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ul,ol{margin:8px 0 8px 20px;padding:0}
+li{margin:5px 0}
+b,strong{color:#122c4b}
+.k{color:var(--brand2);font-weight:700}
+.hero .k{color:#a9ecde}
+.en{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:var(--soft);
+  padding:1px 5px;border-radius:5px;color:#344f74}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);
+  background:var(--soft);color:var(--muted);margin-right:6px}
+.tag.exam{background:#fff1e8;border-color:#f3c9ac;color:#a9521d}
+.tag.risk{background:#fdeceb;border-color:#f0c3bf;color:#a3332a}
+.tag.ai{background:#f1ecfb;border-color:#d7c9f2;color:#5b3f9e}
+.callout{border-left:4px solid var(--brand2);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.callout.warn{border-color:var(--orange);background:#fff5ee}
+.callout.risk{border-color:var(--red);background:#fdf0ef}
+.callout.exam{border-color:var(--purple);background:#f5f1fd}
+.callout .ct{font-weight:700;display:block;margin-bottom:2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:700;color:var(--brand)}
+.tbl tr:nth-child(even) td{background:#fbfcfe}
+/* 图 */
+.fig{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 2px 12px rgba(20,40,80,.04)}
+.fig .hd{padding:9px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12.5px;
+  font-weight:700;color:var(--brand);letter-spacing:.02em}
+.fig svg{display:block;width:100%;height:auto;background:#fff}
+.fig .cap{padding:9px 16px 12px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line)}
+.fig .cap b{color:var(--teal)}
+svg text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  font-size:13px;fill:#233449}
+svg .s{font-size:11.5px;fill:#66788f}
+svg .h{font-size:14px;font-weight:700}
+svg .w{font-size:13px;fill:#fff;font-weight:700}
+svg .box{fill:#fff;stroke:#cbd7e6;stroke-width:1.4}
+svg .fill-b{fill:#e8f1fb;stroke:#9dbde0}
+svg .fill-t{fill:#e4f4f2;stroke:#8fcfc9}
+svg .fill-o{fill:#fdeee2;stroke:#efb88c}
+svg .fill-r{fill:#fbe9e7;stroke:#e5aaa4}
+svg .fill-p{fill:#efeaf9;stroke:#c3b1e8}
+svg .fill-g{fill:#f1f4f8;stroke:#ccd5e2}
+svg .arr{stroke:#8fa2ba;stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+svg .arrO{stroke:var(--orange);stroke-width:2;fill:none;marker-end:url(#arrowO)}
+svg .arrR{stroke:var(--red);stroke-width:2;fill:none;marker-end:url(#arrowR)}
+svg .arrT{stroke:var(--teal);stroke-width:2;fill:none;marker-end:url(#arrowT)}
+svg .ln{stroke:#cbd7e6;stroke-width:1.2;fill:none}
+svg .dash{stroke:#a9b8cc;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+svg .axis{stroke:#9aabc0;stroke-width:1.2}
+/* 时间线 */
+.tl{list-style:none;margin:10px 0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 12px;padding-left:8px}
+.tl li:before{content:"";position:absolute;left:-28px;top:9px;width:10px;height:10px;border-radius:50%;
+  background:var(--brand2);border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.tl .dt{font-weight:700;color:var(--brand);font-size:13px}
+.tl .ds{font-size:13px;color:var(--muted)}
+/* 自测 */
+details.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:10px 14px}
+details.q summary{cursor:pointer;font-weight:600;font-size:14px}
+details.q .ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;color:#33465e}
+footer{background:#122c4b;color:#cfdcec;padding:24px 40px;font-size:13px}
+footer b{color:#fff}
+#top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;border:none;
+  background:var(--brand);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:18px;display:none}
+@media (max-width:960px){.wrap{grid-template-columns:1fr}.toc{position:static;max-height:none}.grid2,.grid3{grid-template-columns:1fr}}
+@media print{.toc,#top,#bar{display:none}.wrap{display:block;padding:0}.hero{background:#17497e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.fig{break-inside:avoid;box-shadow:none}section{break-inside:auto}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8fa2ba"/></marker>
+<marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e07a3f"/></marker>
+<marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0453b"/></marker>
+<marker id="arrowT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0d8b87"/></marker>
+</defs></svg>
+
+<header class="hero">
+  <div class="kicker">FINTECH · WEEK 12 · REVIEW SHEET</div>
+  <h1>借贷、智能投顾与安全</h1>
+  <p>一份把 2 小时 15 分课堂转写压成「考点 + 图」的复习页。主线只有一句：技术让金融更快，但<span class="k">借贷仍是借贷</span>——信用风险、合规责任、系统韧性一样都没少，只是换了承担者与工具。</p>
+  <div class="chips"><span class="chip">Invoice Finance</span><span class="chip">Digital Lending</span><span class="chip">Robo Advisory</span><span class="chip">Cyber Security</span><span class="chip">RegTech / KYC</span><span class="chip">LLM &amp; Textual Analysis</span><span class="chip">纯代码绘图 · 单文件离线可用</span></div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <h3>目录</h3>
+  <a href="#s0">00 考前速查</a>
+  <a href="#s1">01 发票融资与共享账本</a>
+  <a href="#s2">02 数字借贷与嵌入式金融</a>
+  <a href="#s3">03 信用评估、利润与压力</a>
+  <a href="#s4">04 两类借贷模型与出资方</a>
+  <a href="#s5">05 智能投顾 Robo Advisory</a>
+  <a href="#s6">06 网络安全与操作韧性</a>
+  <a href="#s7">07 RegTech / KYC / 合规科技</a>
+  <a href="#s8">08 LLM 与文本分析</a>
+  <a href="#s9">09 自测 · 速查 · 校勘</a>
+</nav>
+
+<main>
+<!-- ============ 00 ============ -->
+<section id="s0">
+<h2><span class="n">00</span>考前速查：先把不考的划掉</h2>
+<div class="card">
+  <p><span class="tag exam">范围</span>老师把 Lecture 12 从约 54 页压到约 <b>40 页</b>，删掉约 14 页；<b>删掉的内容不会出现在考试</b>，留下来的「might show up in exam」。合规条文本身「promise that you will not be tested for this boring rules」，但<b>案例逻辑会考</b>。[17:00–17:32 / 07:41]</p>
+  <p><span class="tag exam">权重</span>期末 <b>前五讲约 45%</b>、<b>后七讲约 55%</b>；所有题目都基于 slides。预计 100–110 分钟可交卷，不用满 2 小时，离场请安静。[2:09:47 / 2:14:36]</p>
+  <p><span class="tag ai">明确有题</span>LLM / 文本分析原本想删，<b>因为期末有一道相关题所以保留</b>；只有约 4 页，别漏掉。[2:01:48]</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 0 · 考试权重与复习投入建议（代码绘制）</div>
+  <svg viewBox="0 0 860 150" role="img" aria-label="考试权重条形图">
+    <text x="24" y="34" class="h">期末题目来源占比</text>
+    <rect x="24" y="52" width="370" height="34" rx="6" class="fill-b"/>
+    <rect x="394" y="52" width="442" height="34" rx="6" class="fill-t"/>
+    <text x="40" y="75" class="h" fill="#17497e">前五讲 ≈ 45%</text>
+    <text x="410" y="75" class="h" fill="#0d8b87">后七讲 ≈ 55%（含本讲）</text>
+    <text x="24" y="112" class="s">删掉的 14 页不考 → 剩下的都可能考；LLM 4 页明确有题；合规「条文」不考，但案例与分工逻辑考</text>
+    <text x="24" y="134" class="s">复习法：把 slides / syllabus 放进 AI 让它按题目要求自查（老师自己就是这么建议的）</text>
+  </svg>
+  <div class="cap"><b>读图：</b>本讲属于「后七讲」的 55% 区间，且是最后一讲，案例题密度高。</div>
+</div>
+
+<h3>关键日期与待办</h3>
+<div class="card">
+<ul class="tl">
+  <li><span class="dt">本周日</span> <span class="ds">提交第二次作业（Assignment 2）；TA 同日有 office hour，考试/作业疑问去这里问，syllabus 里有全部答案与 Zoom 链接。</span></li>
+  <li><span class="dt">下周（日期 17）</span> <span class="ds">期末考试（转写只说 "exam will be scheduled on 17"）。</span></li>
+  <li><span class="dt">下周日</span> <span class="ds">TA Tutorial（会录视频，老师视需求决定是否保留）。</span></li>
+  <li><span class="dt">12 月底 / 年底</span> <span class="ds">面向全体 CB 硕士的 Zoom 说明会：第二学年选项、5 所大学 / 3 座城市（北京、深圳、上海）的准入与名额问题统一答复；同时发 1 月 12 日讲座的报名邮件。</span></li>
+  <li><span class="dt">1 月 12 日（周二）下午 3–4 点</span> <span class="ds">银行/监管代表团讲座三题：反诈骗、银行系统现在有哪些岗位、如何准备金融岗位求职。</span></li>
+  <li><span class="dt">随时</span> <span class="ds">Student helper 与 AI shop videos 招募（倾向本班常见面孔的學生）；老师明确「别再发邮件问第二学年」，年底统一答。</span></li>
+</ul>
+</div>
+
+<div class="callout warn"><span class="ct">作业格式＝分数</span>
+Assignment 2 改交<b>在家录制的视频</b>（不做线下展示：去年大家照稿念很尴尬，且国庆假期砍掉一次课，共 12 讲）。要求：<b>无密码的视频链接</b>（转写作 "Tang Tang video link"）、按 syllabus 的格式；不按格式 TA 和老师很难读取，会低分。TA 与老师会用 AI 辅助批改视频；提交前先让 AI 依据评分要求的 7 条自评一遍。[2:11:21–2:14:08]</div>
+
+<div class="callout risk"><span class="ct">与成绩无关但后果最大</span>
+频繁深港往返的同学务必出勤：学位由 CTU 颁发，但<b>能否在内地认证是另一回事</b>，认证很可能看在港停留天数；入境处有通关记录，签到表也盖不住。一旦不能认证「no one can help」，学校只能发免责提醒。[00:01–03:15]</div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+<h2><span class="n">01</span>发票融资 Invoice Finance：折价、抵押与共享账本</h2>
+<div class="card">
+<p><b>场景</b>：Alex 向零售商发货，不立即收钱，拿到一张 <b>100 万、60 天到期</b>的发票；她现在就要钱付员工和供应商。这张发票<span class="k">不值 100 万</span>——零售商可能 60 天后不付，存在违约（credit risk）。[11:24–12:37]</p>
+<p><b>银行 A 折价买断</b>整笔 payment claim，折价必须包含两块：<span class="k">① 60 天的时间价值</span>（现在拿钱）；<span class="k">② 信用风险</span>（零售商可能不付）。课堂举例折到约 95%。[12:37–12:56]</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 1 · 同一张发票的两条融资路径</div>
+  <svg viewBox="0 0 880 330" role="img" aria-label="发票融资双路径流程图">
+    <rect x="24" y="120" width="160" height="76" rx="10" class="box fill-o"/>
+    <text x="104" y="148" text-anchor="middle" class="h">Alex</text>
+    <text x="104" y="169" text-anchor="middle" class="s">发货 / 持有 100 万发票</text>
+    <text x="104" y="186" text-anchor="middle" class="s">60 天后到期，现在要用钱</text>
+
+    <path class="arr" d="M184 145 C230 145 240 76 286 76"/>
+    <path class="arr" d="M184 172 C230 172 240 250 286 250"/>
+
+    <rect x="286" y="34" width="196" height="82" rx="10" class="box fill-b"/>
+    <text x="384" y="58" text-anchor="middle" class="h">路径 ① 折价买断</text>
+    <text x="384" y="79" text-anchor="middle" class="s">Bank A 买下整笔 claim</text>
+    <text x="384" y="98" text-anchor="middle" class="s">折价 = 时间价值 + 信用风险</text>
+
+    <rect x="286" y="212" width="196" height="82" rx="10" class="box fill-t"/>
+    <text x="384" y="236" text-anchor="middle" class="h">路径 ② 抵押贷款</text>
+    <text x="384" y="257" text-anchor="middle" class="s">以应收账款作抵押</text>
+    <text x="384" y="276" text-anchor="middle" class="s">Alex 仍要付利息</text>
+
+    <path class="arr" d="M482 75 L540 75"/>
+    <rect x="540" y="34" width="180" height="82" rx="10" class="box fill-g"/>
+    <text x="630" y="58" text-anchor="middle" class="h">风险转移给银行</text>
+    <text x="630" y="79" text-anchor="middle" class="s">银行等 60 天收零售商的钱</text>
+    <text x="630" y="98" text-anchor="middle" class="s">不可再卖给第二家</text>
+
+    <path class="arr" d="M482 253 L540 253"/>
+    <rect x="540" y="212" width="180" height="82" rx="10" class="box fill-g"/>
+    <text x="630" y="236" text-anchor="middle" class="h">银行仍担信用风险</text>
+    <text x="630" y="257" text-anchor="middle" class="s">零售商违约 → 抵押品归零</text>
+    <text x="630" y="276" text-anchor="middle" class="s">Alex 也可能同时违约</text>
+
+    <rect x="748" y="110" width="112" height="96" rx="10" class="box fill-p"/>
+    <text x="804" y="138" text-anchor="middle" class="h">共享登记</text>
+    <text x="804" y="158" text-anchor="middle" class="s">Shared registry</text>
+    <text x="804" y="176" text-anchor="middle" class="s">区块链不可篡改</text>
+    <text x="804" y="194" text-anchor="middle" class="s">防 double spending</text>
+    <path class="dash" d="M720 75 C752 75 752 126 748 126"/>
+    <path class="dash" d="M720 253 C754 253 752 168 748 150"/>
+  </svg>
+  <div class="cap"><b>读图：</b>两条路的差别在「谁持有这张债权」；共同点是都需要<span class="k">共享登记</span>，否则 Alex 可以拿同一张发票向两家银行卖或借两次。老师原话：这就是区块链的用处，记录没人能改。</div>
+</div>
+
+<h3>额度怎么算：financing cap</h3>
+<div class="card">
+<p>课堂给了<b>两组假设数字，口径不同，理解逻辑即可</b>：</p>
+<ul>
+<li>早段举例：抵押品「1 百万打完折后可能只有 55 万」，再乘 <b>80% / 70%</b> 的融资上限，银行愿意借的更少。[14:11–15:15]</li>
+<li>后段举例：1 百万应收 × <b>80% cap = 80 万</b>；Bank A 只愿借 <b>60 万</b>；Bank B 查共享账本后知道还有余量，<b>最多</b>再借 <b>20 万</b>。[28:13–30:14]</li>
+</ul>
+<p class="k">关键结论：共享账本只能算出「还能借多少」，不能替代信用评估。</p>
+<p>Bank B 仍须评估 Alex 的还款能力与预期损失（应收收不回是信用损失、Alex 不还也是信用损失）——「share record do not replace a credit assessment」。</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 2 · 80% 融资上限下的额度消耗（后段数值例）</div>
+  <svg viewBox="0 0 860 210" role="img" aria-label="融资额度消耗条">
+    <text x="24" y="30" class="h">1,000,000 发票 → cap 80% → 800,000 可融资空间</text>
+    <rect x="24" y="48" width="700" height="46" rx="6" class="box fill-g"/>
+    <rect x="24" y="48" width="525" height="46" rx="6" class="fill-b"/>
+    <rect x="549" y="48" width="175" height="46" rx="6" class="fill-t"/>
+    <rect x="724" y="48" width="112" height="46" rx="6" class="fill-r"/>
+    <text x="280" y="77" text-anchor="middle" class="h">Bank A 已借 600,000</text>
+    <text x="636" y="77" text-anchor="middle" class="h">B 上限 200,000</text>
+    <text x="780" y="77" text-anchor="middle" class="s" fill="#8a2f27">超 cap 200,000</text>
+    <path class="arrO" d="M636 108 L636 140"/>
+    <rect x="440" y="140" width="392" height="52" rx="9" class="box fill-o"/>
+    <text x="636" y="161" text-anchor="middle" class="h">但这只是「最多可借」</text>
+    <text x="636" y="180" text-anchor="middle" class="s">仍要评估还款能力、预期损失 → 实际可能更少</text>
+    <text x="24" y="170" class="s">共享登记回答：发票归谁 / 还剩多少额度</text>
+    <text x="24" y="190" class="s">信用评估回答：借不借 / 借多少 / 定什么价</text>
+  </svg>
+  <div class="cap"><b>读图：</b>80 万是 cap 划出的天花板，不是承诺额度；B 的 20 万是「剩余空间」，真实放款额还要再看信用。</div>
+</div>
+
+<div class="callout exam"><span class="ct">课堂题的答题口径</span>「A lender's model 仍想要风险较高的借款人，但已完成的多期贷款实际违约率高于预测、borrower mix 类似，最合适的下一步？」→ 正确答案 <b>C：调查 forecast gap，再重估预期损失与定价</b>。理由：模型系统性低估了违约概率，先找模型哪里出了问题，再改损失估计与利率，而不是先改客群。[32:21–35:12]</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+<h2><span class="n">02</span>数字借贷、嵌入式金融与监管失败</h2>
+<div class="card">
+<p><b>合规/监管是新增岗位的地方</b>：Fintech 产品与商业模式都很新 → 规则新且频繁更新 → 大部分仍需 <b>human review</b>（下讲 RegTech 也一样）。相反，投资、IPO 这类「fancy job」招人少，AI 让基金经理能干过去一个分析师团队的活。[17:03–17:56]</p>
+<p><b>30 秒批贷＝监管失败案例</b>：用手机与历史交易数据极速批贷，后果是客户根本没理解「我是否授权用我的数据开户」「我是不是要还钱」。不同应用、不同地区（香港 vs 内地）规则差别很大——这些正是需要被监管的地方。[18:52–20:16]</p>
+<p class="k">技术让借贷更快、预测更准，但借贷这门生意和几千年前一样，技术必须被监管。</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 3 · 「很快」≠「步骤变少」：自动化借贷全流程</div>
+  <svg viewBox="0 0 880 300" role="img" aria-label="自动化借贷流程图">
+    <g>
+      <rect x="20" y="42" width="128" height="66" rx="9" class="box fill-b"/><text x="84" y="68" text-anchor="middle" class="h">① 申请</text><text x="84" y="88" text-anchor="middle" class="s">界面 / 勾选同意</text>
+      <rect x="166" y="42" width="128" height="66" rx="9" class="box fill-b"/><text x="230" y="68" text-anchor="middle" class="h">② 身份与反欺诈</text><text x="230" y="88" text-anchor="middle" class="s">KYC check</text>
+      <rect x="312" y="42" width="128" height="66" rx="9" class="box fill-b"/><text x="376" y="68" text-anchor="middle" class="h">③ AI 核保</text><text x="376" y="88" text-anchor="middle" class="s">手机 / 交易数据</text>
+      <rect x="458" y="42" width="128" height="66" rx="9" class="box fill-b"/><text x="522" y="68" text-anchor="middle" class="h">④ 放款与服务</text><text x="522" y="88" text-anchor="middle" class="s">funding &amp; servicing</text>
+      <rect x="604" y="42" width="128" height="66" rx="9" class="box fill-b"/><text x="668" y="68" text-anchor="middle" class="h">⑤ 监控</text><text x="668" y="88" text-anchor="middle" class="s">花在哪 / 花多少</text>
+      <rect x="750" y="42" width="110" height="66" rx="9" class="box fill-b"/><text x="805" y="68" text-anchor="middle" class="h">⑥ 催收</text><text x="805" y="88" text-anchor="middle" class="s">逾期处置</text>
+    </g>
+    <path class="arr" d="M148 75 L164 75"/><path class="arr" d="M294 75 L310 75"/><path class="arr" d="M440 75 L456 75"/>
+    <path class="arr" d="M586 75 L602 75"/><path class="arr" d="M732 75 L748 75"/>
+    <text x="20" y="140" class="s">每一步都可能出现例外 → 需要人（with Will）处理：「what kind of things you have a chance to fill in the gap」＝就业缺口</text>
+    <path class="dash" d="M84 108 L84 176"/><path class="dash" d="M230 108 L230 176"/><path class="dash" d="M376 108 L376 176"/>
+    <path class="dash" d="M522 108 L522 176"/><path class="dash" d="M668 108 L668 176"/><path class="dash" d="M805 108 L805 176"/>
+    <rect x="20" y="176" width="840" height="42" rx="9" class="box fill-o"/>
+    <text x="440" y="202" text-anchor="middle" class="h">人工 / 合规介入层：例外审批、条款告知、责任划分、记录留存</text>
+    <rect x="20" y="232" width="840" height="48" rx="9" class="box fill-r"/>
+    <text x="440" y="253" text-anchor="middle" class="h">监管失败点：客户「agree, agree, agree」不读条款 → 数据授权与还款义务不清楚</text>
+    <text x="440" y="271" text-anchor="middle" class="s">老师提醒：App 点一下借 1000 元太容易，但多数利率很高，别借</text>
+  </svg>
+  <div class="cap"><b>读图：</b>转写以「借呗（Jayway）直接放款到支付宝账户，因此平台可监控资金用途与还款概率」为例；流程图用于说明「快」来自自动化，而不是省略环节。[20:40–23:54]</div>
+</div>
+
+<h3>系统宕机时，放贷公司该做什么</h3>
+<div class="card">
+<ol>
+<li><b>立即产品决策</b>：停止一切新业务，<span class="k">只保留还款通道</span>。</li>
+<li><b>测试恢复安排与数据备份</b>（若发生数据中断）。</li>
+<li><b>明确各任务的责任人</b>。</li>
+</ol>
+<p class="s">背景：双十一峰值曾造成系统中断；两三周前微软升级时，AI 写的新程序影响到旧程序，未来 AI 辅助编程越多，这类事故越会反复出现。[24:30–25:50]</p>
+</div>
+
+<h3>嵌入式金融 Embedded Finance / API</h3>
+<div class="card">
+<p>在淘宝、京东、拼多多结账时选「免息分期 / 6 期分期」，<b>本质上你已经在借钱</b>，只是顺畅到你没察觉。美国 Amazon 结账页是第三方公司（讲 BNPL 时提过的 a fund）通过 <span class="en">API</span> 把 POS 融资放进商户结账流程；中国的平台自有投融资服务（京东白条、花呗），老师认为<b>中国案例比美国更进阶</b>。[26:28–27:50]</p>
+</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+<h2><span class="n">03</span>信用评估、贷款利润与压力测试</h2>
+<div class="card">
+<p>回扣第 5 讲：<b>预测个股收益的绝对数值很难，预测排序相对容易</b>。违约率预测同理——排序对了，水平可能全错。课堂表格：A 组（如 25 岁以上）预测 2% / 实际 <b>4%</b>；B 组（25 岁以下）预测 5% / 实际 <b>8%</b>。[30:14–32:21]</p>
+<p>结论链：排序对（B 比 A 风险高）✓ → 但<b>绝对概率系统性偏低</b> → 低估预期信用损失 → 高估利润 → 可能白干。要让预测<span class="k">在水平上贴近实际</span>。</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 4 · 预测违约率 vs 实际违约率（分组柱状图，代码绘制）</div>
+  <svg viewBox="0 0 800 300" role="img" aria-label="预测与实际违约率柱状图">
+    <line x1="70" y1="246" x2="740" y2="246" class="axis"/>
+    <line x1="70" y1="40" x2="70" y2="246" class="axis"/>
+    <text x="28" y="46" class="s">10%</text><text x="34" y="105" class="s">8%</text>
+    <text x="34" y="165" class="s">5%</text><text x="34" y="225" class="s">2%</text><text x="40" y="262" class="s">0</text>
+    <path class="ln" d="M70 46 L740 46"/><path class="ln" d="M70 105 L740 105"/><path class="ln" d="M70 165 L740 165"/><path class="ln" d="M70 225 L740 225"/>
+    <!-- A组 2% / 4% -->
+    <rect x="150" y="205" width="72" height="41" rx="4" class="fill-b"/>
+    <rect x="236" y="164" width="72" height="82" rx="4" class="fill-r"/>
+    <text x="186" y="196" text-anchor="middle" class="h">2%</text><text x="272" y="155" text-anchor="middle" class="h">4%</text>
+    <text x="229" y="266" text-anchor="middle" class="h">Group A（较年长）</text>
+    <!-- B组 5% / 8% -->
+    <rect x="470" y="144" width="72" height="102" rx="4" class="fill-b"/>
+    <rect x="556" y="84" width="72" height="162" rx="4" class="fill-r"/>
+    <text x="506" y="135" text-anchor="middle" class="h">5%</text><text x="592" y="75" text-anchor="middle" class="h">8%</text>
+    <text x="549" y="266" text-anchor="middle" class="h">Group B（较年轻）</text>
+    <rect x="120" y="20" width="16" height="12" class="fill-b"/><text x="144" y="31" class="s">预测 predicted</text>
+    <rect x="260" y="20" width="16" height="12" class="fill-r"/><text x="284" y="31" class="s">实际 actual</text>
+    <path class="arrO" d="M272 150 C330 120 500 66 556 78"/>
+    <text x="330" y="112" class="s" fill="#b45d22">排序正确：B 永远比 A 高</text>
+    <text x="640" y="180" class="s" fill="#c0453b">水平全部低估</text>
+  </svg>
+  <div class="cap"><b>读图：</b>蓝柱整体矮于红柱是本题的「题眼」；若只按排序定价，两组都会收不够风险溢价。</div>
+</div>
+
+<h3>一笔 1000 元一年期贷款的利润账</h3>
+<div class="fig">
+  <div class="hd">图 5 · 利润构成与三类冲击（代码绘制）</div>
+  <svg viewBox="0 0 860 330" role="img" aria-label="贷款利润瀑布图与压力情景">
+    <text x="24" y="30" class="h">收入 120 − 预期信用损失 55 − 资金成本 25 − 运营/其他 30 = 贡献 10</text>
+    <rect x="24" y="46" width="192" height="36" rx="5" class="fill-t"/><text x="120" y="70" text-anchor="middle" class="h">收入 120</text>
+    <rect x="230" y="46" width="88" height="36" rx="5" class="fill-r"/><text x="274" y="70" text-anchor="middle" class="h">−55</text>
+    <rect x="332" y="46" width="40" height="36" rx="5" class="fill-o"/><text x="352" y="70" text-anchor="middle" class="s">−25</text>
+    <rect x="386" y="46" width="48" height="36" rx="5" class="fill-o"/><text x="410" y="70" text-anchor="middle" class="s">−30</text>
+    <rect x="448" y="46" width="16" height="36" rx="5" class="fill-b"/><text x="480" y="70" class="h">= 10</text>
+    <text x="24" y="108" class="s">敏感性：运营成本 30 → 20，利润 +10；预期信用损失 55 → 65，利润直接归零</text>
+    <line x1="24" y1="124" x2="836" y2="124" class="ln"/>
+    <text x="24" y="150" class="h">四种压力情景 → 分别打中哪一项</text>
+    <g>
+      <rect x="24" y="166" width="192" height="76" rx="9" class="box fill-r"/>
+      <text x="120" y="190" text-anchor="middle" class="h">borrower stress</text>
+      <text x="120" y="210" text-anchor="middle" class="s">借款人不还</text>
+      <text x="120" y="228" text-anchor="middle" class="s">→ 信用损失 ↑</text>
+
+      <rect x="232" y="166" width="192" height="76" rx="9" class="box fill-o"/>
+      <text x="328" y="190" text-anchor="middle" class="h">funding withdrawal</text>
+      <text x="328" y="210" text-anchor="middle" class="s">出资方退出</text>
+      <text x="328" y="228" text-anchor="middle" class="s">→ 资金成本 ↑</text>
+
+      <rect x="440" y="166" width="192" height="76" rx="9" class="box fill-o"/>
+      <text x="536" y="190" text-anchor="middle" class="h">acquisition inflation</text>
+      <text x="536" y="210" text-anchor="middle" class="s">获客变贵</text>
+      <text x="536" y="228" text-anchor="middle" class="s">→ 运营/其他 ↑</text>
+
+      <rect x="648" y="166" width="188" height="76" rx="9" class="box fill-o"/>
+      <text x="742" y="190" text-anchor="middle" class="h">control failure</text>
+      <text x="742" y="210" text-anchor="middle" class="s">控制失效</text>
+      <text x="742" y="228" text-anchor="middle" class="s">→ 成本 ↑</text>
+    </g>
+    <path class="arrR" d="M120 242 L120 276"/><path class="arrO" d="M328 242 L328 276"/>
+    <path class="arrO" d="M536 242 L536 276"/><path class="arrO" d="M742 242 L742 276"/>
+    <rect x="24" y="276" width="812" height="40" rx="9" class="box fill-g"/>
+    <text x="430" y="301" text-anchor="middle" class="h">原本只有 10 的薄利，很容易被任一冲击吃光 → 借贷模型未必可持续</text>
+  </svg>
+  <div class="cap"><b>读图：</b>三个决定因素＝<span class="k">信用损失、资金成本、运营/合规成本</span>；技术能压低运营成本，但更高监管与合规又可能把它推回去；资金成本还挂钩美国/中国利率环境。[38:50–42:03 区间]</div>
+</div>
+
+<div class="card">
+<p><b>课堂短答题 1</b>：marketplace lender 赚发起与服务费，某投资方提供 70% 新贷款资金后停止出资；存量贷款仍足额持至到期、按约表现，平台只提供低信用担保 → 结论是<b>新增发放能力受冲击，存量现金流不受影响</b>（学生回答被认可）。</p>
+<p><b>课堂短答题 2</b>：如何降低对大出资方的依赖 → <b>diversify funding</b>（分散资金方 + 协调），答对有 bonus；老师补一句现实提醒：<span class="k">替换一个大资金方非常难</span>。[42:03–46:32 区间]</p>
+</div>
+
+<h3>谁承担违约损失</h3>
+<div class="fig">
+  <div class="hd">图 6 · 本金 1000、已还 600、剩余 400 的三种归属</div>
+  <svg viewBox="0 0 860 235" role="img" aria-label="三种损失承担方式">
+    <text x="24" y="28" class="h">同一笔 400 的信用损失，三种安排</text>
+    <g>
+      <rect x="24" y="46" width="260" height="150" rx="10" class="box fill-g"/>
+      <text x="154" y="72" text-anchor="middle" class="h">① 银行自留贷款</text>
+      <rect x="48" y="88" width="212" height="30" rx="5" class="fill-b"/><text x="154" y="108" text-anchor="middle" class="h">银行承担 400</text>
+      <text x="154" y="144" text-anchor="middle" class="s">Bank covers everything</text>
+      <text x="154" y="164" text-anchor="middle" class="s">＝它自己的损失</text>
+    </g>
+    <g>
+      <rect x="300" y="46" width="260" height="150" rx="10" class="box fill-g"/>
+      <text x="430" y="72" text-anchor="middle" class="h">② 贷款出售给投资者</text>
+      <rect x="324" y="88" width="212" height="30" rx="5" class="fill-r"/><text x="430" y="108" text-anchor="middle" class="h">投资者承担 400</text>
+      <text x="430" y="144" text-anchor="middle" class="s">如 Lending Club 场景</text>
+      <text x="430" y="164" text-anchor="middle" class="s">投资者为高息买入、也承担全损</text>
+    </g>
+    <g>
+      <rect x="576" y="46" width="260" height="150" rx="10" class="box fill-g"/>
+      <text x="706" y="72" text-anchor="middle" class="h">③ 共担 / 首损担保</text>
+      <rect x="600" y="88" width="53" height="30" rx="5" class="fill-o"/><text x="626" y="108" text-anchor="middle" class="s">银行100</text>
+      <rect x="653" y="88" width="159" height="30" rx="5" class="fill-r"/><text x="732" y="108" text-anchor="middle" class="h">投资者 300</text>
+      <text x="706" y="144" text-anchor="middle" class="s">「第一笔 100 我扛，剩下你扛」</text>
+      <text x="706" y="164" text-anchor="middle" class="s">平台替投资者分担信用损失</text>
+    </g>
+    <text x="24" y="222" class="s">口径：任何借贷都有违约可能；卖给谁、怎么分，决定成本落在谁身上</text>
+  </svg>
+  <div class="cap"><b>读图：</b>转写提到 Lending Club、WeLend Bank / 大新银行（香港首批数字银行）等场景；记住「发起 ≠ 最终持有」即可。</div>
+</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+<h2><span class="n">04</span>两类代表性借贷模型与资金结构</h2>
+<div class="fig">
+  <div class="hd">图 7 · 有抵押（链上）vs 无抵押（数据驱动）对照</div>
+  <svg viewBox="0 0 860 290" role="img" aria-label="两类借贷模型对比图">
+    <rect x="24" y="36" width="396" height="224" rx="12" class="box fill-p"/>
+    <text x="222" y="62" text-anchor="middle" class="h">A · 加密 / 区块链抵押借贷（第 8 讲）</text>
+    <text x="44" y="90" class="s">Alex 想保留 ETH 敞口，质押 10 ETH ≈ 30,000 USD，借 15,000 USDC</text>
+    <rect x="44" y="104" width="356" height="40" rx="7" class="fill-b"/>
+    <text x="222" y="129" text-anchor="middle" class="h">额度 = 抵押品价值 × 协议上限（80/70/60%）</text>
+    <path class="arrR" d="M222 146 L222 178"/>
+    <rect x="44" y="178" width="356" height="56" rx="7" class="fill-r"/>
+    <text x="222" y="200" text-anchor="middle" class="h">ETH 价格下跌 → 还款前就被强制清算</text>
+    <text x="222" y="220" text-anchor="middle" class="s">抵押价值时时变动；近六周加密市场跌幅很大</text>
+
+    <rect x="440" y="36" width="396" height="224" rx="12" class="box fill-t"/>
+    <text x="638" y="62" text-anchor="middle" class="h">B · 微众银行式无抵押经营贷</text>
+    <text x="460" y="90" class="s">小企业以线上、有保障的营运资金贷款为库存融资</text>
+    <rect x="460" y="104" width="356" height="40" rx="7" class="fill-b"/>
+    <text x="638" y="129" text-anchor="middle" class="h">额度 = 交易/销售数据驱动的还款能力评估</text>
+    <path class="arrR" d="M638 146 L638 178"/>
+    <rect x="460" y="178" width="356" height="56" rx="7" class="fill-r"/>
+    <text x="638" y="200" text-anchor="middle" class="h">销售数据变差 → 尽快催收 / 贷款损失</text>
+    <text x="638" y="220" text-anchor="middle" class="s">无抵押，靠数据而非抵押物控制风险</text>
+    <text x="430" y="278" text-anchor="middle" class="s">共同点：都有违约可能，区别只在「风险从哪里被看见」</text>
+  </svg>
+  <div class="cap"><b>读图：</b>一个盯<b>抵押品价格波动</b>，一个盯<b>经营数据恶化</b>；两类触发条件都写在「when trouble starts」里。</div>
+</div>
+
+<div class="card">
+<p><b>三类出资方（Upstart 为例）</b>：<span class="k">合作银行</span>（资金成本最低，最佳伙伴）、<span class="k">机构投资者</span>（要求更高回报，可承接风险更高的贷款）、<span class="k">平台自有资金</span>。三者可混合，所以 <b>发放贷款的银行/平台不一定是最终投资人</b>。[46:19–50:10 区间]</p>
+<p>老师补充：幻灯片里的利率「相对合理」，现实信用卡年利率 18–22%，利差其实很宽——<b>几千年来借贷始终是好生意</b>；但 AI/大数据辅助的信用决策再快再准，<span class="k">digital lending 依然有信用风险</span>。</p>
+<p><b>易混概念</b>：backing ≠ investing。电影制作众筹式「支持」没有 payoff，不算投资；正如做股权就永远有 market crash risk，做借贷就永远有 credit risk。</p>
+</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+<h2><span class="n">05</span>智能投顾 Robo Advisory：把顾问流程标准化</h2>
+<div class="card">
+<p><b>为什么需要</b>：① 传统机构不服务「小土豆」——人工顾问贵、咨询费高、还有最低投资额；② 没有顾问会在市场暴跌时 panic，很多人以为自己风险承受力高，真跌了才发现很低，需要<b>纪律</b>；③ 通用组合不适配每个人（目标、期限、风险偏好不同，Markowitz 那套组合规则并非人人适用）。[50:44–55:52 区间]</p>
+<p><b>费率</b>：约 <b>0.25%/年</b>，1000 美元账户一年只收 2.5 美元，但券商仍要做 KYC、客服、合规，所以不愿意接小账户 —— 这就是自动化的经济动因。</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 8 · 顾问四步标准化闭环（AI 可接管的正是这四步）</div>
+  <svg viewBox="0 0 880 250" role="img" aria-label="智能投顾四步闭环">
+    <rect x="24" y="50" width="186" height="84" rx="10" class="box fill-b"/>
+    <text x="117" y="78" text-anchor="middle" class="h">① 问卷 / Onboarding</text>
+    <text x="117" y="98" text-anchor="middle" class="s">目标 / 期限 / 风险容忍</text>
+    <text x="117" y="116" text-anchor="middle" class="s">注册、采集信息</text>
+    <rect x="238" y="50" width="186" height="84" rx="10" class="box fill-b"/>
+    <text x="331" y="78" text-anchor="middle" class="h">② 生成目标权重</text>
+    <text x="331" y="98" text-anchor="middle" class="s">股票 / 债券 / 现金 ETF</text>
+    <text x="331" y="116" text-anchor="middle" class="s">不推荐个股，买指数</text>
+    <rect x="452" y="50" width="186" height="84" rx="10" class="box fill-b"/>
+    <text x="545" y="78" text-anchor="middle" class="h">③ 资金托管</text>
+    <text x="545" y="98" text-anchor="middle" class="s">transfer to custodian</text>
+    <text x="545" y="116" text-anchor="middle" class="s">执行组合</text>
+    <rect x="666" y="50" width="186" height="84" rx="10" class="box fill-b"/>
+    <text x="759" y="78" text-anchor="middle" class="h">④ 监控与再平衡</text>
+    <text x="759" y="98" text-anchor="middle" class="s">target vs current</text>
+    <text x="759" y="116" text-anchor="middle" class="s">月度/季度 rebalance</text>
+    <path class="arr" d="M210 92 L236 92"/><path class="arr" d="M424 92 L450 92"/><path class="arr" d="M638 92 L664 92"/>
+    <path class="arrT" d="M759 134 C759 196 117 196 117 136"/>
+    <text x="438" y="158" text-anchor="middle" class="s">循环：价格变动使权重漂移 → 以低交易成本拉回目标权重</text>
+    <rect x="24" y="192" width="828" height="42" rx="9" class="box fill-o"/>
+    <text x="438" y="218" text-anchor="middle" class="h">自动化边界：冲突答案 / 情况变化 / 异常决策 / 市场恐慌 → 转人工（AI 也可反复追问）</text>
+  </svg>
+  <div class="cap"><b>读图：</b>能自动化的＝开户、组合维护与再平衡、常规服务、提醒与记录；需人工的＝问卷自相矛盾、人生变故、恐慌时讨论顾虑。「Sometimes AI knows you better than you are」。</div>
+</div>
+
+<div class="fig">
+  <div class="hd">图 9 · 目标不同，组合就不同（堆叠条 + 再平衡）</div>
+  <svg viewBox="0 0 860 260" role="img" aria-label="组合权重对比与再平衡">
+    <text x="24" y="28" class="h">三个人，三种目标权重</text>
+    <text x="24" y="64" class="s">退休 / 收入稳定 / 长 horizon</text>
+    <rect x="200" y="48" width="480" height="24" rx="4" class="fill-b"/><rect x="680" y="48" width="120" height="24" rx="4" class="fill-t"/>
+    <text x="440" y="66" text-anchor="middle" class="h">股票 80%</text><text x="740" y="66" text-anchor="middle" class="s">债券 20%</text>
+    <text x="24" y="106" class="s">即将结婚 / 短 horizon</text>
+    <rect x="200" y="90" width="120" height="24" rx="4" class="fill-b"/><rect x="320" y="90" width="480" height="24" rx="4" class="fill-t"/>
+    <text x="260" y="108" text-anchor="middle" class="s">股票 20%</text><text x="560" y="108" text-anchor="middle" class="h">债券 80%</text>
+    <text x="24" y="148" class="s">通用平衡组合（示例）</text>
+    <rect x="200" y="132" width="240" height="24" rx="4" class="fill-b"/><rect x="440" y="132" width="270" height="24" rx="4" class="fill-t"/><rect x="710" y="132" width="90" height="24" rx="4" class="fill-o"/>
+    <text x="320" y="150" text-anchor="middle" class="s">股票 40%</text><text x="575" y="150" text-anchor="middle" class="s">债券 45%</text><text x="755" y="150" text-anchor="middle" class="s">现金 20%</text>
+    <text x="24" y="186" class="s" fill="#c0453b">通用组合忽略具体目标与资产负债表 → 「it lost a lot of things」</text>
+    <line x1="24" y1="200" x2="836" y2="200" class="ln"/>
+    <text x="24" y="224" class="h">再平衡：股市走强使股票 40%→50%、债券下滑 → 月/季度卖股买债拉回目标（并计交易成本）</text>
+    <rect x="200" y="234" width="300" height="18" rx="4" class="fill-b"/><rect x="500" y="234" width="240" height="18" rx="4" class="fill-t"/><rect x="740" y="234" width="60" height="18" rx="4" class="fill-o"/>
+    <text x="24" y="248" class="s">漂移示意（股票占比升高）→ 再平衡拉回目标权重</text>
+  </svg>
+  <div class="cap"><b>读图：</b>「退休 vs 婚礼」是老师解释「generic portfolio may not fit for every investor」的核心例子；再平衡不是天天做，因为要考虑交易成本（回扣第 5 讲）。</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h3>产品与费率</h3>
+<ul>
+<li><b>Betterment</b>：约 0.25%/年基础账户；premium 服务约 <b>0.65%</b>（首个 100 万）；以 <b>tax-loss harvesting</b> 出名，但仅美国投资者可用（香港课税期 4 月–3 月、内地日历年，都没有这项税收优惠）。</li>
+<li><b>Vanguard</b>：全球最大的共同基金/ETF 公司之一，被动基金巨头，常与 BlackRock、State Street 一起出现在 Nvidia 等公司的大股东名单；也提供个性化问卷式投顾，ETF 管理费极低。</li>
+<li>ETF 费率对比：沪深300、恒指、中国债券 ETF 管理费多在 0.15%–0.7% 区间，所以投顾 0.25% 属于「做很多事却收得很少」。</li>
+<li>中国案例：转写提到「Yuanbao / Tianhong 货币基金」＝100% 货币基金的智能投顾，依托支付宝分发生态，规模极大；Alipay 与 Vanguard 合作的投顾产品数年前已终止。</li>
+</ul>
+</div>
+<div class="card">
+<h3>治理三个关键词</h3>
+<ul>
+<li><b>Suitability 适当性</b>：问卷未必问到婚姻、子女年龄、购房首付等真实资金用途，所以「who knows」。</li>
+<li><b>Monitoring 持续监控</b>：失业、财务稳定性变化会改变合适仓位，需让平台知道。</li>
+<li><b>Human advice 付费人工</b>：robo 把客户池做大，但愿意付更多的 premium 用户是收入重要部分。</li>
+</ul>
+<p class="s">问卷冲突示例：说「10 年后要给孩子交学费」却填「投资期限 40 年」；说「能接受 20% 回撤」却「明年要用这笔钱付房子首付」→ 触发人工/AI 复核。课堂选择题答案同样指向 C（不要权益重仓）。</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+<h2><span class="n">06</span>网络安全、CIA 与操作韧性</h2>
+<div class="card">
+<p><b>为什么这讲又热了</b>：AI 让 hacking 变容易，所以要用 AI 造更好的盾。课堂点名 <b>Cloudflare</b>（每次访问网站时的「verify you are human」，标语 "Build for the agent era"）与 <b>CrowdStrike</b>（"AI-native cybersecurity"，把 AI 直接放进核心架构）。[1:21:xx–1:23:xx / 1:27:xx 区间]</p>
+<p><b>10 月 30 日事件</b>（转写作 "bilance"）：加密市场因钱包基础设施被攻破，发生该类攻击<b>最大损失 63 亿美元</b>；未经授权资金流出、暂停提现、客户访问中断；平台承诺 absorb the loss；更新称<b>无私钥泄露证据</b>、攻击序列仍在调查。结论：<span class="k">cyber incident 直接变成 financial loss</span>。</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 10 · CIA 三要素 + 事件响应三阶段</div>
+  <svg viewBox="0 0 880 320" role="img" aria-label="CIA三要素与事件响应流程">
+    <text x="24" y="28" class="h">金融服务里的三个安全目标</text>
+    <rect x="24" y="42" width="266" height="76" rx="10" class="box fill-b"/>
+    <text x="157" y="66" text-anchor="middle" class="h">Confidentiality 机密性</text>
+    <text x="157" y="86" text-anchor="middle" class="s">谁能看到你的数据？</text>
+    <text x="157" y="104" text-anchor="middle" class="s">存款 / 持仓 / 负债</text>
+    <rect x="306" y="42" width="266" height="76" rx="10" class="box fill-t"/>
+    <text x="439" y="66" text-anchor="middle" class="h">Integrity 完整性</text>
+    <text x="439" y="86" text-anchor="middle" class="s">谁能改你的数据？</text>
+    <text x="439" y="104" text-anchor="middle" class="s">别在账户后面多添几个 0</text>
+    <rect x="588" y="42" width="266" height="76" rx="10" class="box fill-o"/>
+    <text x="721" y="66" text-anchor="middle" class="h">Availability 可用性</text>
+    <text x="721" y="86" text-anchor="middle" class="s">中断时还能不能用？</text>
+    <text x="721" y="104" text-anchor="middle" class="s"> outage / 银行与股市持续服务</text>
+    <line x1="24" y1="136" x2="854" y2="136" class="ln"/>
+    <text x="24" y="162" class="h">10/30 事件的三阶段处置 + 事前控制</text>
+    <rect x="24" y="178" width="212" height="82" rx="10" class="box fill-r"/>
+    <text x="130" y="202" text-anchor="middle" class="h">① Contain 控制</text>
+    <text x="130" y="222" text-anchor="middle" class="s">撤销访问、隔离系统</text>
+    <text x="130" y="240" text-anchor="middle" class="s">把事故面缩到最小</text>
+    <rect x="252" y="178" width="212" height="82" rx="10" class="box fill-o"/>
+    <text x="358" y="202" text-anchor="middle" class="h">② Trace &amp; Freeze</text>
+    <text x="358" y="222" text-anchor="middle" class="s">识别地址、冻结可冻结代币</text>
+    <text x="358" y="240" text-anchor="middle" class="s">别让加密资产再转出</text>
+    <rect x="480" y="178" width="212" height="82" rx="10" class="box fill-t"/>
+    <text x="586" y="202" text-anchor="middle" class="h">③ Restore 恢复</text>
+    <text x="586" y="222" text-anchor="middle" class="s">检查系统、分阶段</text>
+    <text x="586" y="240" text-anchor="middle" class="s">恢复提现</text>
+    <rect x="708" y="178" width="146" height="82" rx="10" class="box fill-g"/>
+    <text x="781" y="202" text-anchor="middle" class="h">事前</text>
+    <text x="781" y="222" text-anchor="middle" class="s">最小权限</text>
+    <text x="781" y="240" text-anchor="middle" class="s">额外授权 / 交易监控</text>
+    <path class="arr" d="M236 219 L250 219"/><path class="arr" d="M464 219 L478 219"/>
+    <text x="24" y="288" class="s">多数公司养不起自己的安全团队 → 外购软件/服务；这就是网络安全岗位需求上升的原因</text>
+    <text x="24" y="308" class="s">老师观察：AI 挤掉初级程序员岗位，但今年就业最好的专业是 cybersecurity；技术关一扇门，也开另一扇门</text>
+  </svg>
+  <div class="cap"><b>读图：</b>CIA 回答「保护什么」，三阶段回答「出事后做什么」；事前控制是 Cyber Security Team 的日常职责。</div>
+</div>
+
+<div class="fig">
+  <div class="hd">图 11 · 香港 2024 → 2025 安全事件结构变化（按转写口径）</div>
+  <svg viewBox="0 0 800 280" role="img" aria-label="香港安全事件占比分组柱状图">
+    <text x="24" y="28" class="h">整体事件数 +27%　｜　结构占比（%）</text>
+    <line x1="70" y1="228" x2="740" y2="228" class="axis"/>
+    <text x="34" y="52" class="s">70</text><text x="34" y="105" class="s">45</text><text x="34" y="160" class="s">20</text><text x="42" y="244" class="s">0</text>
+    <path class="ln" d="M70 50 L740 50"/><path class="ln" d="M70 103 L740 103"/><path class="ln" d="M70 158 L740 158"/>
+    <!-- 钓鱼/扫描 62->57 -->
+    <rect x="120" y="52" width="60" height="176" rx="4" class="fill-b"/>
+    <rect x="186" y="62" width="60" height="166" rx="4" class="fill-t"/>
+    <text x="150" y="44" text-anchor="middle" class="h">62</text><text x="216" y="54" text-anchor="middle" class="h">57</text>
+    <text x="183" y="250" text-anchor="middle" class="s">钓鱼 / 扫描类</text>
+    <!-- malware 8->15 -->
+    <rect x="330" y="205" width="60" height="23" rx="4" class="fill-b"/>
+    <rect x="396" y="185" width="60" height="43" rx="4" class="fill-r"/>
+    <text x="360" y="197" text-anchor="middle" class="h">8</text><text x="426" y="177" text-anchor="middle" class="h">15</text>
+    <text x="393" y="250" text-anchor="middle" class="s">恶意软件</text>
+    <!-- others 7->10 -->
+    <rect x="540" y="208" width="60" height="20" rx="4" class="fill-b"/>
+    <rect x="606" y="199" width="60" height="29" rx="4" class="fill-o"/>
+    <text x="570" y="200" text-anchor="middle" class="h">7</text><text x="636" y="191" text-anchor="middle" class="h">10</text>
+    <text x="603" y="250" text-anchor="middle" class="s">其他</text>
+    <rect x="120" y="264" width="16" height="11" class="fill-b"/><text x="144" y="274" class="s">2024</text>
+    <rect x="240" y="264" width="16" height="11" class="fill-t"/><text x="264" y="274" class="s">2025（青/红/橙按类别着色）</text>
+    <text x="470" y="274" class="s" fill="#c0453b">AI 效应：恶意软件占比接近翻倍</text>
+  </svg>
+  <div class="cap"><b>读图：</b>过去以为安全事件主要是钓鱼/扫描，但恶意软件从 8% 升到 15%；老师把这类一年内的结构突变归因于 AI 辅助攻击。</div>
+</div>
+
+<h3>Darktrace：异常检测值不值这个钱</h3>
+<div class="card">
+<p>软件识别<b>异常/陌生行为</b>（凌晨 4 点登录、一次下载远超平时的客户记录）→ 打 flag 出早期预警 → <b>交人工复核</b>：到底是授权导出，还是账号被盗？[1:58–2:00 区间]</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 12 · 误报 / 漏报与「180 → 20」的成本收益</div>
+  <svg viewBox="0 0 860 290" role="img" aria-label="告警混淆矩阵与降噪示意">
+    <text x="24" y="28" class="h">告警判定的两类错误（回扣统计学 Type I / Type II）</text>
+    <text x="300" y="54" text-anchor="middle" class="s">实际无事件</text><text x="540" y="54" text-anchor="middle" class="s">实际有事件</text>
+    <text x="196" y="96" text-anchor="middle" class="s">系统报警</text>
+    <rect x="240" y="66" width="120" height="60" rx="8" class="box fill-o"/>
+    <text x="300" y="90" text-anchor="middle" class="h">误报 false alarm</text>
+    <text x="300" y="110" text-anchor="middle" class="s">浪费员工复核时间</text>
+    <rect x="480" y="66" width="120" height="60" rx="8" class="box fill-t"/>
+    <text x="540" y="90" text-anchor="middle" class="h">正确检出</text>
+    <text x="540" y="110" text-anchor="middle" class="s">及时处置</text>
+    <text x="196" y="166" text-anchor="middle" class="s">系统不报警</text>
+    <rect x="240" y="136" width="120" height="60" rx="8" class="box fill-g"/>
+    <text x="300" y="166" text-anchor="middle" class="s">正常</text>
+    <rect x="480" y="136" width="120" height="60" rx="8" class="box fill-r"/>
+    <text x="540" y="160" text-anchor="middle" class="h">漏报 miss</text>
+    <text x="540" y="180" text-anchor="middle" class="s">造成重大损失</text>
+    <line x1="628" y1="56" x2="628" y2="210" class="ln"/>
+    <text x="652" y="80" class="h">值不值？</text>
+    <rect x="652" y="94" width="184" height="34" rx="6" class="fill-r"/><text x="744" y="117" text-anchor="middle" class="h">180 个告警</text>
+    <path class="arrT" d="M744 128 L744 154"/>
+    <rect x="652" y="154" width="184" height="34" rx="6" class="fill-t"/><text x="744" y="177" text-anchor="middle" class="h">压到 20 个</text>
+    <text x="652" y="212" class="s">前提：严重事件仍被检出</text>
+    <text x="652" y="232" class="s">→ 省下大量真人复核时间，软件值回成本</text>
+    <text x="24" y="238" class="s">课堂案例：员工账号异常下载大量客户记录 → flag + 报告 + 人工 review</text>
+    <text x="24" y="262" class="s">风险来源三类：stolen credentials（凭证被盗）· software flaws · update failure</text>
+    <text x="24" y="282" class="s">Equifax 2017：未打补丁的 Web 应用 / 延迟安全更新 → 信用与身份数据泄露；CrowdStrike 2024：更新与旧 Windows 不兼容 → 系统宕机</text>
+  </svg>
+  <div class="cap"><b>读图：</b>软件的价值不是「不报错」，而是在<b>不增加漏报</b>的前提下把告警降噪；这正是合规/安全软件通用的评估框架。</div>
+</div>
+
+<h3>操作韧性 Operational Resilience</h3>
+<div class="card">
+<p>Microsoft 365 宕机时，用它的银行还能不能继续服务客户？要做的是：<b>识别关键业务（如支付）、设定中断容忍度、让员工 / 系统 / 关键外部供应商一起参与恢复演练</b>。银行不能关太久，股市也不能因软件故障停一整天。[1:44:09–1:45:11]</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 13 · 备份隔离题：同一管理员账号为什么致命</div>
+  <svg viewBox="0 0 860 210" role="img" aria-label="备份隔离示意图">
+    <text x="24" y="28" class="h">题目：支付公司把「活记录」和「备份」放在同一个管理员账号下</text>
+    <rect x="24" y="46" width="380" height="128" rx="10" class="box fill-r"/>
+    <text x="214" y="72" text-anchor="middle" class="h">现状（题目条件）</text>
+    <rect x="48" y="86" width="150" height="52" rx="7" class="fill-b"/><text x="123" y="117" text-anchor="middle" class="h">活记录 live</text>
+    <rect x="230" y="86" width="150" height="52" rx="7" class="fill-b"/><text x="305" y="117" text-anchor="middle" class="h">备份 backup</text>
+    <rect x="118" y="160" width="192" height="30" rx="6" class="fill-r"/>
+    <text x="214" y="180" text-anchor="middle" class="h">一个账号被接管 → 两份都被加密</text>
+    <path class="arrT" d="M420 110 L480 110"/>
+    <rect x="480" y="46" width="356" height="128" rx="10" class="box fill-t"/>
+    <text x="658" y="72" text-anchor="middle" class="h">改善方向：把权限与副本分开</text>
+    <rect x="504" y="86" width="150" height="52" rx="7" class="fill-b"/><text x="579" y="117" text-anchor="middle" class="h">活记录</text>
+    <rect x="684" y="86" width="128" height="52" rx="7" class="fill-t"/><text x="748" y="110" text-anchor="middle" class="h">独立备份</text><text x="748" y="128" text-anchor="middle" class="s">独立账号 / 隔离</text>
+    <text x="658" y="160" text-anchor="middle" class="s">额外授权、权限分离、可恢复副本</text>
+    <text x="24" y="202" class="s">注：转写只说「答案很简单，不用懂网络安全也能答对」，未给出选项文字；此处按题目条件给出推理方向</text>
+  </svg>
+  <div class="cap"><b>读图：</b>这道题考的是「恢复能力」而非「防护能力」——两份数据若共享同一把钥匙，就不算真备份。</div>
+</div>
+
+<div class="callout warn"><span class="ct">最后一句，补全了</span>
+录音转写（你之前那段）断在 <span class="en">"You think that this is just the past news,"</span>。完整 txt 里接上的是：<b>"…but these past news affect a lot of people and make a lot of calls."</b> 意思是别把这些当成旧闻——Equifax、CrowdStrike、10/30 事件都在持续影响很多人、引发大量后续处置。这句话正好收束整讲：AI 时代，旧事故会反复重演。[1:43:32]</div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+<h2><span class="n">07</span>RegTech / KYC：软件找问题，人来担责任</h2>
+<div class="card">
+<p><b>行业背景</b>：香港 Fintech Week 与新加坡 Fintech Festival 相隔两周、互相争夺 Fintech hub 地位；香港中资背景公司多，新加坡东南亚公司多，活动上能看到大量 web tech / compliance tech 公司。[1:46:37–1:47:55]</p>
+<p><b>核心案例</b>：申请人名字 Ben 与制裁/关注名单里的名字相似，<b>但生日不同</b>——是同一个人吗？银行要establish whether the applicant and this person are the same person，这就是 KYC。[1:47:55–1:49:22]</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 14 · KYC / RegTech 的软件—人工分工</div>
+  <svg viewBox="0 0 880 290" role="img" aria-label="KYC软件与人工复核分工流程">
+    <rect x="24" y="44" width="170" height="72" rx="9" class="box fill-g"/>
+    <text x="109" y="70" text-anchor="middle" class="h">名单命中</text>
+    <text x="109" y="90" text-anchor="middle" class="s">名字相似 / 生日不同</text>
+    <text x="109" y="106" text-anchor="middle" class="s">护照号未验证</text>
+    <path class="arr" d="M194 80 L226 80"/>
+    <rect x="226" y="44" width="200" height="72" rx="9" class="box fill-b"/>
+    <text x="326" y="68" text-anchor="middle" class="h">软件任务：比对与呈现</text>
+    <text x="326" y="88" text-anchor="middle" class="s">比对姓名 / 身份，给 5 个可能匹配</text>
+    <text x="326" y="106" text-anchor="middle" class="s">把证据展示给复核人</text>
+    <path class="arr" d="M426 80 L458 80"/>
+    <rect x="458" y="44" width="200" height="72" rx="9" class="box fill-o"/>
+    <text x="558" y="68" text-anchor="middle" class="h">软件输出：flag 告警</text>
+    <text x="558" y="88" text-anchor="middle" class="s">job is to look for the problem</text>
+    <text x="558" y="106" text-anchor="middle" class="s">不是 to solve the problem</text>
+    <path class="arr" d="M658 80 L690 80"/>
+    <rect x="690" y="44" width="166" height="72" rx="9" class="box fill-p"/>
+    <text x="773" y="68" text-anchor="middle" class="h">人工复核</text>
+    <text x="773" y="88" text-anchor="middle" class="s">解决缺失/冲突信息</text>
+    <text x="773" y="106" text-anchor="middle" class="s">记录决定 + 担责</text>
+    <text x="24" y="146" class="s">为什么最后必须是人：If someone make mistake then he's responsible（责任归属不能交给 AI）</text>
+    <line x1="24" y1="160" x2="856" y2="160" class="ln"/>
+    <text x="24" y="186" class="h">银行为什么愿意买合规软件（四个理由）</text>
+    <g>
+      <rect x="24" y="200" width="196" height="56" rx="8" class="box fill-t"/><text x="122" y="222" text-anchor="middle" class="h">减少重复劳动</text><text x="122" y="242" text-anchor="middle" class="s">repetitive work</text>
+      <rect x="232" y="200" width="196" height="56" rx="8" class="box fill-t"/><text x="330" y="222" text-anchor="middle" class="h">保持名单最新</text><text x="330" y="242" text-anchor="middle" class="s">sanction list 常变</text>
+      <rect x="440" y="200" width="196" height="56" rx="8" class="box fill-t"/><text x="538" y="222" text-anchor="middle" class="h">保留证据</text><text x="538" y="242" text-anchor="middle" class="s">retain evidence</text>
+      <rect x="648" y="200" width="208" height="56" rx="8" class="box fill-t"/><text x="752" y="222" text-anchor="middle" class="h">告警可溯源</text><text x="752" y="242" text-anchor="middle" class="s">reconstruct what happened</text>
+    </g>
+    <text x="24" y="280" class="s">量化价值：每天复核从 40 降到 10 → 就值这个钱；四大会计师事务所里这类复核叫 IT auditing</text>
+  </svg>
+  <div class="cap"><b>读图：</b>RegTech 的本质是<b>把流程标准化、提速</b>，但终点永远留一个 reviewer。课堂选择题「命中制裁条目但生日不同、无已验证护照号」的 best lesson 也落在这里：补证据 + 人工判断，而不是自动定性。</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h3>KYC 的现实份量</h3>
+<ul>
+<li><b>Persona</b>：身份验证供应商（护照 + 视频通话）；连 AI 公司都外购 KYC，银行券商更不用说。</li>
+<li><b>富途 / 老虎</b>：因未经 CSRC 批准向内地投资者开展证券业务被重罚（转写金额含混作 "1.8, 5 billion"），涉及非法所得；说明 KYC 不是走流程。</li>
+<li><b>AML 提醒</b>：不要把银行账户借给别人、不要替别人转账，哪怕对方给好处费——可能涉及洗钱。也别用不合规的小券商，CSRC 很严。</li>
+<li><b>制裁筛查</b>：美国、中国都有持续变化的制裁名单，需要软件持续更新；名单上的实体可能被停止提供金融服务。</li>
+</ul>
+</div>
+<div class="card">
+<h3>eKYC 开户流程（WeLab Bank 例）</h3>
+<ul>
+<li>香港持牌数字银行，可线上开户；条件含 18 岁、<b>身在香港</b>、香港 ID、App 内人脸识别 + 证件照。转写中老师也不确定是否只对永久居民开放。</li>
+<li>流程：提交证件与所需同意 → 文档校验/比对 → 若身份证据缺失或冲突 → <b>由少数复核人处理</b>。</li>
+<li>身份供应商：Persona 一类；内地提到腾讯云、阿里云、百度云等，微信 / 支付宝实名制让 eKYC 更容易。</li>
+<li>与第 02 讲呼应：KYC 是 automated digital lending 流程里必需的一步，只是现在「way easier」。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+<h2><span class="n">08</span>LLM 与文本分析：仅 4 页，但明确有考题</h2>
+<div class="callout exam"><span class="ct">老师原话</span>「原本想把这部分删掉，后来发现期末有一道题跟它相关，所以留了下来，只有约 4 页」；且「期末所有题目都基于 slides」。[2:01:48 / 2:09:47]</div>
+<div class="card">
+<p><b>老师的论文</b>：用《华尔街日报》的公司新闻预测<b>基金破产</b>；读新闻判断对基金是好是坏（尤其「基金没钱」→ 破产概率更高），用 ChatGPT 学出变量，这些 predictor 优于传统变量；论文开放获取可免费下载。由此得出：<span class="k">LLM 能轻松抽取金融数据</span>。[2:02:52–2:05:05]</p>
+</div>
+
+<div class="fig">
+  <div class="hd">图 15 · 文本分析演进 + LLM 能力链</div>
+  <svg viewBox="0 0 880 300" role="img" aria-label="文本分析技术演进时间轴">
+    <text x="24" y="28" class="h">四代文本分析方法（老师：以前要花几节课，现在问 AI 就行）</text>
+    <path class="axis" d="M40 76 L840 76"/>
+    <g>
+      <circle cx="120" cy="76" r="7" fill="#17497e"/><rect x="46" y="92" width="148" height="60" rx="8" class="box fill-b"/>
+      <text x="120" y="114" text-anchor="middle" class="h">① 词典法</text><text x="120" y="134" text-anchor="middle" class="s">数好词 / 坏词</text>
+      <circle cx="320" cy="76" r="7" fill="#0d8b87"/><rect x="246" y="92" width="148" height="60" rx="8" class="box fill-t"/>
+      <text x="320" y="114" text-anchor="middle" class="h">② 主题模型 LDA</text><text x="320" y="134" text-anchor="middle" class="s">Topic modeling</text>
+      <circle cx="520" cy="76" r="7" fill="#e07a3f"/><rect x="446" y="92" width="148" height="60" rx="8" class="box fill-o"/>
+      <text x="520" y="114" text-anchor="middle" class="h">③ BERT</text><text x="520" y="134" text-anchor="middle" class="s">Transformer 之前</text>
+      <circle cx="720" cy="76" r="7" fill="#6b52b0"/><rect x="646" y="92" width="148" height="60" rx="8" class="box fill-p"/>
+      <text x="720" y="114" text-anchor="middle" class="h">④ Transformer / LLM</text><text x="720" y="134" text-anchor="middle" class="s">大量文本分析方法</text>
+    </g>
+    <line x1="24" y1="172" x2="856" y2="172" class="ln"/>
+    <text x="24" y="196" class="h">LLM 在金融里做两件事：抽取 → 理解</text>
+    <rect x="24" y="210" width="180" height="60" rx="8" class="box fill-g"/>
+    <text x="114" y="234" text-anchor="middle" class="h">新闻 / 财报 / 视频</text><text x="114" y="254" text-anchor="middle" class="s">Yahoo Finance、报告</text>
+    <path class="arr" d="M204 240 L236 240"/>
+    <rect x="236" y="210" width="180" height="60" rx="8" class="box fill-b"/>
+    <text x="326" y="234" text-anchor="middle" class="h">抽取信息 / 数字</text><text x="326" y="254" text-anchor="middle" class="s">extract information</text>
+    <path class="arr" d="M416 240 L448 240"/>
+    <rect x="448" y="210" width="180" height="60" rx="8" class="box fill-t"/>
+    <text x="538" y="234" text-anchor="middle" class="h">构造收益预测因子</text><text x="538" y="254" text-anchor="middle" class="s">回扣 Lecture 4 / 5</text>
+    <path class="arr" d="M628 240 L660 240"/>
+    <rect x="660" y="210" width="196" height="60" rx="8" class="box fill-p"/>
+    <text x="758" y="232" text-anchor="middle" class="h">理解 / 分类 / 给方向</text>
+    <text x="758" y="252" text-anchor="middle" class="s">谁有资格赎回、是否噪音</text>
+    <text x="24" y="292" class="s">不只是 return prediction：LLM 还能读懂「银行资金何时可用」「财报好不好」「市场噪音还是实质消息」</text>
+  </svg>
+  <div class="cap"><b>读图：</b>上排是「考概念」的演进线，下排是「考应用」的能力线；老师强调 LLM 不只是 extraction，还能 understand the news、classify、give direction。</div>
+</div>
+
+<div class="card">
+<p><b>老师给的复习/应考方法（也是本页的存在理由）</b>：把 slides、syllabus 放进 AI，AI 会基于 slides 给出答案；syllabus 会告诉期末考试与 TA tutorial 时间；把评分要求那页 slide 和自己的视频一起交给 AI，让它按 7 条要求先自评一遍再上传。[2:10:24–2:11:21]</p>
+</div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+<h2><span class="n">09</span>自测、概念速查与转写校勘</h2>
+
+<div class="fig">
+  <div class="hd">图 16 · 全课知识地图（一条主线串起九个模块）</div>
+  <svg viewBox="0 0 880 260" role="img" aria-label="全课知识地图">
+    <rect x="24" y="100" width="180" height="62" rx="10" class="box fill-b"/>
+    <text x="114" y="126" text-anchor="middle" class="h">技术让金融更快</text>
+    <text x="114" y="146" text-anchor="middle" class="s">AI / API / 区块链 / 自动化</text>
+    <path class="arr" d="M204 131 L238 131"/>
+    <rect x="238" y="30" width="182" height="56" rx="9" class="box fill-t"/>
+    <text x="329" y="52" text-anchor="middle" class="h">借贷本质不变</text><text x="329" y="70" text-anchor="middle" class="s">信用风险 + 定价 + 谁担损失</text>
+    <rect x="238" y="100" width="182" height="56" rx="9" class="box fill-t"/>
+    <text x="329" y="122" text-anchor="middle" class="h">顾问流程标准化</text><text x="329" y="140" text-anchor="middle" class="s">问卷 → 权重 → 托管 → 再平衡</text>
+    <rect x="238" y="170" width="182" height="56" rx="9" class="box fill-t"/>
+    <text x="329" y="192" text-anchor="middle" class="h">安全与韧性</text><text x="329" y="210" text-anchor="middle" class="s">CIA / 响应 / 恢复</text>
+    <path class="arr" d="M204 131 C220 131 220 58 238 58"/>
+    <path class="arr" d="M204 131 C220 131 220 198 238 198"/>
+    <path class="arr" d="M420 58 L454 58"/><path class="arr" d="M420 128 L454 128"/><path class="arr" d="M420 198 L454 198"/>
+    <rect x="454" y="30" width="182" height="56" rx="9" class="box fill-o"/>
+    <text x="545" y="52" text-anchor="middle" class="h">监管与责任</text><text x="545" y="70" text-anchor="middle" class="s">规则新且常变 / 需 human review</text>
+    <rect x="454" y="100" width="182" height="56" rx="9" class="box fill-o"/>
+    <text x="545" y="122" text-anchor="middle" class="h">数据驱动的判断</text><text x="545" y="140" text-anchor="middle" class="s">PD 水平 / 预期损失 / 压力测试</text>
+    <rect x="454" y="170" width="182" height="56" rx="9" class="box fill-o"/>
+    <text x="545" y="192" text-anchor="middle" class="h">软件 flag，人拍板</text><text x="545" y="210" text-anchor="middle" class="s">KYC / 制裁 / 异常告警</text>
+    <path class="arr" d="M636 58 L670 58"/><path class="arr" d="M636 128 L670 128"/><path class="arr" d="M636 198 L670 198"/>
+    <rect x="670" y="80" width="186" height="96" rx="11" class="box fill-p"/>
+    <text x="763" y="110" text-anchor="middle" class="h">新岗位在哪里</text>
+    <text x="763" y="130" text-anchor="middle" class="s">合规 / 监管科技 / 网络安全</text>
+    <text x="763" y="148" text-anchor="middle" class="s">复核人 / IT auditing</text>
+    <text x="763" y="166" text-anchor="middle" class="s">AI 关掉初级码农的门</text>
+    <text x="24" y="246" class="s">收束句：这些不是「过去的新闻」——旧事故会在 AI 时代反复重演，而每次重演都需要人来复核与担责</text>
+  </svg>
+  <div class="cap"><b>读图：</b>左边是工具，中间是业务与规则，右边是就业含义；考试题几乎都落在「中间 → 右边」的判断上。</div>
+</div>
+
+<h3>自测（点开看答案）</h3>
+<details class="q"><summary>1. 银行折价买断 60 天到期的发票，折价要包含哪两部分？</summary><div class="ans">时间价值（现在就拿到钱，对应 60 天）+ 信用风险（零售商可能到期不付）；课堂举例约 95%。</div></details>
+<details class="q"><summary>2. 有了共享登记 / 区块链，Bank B 就能直接按剩余额度放款吗？</summary><div class="ans">不能。共享账本只回答「发票归谁 / 还剩多少 cap 空间」（如 80 万 − 60 万 = 20 万上限），仍需评估 Alex 还款能力与预期损失；share record do not replace a credit assessment。</div></details>
+<details class="q"><summary>3. A 组预测违约 2% 实际 4%，B 组预测 5% 实际 8%。模型错在哪？下一步做什么？</summary><div class="ans">排序对（B 比 A 风险高），但绝对水平系统性低估 → 低估预期信用损失 → 高估利润。应先 investigate forecast gap（模型为何系统性低估），再重估预期损失与贷款定价。</div></details>
+<details class="q"><summary>4. 一笔 1000 元一年期贷款：收入 120、预期信用损失 55、资金成本 25、其他 30。利润多少？哪两个变化最致命？</summary><div class="ans">贡献 10。运营成本 30→20 可让利润 +10；预期信用损失 55→65 则利润直接归零。决定因素是信用损失、资金成本、运营/合规成本。</div></details>
+<details class="q"><summary>5. 四种压力情景分别打中利润表的哪一项？</summary><div class="ans">borrower stress → 信用损失↑；funding withdrawal → 资金成本↑；acquisition inflation、control failure → 运营/其他成本↑。原本只有 10 的薄利很容易被吃光。</div></details>
+<details class="q"><summary>6. 本金 1000、已还 600，剩 400 违约，有哪三种损失归属？</summary><div class="ans">银行自留 → 银行亏 400；卖给投资者（Lending Club 式）→ 投资者亏 400；首损共担 → 银行 100、投资者 300。故「发起贷款的不一定是最终投资人」。</div></details>
+<details class="q"><summary>7. 智能投顾里，哪些环节可自动化、哪些必须留给人？</summary><div class="ans">自动化：onboarding、组合维护与再平衡、常规服务、提醒与记录。人工：问卷答案冲突（10 年学费 vs 40 年期限）、情况变化、异常决策、市场恐慌时讨论顾虑；AI 也可反复追问，但责任与最终判断在人。</div></details>
+<details class="q"><summary>8. Darktrace 类软件「值不值」怎么判断？两类错误各是什么代价？</summary><div class="ans">误报（Type I / false alarm）浪费员工复核时间；漏报（Type II / miss）造成重大损失。若把 180 个告警降到 20 且严重事件仍被检出，就值回成本。</div></details>
+<details class="q"><summary>9. 制裁名单命中但生日不同、无已验证护照号，软件与复核人各做什么？</summary><div class="ans">软件比对姓名/身份、给出若干可能匹配并展示证据、打 flag；复核人解决缺失与冲突信息、记录决定并承担责任。软件只找问题，不解决问题。</div></details>
+<details class="q"><summary>10. 文本分析四代方法是什么？LLM 相比「抽取」多做了什么？</summary><div class="ans">词典法 → 主题模型/LDA → BERT → Transformer/LLM。LLM 除抽取新闻/财报数据构造收益预测因子外，还能理解新闻（谁有资格赎回、资金何时可用、是利好还是噪音）、分类并给方向。</div></details>
+
+<h3>易混概念速查</h3>
+<table class="tbl">
+<tr><th>对照</th><th>关键差别</th></tr>
+<tr><td>买断 invoice vs 以 invoice 抵押放贷</td><td>前者债权转给银行、折价含时间价值+信用风险；后者 Alex 仍付利息，零售商违约时抵押品归零、Alex 也可能违约，银行仍有信用风险</td></tr>
+<tr><td>shared registry vs credit assessment</td><td>前者防 double spending、算剩余额度；后者决定借不借、借多少、定什么价</td></tr>
+<tr><td>ranking vs level（预测）</td><td>个股收益排序易、绝对数值难；违约率同理，排序对不代表水平对</td></tr>
+<tr><td>originator vs final investor</td><td>合作银行 / 机构投资者 / 平台自有资金可混合，发起行未必最终持有</td></tr>
+<tr><td>backing vs investing</td><td>众筹式「支持」没有 payoff，不算投资；股权有 market crash risk，借贷有 credit risk</td></tr>
+<tr><td>automation vs human review</td><td>合规/安全软件负责标准化、提速、flag、留证据；人负责解决冲突、记录决定、担责</td></tr>
+<tr><td>Type I vs Type II（告警）</td><td>误报＝浪费复核时间；漏报＝重大损失</td></tr>
+<tr><td>C / I / A</td><td>谁能看数据 / 谁能改数据 / 中断时还能否使用服务</td></tr>
+<tr><td>robo advisor vs human advisor</td><td>0.25%/年、纪律化、指数 ETF；冲突、变故、恐慌与 premium 服务留给人（0.65%）</td></tr>
+<tr><td>tax-loss harvesting</td><td>仅美国投资者可用；香港课税期 4 月–3 月、内地日历年无此优惠</td></tr>
+</table>
+
+<h3>转写校勘（不据此补写课堂事实）</h3>
+<div class="card">
+<p class="s">这是一份语音转写，口语重复与专名误识别很多。本页只在<b>有充分上下文</b>时标注「疑为」，其余按原文保留；下方均为转写现象说明，不是新增考点。</p>
+<ul class="s">
+<li>「Liu Fu Ren zheng」＝留服认证；「Ctu」＝学校简称；「Jiaoyu Bu」＝教育部；「303 cities」上下文中紧接着列了北京、深圳、上海三城。</li>
+<li>「bilance / finance」指 10/30 加密平台事件；「Cloud strike / Crowdstrike」「Equifax」「Cloudflare」为同一组安全案例的不同转写形式。</li>
+<li>「S&p 300」在讲 A 股时疑为 CSI 300（沪深 300）；「a fund」在 Amazon 结账语境下指讲 BNPL 时提过的第三方公司；「Jayway」「Rd pay」疑为借呗 / 支付宝。</li>
+<li>「Yuanbao Tianhong Jijing」指支付宝生态里的货币基金类智能投顾；「Bangalore」在 Alipay × Vanguard 合作产品语境下转写含混。</li>
+<li>「we lab bank / relap band / we Lend Bank / Daxiang Yinghang」为数字银行名称的不同转写；「Tang Tang video link」为作业要求的视频链接形式，原文强调「无密码」。</li>
+<li>「1.8, 5 billion」「Huge fire」「101」「for Will」「anwei Suji」等为口语/识别噪声，本页不据此造出精确数字或人名。</li>
+<li>反复出现的「so so so」「Okay」「I I I」为口头填充，整理时已剔除，不影响语义。</li>
+</ul>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <b>Week 12 复习页</b> · 依据课堂录音转写 <span class="en">week12 借贷、智能投顾与安全.txt</span> 整理，全部图示为内联 SVG 代码绘制，单文件可离线打开 / 打印。<br>
+  术语与数字均按转写原文保留；含混处以「校勘」章节标注，不额外补写课堂未出现的事实。
+</footer>
+<button id="top" title="回到顶部">↑</button>
+<script>
+(function(){
+  var bar=document.getElementById('bar'),top=document.getElementById('top');
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?window.scrollY/h*100:0)+'%';
+    top.style.display=window.scrollY>500?'block':'none';
+    var idx=0;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)idx=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

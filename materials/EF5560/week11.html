@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金融科技期末复习页 · 考试安排 × 支付 / 嵌入式金融 / 数字借贷 / 众筹</title>
+<style>
+:root{
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  --bg:#f4f7fc; --card:#ffffff; --ink:#17243c; --muted:#5f6f8b; --line:#dde5f1;
+  --blue:#2c5cff; --teal:#0d9b8a; --amber:#e9930f; --red:#dc5252; --violet:#7757e8;
+  --blue-w:rgba(44,92,255,.09); --teal-w:rgba(13,155,138,.10); --amber-w:rgba(233,147,15,.12);
+  --red-w:rgba(220,82,82,.10); --violet-w:rgba(119,87,232,.10); --shadow:0 6px 22px rgba(23,36,60,.07);
+}
+body.dark{
+  --bg:#0e1524; --card:#161f31; --ink:#e8eefb; --muted:#9cabc4; --line:#2a3650;
+  --blue:#7c9bff; --teal:#4fd1bd; --amber:#f5b544; --red:#ff8080; --violet:#a892ff;
+  --blue-w:rgba(124,155,255,.14); --teal-w:rgba(79,209,189,.14); --amber-w:rgba(245,181,68,.14);
+  --red-w:rgba(255,128,128,.13); --violet-w:rgba(168,146,255,.14); --shadow:0 6px 22px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.progress{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:99;transition:width .1s}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#132a5e 0%,#2c5cff 55%,#0d9b8a 100%);color:#fff;padding:54px 0 42px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero:before{content:"";position:absolute;right:100px;bottom:-190px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.82;margin:0 0 10px}
+.hero h1{font-size:38px;line-height:1.3;margin:0 0 12px;font-weight:800;letter-spacing:-.5px}
+.hero p.lead{margin:0;font-size:16px;opacity:.92;max-width:760px}
+.hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px}
+.hero .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:99px;font-size:13px;backdrop-filter:blur(4px)}
+.hero .tools{position:absolute;right:24px;top:22px;display:flex;gap:8px;z-index:2}
+.tbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:var(--font)}
+.tbtn:hover{background:rgba(255,255,255,.28)}
+
+/* toc */
+.toc{position:sticky;top:0;z-index:40;background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{font-size:13px;color:var(--muted);padding:6px 12px;border-radius:8px;white-space:nowrap;font-weight:600}
+.toc a:hover,.toc a.on{background:var(--blue-w);color:var(--blue)}
+
+main{padding:34px 0 70px}
+section{margin:0 0 52px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head .no{font-size:13px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--blue);padding:3px 10px;border-radius:6px}
+.sec-head h2{font-size:25px;margin:0;font-weight:800;letter-spacing:-.3px}
+.sec-head .ts{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+h3{font-size:18px;margin:28px 0 10px;font-weight:750}
+h4{font-size:15px;margin:18px 0 8px;font-weight:700;color:var(--blue)}
+p{margin:8px 0 12px}
+ul{margin:8px 0 12px;padding-left:20px}
+li{margin:5px 0}
+strong{font-weight:750}
+code{background:var(--blue-w);color:var(--blue);padding:1px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ts{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}.hero h1{font-size:29px}.hero .tools{position:static;margin-top:16px}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card .ct{font-weight:750;font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.card .ct .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none}
+.card p,.card ul{font-size:14px;color:var(--muted);margin:6px 0}
+.card ul{padding-left:18px}
+.card.danger{background:var(--red-w);border-color:var(--red)}
+.card.danger .ct{color:var(--red)}.card.danger .dot{background:var(--red)}
+.card.warn{background:var(--amber-w);border-color:var(--amber)}
+.card.warn .ct{color:var(--amber)}.card.warn .dot{background:var(--amber)}
+.card.ok{background:var(--teal-w);border-color:var(--teal)}
+.card.ok .ct{color:var(--teal)}.card.ok .dot{background:var(--teal)}
+.card.info{background:var(--blue-w);border-color:var(--blue)}
+.card.info .ct{color:var(--blue)}.card.info .dot{background:var(--blue)}
+
+.callout{border-left:4px solid var(--amber);background:var(--amber-w);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:14.5px}
+.callout.blue{border-color:var(--blue);background:var(--blue-w)}
+.callout.red{border-color:var(--red);background:var(--red-w)}
+.callout b{color:var(--ink)}
+
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;margin:10px 0}
+.kv dt{color:var(--muted);font-weight:650}
+.kv dd{margin:0}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;background:var(--card);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--blue-w);color:var(--blue);font-weight:750}
+.tbl td:first-child{font-weight:650}
+
+figure.fig{margin:20px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;box-shadow:var(--shadow)}
+figure.fig svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+figcaption b{color:var(--ink)}
+
+/* svg shared */
+svg text{font-family:var(--font);fill:var(--ink);font-size:13px}
+svg .f-mute{fill:var(--muted)} svg .f-blue{fill:var(--blue)} svg .f-teal{fill:var(--teal)}
+svg .f-amber{fill:var(--amber)} svg .f-red{fill:var(--red)} svg .f-violet{fill:var(--violet)}
+svg .f-white{fill:#fff}
+svg .t-s{font-size:11px} svg .t-m{font-size:12px} svg .t-l{font-size:15px;font-weight:750} svg .t-xl{font-size:19px;font-weight:800}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .box-b{fill:var(--blue-w);stroke:var(--blue)}
+svg .box-t{fill:var(--teal-w);stroke:var(--teal)}
+svg .box-a{fill:var(--amber-w);stroke:var(--amber)}
+svg .box-r{fill:var(--red-w);stroke:var(--red)}
+svg .box-v{fill:var(--violet-w);stroke:var(--violet)}
+svg .ln{stroke:var(--line);stroke-width:1.5;fill:none}
+svg .ln-b{stroke:var(--blue);stroke-width:2;fill:none}
+svg .ln-t{stroke:var(--teal);stroke-width:2;fill:none}
+svg .ln-a{stroke:var(--amber);stroke-width:2;fill:none}
+svg .ln-r{stroke:var(--red);stroke-width:2;fill:none;stroke-dasharray:5 4}
+svg .ln-d{stroke:var(--muted);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+svg .band{fill:var(--blue-w);stroke:var(--blue);stroke-width:1.5}
+svg .band-t{fill:var(--teal-w);stroke:var(--teal);stroke-width:1.5}
+svg .band-a{fill:var(--amber-w);stroke:var(--amber);stroke-width:1.5}
+svg .band-r{fill:var(--red-w);stroke:var(--red);stroke-width:1.5}
+svg .band-g{fill:var(--line);stroke:var(--line)}
+svg .dash{stroke-dasharray:6 5}
+
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+details.q summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:14.5px;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:before{content:"Q";flex:none;width:22px;height:22px;border-radius:6px;background:var(--blue-w);color:var(--blue);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+details.q[open] summary{border-bottom:1px solid var(--line);background:var(--blue-w)}
+details.q .ans{padding:13px 16px 15px 48px;font-size:14px;color:var(--muted)}
+details.q .ans b{color:var(--ink)}
+details.q .ans .final{display:inline-block;background:var(--teal-w);color:var(--teal);font-weight:800;padding:2px 10px;border-radius:6px;margin-top:6px}
+
+.formula{background:var(--card);border:1px dashed var(--blue);border-radius:12px;padding:14px 18px;margin:14px 0;font-size:15px}
+.formula .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:5px 0}
+.formula .eq{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--blue);font-weight:700}
+
+.notice{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:0 12px 12px 0;padding:14px 18px;font-size:13.5px;color:var(--muted)}
+.notice b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+
+@media print{
+  .toc,.hero .tools,.progress{display:none!important}
+  body{background:#fff;color:#000}
+  .hero{background:#132a5e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,figure.fig,details.q{box-shadow:none;break-inside:avoid}
+  details.q .ans{display:block!important}
+  details:not([open]) .ans{display:block}
+  section{break-inside:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tools">
+      <button class="tbtn" id="themeBtn" type="button">🌙 夜间</button>
+      <button class="tbtn" id="openBtn" type="button">展开全部解析</button>
+      <button class="tbtn" id="printBtn" type="button">打印 / 存 PDF</button>
+    </div>
+    <p class="kicker">Final Exam Cheat Sheet · 2026 Fall</p>
+    <h1>金融科技 · 期末复习页</h1>
+    <p class="lead">由 2026/11/19 课堂录音（2h43m）逐字稿整理：先把考试规则钉死，再把 Lecture 10–12 的支付、稳定币、嵌入式金融 / BNPL、数字借贷与众筹串成一条逻辑线。所有示意图均由内嵌 SVG 代码绘制，可离线打开。</p>
+    <div class="meta">
+      <span class="chip">⏱ 考试 2 小时</span>
+      <span class="chip">📄 仅考 slides，no textbook</span>
+      <span class="chip">📊 约 45% AI Finance + 55% Fintech</span>
+      <span class="chip">🚫 不考枯燥合规条文</span>
+      <span class="chip">✍️ 可带 1 张 A4 双面手写 cheat sheet</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" id="toc">
+  <div class="wrap">
+    <a href="#exam">00 考试作战板</a>
+    <a href="#pay">01 支付与稳定币</a>
+    <a href="#embed">02 开放银行与 BNPL</a>
+    <a href="#lend">03 数字借贷</a>
+    <a href="#crowd">04 众筹</a>
+    <a href="#quiz">05 课堂原题自测</a>
+    <a href="#trap">06 易错清单</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 00 考试 ============ -->
+<section id="exam">
+  <div class="sec-head"><span class="no">00</span><h2>考试作战板</h2><span class="ts">[00:00] – [13:01]</span></div>
+
+  <div class="callout red"><b>老师反复强调的一句话：</b>「Nothing is beyond the slides.」把练习卷连同 slides 喂给 AI 能拿 99%，所以答案全部在课件里；老师不提供练习题答案，不懂问 AI，剩余疑问留到 12/6 的 TA 场。</div>
+
+  <div class="grid g2">
+    <div class="card danger">
+      <p class="ct"><span class="dot"></span>进场只带三样</p>
+      <ul>
+        <li><b>笔</b>、<b>学生证 / Student ID</b>、<b>一张 A4 双面手写 cheat sheet</b>（可以抄历年题、简答套路、计算步骤，只要手写、只有一张纸）。</li>
+        <li>cheat sheet 上必须写 <b>Seat Number + Student ID</b>；<b>不要写姓名</b>（CTU 惯例，为避免评分不公）。</li>
+        <li><b>结束时随试卷一起交</b>，漏交直接扣几分。</li>
+        <li>禁带：计算器、电脑。草稿纸在卷末 <b>p.13–14</b>，可撕下；不够再向监考要。</li>
+      </ul>
+    </div>
+    <div class="card info">
+      <p class="ct"><span class="dot"></span>考场与试卷格式</p>
+      <ul>
+        <li>时长 <b>2 小时</b>；3–4 个考场，每场 2–3 位 proctor，老师来回巡场；有问题<b>举手找监考</b>。</li>
+        <li><b>16 道选择题 × 2.5 分 = 40%</b>（这是院方允许的上限，老师本想给 100%）。答案<b>必须写在指定位置</b>，否则零分。</li>
+        <li>简答题<b>不超过 3 行</b>；给你很多行是留着划掉重写用的，写满必错。所有答案直接写在卷面上。</li>
+        <li>计算题数字很简单（1、2、3、102 之类），无需计算器；题目与课堂笔记高度同型。</li>
+        <li>两份模拟卷 <b>Practice Exam A / B</b>，与期末<b>同格式</b>。</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <p class="ct"><span class="dot"></span>范围与出题口味</p>
+      <ul>
+        <li>「Everything will be tested」——但<b>不考 boring 的 regulation / compliance</b>（老师明说自己也不算专家）；合规是 case study 第二重要，考试不出。</li>
+        <li>内容权重口述约 <b>45% AI Finance + 55% Fintech</b>（老师当场说法略有反复，按约数理解）。</li>
+        <li>倾向出<b>有意思的问题</b>：业务模式、谁出钱、谁承担损失、简单算利润。</li>
+      </ul>
+    </div>
+    <div class="card ok">
+      <p class="ct"><span class="dot"></span>关键日期</p>
+      <ul>
+        <li><b>11/29</b>：作业截止（late November）。</li>
+        <li><b>12/6（周日）10:30</b>：TA 统一讲评练习卷 + Office Hour（Canvas 可查，不能到看录播）。</li>
+        <li><b>12/6 之后不再答疑</b>，「you are on your own」。</li>
+        <li>考试在<b>考试周第二周第一天</b>，很可能是你们最后一科；具体日期以 Canvas 为准。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 250" role="img" aria-label="复习与考试关键时间轴">
+      <defs><marker id="arTime" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e9930f"/></marker></defs>
+      <text x="24" y="30" class="t-l">复习时间轴</text>
+      <text x="150" y="30" class="t-s f-mute">以 2026/11/23（今天）为起点 · 具体考试日以 Canvas 为准</text>
+      <line x1="55" y1="120" x2="810" y2="120" class="ln" stroke-width="3"/>
+      <line x1="55" y1="120" x2="140" y2="120" stroke="var(--teal)" stroke-width="3"/>
+      <g>
+        <circle cx="110" cy="120" r="11" fill="var(--teal)"/>
+        <text x="110" y="92" text-anchor="middle" class="t-m f-teal">11/23</text>
+        <text x="110" y="150" text-anchor="middle" class="t-s">今天 · 开始整理</text>
+        <text x="110" y="167" text-anchor="middle" class="t-s f-mute">cheat sheet / 刷 A、B 卷</text>
+      </g>
+      <g>
+        <circle cx="285" cy="120" r="11" fill="var(--amber)"/>
+        <text x="285" y="92" text-anchor="middle" class="t-m f-amber">11/29</text>
+        <text x="285" y="150" text-anchor="middle" class="t-s">作业截止</text>
+        <text x="285" y="167" text-anchor="middle" class="t-s f-mute">assignment deadline</text>
+      </g>
+      <g>
+        <circle cx="465" cy="120" r="13" fill="var(--blue)"/>
+        <text x="465" y="90" text-anchor="middle" class="t-m f-blue">12/6 周日 10:30</text>
+        <text x="465" y="150" text-anchor="middle" class="t-s">TA 讲评 / Office Hour</text>
+        <text x="465" y="167" text-anchor="middle" class="t-s f-mute">最后一次集中答疑</text>
+        <text x="465" y="184" text-anchor="middle" class="t-s f-red">之后不再回答问题</text>
+      </g>
+      <g>
+        <circle cx="645" cy="120" r="11" fill="var(--violet)"/>
+        <text x="645" y="92" text-anchor="middle" class="t-m f-violet">考试周 · 第二周首日</text>
+        <text x="645" y="150" text-anchor="middle" class="t-s">期末 2 小时</text>
+        <text x="645" y="167" text-anchor="middle" class="t-s f-mute">可能是最后一科</text>
+      </g>
+      <g>
+        <circle cx="790" cy="120" r="11" fill="var(--muted)"/>
+        <text x="790" y="92" text-anchor="middle" class="t-m f-mute">年底</text>
+        <text x="790" y="150" text-anchor="middle" class="t-s">访问项目公告</text>
+        <text x="790" y="167" text-anchor="middle" class="t-s f-mute">非考点</text>
+      </g>
+      <path d="M120 205 L430 205" class="ln-a" marker-end="url(#arTime)"/>
+      <text x="130" y="228" class="t-s f-mute">有效复习窗口：把两份练习卷用 AI 对完，带着问题去 TA 场</text>
+      <rect x="24" y="212" width="8" height="8" rx="2" fill="var(--teal)"/>
+      <text x="38" y="220" class="t-s">已完成</text>
+      <rect x="104" y="212" width="8" height="8" rx="2" fill="var(--amber)"/>
+      <text x="118" y="220" class="t-s">待办</text>
+      <rect x="164" y="212" width="8" height="8" rx="2" fill="var(--blue)"/>
+      <text x="178" y="220" class="t-s">关键节点</text>
+    </svg>
+    <figcaption><b>图 1</b>　把 12/6 当成硬截止：在此之前完成「AI 对答案 → 标记不懂 → TA 场问清」的闭环，之后老师明确不再答疑。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 320" role="img" aria-label="试卷结构与 cheat sheet 示意">
+      <text x="24" y="30" class="t-l">一页看懂卷子</text>
+      <!-- cheat sheet -->
+      <g transform="translate(24,52)">
+        <rect x="10" y="12" width="176" height="232" rx="8" class="box dash" opacity=".55"/>
+        <rect x="0" y="0" width="176" height="232" rx="8" class="box-b"/>
+        <text x="14" y="26" class="t-m f-blue">CHEAT SHEET · 正面</text>
+        <line x1="14" y1="36" x2="162" y2="36" class="ln"/>
+        <text x="14" y="56" class="t-s f-mute">Seat No. ______  ID ______</text>
+        <text x="14" y="80" class="t-s">ECL = 本金 × PD × LGD</text>
+        <text x="14" y="100" class="t-s">利润 = 收入 − 资金 − 运营 − ECL</text>
+        <text x="14" y="120" class="t-s">BNPL：40 − 10 − 20 − 5 = 5</text>
+        <text x="14" y="140" class="t-s">谁出钱 → 谁担信用损失</text>
+        <text x="14" y="172" class="t-s f-mute">· 只此 1 张 · 双面手写</text>
+        <text x="14" y="192" class="t-s f-mute">· 可抄历年题 / 套路</text>
+        <text x="14" y="212" class="t-s f-red">· 不写姓名，随卷提交！</text>
+      </g>
+      <text x="30" y="308" class="t-s f-mute">背面同样可写 · 忘交扣分</text>
+      <!-- bars -->
+      <g transform="translate(250,52)">
+        <text x="0" y="14" class="t-m">题型分值</text>
+        <rect x="0" y="26" width="560" height="34" rx="7" class="band-g"/>
+        <rect x="0" y="26" width="224" height="34" rx="7" class="band"/>
+        <rect x="224" y="26" width="336" height="34" rx="7" class="band-t"/>
+        <text x="112" y="49" text-anchor="middle" class="t-m f-blue">40%　16 题 × 2.5 分</text>
+        <text x="392" y="49" text-anchor="middle" class="t-m f-teal">60%　简答 + 计算（写在卷面）</text>
+
+        <text x="0" y="98" class="t-m">内容权重（口述约数）</text>
+        <rect x="0" y="110" width="560" height="34" rx="7" class="band-g"/>
+        <rect x="0" y="110" width="252" height="34" rx="7" class="band-a"/>
+        <rect x="252" y="110" width="308" height="34" rx="7" class="band-r"/>
+        <text x="126" y="133" text-anchor="middle" class="t-m f-amber">≈45% AI Finance（前 5 讲）</text>
+        <text x="406" y="133" text-anchor="middle" class="t-m f-red">≈55% Fintech（支付 / 借贷 / 众筹）</text>
+
+        <rect x="0" y="166" width="560" height="76" rx="10" class="box"/>
+        <text x="16" y="190" class="t-m">答题红线</text>
+        <text x="16" y="212" class="t-s f-red">✕ MCQ 答案不写进指定框 → 0 分</text>
+        <text x="16" y="232" class="t-s f-red">✕ 简答写满整片空行 → 「more than that, you must be wrong」</text>
+        <text x="300" y="212" class="t-s f-teal">✓ 简答 ≤ 3 行</text>
+        <text x="300" y="232" class="t-s f-teal">✓ 计算题口算即可，题目同课堂笔记</text>
+      </g>
+    </svg>
+    <figcaption><b>图 2</b>　左：唯一允许携带的纸张长什么样；右：40/60 的分值结构与「一切都在 slides」的内容边界。合规条文不考，但案例作业要懂。</figcaption>
+  </figure>
+
+  <div class="notice"><b>顺带记一下（非考点）：</b>老师提到年底会统一公告与清华五道口、北大等校的学生访问项目，目前仍在谈协议，现在不要发邮件问；本届 CB 硕士生 3000+，明年预计缩减 20% 以上。这类通知别写进 cheat sheet 占地方。</div>
+</section>
+
+<!-- ============ 01 支付 ============ -->
+<section id="pay">
+  <div class="sec-head"><span class="no">01</span><h2>支付：为什么需要 Fintech</h2><span class="ts">[36:18] – [50:26]</span></div>
+
+  <div class="callout blue"><b>全课的总命题：</b>传统金融让 <b>payment / lending / investment</b> 对小额客户、年轻人、小微企业变贵（甚至不服务）。Fintech 用新技术把费用压下来 → 更多人被覆盖 → <b>financial inclusion（普惠金融）</b>。支付、借贷、众筹三块都是这条主线上的例子。</div>
+
+  <h3>1.1 跨境支付的痛点</h3>
+  <div class="grid g2">
+    <div class="card">
+      <p class="ct"><span class="dot"></span>SWIFT 链条为什么难用</p>
+      <p>课堂同学的真实案例：从海外汇款到内地，汇出行显示「钱已出去」，收款行却收不到；最后既付了汇费又付了退回/查询费。原因包括<b>多国多家银行、代理行跳转、资本管制下的资金来源申报</b>，且银行常常联系不上客户（没留电话）。</p>
+      <p>老师补充：向香港汇款相对容易，向内地要查来源、要申报、要留联系方式；韩国、日本等同样有资本管制。内地对境外投资收益征税、以及「钱怎么出去买保险」的追问，都是同一套管制逻辑。</p>
+    </div>
+    <div class="card ok">
+      <p class="ct"><span class="dot"></span>新通道与一个易错点</p>
+      <ul>
+        <li>内地–香港 <b>Payment Connect</b>；用内地支付宝在香港消费时直接把 RMB 折算成 HKD 支付，减少中间换汇环节。</li>
+        <li>稳定币用于跨境：<b>费用相对低</b>，但仍有赎回费 / 二级市场折价 / 换汇费。</li>
+        <li><b>QR code、NFC 只是 interface</b>，底层仍是 Linked Bank 在清算；别把「扫码」当成金融基础设施本身。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 300" role="img" aria-label="传统跨境链路与新通道对比">
+      <defs>
+        <marker id="arPay1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc5252"/></marker>
+        <marker id="arPay2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d9b8a"/></marker>
+      </defs>
+      <text x="24" y="28" class="t-l">跨境支付：多跳代理行 vs 直接兑换</text>
+      <text x="24" y="58" class="t-m f-red">传统 SWIFT</text>
+      <g>
+        <rect x="24" y="70" width="112" height="50" rx="9" class="box"/><text x="80" y="92" text-anchor="middle" class="t-m">汇款人</text><text x="80" y="109" text-anchor="middle" class="t-s f-mute">澳洲 / 海外</text>
+        <rect x="166" y="70" width="112" height="50" rx="9" class="box"/><text x="222" y="92" text-anchor="middle" class="t-m">汇出行</text><text x="222" y="109" text-anchor="middle" class="t-s f-mute">已扣款</text>
+        <rect x="308" y="70" width="112" height="50" rx="9" class="box-r"/><text x="364" y="92" text-anchor="middle" class="t-m">代理行 ①</text><text x="364" y="109" text-anchor="middle" class="t-s f-mute">中转 / 收费</text>
+        <rect x="450" y="70" width="112" height="50" rx="9" class="box-r"/><text x="506" y="92" text-anchor="middle" class="t-m">代理行 ②</text><text x="506" y="109" text-anchor="middle" class="t-s f-mute">合规审查</text>
+        <rect x="592" y="70" width="112" height="50" rx="9" class="box-r"/><text x="648" y="92" text-anchor="middle" class="t-m">内地收款行</text><text x="648" y="109" text-anchor="middle" class="t-s f-mute">申报 / 可拒收</text>
+        <rect x="734" y="70" width="102" height="50" rx="9" class="box"/><text x="785" y="92" text-anchor="middle" class="t-m">收款人</text><text x="785" y="109" text-anchor="middle" class="t-s f-mute">可能收不到</text>
+        <path d="M138 95 L162 95" class="ln-r" marker-end="url(#arPay1)"/>
+        <path d="M280 95 L304 95" class="ln-r" marker-end="url(#arPay1)"/>
+        <path d="M422 95 L446 95" class="ln-r" marker-end="url(#arPay1)"/>
+        <path d="M564 95 L588 95" class="ln-r" marker-end="url(#arPay1)"/>
+        <path d="M706 95 L730 95" class="ln-r" marker-end="url(#arPay1)"/>
+      </g>
+      <rect x="24" y="132" width="812" height="38" rx="8" class="box-r"/>
+      <text x="38" y="157" class="t-s f-red">慢 · 贵 · 不透明：卡在哪一跳没人主动告诉你；退回还要再付一次费用；资本管制下需证明资金来源合法</text>
+
+      <text x="24" y="204" class="t-m f-teal">稳定币 / 直连思路</text>
+      <g>
+        <rect x="24" y="216" width="150" height="52" rx="9" class="box"/><text x="99" y="238" text-anchor="middle" class="t-m">持有 100 万 USDC</text><text x="99" y="256" text-anchor="middle" class="t-s f-mute">资产 ≠ 今日可用现金</text>
+        <rect x="212" y="216" width="176" height="52" rx="9" class="box-a"/><text x="300" y="238" text-anchor="middle" class="t-m">赎回 / 二级卖出</text><text x="300" y="256" text-anchor="middle" class="t-s f-mute">Circle 手续费 或 0.98/0.99 折价</text>
+        <rect x="426" y="216" width="176" height="52" rx="9" class="box-a"/><text x="514" y="238" text-anchor="middle" class="t-m">USD → HKD</text><text x="514" y="256" text-anchor="middle" class="t-s f-mute">另走换汇通道，再一笔费用</text>
+        <rect x="640" y="216" width="196" height="52" rx="9" class="box-t"/><text x="738" y="238" text-anchor="middle" class="t-m">支付 80 万发票</text><text x="738" y="256" text-anchor="middle" class="t-s f-mute">不付就会违约</text>
+        <path d="M176 242 L208 242" class="ln-t" marker-end="url(#arPay2)"/>
+        <path d="M390 242 L422 242" class="ln-t" marker-end="url(#arPay2)"/>
+        <path d="M604 242 L636 242" class="ln-t" marker-end="url(#arPay2)"/>
+      </g>
+      <text x="24" y="290" class="t-s f-mute">结论：新技术把总费用压低，但「赎回费 / 折价 / 换汇费」三项仍然存在，答题时别写成零成本。</text>
+    </svg>
+    <figcaption><b>图 3</b>　上：课堂同学踩过的 SWIFT 多跳链路；下：Class 9 稳定币付款例子的两条变现路径。注意「持有资产」与「今天必须付的现金」不是一回事。</figcaption>
+  </figure>
+
+  <h3>1.2 稳定币：规模、收入模型与下一个变量</h3>
+  <div class="grid g3">
+    <div class="card"><p class="ct"><span class="dot"></span>规模与结构</p><p>BCG 2025 报告估计稳定币交易 <b>3500–5500 亿美元</b>，对比全球资金流基准 <b>200 万亿美元</b>，占比 <b>&lt;3%</b>，增长空间大。用途：<b>B2B 40%</b>（最大）、B2C 10%、C2C 与 C2B 合计约 25%。</p></div>
+    <div class="card warn"><p class="ct"><span class="dot"></span>发行人的钱从哪来</p><p>以 Circle 为例（示例数字）：1 亿美元储备买美国国债赚 <b>4%</b>，其中约 <b>50% 分给渠道</b>（如 Coinbase），再扣 <b>100 万运营成本</b>。目前<b>储备利息是主收入</b>，交易费还很小、是潜在第二曲线。</p></div>
+    <div class="card danger"><p class="ct"><span class="dot"></span>最大的风险</p><p>若美联储把利率从 4% 降到 <b>2% 或更低</b>，上式利润归零 → 可能不 break-even。除非交易规模做大、手续费补上。这就是「利率政策 → 稳定币商业模式」的传导。</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 260" role="img" aria-label="稳定币发行人的收益拆解与盈亏平衡利率">
+      <text x="24" y="28" class="t-l">Circle 式收益拆解（示例数字，非真实财报）</text>
+      <g transform="translate(24,48)">
+        <text x="0" y="14" class="t-s f-mute">100M 储备</text>
+        <rect x="0" y="24" width="170" height="40" rx="7" class="band-a"/><text x="85" y="50" text-anchor="middle" class="t-m f-amber">× 4% = 4M 利息</text>
+        <rect x="190" y="24" width="150" height="40" rx="7" class="band-r"/><text x="265" y="50" text-anchor="middle" class="t-m f-red">− 2M 渠道分成</text>
+        <rect x="360" y="24" width="140" height="40" rx="7" class="band-r"/><text x="430" y="50" text-anchor="middle" class="t-m f-red">− 1M 运营</text>
+        <rect x="520" y="24" width="120" height="40" rx="7" class="band-t"/><text x="580" y="50" text-anchor="middle" class="t-m f-teal">= 1M 利润</text>
+        <path d="M172 44 L186 44" class="ln-d"/><path d="M342 44 L356 44" class="ln-d"/><path d="M502 44 L516 44" class="ln-d"/>
+        <line x1="0" y1="82" x2="640" y2="82" class="ln"/>
+        <text x="0" y="106" class="t-m">盈亏平衡：</text>
+        <text x="96" y="106" class="t-m f-blue">100M × r × (1 − 50%) − 1M = 0　⇒　r = 2%</text>
+        <rect x="0" y="122" width="640" height="52" rx="9" class="box-r"/>
+        <text x="16" y="145" class="t-s f-red">Fed 降息到 2% 以下 → 主收入被打掉 → 不 break-even</text>
+        <text x="16" y="164" class="t-s f-mute">对冲：支付 / 交易规模做大 → 交易手续费成为第二收入曲线（目前占比仍小）</text>
+      </g>
+      <g transform="translate(686,48)">
+        <rect x="0" y="0" width="150" height="174" rx="10" class="box-b"/>
+        <text x="14" y="24" class="t-m f-blue">OpenUSD（9/30）</text>
+        <text x="14" y="46" class="t-s">开放标准的共享稳定币</text>
+        <text x="14" y="66" class="t-s">Visa / Mastercard /</text>
+        <text x="14" y="84" class="t-s">Barclays / Stripe /</text>
+        <text x="14" y="102" class="t-s">Google 等参与</text>
+        <text x="14" y="126" class="t-s f-mute">卡组织担心被替代 →</text>
+        <text x="14" y="144" class="t-s f-mute">未来 1–2 年信用卡</text>
+        <text x="14" y="162" class="t-s f-mute">或可连稳定币钱包</text>
+      </g>
+    </svg>
+    <figcaption><b>图 4</b>　把「利率 × 储备 × 分成 − 成本」画成一条瀑布，就能一眼看懂为什么降息是稳定币公司的系统性风险；右侧是卡组织入场共建 OpenUSD 的逻辑。</figcaption>
+  </figure>
+
+  <div class="card info">
+    <p class="ct"><span class="dot"></span>AI Agent 支付（前沿，老师点名「明年就会看到」）</p>
+    <p>OpenAI + Stripe 在推 <b>Agentic Commerce Protocol</b>（beta）：AI 可在设定的小额额度内（&lt;100 / 200 / 500）自行完成付款，无需逐笔授权；但<b>误购损失谁承担仍无答案</b>，这正是要先定协议的原因。高频小额场景下，稳定币可能比信用卡更顺（信用卡要考虑每天几百笔的手续费）。国内最可能快速跟进的是微信：<b>社交网络 + 支付系统同时具备</b>，而 Meta 只有社交、没有支付。</p>
+  </div>
+</section>
+
+<!-- ============ 02 嵌入式金融 ============ -->
+<section id="embed">
+  <div class="sec-head"><span class="no">02</span><h2>开放银行与嵌入式金融 / BNPL</h2><span class="ts">[14:14] – [36:01]</span></div>
+
+  <h3>2.1 Open Banking：一次性授权，循环扣款</h3>
+  <div class="grid g2">
+    <div class="card">
+      <p class="ct"><span class="dot"></span>定义（按老师讲法记）</p>
+      <p>客户授权后，<b>PISP（Payment Initiation Provider）</b>每月向<b>ASPSP（账户服务银行）</b>发扣款指令，把钱从客户银行账户付给第三方。App Store / 微信支付在这里只是「serving party」，负责把你和银行账户连起来。</p>
+      <p>本质：<b>account-to-account（A2A）转账，绕开卡网络</b>，凭初次授权即可反复扣款，不必每次重新授权。典型场景：水电煤、TV 账单、QQ 音乐 / App Store 订阅、OpenAI 每月 200 美元。</p>
+    </div>
+    <div class="card warn">
+      <p class="ct"><span class="dot"></span>两个限定条件</p>
+      <ul><li><b>agreed limits</b>：按约定额度扣，订阅涨价必须通知客户。</li><li>授权是<b>初始一次性</b>的，后续是循环指令，不是每笔重新签。</li></ul>
+      <p class="ts">[15:34] 若涨价未通知，仍按原约定金额执行。</p>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 290" role="img" aria-label="开放银行四泳道循环扣款时序图">
+      <defs>
+        <marker id="arOB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2c5cff"/></marker>
+        <marker id="arOB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d9b8a"/></marker>
+      </defs>
+      <text x="24" y="28" class="t-l">Open Banking：授权一次，每月自动跑一遍</text>
+      <g class="t-s f-mute">
+        <text x="26" y="72">客户</text><text x="26" y="132">PISP</text><text x="26" y="192">账户行 ASPSP</text><text x="26" y="252">商户 / 订阅方</text>
+      </g>
+      <line x1="110" y1="60" x2="840" y2="60" class="ln"/><line x1="110" y1="120" x2="840" y2="120" class="ln"/>
+      <line x1="110" y1="180" x2="840" y2="180" class="ln"/><line x1="110" y1="240" x2="840" y2="240" class="ln"/>
+      <text x="126" y="48" class="t-s f-mute">t₀ 初次授权</text><text x="330" y="48" class="t-s f-mute">每月循环（第 1 / 2 / 3 … 期）</text>
+      <rect x="126" y="66" width="146" height="30" rx="7" class="box-b"/><text x="199" y="86" text-anchor="middle" class="t-s f-blue">同意扣款 + 额度上限</text>
+      <path d="M272 82 L316 82 L316 108" class="ln-b" marker-end="url(#arOB1)"/>
+      <rect x="316" y="126" width="150" height="30" rx="7" class="box-b"/><text x="391" y="146" text-anchor="middle" class="t-s f-blue">每月发付款指令</text>
+      <path d="M466 141 L500 141 L500 168" class="ln-t" marker-end="url(#arOB2)"/>
+      <rect x="500" y="186" width="176" height="30" rx="7" class="box-t"/><text x="588" y="206" text-anchor="middle" class="t-s f-teal">A2A 从账户扣款</text>
+      <path d="M676 201 L706 201 L706 228" class="ln-t" marker-end="url(#arOB2)"/>
+      <rect x="640" y="246" width="188" height="30" rx="7" class="box-t"/><text x="734" y="266" text-anchor="middle" class="t-s f-teal">收到月费，提供服务</text>
+      <path d="M640 261 L420 261 L420 96" class="ln-d"/>
+      <text x="440" y="278" class="t-s f-mute">服务 / 账单（电费、水费、QQ 音乐、ChatGPT 订阅…）</text>
+      <rect x="700" y="96" width="130" height="28" rx="7" class="box-r"/>
+      <text x="765" y="115" text-anchor="middle" class="t-s f-red">卡网络：被绕开 ✕</text>
+      <line x1="708" y1="116" x2="822" y2="102" class="ln-r"/>
+      <text x="24" y="288" class="t-s f-mute">循环指令是虚线部分：不再逐笔找客户授权；但涨价必须通知，且只能在约定额度内扣。</text>
+    </svg>
+    <figcaption><b>图 5</b>　四条泳道把「谁发指令、谁管账户、谁收钱」分开。记忆锚点：<b>PISP 发指令、ASPSP 管钱、A2A 不走卡组织</b>。</figcaption>
+  </figure>
+
+  <h3>2.2 Embedded Finance / BNPL：结账页里塞进一笔信贷</h3>
+  <p>课堂例子：一副 <b>1000 HKD 耳机</b>，一次性付太贵，结账页给出「<b>pay in 4 installments</b>」选项——金融服务被<b>嵌在支付流程里</b>，这就是 embedded finance。背后是 BNPL（Buy Now Pay Later）提供方垫资。</p>
+
+  <div class="grid g2">
+    <div class="card ok">
+      <p class="ct"><span class="dot"></span>四方各得什么</p>
+      <ul>
+        <li><b>客户</b>：拿走耳机，按合同分 4 期 × 250 还给 BNPL。</li>
+        <li><b>商户</b>：当场收到 <b>960</b>；若不提供分期，客户可能直接放弃购买 → 分期<b>提升转化</b>，所以商户愿意让出 40。</li>
+        <li><b>BNPL 平台</b>：收 <b>40（约 4%）</b>费用，承担后续违约风险。</li>
+        <li><b>资金方 / 投资者</b>：平台也可能把打包贷款卖给他们（100 笔组合有分散效应）。</li>
+      </ul>
+    </div>
+    <div class="card danger">
+      <p class="ct"><span class="dot"></span>40 不是利润！</p>
+      <p>必须再扣三项：<b>funding cost</b>（钱本可存银行 / 买国债的机会成本；余额宝、小金库里用户的钱就是资金来源之一）、<b>credit loss</b>（100 个借款人总有人漏还，商户已拿钱，损失归平台）、<b>servicing cost</b>（App、人工、欺诈与争议处理，和信用卡一样）。</p>
+      <p>课堂示例：<code>40 − 10 − 20 − 5 = 5</code>。低估违约概率，这个数<b>很容易转负</b>。</p>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 270" role="img" aria-label="BNPL  thousand dollar headphone 资金流">
+      <defs>
+        <marker id="arBN1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d9b8a"/></marker>
+        <marker id="arBN2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e9930f"/></marker>
+      </defs>
+      <text x="24" y="28" class="t-l">1000 HKD 耳机：钱怎么走、风险落在谁头上</text>
+      <g transform="translate(330,44)"><rect x="0" y="0" width="200" height="54" rx="10" class="box-b"/><text x="100" y="24" text-anchor="middle" class="t-m f-blue">结账页 · 1000 HKD</text><text x="100" y="43" text-anchor="middle" class="t-s f-mute">内嵌「分 4 期」选项</text></g>
+      <path d="M340 100 L200 100 L200 128" class="ln-t" marker-end="url(#arBN1)"/>
+      <path d="M520 100 L660 100 L660 128" class="ln-a" marker-end="url(#arBN2)"/>
+      <g transform="translate(70,132)"><rect x="0" y="0" width="260" height="66" rx="10" class="box-t"/><text x="130" y="26" text-anchor="middle" class="t-l f-teal">商户立刻收 960</text><text x="130" y="47" text-anchor="middle" class="t-s f-mute">否则客户可能 skip → 分期提升转化</text></g>
+      <g transform="translate(530,132)"><rect x="0" y="0" width="260" height="66" rx="10" class="box-a"/><text x="130" y="26" text-anchor="middle" class="t-l f-amber">BNPL 收 40（≈4% 费率）</text><text x="130" y="47" text-anchor="middle" class="t-s f-mute">但这是收入，不是利润</text></g>
+      <g transform="translate(300,214)">
+        <rect x="0" y="0" width="260" height="44" rx="9" class="box"/><text x="130" y="19" text-anchor="middle" class="t-m">客户还款 4 × 250 = 1000</text><text x="130" y="36" text-anchor="middle" class="t-s f-mute">按合同还给 BNPL，不是还给商户</text>
+      </g>
+      <path d="M560 214 L660 214 L660 202" class="ln-d"/>
+      <path d="M300 236 L120 236 L120 204" class="ln-r"/>
+      <text x="30" y="232" class="t-s f-red">有人漏还 →</text>
+      <rect x="596" y="220" width="210" height="38" rx="8" class="box-r"/>
+      <text x="701" y="244" text-anchor="middle" class="t-s f-red">credit loss 归 BNPL（商户已收钱）</text>
+    </svg>
+    <figcaption><b>图 6</b>　商户的 960 是「立刻、确定」的；平台的 40 是「有条件的」——要用它去覆盖资金成本、违约和运营。</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 210" role="img" aria-label="BNPL 单笔贡献瀑布图">
+      <text x="24" y="28" class="t-l">单笔贡献：从 40 到 5（课堂示例数字）</text>
+      <g transform="translate(24,50)">
+        <line x1="0" y1="120" x2="700" y2="120" class="ln"/>
+        <rect x="16" y="20" width="110" height="100" rx="6" class="band-a"/><text x="71" y="60" text-anchor="middle" class="t-l f-amber">40</text><text x="71" y="80" text-anchor="middle" class="t-s">商户费率收入</text>
+        <rect x="160" y="80" width="110" height="40" rx="6" class="band-r"/><text x="215" y="105" text-anchor="middle" class="t-m f-red">−10 资金成本</text>
+        <rect x="304" y="56" width="110" height="64" rx="6" class="band-r"/><text x="359" y="92" text-anchor="middle" class="t-m f-red">−20 预期信用损失</text>
+        <rect x="448" y="100" width="110" height="20" rx="6" class="band-r"/><text x="503" y="115" text-anchor="middle" class="t-s f-red">−5 服务成本</text>
+        <rect x="592" y="110" width="90" height="10" rx="4" class="band-t"/><text x="637" y="102" text-anchor="middle" class="t-m f-teal">5 = 利润</text>
+        <text x="16" y="146" class="t-s f-mute">资金成本＝机会成本（本可买国债）</text>
+        <text x="304" y="146" class="t-s f-mute">低估 PD / LGD → 这一块被低估</text>
+        <text x="592" y="146" class="t-s f-mute">很容易变负</text>
+      </g>
+      <rect x="726" y="50" width="110" height="120" rx="9" class="box-b"/>
+      <text x="781" y="76" text-anchor="middle" class="t-s f-blue">规模悖论</text>
+      <text x="740" y="98" class="t-s">批准率 1%→10%</text>
+      <text x="740" y="118" class="t-s">销量 ↑ 商户开心</text>
+      <text x="740" y="138" class="t-s f-red">但风险借款人 ↑</text>
+      <text x="740" y="158" class="t-s f-red">credit loss ↑</text>
+    </svg>
+    <figcaption><b>图 7</b>　两个高频考点：① 别把费率当利润；② 提高审批率不等于更好，借款人池变差会推高违约，监管因此要限制 BNPL 过度使用。</figcaption>
+  </figure>
+
+  <h3>2.3 平台凭什么能做，和信用卡有什么不同</h3>
+  <div class="grid g2">
+    <div class="card">
+      <p class="ct"><span class="dot"></span>数据 → 定价</p>
+      <p>电商平台握有 1–4 年的交易数据：每月花多少、哪类商品花最多、消费习惯。因此能判断<b>谁值得借</b>、<b>该收多少利息</b>、<b>给 3 / 6 / 12 期还是更长期限</b>：信用历史好 → 期限更长、利率更低。这同时也是「连接出借人与借款人的平台」，能把贷款打包卖给投资者。</p>
+      <p class="ts">[24:06]–[26:27] 中国案例：京东白条（京东金融子公司）、花呗 / 借呗、拼多多；美国案例：Affirm 与 Amazon 合作——中国是<b>平台自有金融子公司</b>，美国是<b>独立金融公司 + 电商</b>。</p>
+    </div>
+    <div class="card info">
+      <p class="ct"><span class="dot"></span>与信用卡的三点差别</p>
+      <ul>
+        <li>信用卡靠<b>中心化 credit score / credit bureau</b>，各卡公司都能查；BNPL 的数据是<b>平台私有</b>，京东不会分享给淘宝、拼多多。</li>
+        <li>信用卡给你<b>自由支配</b>额度；BNPL 的 1000 元<b>只能买这副耳机</b>，用途被合同锁死，所以风险更低、利率通常更低。</li>
+        <li>BNPL 的弱点：credit loss、欺诈与争议处理、funding、以及过度扩张带来的规模化风险；课堂明确点名可作 <b>Fintech case study</b>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 240" role="img" aria-label="信用卡与 BNPL 对照矩阵及中美格局">
+      <text x="24" y="28" class="t-l">对照矩阵：信用卡 vs BNPL</text>
+      <g transform="translate(24,46)">
+        <rect x="0" y="0" width="150" height="34" class="box"/><text x="14" y="23" class="t-m f-mute">维度</text>
+        <rect x="150" y="0" width="310" height="34" class="box-b"/><text x="305" y="23" text-anchor="middle" class="t-m f-blue">信用卡</text>
+        <rect x="460" y="0" width="352" height="34" class="box-a"/><text x="636" y="23" text-anchor="middle" class="t-m f-amber">BNPL / 嵌入式信贷</text>
+        <g class="t-s">
+          <text x="14" y="58" class="f-mute">信用依据</text><text x="164" y="58">征信局 credit score（中心化、可跨机构）</text><text x="474" y="58">平台自有交易数据（不共享）</text>
+          <text x="14" y="92" class="f-mute">资金用途</text><text x="164" y="92">自由支配，随便花</text><text x="474" y="92">锁定单一商品 / 商户，合同限定</text>
+          <text x="14" y="126" class="f-mute">利率水平</text><text x="164" y="126">较高</text><text x="474" y="126">通常较低（风险更可控）</text>
+          <text x="14" y="160" class="f-mute">谁担损失</text><text x="164" y="160">发卡行 / 卡组织体系</text><text x="474" y="160" class="f-red">BNPL 平台（商户已先收 960）</text>
+        </g>
+        <line x1="0" y1="42" x2="812" y2="42" class="ln"/><line x1="0" y1="76" x2="812" y2="76" class="ln"/>
+        <line x1="0" y1="110" x2="812" y2="110" class="ln"/><line x1="0" y1="144" x2="812" y2="144" class="ln"/>
+        <line x1="0" y1="176" x2="812" y2="176" class="ln"/>
+        <line x1="150" y1="0" x2="150" y2="176" class="ln"/><line x1="460" y1="0" x2="460" y2="176" class="ln"/>
+        <text x="0" y="200" class="t-s f-mute">中美格局：</text>
+        <text x="90" y="200" class="t-s">中国 → 白条 / 花呗 / 借呗 = 电商平台的金融子公司</text>
+        <text x="470" y="200" class="t-s">美国 → Affirm 等独立公司 × Amazon（一家独大 + 若干中型）</text>
+      </g>
+    </svg>
+    <figcaption><b>图 8</b>　简答题若问「BNPL 与信用卡有何不同」，按<b>数据、用途、利率、损失归属</b>四行作答，三行内收住。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 03 数字借贷 ============ -->
+<section id="lend">
+  <div class="sec-head"><span class="no">03</span><h2>数字借贷：谁被银行漏掉，谁补上</h2><span class="ts">[50:26] – [2:27:24]</span></div>
+
+  <h3>3.1 起点：小额借款的固定成本</h3>
+  <div class="callout"><b>银行不是不想赚，是不划算。</b>不论借 1000 还是 100 万，KYC、验材料、查税、审财报、人工 underwriting 的流程一样都不少，还要养网点与人。所以商业银行倾向不做 SME 小额贷款、不做无抵押的消费贷；年轻人（thin / zero credit history、无工资证明）和小微企业被挤出。抵押房贷是例外（有房产作 collateral）。</div>
+
+  <div class="grid g3">
+    <div class="card"><p class="ct"><span class="dot"></span>替代数据</p><p>支付宝 / 微信月流水（每月 2000–5000 可推断有父母供给）、与父母通话频率（社交网络 = 隐性担保）、Amazon 销售 / 退款 / 银行回单、双十一消费突增 → 实时预警。</p></div>
+    <div class="card ok"><p class="ct"><span class="dot"></span>差异化定价</p><p>违约概率越高 → 利率越高；额度、期限、月供因人而异。信用好 → 更长分期、更低利率。风险定价是平台的核心能力，定价偏了借款人就流向更便宜的平台。</p></div>
+    <div class="card warn"><p class="ct"><span class="dot"></span>为什么更快更便宜</p><p>无线下网点、无人工核保、AI 承保、即时放款到<b>平台内账户</b>（余额宝 / 微信），资金留在生态闭环。前 5 讲的收益预测模型（Lasso、PCA、大模型）换成目标变量就是<b>违约预测</b>。</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 290" role="img" aria-label="数字借贷数据飞轮闭环">
+      <defs><marker id="arLP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7757e8"/></marker></defs>
+      <text x="24" y="28" class="t-l">数字借贷闭环：数据飞轮越转越准</text>
+      <g transform="translate(24,48)">
+        <rect x="0" y="20" width="160" height="52" rx="9" class="box-b"/><text x="80" y="42" text-anchor="middle" class="t-m f-blue">① 线上申请</text><text x="80" y="60" text-anchor="middle" class="t-s f-mute">就业 / 收入 / 用途</text>
+        <rect x="196" y="20" width="160" height="52" rx="9" class="box-b"/><text x="276" y="42" text-anchor="middle" class="t-m f-blue">② 替代数据</text><text x="276" y="60" text-anchor="middle" class="t-s f-mute">交易 / 销售 / 征信局</text>
+        <rect x="392" y="20" width="160" height="52" rx="9" class="box-v"/><text x="472" y="42" text-anchor="middle" class="t-m f-violet">③ AI 信用评估</text><text x="472" y="60" text-anchor="middle" class="t-s f-mute">PD 预测 / 额度</text>
+        <rect x="588" y="20" width="160" height="52" rx="9" class="box-v"/><text x="668" y="42" text-anchor="middle" class="t-m f-violet">④ 差异化定价</text><text x="668" y="60" text-anchor="middle" class="t-s f-mute">6% / 8% / 10%</text>
+        <path d="M162 46 L192 46" class="ln-b" marker-end="url(#arLP)"/><path d="M358 46 L388 46" class="ln-b" marker-end="url(#arLP)"/><path d="M554 46 L584 46" class="ln-b" marker-end="url(#arLP)"/>
+        <path d="M748 46 L790 46 L790 156" class="ln-b" marker-end="url(#arLP)"/>
+        <rect x="588" y="150" width="160" height="52" rx="9" class="box-t"/><text x="668" y="172" text-anchor="middle" class="t-m f-teal">⑤ 即时放款</text><text x="668" y="190" text-anchor="middle" class="t-s f-mute">到平台账户，不外流</text>
+        <rect x="392" y="150" width="160" height="52" rx="9" class="box-t"/><text x="472" y="172" text-anchor="middle" class="t-m f-teal">⑥ 实时监控</text><text x="472" y="190" text-anchor="middle" class="t-s f-mute">超额消费 → 提前催收</text>
+        <rect x="196" y="150" width="160" height="52" rx="9" class="box-a"/><text x="276" y="172" text-anchor="middle" class="t-m f-amber">⑦ 还款结果回测</text><text x="276" y="190" text-anchor="middle" class="t-s f-mute">真还了没？更新模型</text>
+        <rect x="0" y="150" width="160" height="52" rx="9" class="box-a"/><text x="80" y="172" text-anchor="middle" class="t-m f-amber">⑧ 更好的模型</text><text x="80" y="190" text-anchor="middle" class="t-s f-mute">reinforcement of advantage</text>
+        <path d="M586 176 L556 176" class="ln-t" marker-end="url(#arLP)"/><path d="M390 176 L360 176" class="ln-t" marker-end="url(#arLP)"/><path d="M194 176 L164 176" class="ln-a" marker-end="url(#arLP)"/>
+        <path d="M80 150 L80 76" class="ln-a" marker-end="url(#arLP)"/>
+        <text x="24" y="238" class="t-s f-mute">副作用：银行柜面 / 核保岗位减少，但监管合规岗位增加（规则每年变，年轻人反而有机会）。</text>
+      </g>
+    </svg>
+    <figcaption><b>图 9</b>　「评估 → 放款 → 是否真还款 → 回测模型」构成强化优势：先跑起来的平台数据越多、模型越准，后来者越难追。</figcaption>
+  </figure>
+
+  <h3>3.2 供应链金融与平台模式</h3>
+  <div class="grid g2">
+    <div class="card">
+      <p class="ct"><span class="dot"></span>跨境电商卖家融资</p>
+      <p>小微卖家轻资产、缺可靠数据与抵押物，银行难评估；但平台有 Amazon 实时销售流水，可据此预测旺季备货需求、动态给额度，帮助卖家向<b>香港的银行</b>融资。课堂视频里的智能供应链平台分四阶段：①多平台数据整合 / 实体核验 / 绑定收款 → ②风险引擎把店铺波动转成动态额度 → ③组合可视化 + LLM 自然语言查账 → ④7×24 风险监控、动态调额 + ABS 分层。</p>
+      <p class="ts">局限：平台只看得到自家生态的数据，<b>看不到卖家在平台外的负债</b>。</p>
+    </div>
+    <div class="card info">
+      <p class="ct"><span class="dot"></span>蚂蚁集团（课堂称 N Group）的定位</p>
+      <p>花呗对应零售、借呗对应小微周转，是 IPO 前财报里的主要收入来源。它把自己定位成<b>技术平台</b>：撮合借款人与资金方、收平台费，<b>不想承担 funding cost 与 credit loss</b>。资金方可能是合作银行，也可能是把钱放进余额宝类产品的用户——买国债几乎无信用损失，借给个人 / 小微就必然有损失，所以你偶尔会看到亏损。</p>
+      <p>老师对 <b>2020 IPO 失败</b>的解读：没向投资者讲清「到底是科技公司还是金融机构」，却想拿科技公司的估值。</p>
+    </div>
+  </div>
+
+  <h3>3.3 P2P / Marketplace Lending 与风险共担</h3>
+  <div class="grid g2">
+    <div class="card danger">
+      <p class="ct"><span class="dot"></span>中国 P2P 的教训</p>
+      <p>平台撮合「想借钱的」和「想赚利息的」，用高息吸引资金、早期监管极松，2017 年借贷余额约 <b>2.8 万亿元</b>，随后暴雷，大量散户储蓄被清空。<b>P2P 是数字借贷的一种，但在中国大陆已是负面词</b>。它也说明：模式不必然成功，监管松散会放大灾难。</p>
+    </div>
+    <div class="card ok">
+      <p class="ct"><span class="dot"></span>Lending Club / Upstart 模型</p>
+      <p>平台给借款人分级定价：A 6%、B 8%、C 10%（风险越高、补偿越高）；投资者把钱分散投到多笔贷款，「别把鸡蛋放一个篮子」；借款人还本付息 → 平台扣服务费 → 净现金流给投资者。<b>违约损失由投资者承担</b>，平台只收服务费。Upstart 的卖点是 <b>AI 违约预测模型</b>。</p>
+      <p class="ts">转写提到 Lending Club 2021 收购银行、2026 年 6 月更名 Happen；专名以 slides 为准。</p>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 275" role="img" aria-label="美国内地香港三地借贷责任归属对比">
+      <text x="24" y="28" class="t-l">同一笔贷款，三地「谁出钱、谁担损失」不一样</text>
+      <g transform="translate(24,48)">
+        <rect x="0" y="0" width="256" height="166" rx="10" class="box-b"/>
+        <text x="128" y="26" text-anchor="middle" class="t-l f-blue">美国 · Marketplace</text>
+        <text x="16" y="54" class="t-s">资金方：投资者 / lenders</text>
+        <text x="16" y="76" class="t-s">平台：Lending Club、Upstart</text>
+        <text x="16" y="98" class="t-s">收入：服务费（interest 归投资人）</text>
+        <text x="16" y="120" class="t-s f-red">信用损失：投资者承担</text>
+        <text x="16" y="146" class="t-s f-mute">关键词：风险定价、分散投资</text>
+
+        <rect x="276" y="0" width="256" height="166" rx="10" class="box-a"/>
+        <text x="404" y="26" text-anchor="middle" class="t-l f-amber">中国内地 · 2025 起</text>
+        <text x="292" y="54" class="t-s">资金方：App 背后的银行</text>
+        <text x="292" y="76" class="t-s">平台：只提供技术 + 获客</text>
+        <text x="292" y="98" class="t-s">政策：科技公司归科技、银行归银行</text>
+        <text x="292" y="120" class="t-s f-red">信用损失：银行对全生命周期负责</text>
+        <text x="292" y="146" class="t-s f-mute">关键词：集中度、贷后质量、客户保护</text>
+
+        <rect x="552" y="0" width="256" height="166" rx="10" class="box-t"/>
+        <text x="680" y="26" text-anchor="middle" class="t-l f-teal">香港 · 持牌数字银行</text>
+        <text x="568" y="54" class="t-s">资金方：持牌银行（自有资产负债表）</text>
+        <text x="568" y="76" class="t-s">HKMA 发牌、重监管、先立规则</text>
+        <text x="568" y="98" class="t-s">好处：少暴雷　坏处：新模式难推</text>
+        <text x="568" y="120" class="t-s f-red">信用损失：银行自身承担</text>
+        <text x="568" y="146" class="t-s f-mute">传统银行也在数字化，双向收敛</text>
+
+        <rect x="0" y="182" width="808" height="42" rx="9" class="box-v"/>
+        <text x="16" y="208" class="t-s f-violet">共同考点：平台若承诺「前 100 万 / 200 万损失我先赔」＝ first-loss 担保，类似医保免赔额；</text>
+        <text x="16" y="224" class="t-s f-violet">用来缓解道德风险、取信投资人，但平台<tspan class="f-red">仍保留信用敞口</tspan>（课堂选择题答案 B）。</text>
+      </g>
+    </svg>
+    <figcaption><b>图 10</b>　老师反复追问「who bear the credit loss?」——按这张图三栏定位即可。香港部分还提到：银行采用客户数据后贷款利率约降 <b>6%</b>、抵押要求降 <b>22%</b>。</figcaption>
+  </figure>
+
+  <div class="card">
+    <p class="ct"><span class="dot"></span>微众银行 WeBank：既是平台，也是资金方</p>
+    <p>使命写的是普惠、服务小微与实体经济；「微业贷」用数字化替代线下申请，凭微信生态数据做评估，且<b>自己也是 funding partner</b>（因为是持牌银行）。放款 → 是否还款 → 回测 → 模型迭代，业务越多数据越多。课堂 1000 元一年期示例：</p>
+    <div class="formula">
+      <div class="row"><span class="eq">120 利息收入 − 55 预期信用损失 − 25 资金成本 − 40 服务成本 = 10 利润</span></div>
+      <div class="row ts">若模型把预期损失从 55 降到 35 / 45 → 利润直接 +20 / +10；资金成本跟随国债利率，平台压不动；40 的服务成本对应获客与业务拓展。</div>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 210" role="img" aria-label="微众银行小额贷款利润瀑布与模型价值">
+      <text x="24" y="28" class="t-l">模型的钱，是从「预期信用损失」里省出来的</text>
+      <g transform="translate(24,52)">
+        <line x1="0" y1="104" x2="640" y2="104" class="ln"/>
+        <rect x="12" y="4" width="110" height="100" rx="6" class="band-a"/><text x="67" y="46" text-anchor="middle" class="t-l f-amber">120</text><text x="67" y="66" text-anchor="middle" class="t-s">利息收入 12%</text>
+        <rect x="148" y="50" width="110" height="54" rx="6" class="band-r"/><text x="203" y="82" text-anchor="middle" class="t-m f-red">−55 损失</text>
+        <rect x="284" y="79" width="110" height="25" rx="6" class="band-r"/><text x="339" y="97" text-anchor="middle" class="t-s f-red">−25 资金</text>
+        <rect x="420" y="69" width="110" height="35" rx="6" class="band-r"/><text x="475" y="92" text-anchor="middle" class="t-s f-red">−40 服务</text>
+        <rect x="556" y="94" width="76" height="10" rx="4" class="band-t"/><text x="594" y="86" text-anchor="middle" class="t-m f-teal">10 利润</text>
+        <text x="12" y="128" class="t-s f-mute">1000 元 · 1 年期 · 示例数字</text>
+        <text x="284" y="128" class="t-s f-mute">随国债利率，外生</text>
+        <text x="556" y="128" class="t-s f-mute">薄，靠规模</text>
+      </g>
+      <rect x="686" y="52" width="150" height="112" rx="10" class="box-v"/>
+      <text x="761" y="78" text-anchor="middle" class="t-m f-violet">模型改进后</text>
+      <text x="700" y="102" class="t-s">损失 55 → 35</text>
+      <text x="700" y="124" class="t-s">利润 10 → <tspan class="f-teal">30</tspan></text>
+      <text x="700" y="150" class="t-s f-mute">违约预测＝前 5 讲</text>
+      <text x="700" y="166" class="t-s f-mute">预测模型换目标变量</text>
+    </svg>
+    <figcaption><b>图 11</b>　把「AI 模型值多少钱」翻译成可计算的式子：它只能改善可估的信用损失，改善不了资金成本与服务成本。</figcaption>
+  </figure>
+
+  <div class="notice"><b>合规部分（老师明说考试不考，但案例作业第二重要）：</b>授权、客户保护、数据治理、模型治理、报送与 <b>resilience</b>（例如微软云服务故障一天，交易/银行/支付都停摆，内地用国产系统反而未受影响 → 不能把基础设施全押在一家私营公司上）。香港与内地规则不同且<b>每年都变</b>，会用 AI 查当下规则比背条文更重要。</div>
+</section>
+
+<!-- ============ 04 众筹 ============ -->
+<section id="crowd">
+  <div class="sec-head"><span class="no">04</span><h2>众筹：四种回报逻辑</h2><span class="ts">[2:27:24] – [2:43:38]</span></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <p class="ct"><span class="dot"></span>Kickstarter · 回报型 / All-or-Nothing</p>
+      <ul>
+        <li>回报不是钱，是<b>产品或体验</b>（老师的例子：拍电影，出资者拿首映票）。</li>
+        <li><b>达标才放款</b>，未达目标全额退还支持者；达标即停止募集，可再开第二轮。</li>
+        <li>平台抽 <b>5%</b> 服务费，<b>不保证创作者真的交付</b>——跑路风险仍在。</li>
+        <li>算例：500 人 × 40 = 20,000 → 平台 1,000 → 创作者 <b>19,000</b>。</li>
+        <li>最后一刻冲过门槛 = <b>需求被验证</b>；支持者应核验创作者过往交付记录与原型（课堂短答）。</li>
+      </ul>
+    </div>
+    <div class="card info">
+      <p class="ct"><span class="dot"></span>另外三类与两个特例</p>
+      <ul>
+        <li><b>Donation</b>：医疗费筹款，无财务回报。</li>
+        <li><b>Equity</b>：给钱换所有权（每人 10 元凑 1000 → 各占一定份额）。</li>
+        <li><b>P2P / Marketplace lending</b>：图的是利息与本金偿还，就是上一节的模式。</li>
+        <li><b>摩点 Modian</b>：课堂提问提到某游戏目标 1 万实筹 4280 万，规则与 Kickstarter 不同；<b>超额资金能否自由支配、对支持者负什么责任，要看平台规则</b>。</li>
+        <li><b>Kiva</b>：个人出借人不求回报 / 利息，资金持续滚动用于帮扶穷人、难民与创业者，向本地借贷伙伴付利息，主打社会影响力。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 860 320" role="img" aria-label="众筹四种模式象限图与 Kickstarter 全有或全无机制">
+      <text x="24" y="28" class="t-l">众筹四象限：拿什么回报支持者？</text>
+      <g transform="translate(60,54)">
+        <line x1="0" y1="112" x2="420" y2="112" class="ln"/><line x1="210" y1="0" x2="210" y2="224" class="ln"/>
+        <rect x="10" y="10" width="188" height="92" rx="9" class="box-b"/><text x="104" y="38" text-anchor="middle" class="t-m f-blue">Donation 捐赠</text><text x="104" y="60" text-anchor="middle" class="t-s f-mute">无财务回报、无产品回报</text><text x="104" y="80" text-anchor="middle" class="t-s f-mute">例：手术费筹款</text>
+        <rect x="222" y="10" width="188" height="92" rx="9" class="box-a"/><text x="316" y="38" text-anchor="middle" class="t-m f-amber">Reward-based 回报型</text><text x="316" y="60" text-anchor="middle" class="t-s f-mute">产品 / 体验（首映票）</text><text x="316" y="80" text-anchor="middle" class="t-s f-mute">例：Kickstarter</text>
+        <rect x="10" y="122" width="188" height="92" rx="9" class="box-t"/><text x="104" y="150" text-anchor="middle" class="t-m f-teal">Equity 股权</text><text x="104" y="172" text-anchor="middle" class="t-s f-mute">所有权 / 份额</text><text x="104" y="192" text-anchor="middle" class="t-s f-mute">共享未来收益</text>
+        <rect x="222" y="122" width="188" height="92" rx="9" class="box-v"/><text x="316" y="150" text-anchor="middle" class="t-m f-violet">Lending / P2P</text><text x="316" y="172" text-anchor="middle" class="t-s f-mute">本金 + 利息</text><text x="316" y="192" text-anchor="middle" class="t-s f-mute">例：marketplace lending</text>
+        <text x="210" y="242" text-anchor="middle" class="t-s f-mute">财务回报：无 ← → 有</text>
+        <text x="-6" y="8" class="t-s f-mute">回报</text><text x="-6" y="24" class="t-s f-mute">形式</text>
+      </g>
+      <g transform="translate(520,54)">
+        <text x="0" y="14" class="t-m">Kickstarter：All or Nothing</text>
+        <rect x="0" y="28" width="300" height="26" rx="6" class="band-g"/>
+        <rect x="0" y="28" width="228" height="26" rx="6" class="band-t"/>
+        <line x1="228" y1="22" x2="228" y2="60" class="ln-a" stroke-width="2"/>
+        <text x="228" y="74" text-anchor="middle" class="t-s f-amber">目标 100,000</text>
+        <text x="114" y="46" text-anchor="middle" class="t-s f-white">已筹 76,000</text>
+        <rect x="0" y="88" width="300" height="42" rx="8" class="box-r"/>
+        <text x="14" y="106" class="t-s f-red">未达标 → 全额退款，创作者拿到 0</text>
+        <text x="14" y="122" class="t-s f-mute">这也是一次需求验证：没人愿意付＝项目没市场</text>
+        <rect x="0" y="140" width="300" height="42" rx="8" class="box-t"/>
+        <text x="14" y="158" class="t-s f-teal">达标 → 抽 5% 服务费，其余给创作者</text>
+        <text x="14" y="174" class="t-s f-mute">500×40=20,000 → 抽 1,000 / 得 19,000</text>
+        <rect x="0" y="192" width="300" height="42" rx="8" class="box-a"/>
+        <text x="14" y="210" class="t-s f-amber">平台不保证交付：跑路风险由支持者承担</text>
+        <text x="14" y="226" class="t-s f-mute">Kiva：不提供回报，资金持续滚动做公益</text>
+      </g>
+      <text x="24" y="310" class="t-s f-mute">课堂短答参考：「最后一天跨过门槛说明需求真实存在」；「支持者应核对创作者过往交付记录与原型」。</text>
+    </svg>
+    <figcaption><b>图 12</b>　左：按「有没有财务回报 / 回报是实物还是权益」区分四类；右：把 all-or-nothing 画成一条门槛线，退款、抽成、不担保交付三件事一次记牢。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 05 自测 ============ -->
+<section id="quiz">
+  <div class="sec-head"><span class="no">05</span><h2>课堂原题自测（点开看解析）</h2><span class="ts">[2:18:30] – [2:43:38]</span></div>
+
+  <div class="formula">
+    <div class="row"><b>两条万能公式</b></div>
+    <div class="row"><span class="eq">ECL（预期信用损失） = 本金 × 违约概率 PD × 违约损失率 LGD</span></div>
+    <div class="row"><span class="eq">预期利润 = 收入 − 资金成本 − 运营成本 − ECL</span></div>
+    <div class="row ts">老师说这些是「primary school math」，所以<b>不给你计算器</b>；只要先认清哪个数是收入、哪个数是成本即可。</div>
+  </div>
+
+  <details class="q"><summary>计算题｜1 年期贷款：利息收入 80，资金成本 30，运营成本 15，违约概率 4%，违约时损失本金的 50%（本金 1000）。预期税前利润？</summary>
+    <div class="ans">先算收入净额：<b>80 − 30 − 15 = 45</b>；再算 ECL：<b>1000 × 4% × 50% = 20</b>；最后 <b>45 − 20 = 15</b>。<br><span class="final">答案：15（课堂 [2:23:30] 老师确认）</span></div>
+  </details>
+
+  <details class="q"><summary>计算题｜BNPL 单笔：商户让出 40 费率，资金成本 10，预期信用损失 20，服务成本 5。贡献是多少？为什么 40 不是利润？</summary>
+    <div class="ans"><b>40 − 10 − 20 − 5 = 5</b>。40 只是收入，平台还要承担资金的机会成本、借款人漏还的信用损失、App / 人工 / 欺诈争议的服务成本。<b>低估违约概率，结果很容易变负</b>。<br><span class="final">答案：5（[33:00]–[34:28]）</span></div>
+  </details>
+
+  <details class="q"><summary>计算题｜Circle 式发行人：1 亿美元储备、国债 4%、50% 分给渠道、100 万运营成本。利润多少？盈亏平衡利率是多少？</summary>
+    <div class="ans">利润 = <b>100M × 4% × (1 − 50%) − 1M = 1M</b>。令其为零：<b>100M × r × 0.5 = 1M → r = 2%</b>。所以 Fed 若降到 2% 或以下，靠储备利息的商业模式可能不 break-even，需要交易手续费做第二收入曲线。<br><span class="final">答案：1M；r = 2%（[41:41]–[43:29]）</span></div>
+  </details>
+
+  <details class="q"><summary>选择题｜平台安排合作银行放贷，合同约定「平台赔偿银行前 200 万美元信用损失」。哪项最能描述平台的风险？</summary>
+    <div class="ans"><b>答案 B：平台通过 first-loss 担保仍保留信用敞口</b>，即使贷款资金由银行提供。类比医保的免赔额 / co-pay：平台先赔一层，是为了抑制道德风险、让投资人相信自己的风险定价数字；但平台并非完全「只收服务费、零风险」。<br><span class="final">答案：B（[2:24:26]–[2:27:24]）</span></div>
+  </details>
+
+  <details class="q"><summary>选择题｜放贷方上线新 AI 模型后，审批率与违约率都变了，且借款人结构、信贷政策同时变化。什么证据最能支持「模型真的改进了」？</summary>
+    <div class="ans">需要<b>样本外（out-of-sample）证据</b>，并且在<b>可比的危机条件与风险水平</b>下比较。只看整体违约率下降不成立，因为 borrower mix 与 credit policy 也变了——必须控制可比性才能归因到模型。<br><span class="final">答案：样本外、可比风险条件下的证据（[2:18:30]–[2:20:20]）</span></div>
+  </details>
+
+  <details class="q"><summary>简答题｜BNPL 与信用卡有何不同？为什么平台能给用户定不同利率？</summary>
+    <div class="ans">三点即可：① 信用卡依赖中心化 credit bureau / credit score，BNPL 用<b>平台私有交易数据</b>，跨平台不共享；② 信用卡额度自由支配，BNPL 资金<b>锁定具体商品</b>；③ 因此风险更可控、利率通常更低，且<b>违约损失归 BNPL 平台</b>。定价能力来自多年交易数据：判断谁能还、给 3/6/12 期还是更长、收多少利息，信用越好期限越长利率越低。<br><span class="final">≤ 3 行作答，别把空白写满</span></div>
+  </details>
+
+  <details class="q"><summary>简答题｜US / 内地 / 香港三种借贷模式下，谁承担信用损失？</summary>
+    <div class="ans"><b>美国 marketplace</b>：投资者（平台只收服务费）；<b>内地 2025 起</b>：出资银行对贷款全生命周期负责，平台仅提供技术与获客；<b>香港</b>：HKMA 持牌数字银行用自身资产负债表承担。若平台签了 first-loss 担保，则额外保留一部分信用敞口。<br><span class="final">记忆：谁出钱，谁兜底（[2:20:45]–[2:17:33]）</span></div>
+  </details>
+
+  <details class="q"><summary>简答题｜All-or-nothing 众筹在最后一天跨过门槛，说明什么？支持者该做什么？</summary>
+    <div class="ans">说明<b>有足够多的人愿意付费，需求已被验证</b>（课堂同学回答，老师确认）；同时支持者应<b>核验创作者过往的交付记录与原型</b>，因为平台不保证项目真的做出来。未达标则全额退款、平台抽成 5% 只在达标时发生。<br><span class="final">[2:40:43]–[2:43:38]</span></div>
+  </details>
+</section>
+
+<!-- ============ 06 易错 ============ -->
+<section id="trap">
+  <div class="sec-head"><span class="no">06</span><h2>考前最后一遍：别踩这些坑</h2><span class="ts">速查</span></div>
+  <div class="grid g2">
+    <div class="card danger"><p class="ct"><span class="dot"></span>流程类</p><ul><li>cheat sheet 忘交 / 漏写座号学号 / 写了姓名 → 扣分或违规。</li><li>MCQ 答案没写进指定框 → 0 分。</li><li>简答写超过 3 行 → 老师原话「more than that, you must be wrong」。</li><li>带计算器、自己带草稿纸 → 不允许；草稿在卷末 p.13–14。</li><li>12/6 之后还去问老师 / TA → 不予答复。</li></ul></div>
+    <div class="card warn"><p class="ct"><span class="dot"></span>概念类</p><ul><li>把 <b>40 费率当成利润</b>：漏掉 funding cost / credit loss / servicing cost。</li><li>把 <b>QR / NFC 当成清算底层</b>：它只是 interface，后面仍是银行。</li><li>把 <b>提高审批率当成纯利好</b>：借款人池变差 → credit loss 上升。</li><li>把 <b>Open Banking 说成每笔重新授权</b>：是初次授权 + 循环 A2A 指令，绕开卡网络。</li><li>把 <b>稳定币跨境说成零成本</b>：赎回费 / 折价 / 换汇费都在。</li></ul></div>
+    <div class="card info"><p class="ct"><span class="dot"></span>范围类</p><ul><li>只复习 slides；no textbook；<b>Nothing beyond the slides</b>。</li><li>枯燥的 regulation / compliance 条文<b>不考</b>，但 case study 要懂业务模式与责任划分。</li><li>老师不提供练习卷答案：先问 AI，再带到 12/6 TA 场。</li><li>一切口述数字（45/55、4%、2.8 万亿、6%/22%）都是<b>约数 / 示例</b>，用于理解机制而非背数值。</li></ul></div>
+    <div class="card ok"><p class="ct"><span class="dot"></span>一条主线串全场</p><p><b>传统金融的固定成本 → 小客户被排除 → 替代数据 + 自动化把成本压下来 → 普惠 → 新的风险（信用损失、资金成本、道德风险、系统性违约）→ 监管补位。</b></p><p>支付、BNPL、数字借贷、众筹都只是这条链上的不同切面。任何一道题，先问三句：<b>谁出钱？谁拿收入？谁承担损失？</b></p></div>
+  </div>
+
+  <div class="notice" style="margin-top:18px"><b>关于本页：</b>内容依据 2026/11/19 课堂录音的语音转写整理，个别专名存在识别误差（如 N Group / Ant Group、a firm / Affirm、Huawei / 花呗、Wehong / WeBank、Ele Bank 等香港数字银行名称、Happen 等），<b>考试一律以 slides 为准</b>；老师也提到 Lecture 12 有部分 slides 未讲完但会留给大家自习，建议对照课件补齐。全部示意图为内嵌 SVG 代码绘制，页面不依赖网络。</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">金融科技课期末复习页 · 依据 2026/11/19 课堂录音逐字稿（2:43:59）整理 · 生成于 2026/11/23 · 图解均为代码绘制，可离线使用 / 打印</div></footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var i=secs.indexOf(e.target);
+          links.forEach(function(l,j){l.classList.toggle('on',j===i);});
+        }
+      });
+    },{rootMargin:'-70px 0px -70% 0px'});
+    secs.forEach(function(s){if(s)io.observe(s);});
+  }
+
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    document.body.classList.toggle('dark');
+    this.textContent=document.body.classList.contains('dark')?'☀️ 日间':'🌙 夜间';
+  });
+  document.getElementById('openBtn').addEventListener('click',function(){
+    var ds=[].slice.call(document.querySelectorAll('details.q'));
+    var all=ds.every(function(d){return d.open;});
+    ds.forEach(function(d){d.open=!all;});
+    this.textContent=all?'展开全部解析':'收起全部解析';
+  });
+  document.getElementById('printBtn').addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('details.q')).forEach(function(d){d.open=true;});
+    setTimeout(function(){window.print();},80);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fintech 课堂复习页 · CBDC / 稳定币 / 支付系统</title>
+<style>
+  :root{
+    --font: "WenQuanYi Micro Hei", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --bg:#f5f7fc; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#dde3ee; --accent:#4f46e5; --accent-soft:#eef0ff;
+    --teal:#0d9488; --teal-soft:#e6f6f4;
+    --orange:#ea580c; --orange-soft:#fff1e8;
+    --red:#dc2626; --red-soft:#fef0f0;
+    --green:#15803d; --green-soft:#eaf7ee;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;font-size:15px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px 80px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px}
+  /* 顶部 */
+  header{grid-column:1/-1;background:linear-gradient(120deg,#312e81,#4f46e5 55%,#0d9488);color:#fff;border-radius:0 0 20px 20px;padding:34px 40px 30px;margin-bottom:8px}
+  header h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}
+  header .sub{opacity:.9;font-size:14px}
+  header .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  header .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 13px;font-size:12.5px}
+  /* 侧栏目录 */
+  nav{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px;font-size:13.5px}
+  nav b{display:block;color:var(--muted);font-size:12px;letter-spacing:1px;margin:0 0 10px 6px}
+  nav a{display:block;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;border-left:3px solid transparent}
+  nav a:hover{background:var(--accent-soft);border-left-color:var(--accent);color:var(--accent)}
+  /* 主体 */
+  main{min-width:0}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin:0 0 22px;scroll-margin-top:18px}
+  section:target{box-shadow:0 0 0 3px var(--accent-soft)}
+  h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px}
+  h2 .no{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  h3{margin:24px 0 8px;font-size:16px;color:var(--accent);border-left:4px solid var(--accent);padding-left:10px}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  strong{color:#111827}
+  code{background:#f1f3f9;border-radius:5px;padding:1px 6px;font-size:13px;color:#3730a3}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;font-weight:600;vertical-align:middle}
+  .t-exam{background:var(--red-soft);color:var(--red)}
+  .t-key{background:var(--accent-soft);color:var(--accent)}
+  .t-note{background:var(--orange-soft);color:var(--orange)}
+  .t-ok{background:var(--green-soft);color:var(--green)}
+  /* 提示条 */
+  .callout{border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14px;border:1px solid}
+  .c-warn{background:var(--orange-soft);border-color:#fbd3b8;color:#7c2d12}
+  .c-info{background:var(--accent-soft);border-color:#d9dcff;color:#312e81}
+  .c-danger{background:var(--red-soft);border-color:#fbc9c9;color:#7f1d1d}
+  /* 卡片网格 */
+  .grid{display:grid;gap:14px;margin:16px 0}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card b{display:block;font-size:14px;margin-bottom:4px}
+  .card small{color:var(--muted);line-height:1.6;display:block}
+  .num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .num b{display:block;font-size:22px;color:var(--accent);line-height:1.3}
+  .num small{color:var(--muted);font-size:12px;line-height:1.5;display:block}
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#f0f2fb;color:#312e81;font-weight:700;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbff}
+  td.hi{background:var(--accent-soft);font-weight:600}
+  /* 图 */
+  figure{margin:20px 0;background:#fbfcff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px}
+  figure svg{width:100%;height:auto;display:block}
+  figure svg text{font-family:var(--font)}
+  figcaption{font-size:12.8px;color:var(--muted);border-top:1px dashed var(--line);margin-top:10px;padding-top:9px}
+  figcaption b{color:var(--accent)}
+  /* 自测 */
+  details{background:#fbfcff;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 14px}
+  summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:14px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸ ";color:var(--accent)}
+  details[open] summary::before{content:"▾ "}
+  details .ans{border-top:1px dashed var(--line);padding:10px 0 14px;color:#374151;font-size:13.8px}
+  .qbadge{background:var(--red-soft);color:var(--red);font-size:11.5px;border-radius:6px;padding:2px 7px;margin-right:8px;font-weight:700}
+  footer{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 0}
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;padding:0 16px 50px}
+    nav{position:static;order:2}
+    .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media print{
+    body{background:#fff;font-size:12px}
+    .wrap{display:block;max-width:none;padding:0}
+    nav{display:none}
+    header{border-radius:0;padding:18px}
+    section{break-inside:avoid;box-shadow:none;margin:0 0 12px;padding:14px}
+    details{break-inside:avoid}
+    details:not([open]) .ans{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Fintech 课堂复习页 · CBDC / 稳定币 / 支付系统</h1>
+  <div class="sub">Lecture 9 收尾（CBDC、eCNY 2.0、稳定币案例）+ Lecture 10 开篇（支付系统架构、SWIFT、UPI、信用卡）</div>
+  <div class="meta">
+    <span>依据：课堂录音转写整理</span>
+    <span>整理日期：2026-11-23</span>
+    <span>用途：期末速背 + 简答题演练</span>
+    <span>全部示意图为内联 SVG 代码绘制，可离线打开 / 打印</span>
+  </div>
+</header>
+
+<nav>
+  <b>目录</b>
+  <a href="#s0">0 · 一页速背</a>
+  <a href="#s1">1 · 考前公告与规则</a>
+  <a href="#s2">2 · CBDC 是什么</a>
+  <a href="#s3">3 · 央行为什么做 CBDC</a>
+  <a href="#s4">4 · 两层架构与 eCNY 2.0</a>
+  <a href="#s5">5 · 跨境结算与 SWIFT</a>
+  <a href="#s6">6 · 稳定币高频考点</a>
+  <a href="#s7">7 · Lecture 10 支付系统</a>
+  <a href="#s8">8 · UPI / 围墙 / 支付宝起源</a>
+  <a href="#s9">9 · 简答题自测</a>
+  <a href="#s10">10 · 易混辨析 + 数字速记</a>
+  <a href="#s11">11 · 转写校正与存疑</a>
+</nav>
+
+<main>
+
+<!-- 0 -->
+<section id="s0">
+  <h2><span class="no">0</span>一页速背 <span class="tag t-exam">考前一分钟</span></h2>
+  <p class="lead">如果只记六句话，记这六句。</p>
+  <div class="grid g2">
+    <div class="card"><b>① CBDC = 央行的负债</b><small>央行欠你的钱，和纸币同源；稳定币是私人公司的负债，债权指向发行方及其储备。零售 CBDC 服务家庭/商户，批发型服务银行间与跨境。</small></div>
+    <div class="card"><b>② 两层架构，不是取代私营</b><small>央行发行 → 商业银行 / 支付公司分发钱包并直接服务客户。公私结合，私营部门仍是前台。</small></div>
+    <div class="card"><b>③ 大国不用稳定币，是主权问题</b><small>央行要调控 M1/M2 供需 + 资本流动管制；稳定币即时跨境会两头绕开。中国走 CBDC，欧洲走欧元稳定币。</small></div>
+    <div class="card"><b>④ eCNY 2.0 的关键词是「计息」</b><small>2026 年起 CBDC 账户可生息（稳定币仍不许），但钱不计入商业银行资产负债表；推广死结是微信/支付宝已占住日常支付。</small></div>
+    <div class="card"><b>⑤ 稳定币的两个软肋</b><small>储备必须是现金 / 3 个月内短债（10 年期美债撑不住按面值即时赎回）；收入靠短债利息，美联储一降息就缩水。</small></div>
+    <div class="card"><b>⑥ 支付：顾客一侧短，商户一侧长</b><small>2% 商户手续费买的是授权、清算、反欺诈、争议与退款。SWIFT 慢且贵，但连接 11000+ 银行、占跨境 95%+，替代方案目前只能补充。</small></div>
+  </div>
+  <div class="callout c-danger"><b>三条最容易丢分的规则：</b>① 考场禁 AI 眼镜；② cheat sheet 是<strong>一张 A4、双面、手写</strong>，必须写姓名 + 学号、用铅笔；③ 简答题<strong>不要超过 10 个词</strong>。</div>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="no">1</span>考前公告与规则 <span class="tag t-exam">必看</span></h2>
+  <div class="grid g2">
+    <div class="card"><b>期末考试：12 月 17 日</b><small>转写中的时段为「8:30 to 6:30 to 8:30」，识别明显混乱，<strong>具体时间以 syllabus 最新版为准</strong>。作业、考试、评分规则全部写在 syllabus，教师会频繁更新，务必重新下载最新版；有疑问问 TA。</small></div>
+    <div class="card"><b>两套练习题：预计下周发布</b><small>讲师先说「约 45% 与期末对齐」，随后又说两套合计「约 70% 相似」，<strong>两处口径不一致</strong> → 别赌覆盖率，两套都刷，并对照 TA 在辅导课的讲解。</small></div>
+    <div class="card"><b>Cheat sheet 规格</b><small>一张 A4 纸、双面、手写内容不限；<strong>唯一硬性要求：姓名 + 学号 + 用真正的铅笔</strong>。经验谈：多数人拖到最后一天只写得满一面，早准备才能用满两面。</small></div>
+    <div class="card"><b>考场设备</b><small>校方邮件提醒学生可能佩戴 AI 眼镜，要求检查；讲师表示不逐副检查、默认都是普通眼镜。<strong>结论：不要带任何 AI 眼镜 / AI 设备进场</strong>，「数字设备」的例外范围转写含糊，以 syllabus 为准。</small></div>
+  </div>
+  <div class="callout c-info"><b>顺带通知（非考点）：</b>12 月 16 日研究中心办会议，Fintech 中心招 <strong>4 名 student helper</strong>，可在 AIMS 搜「Student Helper」；1 月拟邀中银香港（BOCHK）2–3 位员工做职业分享 + 防诈骗讲座（讲师建议多讲「怎么进银行、怎么进反诈团队」，别只讲反诈），面向全院，时间待公告。</div>
+  <div class="callout c-warn"><b>课堂状态提醒：</b>讲师会 cold call 点名并计入 attendance；曾出现下午场 6 人缺勤，被形容为「伯努利分布下的小概率事件」。课堂问答本身很可能就是期末简答题的原型（见第 9 节）。</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="no">2</span>CBDC 是什么：先看「谁欠你钱」 <span class="tag t-key">核心</span></h2>
+  <p><strong>CBDC（Central Bank Digital Currency）</strong>是由中央银行发行的数字货币，本质是<strong>中央银行的数字负债</strong>——持有 100 元 eCNY，就是央行欠你 100 元，和手里那张纸币一样，可用于支付、转账。它是「电子货币 / 官方货币」，<strong>不是</strong>基于加密资产的稳定币。[图 1]</p>
+
+  <figure>
+    <svg viewBox="0 0 860 230" role="img" aria-label="CBDC 与稳定币的债权指向对比">
+      <rect x="0" y="0" width="860" height="230" fill="#fbfcff"/>
+      <line x1="430" y1="16" x2="430" y2="214" stroke="#dde3ee" stroke-dasharray="5 5"/>
+      <text x="215" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5">CBDC（央行数字货币）</text>
+      <text x="645" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c">储备型稳定币（USDC / USDT）</text>
+      <!-- left -->
+      <rect x="40" y="70" width="150" height="62" rx="10" fill="#eef0ff" stroke="#4f46e5"/>
+      <text x="115" y="96" text-anchor="middle" font-size="13" font-weight="700">持有人</text><text x="115" y="116" text-anchor="middle" font-size="11" fill="#6b7280">家庭 / 商户</text>
+      <rect x="265" y="70" width="170" height="62" rx="10" fill="#4f46e5"/>
+      <text x="350" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">中央银行</text><text x="350" y="116" text-anchor="middle" font-size="11" fill="#e0e7ff">法定发行方</text>
+      <line x1="192" y1="101" x2="258" y2="101" stroke="#4f46e5" stroke-width="2" marker-end="url(#arA)"/>
+      <text x="225" y="92" text-anchor="middle" font-size="11" fill="#4f46e5">债权</text>
+      <text x="215" y="165" text-anchor="middle" font-size="12" fill="#1f2937">「央行欠我 100 元 / 500 港元」</text>
+      <text x="215" y="188" text-anchor="middle" font-size="11" fill="#15803d">✓ 官方货币 · 主权信用</text>
+      <!-- right -->
+      <rect x="460" y="70" width="130" height="62" rx="10" fill="#fff1e8" stroke="#ea580c"/>
+      <text x="525" y="96" text-anchor="middle" font-size="13" font-weight="700">持有人</text><text x="525" y="116" text-anchor="middle" font-size="11" fill="#6b7280">代币持有者</text>
+      <rect x="625" y="70" width="110" height="62" rx="10" fill="#ea580c"/>
+      <text x="680" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">私人发行方</text><text x="680" y="116" text-anchor="middle" font-size="11" fill="#ffedd5">Circle / Tether</text>
+      <rect x="760" y="70" width="80" height="62" rx="10" fill="#fff" stroke="#ea580c"/>
+      <text x="800" y="94" text-anchor="middle" font-size="11" font-weight="700">储备</text><text x="800" y="112" text-anchor="middle" font-size="10" fill="#6b7280">现金/短债</text>
+      <line x1="592" y1="101" x2="620" y2="101" stroke="#ea580c" stroke-width="2" marker-end="url(#arO)"/>
+      <line x1="737" y1="101" x2="756" y2="101" stroke="#ea580c" stroke-width="2" marker-end="url(#arO)"/>
+      <text x="645" y="165" text-anchor="middle" font-size="12" fill="#1f2937">债权指向公司，再穿透到储备资产</text>
+      <text x="645" y="188" text-anchor="middle" font-size="11" fill="#dc2626">✕ 仍存在失败可能（版本/储备/赎回）</text>
+      <defs>
+        <marker id="arA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4f46e5"/></marker>
+        <marker id="arO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ea580c"/></marker>
+      </defs>
+    </svg>
+    <figcaption><b>图 1｜一句话记住：</b>看「债权人是谁」。CBDC 的对手方是央行（HKMA / 人行），稳定币的对手方是私人公司。这是后面所有「货币主权」论证的起点。</figcaption>
+  </figure>
+
+  <h3>零售 vs 批发</h3>
+  <table>
+    <tr><th></th><th>零售型 Retail CBDC</th><th>批发型 Wholesale CBDC</th></tr>
+    <tr><td>服务对象</td><td class="hi">家庭、企业、商户、个人钱包</td><td>银行等金融机构</td></tr>
+    <tr><td>典型用途</td><td>日常支付、转账给朋友、买东西</td><td>银行间转账、跨境结算（Bank A → Bank B）</td></tr>
+    <tr><td>现实情况</td><td>推广最难（微信/支付宝已占位）</td><td><strong>目前 CBDC 绝大多数使用量在批发端</strong></td></tr>
+  </table>
+  <p class="lead">课堂数据：调查中 <strong>93 家央行</strong>正在开发或已开发 CBDC，<strong>91%</strong> 在探索零售或批发；而稳定币主要就是 Circle、Tether 等少数几家公司 —— 「不是只有中国在推 CBDC」是讲师反复强调的一点。</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="no">3</span>央行为什么要做 CBDC：四个动因</h2>
+  <figure>
+    <svg viewBox="0 0 860 270" role="img" aria-label="央行探索 CBDC 的四个动因">
+      <rect x="0" y="0" width="860" height="270" fill="#fbfcff"/>
+      <!-- 1 -->
+      <rect x="20" y="20" width="400" height="105" rx="12" fill="#eef0ff" stroke="#c7cbff"/>
+      <circle cx="52" cy="52" r="16" fill="#4f46e5"/><text x="52" y="57" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">1</text>
+      <text x="80" y="57" font-size="14" font-weight="700" fill="#312e81">支付现代化 · 降低现金处理成本</text>
+      <text x="40" y="84" font-size="12" fill="#374151">无现金不是中国独有：Apple Pay / Google Pay、</text>
+      <text x="40" y="104" font-size="12" fill="#374151">印度 UPI（央行开发）都在做同一件事。</text>
+      <!-- 2 -->
+      <rect x="440" y="20" width="400" height="105" rx="12" fill="#e6f6f4" stroke="#a7ded7"/>
+      <circle cx="472" cy="52" r="16" fill="#0d9488"/><text x="472" y="57" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">2</text>
+      <text x="500" y="57" font-size="14" font-weight="700" fill="#115e59">金融普惠 financial inclusion</text>
+      <text x="460" y="84" font-size="12" fill="#374151">香港 700 万人、ATM 到处都是 → 不缺；</text>
+      <text x="460" y="104" font-size="12" fill="#374151">粤北/粤东/粤西 → 微信、支付宝远比过去好用。</text>
+      <!-- 3 -->
+      <rect x="20" y="140" width="400" height="105" rx="12" fill="#fef0f0" stroke="#f6c6c6"/>
+      <circle cx="52" cy="172" r="16" fill="#dc2626"/><text x="52" y="177" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">3</text>
+      <text x="80" y="177" font-size="14" font-weight="700" fill="#7f1d1d">货币主权 · 宏观调控</text>
+      <text x="40" y="204" font-size="12" fill="#374151">央行主职是调节货币供需（M1/M2）；居民若改用</text>
+      <text x="40" y="224" font-size="12" fill="#374151">他国货币稳定币 + 资本管制被绕开 → 主权被削弱。</text>
+      <!-- 4 -->
+      <rect x="440" y="140" width="400" height="105" rx="12" fill="#fff1e8" stroke="#fbd3b8"/>
+      <circle cx="472" cy="172" r="16" fill="#ea580c"/><text x="472" y="177" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">4</text>
+      <text x="500" y="177" font-size="14" font-weight="700" fill="#7c2d12">跨境结算</text>
+      <text x="460" y="204" font-size="12" fill="#374151">深圳⇄香港 40 分钟地铁，不带现金却很难转账；</text>
+      <text x="460" y="224" font-size="12" fill="#374151">eCNY + eHKD / mBridge 就是冲这个去的。</text>
+    </svg>
+    <figcaption><b>图 2｜答题模板：</b>被问「why do central banks explore CBDC」，按降本 → 普惠 → 主权 → 跨境四层展开，再补一句「批发端先行、零售端难推」，基本满分。</figcaption>
+  </figure>
+  <div class="callout c-info"><b>讲师的两处「反常识」补充：</b>① 港元本身与美元挂钩（7.75–7.85）、有外汇储备支持，<strong>在结构上就很像一只稳定币</strong>，只是储备不必全是短期美债、更灵活；② 香港目前「两条路同时跑」——eHKD 跟内地走 CBDC，港元稳定币跟美国走稳定币，是实验城市；但两者目前都没什么人用。</div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="no">4</span>两层架构 + eCNY 2.0 <span class="tag t-key">高频</span></h2>
+
+  <h3>4.1 Two-tier model：央行发行，私营分发</h3>
+  <figure>
+    <svg viewBox="0 0 860 290" role="img" aria-label="CBDC 两层发行分发架构">
+      <rect x="0" y="0" width="860" height="290" fill="#fbfcff"/>
+      <rect x="300" y="16" width="260" height="58" rx="12" fill="#4f46e5"/>
+      <text x="430" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">中央银行（公共部门）</text>
+      <text x="430" y="61" text-anchor="middle" font-size="11" fill="#e0e7ff">发行 CBDC · 承担负债</text>
+      <text x="40" y="112" font-size="11" fill="#6b7280">第二层：分发钱包、直接服务客户</text>
+      <line x1="430" y1="76" x2="430" y2="96" stroke="#4f46e5" stroke-width="2"/>
+      <line x1="240" y1="96" x2="620" y2="96" stroke="#4f46e5" stroke-width="2"/>
+      <line x1="240" y1="96" x2="240" y2="116" stroke="#4f46e5" stroke-width="2" marker-end="url(#arI)"/>
+      <line x1="620" y1="96" x2="620" y2="116" stroke="#4f46e5" stroke-width="2" marker-end="url(#arI)"/>
+      <rect x="110" y="120" width="260" height="58" rx="12" fill="#e6f6f4" stroke="#0d9488"/>
+      <text x="240" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">商业银行</text>
+      <text x="240" y="164" text-anchor="middle" font-size="11" fill="#374151">开钱包 · KYC · 兑出兑入</text>
+      <rect x="490" y="120" width="260" height="58" rx="12" fill="#e6f6f4" stroke="#0d9488"/>
+      <text x="620" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">支付公司</text>
+      <text x="620" y="164" text-anchor="middle" font-size="11" fill="#374151">支付宝 / 微信 / 钱包运营方</text>
+      <line x1="240" y1="180" x2="240" y2="206" stroke="#0d9488" stroke-width="2" marker-end="url(#arT)"/>
+      <line x1="620" y1="180" x2="620" y2="206" stroke="#0d9488" stroke-width="2" marker-end="url(#arT)"/>
+      <rect x="80" y="210" width="320" height="56" rx="12" fill="#eef0ff" stroke="#c7cbff"/>
+      <text x="240" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">零售端：家庭 · 企业 · 商户</text>
+      <text x="240" y="253" text-anchor="middle" font-size="11" fill="#6b7280">日常支付 / 转账</text>
+      <rect x="460" y="210" width="320" height="56" rx="12" fill="#fff1e8" stroke="#fbd3b8"/>
+      <text x="620" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">批发端：金融机构</text>
+      <text x="620" y="253" text-anchor="middle" font-size="11" fill="#6b7280">银行间 / 跨境结算</text>
+      <path d="M560 45 C700 45 790 120 790 210" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arO2)"/>
+      <text x="686" y="76" font-size="11" fill="#ea580c">批发直达（虚线）</text>
+      <defs>
+        <marker id="arI" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4f46e5"/></marker>
+        <marker id="arT" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0d9488"/></marker>
+        <marker id="arO2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ea580c"/></marker>
+      </defs>
+    </svg>
+    <figcaption><b>图 3｜别踩坑：</b>「采用 CBDC = 不许私营部门进支付」是<strong>错的</strong>。讲师明确说这是公共部门（央行）+ 私营部门（商业银行、支付公司）的组合，前台服务仍由私营部门承担；微信支付、支付宝是「把你连到银行账户/信用卡/零钱」的支付公司，本身不发钞。</figcaption>
+  </figure>
+
+  <h3>4.2 eCNY 2.0：账户可以计息了，但钱「离开」了银行</h3>
+  <p>2026 年起（转写作 two o two six），商业银行与支付宝/微信都支持开 eCNY 账户，且<strong>CBDC 账户开始允许计息</strong>——这是 2.0 与 1.0 的关键差别（稳定币至今不允许计息）。于是用户在「放微信零钱」和「放 eCNY」之间变得无差异。</p>
+  <figure>
+    <svg viewBox="0 0 860 280" role="img" aria-label="1000 万从活期账户转入 eCNY 账户的资产负债表变化">
+      <rect x="0" y="0" width="860" height="280" fill="#fbfcff"/>
+      <text x="30" y="28" font-size="13" font-weight="700" fill="#1f2937">例：客户把 1,000 万元从 checking account 转入 eCNY 账户</text>
+      <rect x="30" y="46" width="380" height="150" rx="12" fill="#eef0ff" stroke="#c7cbff"/>
+      <text x="220" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">客户资产负债表</text>
+      <rect x="55" y="86" width="330" height="40" rx="8" fill="#fff"/>
+      <text x="70" y="111" font-size="12">活期 / checking</text><text x="370" y="111" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">− 1,000 万</text>
+      <rect x="55" y="136" width="330" height="40" rx="8" fill="#fff"/>
+      <text x="70" y="161" font-size="12">eCNY（CBDC）账户</text><text x="370" y="161" text-anchor="end" font-size="13" font-weight="700" fill="#15803d">+ 1,000 万</text>
+      <rect x="450" y="46" width="380" height="150" rx="12" fill="#e6f6f4" stroke="#a7ded7"/>
+      <text x="640" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">商业银行资产负债表</text>
+      <rect x="475" y="86" width="330" height="40" rx="8" fill="#fff"/>
+      <text x="490" y="111" font-size="12">准备金资产（只算储蓄/活期）</text><text x="790" y="111" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">− 1,000 万</text>
+      <rect x="475" y="136" width="330" height="40" rx="8" fill="#fff"/>
+      <text x="490" y="161" font-size="12">存款负债（银行欠客户的钱）</text><text x="790" y="161" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">− 1,000 万</text>
+      <line x1="415" y1="120" x2="445" y2="120" stroke="#6b7280" stroke-width="2" marker-end="url(#arG)"/>
+      <rect x="30" y="214" width="800" height="46" rx="10" fill="#fef0f0" stroke="#f6c6c6"/>
+      <text x="430" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">关键：即使 eCNY 账户开在银行里，这笔钱也不计入银行的资产负债表 / 准备金</text>
+      <defs><marker id="arG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+    </svg>
+    <figcaption><b>图 4｜这是讲师特意说「one thing I want you to know」的考点：</b>eCNY 是央行负债，不是银行存款；从银行存款转成 CBDC，等于存款与准备金同时缩表。可与图 1 的「债权指向」一起记。</figcaption>
+  </figure>
+
+  <h3>4.3 推广困境：给补贴也没人留下来</h3>
+  <div class="grid g2">
+    <div class="card"><b>为什么微信用户不换 eCNY？</b><small>课堂上学生答：已经有一个 App 了，要换就得给「有用的理由」（补贴、红包），否则不切换。讲师追问：一次性奖励（如双十一购物补贴）之后，用户会不会继续用？多数人用完一次就回微信/支付宝。<strong>这就是 eCNY 的 dilemma</strong>。</small></div>
+    <div class="card"><b>讲师开的「药方」</b><small>CBDC 是央行直发的钱 → 最适合直接发政府补贴（他举了育儿补贴、每月 1 万元的例子，属个人观点/玩笑口径）。对比香港疫情时派钱要大规模核验资格、美国派钱甚至发给不存在的人，eCNY 可省掉核验与中间成本。现状：中央的育儿补贴并<strong>没有</strong>走 eCNY，讲师明确表示不满。</small></div>
+  </div>
+  <div class="callout c-info"><b>跨境可用性补充：</b>BOCHK / 中银两地机构可让港人把港元账户的资金转到内地账户、开 eCNY 钱包在深圳用。早年外地人没有内地身份证 / 手机号 / 银行账户，开不了内地支付宝微信；如今 <strong>AlipayHK、WeChat Pay HK 在内地基本已普遍受理</strong>，扫码即自动换汇，所以这个「优势」现在没那么重要了（讲师自己就是反向用港币钱包在内地付款）。</div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="no">5</span>跨境结算：SWIFT 为什么慢又贵 <span class="tag t-key">Lecture 10 主线</span></h2>
+  <p>深港两地物理距离很近（地铁约 40 分钟），但不带现金时转账很难；带现金每次上限 2 万。CBDC 的「另一个重要用途」正是跨境：<strong>mBridge</strong> 是香港与内地的沙盒，让 eCNY 与 eHKD 做跨境交易与结算；此外还有中国–新加坡、中国–马来西亚的跨境尝试，以及「绕开 SWIFT / 规避制裁」的战略动机。</p>
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="SWIFT 代理行链路与替代方案">
+      <rect x="0" y="0" width="900" height="300" fill="#fbfcff"/>
+      <text x="30" y="28" font-size="13" font-weight="700">一笔香港 → 纽约的跨境汇款：不是直达，而是逐站停靠</text>
+      <!-- chain -->
+      <g>
+        <circle cx="90" cy="90" r="34" fill="#4f46e5"/><text x="90" y="95" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">香港</text>
+        <circle cx="290" cy="90" r="34" fill="#eef0ff" stroke="#4f46e5"/><text x="290" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">东京</text>
+        <circle cx="490" cy="90" r="34" fill="#eef0ff" stroke="#4f46e5"/><text x="490" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">伦敦</text>
+        <circle cx="690" cy="90" r="34" fill="#0d9488"/><text x="690" y="95" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">纽约</text>
+        <line x1="126" y1="90" x2="252" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#arS)"/>
+        <line x1="326" y1="90" x2="452" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#arS)"/>
+        <line x1="526" y1="90" x2="652" y2="90" stroke="#4f46e5" stroke-width="2" marker-end="url(#arS)"/>
+        <text x="390" y="72" text-anchor="middle" font-size="11" fill="#6b7280">经 correspondent bank 代理行中转</text>
+        <g font-size="10.5" fill="#dc2626">
+          <text x="290" y="146" text-anchor="middle">AML 反洗钱</text>
+          <text x="490" y="146" text-anchor="middle">KYC 客户识别</text>
+          <text x="690" y="146" text-anchor="middle">合规 / 制裁审查</text>
+        </g>
+        <text x="90" y="146" text-anchor="middle" font-size="10.5" fill="#6b7280">发起行 + SWIFT/BIC code</text>
+      </g>
+      <rect x="30" y="170" width="840" height="52" rx="10" fill="#fef0f0" stroke="#f6c6c6"/>
+      <text x="450" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">每停一站都要检查 → 中转费高、速度慢；但 SWIFT 连接 11,000+ 家银行，占跨境交易 95%+</text>
+      <text x="450" y="211" text-anchor="middle" font-size="11" fill="#6b7280">CIPS（人民币支付系统）是备份，但参与机构与交易量远不及 SWIFT</text>
+      <text x="30" y="248" font-size="12" font-weight="700" fill="#312e81">正在尝试的替代 / 补充路径：</text>
+      <g font-size="11">
+        <rect x="220" y="232" width="140" height="34" rx="17" fill="#e6f6f4" stroke="#a7ded7"/><text x="290" y="254" text-anchor="middle" fill="#115e59">mBridge · CBDC</text>
+        <rect x="372" y="232" width="130" height="34" rx="17" fill="#e6f6f4" stroke="#a7ded7"/><text x="437" y="254" text-anchor="middle" fill="#115e59">UPI / 快速支付</text>
+        <rect x="514" y="232" width="120" height="34" rx="17" fill="#fff1e8" stroke="#fbd3b8"/><text x="574" y="254" text-anchor="middle" fill="#7c2d12">稳定币</text>
+        <rect x="646" y="232" width="110" height="34" rx="17" fill="#eef0ff" stroke="#c7cbff"/><text x="701" y="254" text-anchor="middle" fill="#312e81">CIPS</text>
+        <text x="770" y="254" font-size="11" fill="#6b7280">→ 补充，尚不能取代</text>
+      </g>
+      <defs><marker id="arS" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4f46e5"/></marker></defs>
+    </svg>
+    <figcaption><b>图 5｜讲师的判断要背下来：</b>这些新系统「<strong>可以补充 SWIFT，但不能替代 SWIFT</strong>」，目前都不是 workhorse。答题时别写成「CBDC 已经取代 SWIFT」。</figcaption>
+  </figure>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="no">6</span>稳定币：三个高频考点 <span class="tag t-exam">课堂原题</span></h2>
+
+  <h3>6.1 100% 储备全是 10 年期美债，还能按面值即时赎回吗？</h3>
+  <p>课堂 cold call 题（用于点名）：发行人持有 100% 储备、<strong>全部是 10 年期美国国债</strong>，同时承诺按 1:1 即时赎回。结论：<strong>不成立</strong>。所谓「无风险」对应的是 1–3 个月短债；10 年/30 年长债近月出现过大幅下跌，储备市值一缩水，稳定币就不「稳定」了。</p>
+  <figure>
+    <svg viewBox="0 0 860 220" role="img" aria-label="长期美债作储备导致无法按面值即时赎回的链条">
+      <rect x="0" y="0" width="860" height="220" fill="#fbfcff"/>
+      <g font-size="12" font-weight="700">
+        <rect x="20" y="46" width="180" height="62" rx="10" fill="#fef0f0" stroke="#dc2626"/><text x="110" y="73" text-anchor="middle" fill="#7f1d1d">100% 储备</text><text x="110" y="93" text-anchor="middle" font-size="11" fill="#6b7280">全部 = 10 年期美债</text>
+        <rect x="230" y="46" width="180" height="62" rx="10" fill="#fef0f0" stroke="#dc2626"/><text x="320" y="73" text-anchor="middle" fill="#7f1d1d">利率 / 价格变动</text><text x="320" y="93" text-anchor="middle" font-size="11" fill="#6b7280">长债市值大幅下跌</text>
+        <rect x="440" y="46" width="180" height="62" rx="10" fill="#fef0f0" stroke="#dc2626"/><text x="530" y="73" text-anchor="middle" fill="#7f1d1d">储备 &lt; 代币面值</text><text x="530" y="93" text-anchor="middle" font-size="11" fill="#6b7280">挤兑时更撑不住</text>
+        <rect x="650" y="46" width="190" height="62" rx="10" fill="#dc2626"/><text x="745" y="73" text-anchor="middle" fill="#fff">无法 1:1 即时赎回</text><text x="745" y="93" text-anchor="middle" font-size="11" fill="#ffedd5">at par 承诺破产</text>
+      </g>
+      <g stroke="#dc2626" stroke-width="2" marker-end="url(#arR)">
+        <line x1="202" y1="77" x2="226" y2="77"/><line x1="412" y1="77" x2="436" y2="77"/><line x1="622" y1="77" x2="646" y2="77"/>
+      </g>
+      <rect x="20" y="140" width="820" height="56" rx="10" fill="#eaf7ee" stroke="#a7d8b5"/>
+      <text x="430" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">正确做法：现金 或 cash equivalent —— 3 个月 / 12 周内到期的短期国库券</text>
+      <text x="430" y="184" text-anchor="middle" font-size="11" fill="#374151">因为没人相信美国政府会在 3 个月内关门；但 10 年后「who knows」</text>
+      <defs><marker id="arR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/></marker></defs>
+    </svg>
+    <figcaption><b>图 6｜对应简答题：</b>「Is 100% backing enough?」答案要点 = 不够，还要看<strong>储备资产的期限与流动性</strong>。课堂上有同学答 B / 提到 long-term Treasury 风险，讲师顺势展开。</figcaption>
+  </figure>
+
+  <h3>6.2 稳定币如何削弱货币主权（两条）</h3>
+  <ol>
+    <li><strong>央行调不动货币供需：</strong>央行主职是调节 M1/M2；居民大规模改用挂钩外币的稳定币，本国政策传导就失效。小国居民因本币不稳而换美元稳定币是理性的，大国不能放任。</li>
+    <li><strong>绕开资本管制：</strong>稳定币可即时跨境转移，对有流出限制的国家是直接冲击。讲师补充「第一条自己也不完全确定」，但两条都要会写。</li>
+  </ol>
+  <p>应对路径：中国选 CBDC、不选稳定币；欧洲推<strong>欧元稳定币</strong>（但需对非欧元稳定币加费，实操很难）；香港没有独立货币主权、港元与美元挂钩，情况又不同。</p>
+
+  <h3>6.3 USDT vs USDC：赎回门槛决定「脱锚幅度」</h3>
+  <table>
+    <tr><th></th><th>USDT（Tether）</th><th>USDC / EURC（Circle）</th></tr>
+    <tr><td>直接向发行人赎回门槛</td><td class="hi">至少 100,000 美元</td><td>10,000 – 100,000 美元（依账户/司法区）</td></tr>
+    <tr><td>赎回费</td><td class="hi">1%，上限 1,000 美元</td><td>标准赎回 0 / 0.5%</td></tr>
+    <tr><td>小额持有人怎么办</td><td colspan="2">只能到二级市场卖给做市商，价格约 <code>0.9989</code> 而非 1.0000 → 这就是 spread</td></tr>
+    <tr><td>结果</td><td class="hi">偏离 1 美元更明显</td><td>费用更低，脱锚更小</td></tr>
+  </table>
+  <p><strong>案例研究要求（作业/展示口径）：</strong>公司做什么 → 为什么这么做 → 当前经营数字 → 未来走向 / 若 IPO 是否值得买。Tether 例子：2026 年 Q2 利润 15 亿美元、6 月 30 日储备缓冲 4.11（转写未给单位，疑为十亿美元）——收入主要来自短期国库券利息。<strong>最大风险：美联储降息 → 利息收入大幅缩水</strong>，这一条同时适用于 Circle。</p>
+  <div class="callout c-info"><b>本节小结（讲师原话版）：</b>储备型稳定币靠「流动资产应对赎回」；<strong>储备收入 + 分发成本（Coinbase 等渠道会收费）决定发行人能否赚钱</strong>；技术本身先进、快、便宜，这点讲师明确认可，不认可的是把它当大国货币主干。</div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="no">7</span>Lecture 10：一笔 100 港元支付背后</h2>
+  <p>课堂例子：顾客用手机（Apple Pay / NFC）向商户付 100 港元，商户被收 <strong>2% merchant service fee</strong>。顾客一侧只有几秒，商户一侧却是一条长链。</p>
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="一笔支付的顾客侧与商户侧流程泳道">
+      <rect x="0" y="0" width="900" height="320" fill="#fbfcff"/>
+      <!-- lane 1 -->
+      <rect x="20" y="24" width="860" height="92" rx="12" fill="#eef0ff" stroke="#c7cbff"/>
+      <text x="40" y="48" font-size="12.5" font-weight="700" fill="#312e81">顾客侧 · 3 步 · 秒级</text>
+      <g font-size="11.5">
+        <rect x="150" y="58" width="170" height="42" rx="8" fill="#fff" stroke="#c7cbff"/><text x="235" y="84" text-anchor="middle">手机碰终端 / 扫码</text>
+        <rect x="380" y="58" width="170" height="42" rx="8" fill="#fff" stroke="#c7cbff"/><text x="465" y="84" text-anchor="middle">终端确认身份</text>
+        <rect x="610" y="58" width="170" height="42" rx="8" fill="#4f46e5"/><text x="695" y="84" text-anchor="middle" fill="#fff" font-weight="700">支付成功</text>
+        <line x1="322" y1="79" x2="376" y2="79" stroke="#4f46e5" stroke-width="2" marker-end="url(#arP)"/>
+        <line x1="552" y1="79" x2="606" y2="79" stroke="#4f46e5" stroke-width="2" marker-end="url(#arP)"/>
+      </g>
+      <!-- lane 2 -->
+      <rect x="20" y="130" width="860" height="140" rx="12" fill="#fff1e8" stroke="#fbd3b8"/>
+      <text x="40" y="154" font-size="12.5" font-weight="700" fill="#7c2d12">商户侧 · 长链路 · 钱不是立刻到账</text>
+      <g font-size="10.8">
+        <rect x="34" y="176" width="120" height="52" rx="8" fill="#fff" stroke="#fbd3b8"/><text x="94" y="197" text-anchor="middle">终端</text><text x="94" y="215" text-anchor="middle" fill="#6b7280">交易 + 购物车</text>
+        <rect x="178" y="176" width="120" height="52" rx="8" fill="#fff" stroke="#fbd3b8"/><text x="238" y="197" text-anchor="middle">支付处理中心</text><text x="238" y="215" text-anchor="middle" fill="#6b7280">路由 / 报文</text>
+        <rect x="322" y="176" width="120" height="52" rx="8" fill="#fff" stroke="#fbd3b8"/><text x="382" y="197" text-anchor="middle">清算行</text><text x="382" y="215" text-anchor="middle" fill="#6b7280">清分</text>
+        <rect x="466" y="176" width="150" height="52" rx="8" fill="#fff" stroke="#fbd3b8"/><text x="541" y="197" text-anchor="middle">发卡行 / 钱包校验</text><text x="541" y="215" text-anchor="middle" fill="#dc2626">盗卡? 额度? 余额?</text>
+        <rect x="640" y="176" width="120" height="52" rx="8" fill="#0d9488"/><text x="700" y="197" text-anchor="middle" fill="#fff" font-weight="700">结算入账</text><text x="700" y="215" text-anchor="middle" fill="#d1fae5">信用卡 T+1/2</text>
+      </g>
+      <g stroke="#ea580c" stroke-width="2" marker-end="url(#arO3)">
+        <line x1="156" y1="202" x2="174" y2="202"/><line x1="300" y1="202" x2="318" y2="202"/><line x1="444" y1="202" x2="462" y2="202"/><line x1="618" y1="202" x2="636" y2="202"/>
+      </g>
+      <rect x="782" y="168" width="80" height="68" rx="10" fill="#ea580c"/>
+      <text x="822" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2%</text>
+      <text x="822" y="211" text-anchor="middle" font-size="10" fill="#ffedd5">商户服务费</text>
+      <text x="822" y="226" text-anchor="middle" font-size="9.5" fill="#ffedd5">消费者不可见</text>
+      <text x="450" y="256" text-anchor="middle" font-size="11" fill="#6b7280">费用转嫁到商品价格 · 买的是反欺诈、错误处理、争议与退款团队</text>
+      <rect x="20" y="278" width="860" height="30" rx="8" fill="#eaf7ee" stroke="#a7d8b5"/>
+      <text x="450" y="298" text-anchor="middle" font-size="11.5" fill="#15803d">用钱包余额 / 现金：商户即时到账；绑信用卡：商户 1–2 天后到账 → 时点取决于资金来源，不只看支付系统</text>
+      <defs>
+        <marker id="arP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4f46e5"/></marker>
+        <marker id="arO3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ea580c"/></marker>
+      </defs>
+    </svg>
+    <figcaption><b>图 7｜一句金句：</b>「那些告诉你免费的东西，往往是最贵的。」1%–2% 的费对应的是信任基础设施：授权校验、清算、拒付、退款、异常交易复核。</figcaption>
+  </figure>
+
+  <h3>7.1 发卡行 ≠ 网络；微信/支付宝 ≠ 信用卡的替代品</h3>
+  <figure>
+    <svg viewBox="0 0 860 210" role="img" aria-label="信用卡发卡行与网络分离、以及微信支付宝合一">
+      <rect x="0" y="0" width="860" height="210" fill="#fbfcff"/>
+      <text x="30" y="28" font-size="13" font-weight="700">三种架构对比</text>
+      <!-- card -->
+      <rect x="30" y="46" width="250" height="110" rx="12" fill="#eef0ff" stroke="#c7cbff"/>
+      <text x="155" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">信用卡（分离）</text>
+      <rect x="48" y="84" width="100" height="50" rx="8" fill="#fff"/><text x="98" y="105" text-anchor="middle" font-size="11.5">发卡行 issuer</text><text x="98" y="123" text-anchor="middle" font-size="10" fill="#6b7280">Chase 等</text>
+      <rect x="162" y="84" width="100" height="50" rx="8" fill="#fff"/><text x="212" y="105" text-anchor="middle" font-size="11.5">网络 network</text><text x="212" y="123" text-anchor="middle" font-size="10" fill="#6b7280">Visa / Master</text>
+      <!-- amex -->
+      <rect x="305" y="46" width="250" height="110" rx="12" fill="#e6f6f4" stroke="#a7ded7"/>
+      <text x="430" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">American Express（合一）</text>
+      <rect x="340" y="84" width="180" height="50" rx="8" fill="#fff"/><text x="430" y="105" text-anchor="middle" font-size="11.5">发卡 + 授权 + 网络一体</text><text x="430" y="123" text-anchor="middle" font-size="10" fill="#6b7280">后也允许他行发卡以进中国市场</text>
+      <!-- wallets -->
+      <rect x="580" y="46" width="250" height="110" rx="12" fill="#fff1e8" stroke="#fbd3b8"/>
+      <text x="705" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12">微信支付 / 支付宝（合一）</text>
+      <rect x="615" y="84" width="180" height="50" rx="8" fill="#fff"/><text x="705" y="105" text-anchor="middle" font-size="11.5">授权 + 清算结算都自己做</text><text x="705" y="123" text-anchor="middle" font-size="10" fill="#6b7280">但可以把信用卡绑进钱包</text>
+      <text x="430" y="188" text-anchor="middle" font-size="12" fill="#7f1d1d" font-weight="700">常见误解：「中国人跳过信用卡，直接进入微信/支付宝」—— 错。信用卡可以躺在钱包里。</text>
+      <text x="430" y="204" text-anchor="middle" font-size="10.5" fill="#6b7280">差别在消费习惯：不像美国那样超前消费、不产生大量逾期利息</text>
+    </svg>
+    <figcaption><b>图 8｜延伸考点：</b>美国信用卡福利极好（如 795 美元年费卡给旅行/酒店/餐饮高额返点），资金来自<strong>商户费 + 逾期高利息</strong>；香港/内地用户普遍按时还款，所以福利差。美国卡公司撤单/拒付能力强，香港卡公司通常说「做不到」——这也是「信任」如何被买出来的例子。</figcaption>
+  </figure>
+
+  <h3>7.2 怎么评价一个支付系统</h3>
+  <figure>
+    <svg viewBox="0 0 400 300" role="img" aria-label="评价支付系统的六个维度示意雷达图">
+      <rect x="0" y="0" width="400" height="300" fill="#fbfcff"/>
+      <g stroke="#dde3ee" fill="none">
+        <polygon points="200,50 286.6,100 286.6,200 200,250 113.4,200 113.4,100"/>
+        <polygon points="200,90 252,120 252,180 200,210 148,180 148,120"/>
+        <line x1="200" y1="150" x2="200" y2="50"/><line x1="200" y1="150" x2="286.6" y2="100"/>
+        <line x1="200" y1="150" x2="286.6" y2="200"/><line x1="200" y1="150" x2="200" y2="250"/>
+        <line x1="200" y1="150" x2="113.4" y2="200"/><line x1="200" y1="150" x2="113.4" y2="100"/>
+      </g>
+      <polygon points="200,60 247.6,122.5 269.3,190 200,220 126.4,192.5 135.1,112.5" fill="#4f46e5" fill-opacity="0.18" stroke="#4f46e5" stroke-width="2"/>
+      <g font-size="11" fill="#312e81" font-weight="700">
+        <text x="200" y="36" text-anchor="middle">速度</text>
+        <text x="296" y="96" text-anchor="start">成本</text>
+        <text x="296" y="206" text-anchor="start">争议 / 退款</text>
+        <text x="200" y="272" text-anchor="middle">即时最终性</text>
+        <text x="104" y="206" text-anchor="end">合规 KYC/AML</text>
+        <text x="104" y="96" text-anchor="end">信任 / 数据保护</text>
+      </g>
+      <text x="200" y="292" text-anchor="middle" font-size="10" fill="#6b7280">示意：没有单一维度能决定「好不好」</text>
+    </svg>
+    <figcaption><b>图 9｜六个维度：</b>速度、成本、争议与退款、即时最终性、合规与数据保护、信任。补两个课堂例子 —— ① <strong>香港的士</strong>长期只收现金，因为八达通手续费高、支付宝要凑够 1000/2000 才结算；700 万人市场摊不薄 2% 成本（中美大市场可以），今年 4 月起才被政府强制提供电子支付。② <strong>企业支付</strong>不能用个人收款码：要核验商户身份、谁有权收款、异常交易与欺诈（讲师举了自己办会收注册费的例子）。</figcaption>
+  </figure>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="no">8</span>UPI 的「共享」vs 微信/支付宝的「围墙」</h2>
+  <figure>
+    <svg viewBox="0 0 860 260" role="img" aria-label="UPI 共享支付系统与微信支付宝围墙对比">
+      <rect x="0" y="0" width="860" height="260" fill="#fbfcff"/>
+      <line x1="430" y1="16" x2="430" y2="244" stroke="#dde3ee" stroke-dasharray="5 5"/>
+      <text x="215" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0d9488">印度 UPI：公共部门建「共享底座」</text>
+      <text x="645" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">微信 / 支付宝：各自封闭系统</text>
+      <!-- left -->
+      <g font-size="11">
+        <rect x="30" y="52" width="110" height="34" rx="8" fill="#e6f6f4" stroke="#a7ded7"/><text x="85" y="74" text-anchor="middle">银行 A</text>
+        <rect x="30" y="96" width="110" height="34" rx="8" fill="#e6f6f4" stroke="#a7ded7"/><text x="85" y="118" text-anchor="middle">银行 B</text>
+        <rect x="30" y="140" width="110" height="34" rx="8" fill="#e6f6f4" stroke="#a7ded7"/><text x="85" y="162" text-anchor="middle">App X / App Y</text>
+        <rect x="230" y="88" width="150" height="62" rx="12" fill="#0d9488"/>
+        <text x="305" y="113" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">共享 Switch</text>
+        <text x="305" y="133" text-anchor="middle" font-size="10.5" fill="#d1fae5">央行/政府建的公共品</text>
+        <g stroke="#0d9488" stroke-width="1.8" marker-end="url(#arU)">
+          <line x1="142" y1="69" x2="226" y2="108"/><line x1="142" y1="113" x2="226" y2="113"/><line x1="142" y1="157" x2="226" y2="128"/>
+        </g>
+        <text x="215" y="206" text-anchor="middle" font-size="11.5" fill="#115e59">一次接入即可触达所有参与方客户</text>
+        <text x="215" y="226" text-anchor="middle" font-size="11" fill="#6b7280">2020→2026 交易量增长 18 倍 · Payment ID + QR</text>
+      </g>
+      <!-- right -->
+      <g font-size="11.5">
+        <rect x="470" y="80" width="150" height="70" rx="12" fill="#eef0ff" stroke="#c7cbff"/>
+        <text x="545" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">微信支付钱包</text>
+        <text x="545" y="130" text-anchor="middle" font-size="10.5" fill="#6b7280">余额留在这里</text>
+        <rect x="680" y="80" width="150" height="70" rx="12" fill="#fff1e8" stroke="#fbd3b8"/>
+        <text x="755" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">支付宝钱包</text>
+        <text x="755" y="130" text-anchor="middle" font-size="10.5" fill="#6b7280">余额留在这里</text>
+        <line x1="624" y1="115" x2="676" y2="115" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="650" y="106" text-anchor="middle" font-size="18" fill="#dc2626" font-weight="700">✕</text>
+        <text x="650" y="176" text-anchor="middle" font-size="11.5" fill="#7f1d1d">不能互转余额（但不同银行之间可以转账）</text>
+        <text x="650" y="198" text-anchor="middle" font-size="11" fill="#6b7280">多年「墙」：淘宝曾不支持微信支付 / 腾讯服务不支持支付宝</text>
+        <text x="650" y="220" text-anchor="middle" font-size="11" fill="#6b7280">小天才手表同理：只能加小天才好友 → 封闭生态</text>
+      </g>
+      <defs><marker id="arU" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0d9488"/></marker></defs>
+    </svg>
+    <figcaption><b>图 10｜讲师的结论：</b>Fintech 不是「取代传统金融」，而是<strong>与银行协作</strong>；UPI 成功正是因为公共部门搭台、邀请商业银行与支付公司一起用。欺诈、错误、宕机仍由银行与 App 承担 —— 这一点和 CBDC 两层架构（图 3）是同一个逻辑。</figcaption>
+  </figure>
+
+  <h3>账户到账户（A2A）流程 & 支付宝的起点</h3>
+  <div class="grid g2">
+    <div class="card"><b>A2A 五步</b><small>付款 App 发起 100 元 → 付款行查余额 → Switch 把报文路由到收款行 → 收款行入账 → 双方看到确认。UPI、FPS、各类快速支付系统基本都是这条链。</small></div>
+    <div class="card"><b>支付宝起点 = 担保交易 escrow</b><small>最早只为淘宝买卖双方互不信任而设：<strong>先hold住货款，满足释放条件才放款</strong>，普通转账解决不了「货会不会到」。讲师点明这与区块链/智能合约的「条件满足才释放」是同一思路。</small></div>
+  </div>
+  <p class="lead">其他支付形态速记：二维码（微信/支付宝）｜NFC（Apple Pay、八达通）｜储值卡（八达通、广州羊城通、肯尼亚 M-Pesa）。<strong>M-Pesa</strong> 靠本地代理点让客户把现金存进/取出移动余额，比八达通多了「取现」；<strong>羊城通</strong> 20 年前 7-11 都能用，如今在广州基本只剩地铁 —— 被二维码挤掉了。八达通丢了基本找不回，是预付卡的风险。</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="no">9</span>简答题自测 <span class="tag t-exam">点击展开答案</span></h2>
+  <p class="lead">以下题型全部来自课堂 cold call / 幻灯片上的 short answer question。讲师要求：<strong>不要写超过 10 个词</strong>，先给结论再补一句理由即可。</p>
+
+  <details><summary><span class="qbadge">原题</span>零售 CBDC 经商业银行钱包访问，银行 App 故障一天、央行仍有偿付能力 —— 谁承担钱包中断？</summary>
+    <div class="ans"><strong>答案顺序：</strong>① 中央银行（第一问，讲师说 "the central bank is the first one"）；② 商业银行（第二问）。<br>课堂原话提示：第一问很easy，答对得 1 分；<strong>请控制在 10 词以内</strong>。可与「央行负债 vs 银行运营」这个区分一起记。</div></details>
+
+  <details><summary><span class="qbadge">原题</span>央行有偿付能力，App 故障一天，还有什么风险残留？</summary>
+    <div class="ans"><strong>运营 / 可用性风险（operational &amp; access risk）：</strong>即使钱安全、央行不倒，用户当天<strong>无法发起任何交易</strong>。延伸：CBDC 的长期设计目标是<strong>无网络、App 故障仍可支付</strong>（类似八达通 NFC 离线可刷），讲师明确说「不确定现在是否已实现，这是 goal 不是 reality」。微信/支付宝二维码需要网络，NFC 不需要。</div></details>
+
+  <details><summary><span class="qbadge">原题</span>Is 100% backing enough?（储备全是 10 年期美债 + 承诺 instant redemption at par）</summary>
+    <div class="ans"><strong>No.</strong> 100% 只是数量，期限与流动性才决定能不能按面值即时兑付。长债价格会大跌 → 储备市值不足 → 稳定币脱锚。应为现金或 3 个月 / 12 周内到期的短期国库券（cash equivalent）。[图 6]</div></details>
+
+  <details><summary><span class="qbadge">原题</span>How may Stablecoin undermine monetary sovereignty?</summary>
+    <div class="ans">① 央行无法调节本国货币供需（M1/M2）；② 即时跨境转移绕开资本流动管制 / 流出限制。补充：小国因本币不稳采用美元稳定币是理性的；大国不能放任，故中国选 CBDC、欧洲推欧元稳定币。</div></details>
+
+  <details><summary><span class="qbadge">原题</span>为什么微信支付用户不愿改用 eCNY 钱包？</summary>
+    <div class="ans">已有顺手的 App，切换需要「有用的理由」（补贴/红包）；一次性奖励只带来一次性使用，活动结束就回流微信/支付宝。<strong>除非持续补贴或央行直发补贴形成刚需</strong>。这是 eCNY 的推广 dilemma。</div></details>
+
+  <details><summary><span class="qbadge">变式</span>CBDC 是不是意味着把私营部门踢出支付行业？</summary>
+    <div class="ans"><strong>不是。</strong>两层架构：央行发行公共货币，商业银行与支付公司分发钱包、直接服务家庭与企业；公私组合，前台仍是私营部门。[图 3]</div></details>
+
+  <details><summary><span class="qbadge">变式</span>微信支付/支付宝是不是「跳过信用卡」的另一种支付体系？</summary>
+    <div class="ans"><strong>不是。</strong>信用卡可以绑进钱包；两者只是把授权与清算结算合在一起做，而信用卡体系里 issuer 与 network 分离。资金来自信用卡时商户 T+1/2 到账，来自余额则即时。[图 7 / 图 8]</div></details>
+
+  <details><summary><span class="qbadge">变式</span>CBDC / 稳定币 / UPI 是否已经取代 SWIFT？</summary>
+    <div class="ans"><strong>没有，且短期不会。</strong>SWIFT 连接 11,000+ 银行、占跨境 95%+；CIPS、mBridge、UPI、稳定币是<strong>补充或潜在绕开路径</strong>，尚不是 workhorse。慢且贵但仍是唯一主力。[图 5]</div></details>
+
+  <details><summary><span class="qbadge">变式</span>为什么香港的士司机过去坚持只收现金？</summary>
+    <div class="ans">成本：八达通手续费高、支付宝需累积到 1000/2000 才结算；香港仅 700 万人、市场规模小，摊不薄 2% 费率，而利润本就只有 7%–10%。中美大市场可把单位成本压得很低。今年 4 月起政府强制提供电子支付。</div></details>
+
+  <details><summary><span class="qbadge">变式</span>Tether / Circle 最大的商业风险是什么？</summary>
+    <div class="ans"><strong>利率风险：</strong>收入主要来自短期国库券利息，美联储一旦降息，储备收入大幅缩水。另加赎回门槛/费用造成二级市场折价（USDT 比 USDC 脱锚更明显）。</div></details>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="no">10</span>易混辨析 + 数字速记</h2>
+  <table>
+    <tr><th>容易混</th><th>正确区分</th></tr>
+    <tr><td>CBDC ↔ 稳定币</td><td>央行负债 / 官方货币 ↔ 私人公司负债 + 储备；持有人的债权对手方不同 [图 1]</td></tr>
+    <tr><td>零售 CBDC ↔ 批发 CBDC</td><td>家庭商户日常支付 ↔ 银行间与跨境；当前用量主要在批发端</td></tr>
+    <tr><td>eCNY 账户 ↔ 银行存款</td><td>开在银行里，但<strong>不计入银行资产负债表 / 准备金</strong>；2.0 起可计息 [图 4]</td></tr>
+    <tr><td>微信/支付宝 ↔ 发钞</td><td>它们是支付公司，连接你的银行账户、信用卡、零钱，不发行货币</td></tr>
+    <tr><td>微信/支付宝 ↔ 信用卡</td><td>不是替代关系，可绑定；差别在 issuer/network 是否分离、到账时点</td></tr>
+    <tr><td>信用卡 ↔ 钱包余额到账</td><td>信用卡 T+1/2；余额/现金即时 → 取决于资金来源而非「哪个支付系统」</td></tr>
+    <tr><td>SWIFT ↔ CIPS ↔ mBridge</td><td>全球主力（11,000+ 行）↔ 人民币备份（参与少）↔ 双边 CBDC 沙盒</td></tr>
+    <tr><td>UPI ↔ 微信/支付宝</td><td>公共共享底座、跨行跨 App 互通 ↔ 私有围墙、余额不能互转 [图 10]</td></tr>
+    <tr><td>FPS ↔ 二维码 ↔ 储值卡</td><td>账户到账户快速支付 ↔ 扫码 ↔ 预付价值（八达通/羊城通/M-Pesa）</td></tr>
+  </table>
+
+  <h3>数字速记</h3>
+  <div class="grid g4">
+    <div class="num"><b>12/17</b><small>期末考试（时段以 syllabus 为准）</small></div>
+    <div class="num"><b>1 张 A4</b><small>双面手写 cheat sheet · 姓名+学号 · 铅笔</small></div>
+    <div class="num"><b>45% / 70%</b><small>练习题对齐度两处口径不一 → 两套都刷</small></div>
+    <div class="num"><b>≤10 词</b><small>简答题长度上限</small></div>
+    <div class="num"><b>93 家</b><small>央行在开发 / 已开发 CBDC</small></div>
+    <div class="num"><b>91%</b><small>在探索零售或批发 CBDC</small></div>
+    <div class="num"><b>2%</b><small>商户服务费（消费者侧不可见）</small></div>
+    <div class="num"><b>11,000+</b><small>SWIFT 连接银行数</small></div>
+    <div class="num"><b>95%+</b><small>SWIFT 占跨境交易份额</small></div>
+    <div class="num"><b>18×</b><small>印度 UPI 2020→2026 交易量增长</small></div>
+    <div class="num"><b>7.75–7.85</b><small>港元兑美元区间（「像稳定币」）</small></div>
+    <div class="num"><b>2 万</b><small>携带现金跨境每次上限（课堂口径）</small></div>
+    <div class="num"><b>10 万 USD</b><small>USDT 最低直接赎回门槛 · 费 1%（上限 1,000）</small></div>
+    <div class="num"><b>0.9989</b><small>二级市场 USDT 价格示意（偏离 1）</small></div>
+    <div class="num"><b>1.5 bn</b><small>Tether 2026 Q2 利润；6/30 缓冲 4.11（单位存疑）</small></div>
+    <div class="num"><b>4 名</b><small>Fintech 中心招聘 student helper</small></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="no">11</span>转写校正与存疑 <span class="tag t-note">务必看一眼</span></h2>
+  <p class="lead">录音为机器转写，含大量同音误听与中译误译。以下整理时已按上下文校正；<strong>凡是涉及考试规则的，一律回 syllabus 最新版 / 向 TA 确认</strong>。</p>
+  <table>
+    <tr><th>转写里出现</th><th>应按</th><th>说明</th></tr>
+    <tr><td>Ai / ask your Ai / answer from my Ai</td><td class="hi">TA（助教）</td><td>后半段又明确出现 "the Ta"、"tutorial"，中文对照也译为助教。但 01:35 的 "Ai glasses" 确实是 AI 眼镜，别一并改掉</td></tr>
+    <tr><td>A21 / a four cheat sheet with four sides</td><td class="hi">A4 纸 · 一页双面</td><td>英文原话 "one page double sided, a four cheat sheet"；中文对照「一张有四面的手写笔记小抄」是误译</td></tr>
+    <tr><td>eight 30 to six 30 to eight 30 / first day</td><td>考试时段存疑</td><td>识别明显错乱，只保留「12 月 17 日」</td></tr>
+    <tr><td>45% aligned … plus about 70% similar</td><td>两处口径不一致</td><td>不要据此押题；以实际发布的两套练习 + syllabus 为准</td></tr>
+    <tr><td>V O C. H. K / B O C. H. K</td><td class="hi">BOCHK 中银香港</td><td>12/17 前后公告的 1 月讲座主办方</td></tr>
+    <tr><td>Ambridge</td><td class="hi">mBridge</td><td>香港–内地 eHKD / eCNY 跨境沙盒</td></tr>
+    <tr><td>Iso Ui / Upi / Universal Payments Infrastructure</td><td class="hi">UPI（印度）</td><td>转写名称不统一；讲师称由印度央行/政府开发</td></tr>
+    <tr><td>E Chinese yuan / e China's / easyear-on-year</td><td class="hi">eCNY 数字人民币</td><td>后者为明显误听</td></tr>
+    <tr><td>fur version / free version / Pope Instant Redemption</td><td>法币储备型 / 按面值即时赎回</td><td>"at par" 被听成 Pope；储备型稳定币是当前版本，但「未必是最终版本，仍有失败可能」</td></tr>
+    <tr><td>City B and City B. Family Challenge</td><td>不纳入复习</td><td>语义不可恢复，疑似活动名误听</td></tr>
+    <tr><td>Chuan One / endort</td><td>疑指「上央视（CCTV-1）」获政府背书观感 / endorsement</td><td>属讲师闲聊举例，标注为推测，不作为考点</td></tr>
+    <tr><td>Lemon Lay / land money</td><td class="hi">Lemonade（保险科技）</td><td>学生问「算不算 Fintech 公司」时的例子</td></tr>
+    <tr><td>two o two six / 2o2, six</td><td class="hi">2026 年</td><td>eCNY 2.0 计息、的士强制电子支付、Tether Q2 数据均指今年</td></tr>
+    <tr><td>4.11 reserve buffer</td><td>单位存疑</td><td>转写未给单位（疑为十亿美元），答题时别硬写单位</td></tr>
+  </table>
+  <div class="callout c-warn"><b>关于课程范围的闲聊（可略读）：</b>讲师说这门 7 周课去年才开、参考了多校 syllabus 与 AI 建议；AI 建议讲区块链/BTC/ETH/DeFi/NFT，他<strong>自己选了 Stablecoin 与 CBDC</strong>，并把支付排第一（因为蚂蚁/微信是学生最熟悉的 Fintech）。今年很可能讲到支付就结束，网络安全、Web3、AI 应用留待以后。他还被问是否要开「数字资产」本科专业，倾向认为更适合有工作经验的 MBA/EMBA，而非偏好公式与编程的本科生。</div>
+</section>
+
+</main>
+
+<footer>依课堂录音转写整理 · 示意图均为内联 SVG 代码绘制，无外部依赖 · 考试规则以 syllabus 最新版与 TA 说明为准</footer>
+</div>
+</body>
+</html>

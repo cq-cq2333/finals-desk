@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 3 复习页｜股票收益预测的统计与经济标准</title>
+<style>
+:root{
+  --ink:#1b2733; --blue:#1f4e79; --blue2:#2f6fb0; --blue-l:#eaf2fb;
+  --orange:#e07a3f; --orange-l:#fdf1e9; --green:#2e8b6b; --green-l:#eaf6f1;
+  --red:#c2504a; --bg:#f5f8fc; --card:#ffffff; --line:#e2e9f1; --muted:#6b7a8d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.78;font-size:15px;}
+a{color:var(--blue2);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{background:linear-gradient(120deg,#173c60 0%,#1f4e79 55%,#2f6fb0 100%);color:#fff;padding:38px 0 30px;}
+.hero .inner{max-width:1240px;margin:0 auto;padding:0 28px;}
+.hero h1{margin:0 0 8px;font-size:29px;letter-spacing:.5px;font-weight:700;}
+.hero .sub{opacity:.9;font-size:15px;margin:0 0 18px;}
+.badges{display:flex;flex-wrap:wrap;gap:10px;}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:4px 13px;font-size:12.5px;}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 28px 80px;display:grid;grid-template-columns:214px 1fr;gap:30px;}
+.toc{position:sticky;top:22px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:18px 16px;box-shadow:0 4px 18px rgba(30,60,100,.05);}
+.toc h3{margin:0 0 10px;font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.toc a{display:block;padding:5px 8px;border-radius:7px;color:#34465c;font-size:13.4px;}
+.toc a:hover{background:var(--blue-l);text-decoration:none;color:var(--blue);}
+.toc .num{display:inline-block;width:24px;color:var(--orange);font-weight:700;}
+main{min-width:0;}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:26px 30px 30px;margin-bottom:22px;box-shadow:0 4px 18px rgba(30,60,100,.045);scroll-margin-top:20px;}
+section>h2{margin:0 0 4px;font-size:21px;color:var(--blue);display:flex;align-items:baseline;gap:10px;}
+section>h2 .idx{font-size:13px;color:var(--orange);font-weight:700;letter-spacing:1px;}
+.lead{color:var(--muted);font-size:13.6px;margin:0 0 18px;}
+h3{margin:24px 0 8px;font-size:16.5px;color:#173c60;}
+h3:first-of-type{margin-top:14px;}
+p{margin:9px 0;}
+ul,ol{margin:9px 0;padding-left:22px;}
+li{margin:5px 0;}
+b,strong{color:#12395e;}
+code,.fml{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;}
+.formula{background:#0f2a44;color:#e8f2ff;border-radius:12px;padding:16px 18px;margin:14px 0;
+  font-family:"SFMono-Regular",Consolas,monospace;font-size:14px;line-height:2;overflow-x:auto;}
+.formula .cm{color:#8fb6d9;font-family:inherit;font-size:12.5px;}
+.formula .hl{color:#ffc58a;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.card{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;}
+.card h4{margin:0 0 7px;font-size:14.5px;color:var(--blue);}
+.card p,.card li{font-size:13.6px;margin:5px 0;}
+.tip,.warn,.quote{border-left:4px solid var(--blue2);background:var(--blue-l);border-radius:0 10px 10px 0;
+  padding:12px 16px;margin:14px 0;font-size:13.8px;}
+.warn{border-left-color:var(--orange);background:var(--orange-l);}
+.quote{border-left-color:var(--green);background:var(--green-l);}
+.quote .src{display:block;color:var(--muted);font-size:12px;margin-top:5px;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+th{background:var(--blue-l);color:#173c60;font-weight:700;}
+tr:nth-child(even) td{background:#fbfdff;}
+.tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:6px;
+  padding:1px 8px;font-size:12px;margin:0 3px 3px 0;}
+.tag.o{background:var(--orange-l);color:#b95d25;}
+.tag.g{background:var(--green-l);color:var(--green);}
+.fig{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;}
+.fig .chart{display:block;width:100%;height:auto;}
+figcaption,.cap{color:var(--muted);font-size:12.6px;text-align:center;padding:7px 4px 2px;}
+.cap b{color:var(--blue);}
+.kpi{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;}
+.kpi div{flex:1 1 150px;background:linear-gradient(160deg,#fff,#f4f9ff);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;}
+.kpi .n{font-size:22px;font-weight:700;color:var(--orange);line-height:1.3;}
+.kpi .l{font-size:12.4px;color:var(--muted);}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 0 40px;}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{position:static}.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="inner">
+    <h1>Week 3 复习页｜股票收益预测的统计与经济标准</h1>
+    <p class="sub">从「市场收益预测」到「个股截面排序」：为什么需要线性机器学习方法，以及为什么 R² 接近 0 却仍能赚钱</p>
+    <div class="badges">
+      <span class="badge">依据课堂录音转写整理</span>
+      <span class="badge">核心论文：2020 资产定价机器学习</span>
+      <span class="badge">统计标准 vs 经济标准</span>
+      <span class="badge">全部插图由代码绘制（原生 JS → SVG）</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc">
+    <h3>目录</h3>
+    <a href="#s0"><span class="num">00</span>先看这些：课程事务</a>
+    <a href="#s1"><span class="num">01</span>本周地图</a>
+    <a href="#s2"><span class="num">02</span>为什么需要 ML</a>
+    <a href="#s3"><span class="num">03</span>统一评估框架</a>
+    <a href="#s4"><span class="num">04</span>变量选择</a>
+    <a href="#s5"><span class="num">05</span>收缩与正则化</a>
+    <a href="#s6"><span class="num">06</span>降维：PCR / PLS</a>
+    <a href="#s7"><span class="num">07</span>个股数据与排序</a>
+    <a href="#s8"><span class="num">08</span>统计 vs 经济标准</a>
+    <a href="#s9"><span class="num">09</span>术语还原表</a>
+    <a href="#s10"><span class="num">10</span>公式卡与考点</a>
+  </nav>
+
+<main>
+
+<!-- ============ 00 ============ -->
+<section id="s0">
+  <h2><span class="idx">00</span>先看这些：课程事务与考试信息</h2>
+  <p class="lead">录音前 10 分钟是行政通知，信息密度不低，考试前值得确认一遍。</p>
+  <div class="grid2">
+    <div class="card">
+      <h4> syllabus 与 TA</h4>
+      <ul>
+        <li><b>syllabus 已更新</b>，放在 Canvas；问课程问题前先「把 syllabus 上传给 AI」。</li>
+        <li><b>两次 TA tutorial</b>：一次下周日（准备作业），一次期末前；全部 <b>Zoom 线上</b>，周日上午（结尾提到 10am），不用到校。</li>
+        <li>没有统计/编程背景的同学尤其建议去 TA session；小组在<b>同一 section 内</b>组成，没组的老师随机分配。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4> 期末考形式</h4>
+      <ul>
+        <li>时长 <b>2 小时</b>；<b>20 道选择题</b>（与 slides 上随堂题同风格），占 <b>60%</b>。</li>
+        <li><b>简答题 = 去掉 ABCD 的选择题</b>，答案期望 <b>不超过 10 个词</b>。</li>
+        <li>允许一张普通纸 <b>双面手写 cheat sheet</b>：不许打印、不许 AI、不许 iPad；公式写上去即可，不要求背诵。</li>
+        <li>期末前发 <b>mock exam</b>（可给两份）；有「按给定数字算 out-of-sample R²」的简单计算题，数字简单时<b>不给计算器</b>。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h4> 成绩与作业</h4>
+      <ul>
+        <li>构成：presentation / assignment / <b>participation 10%</b>（回答提问）/ exam；cold call 可拿 bonus point。</li>
+        <li>本周<b>前半部分</b>对应作业；老师明说「PCA / 排序相关内容马上会出现在 homework 里」。</li>
+        <li>过去三年只挂过 3 人：2 人缺考、1 人作弊。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4> 关于用 AI 写代码（课堂建议）</h4>
+      <ul>
+        <li>本课程程序都很短（&lt;100 行），简单 prompt 就够，不必迷信更强的模型。</li>
+        <li>有编程基础：<b>自己先写初稿，再让 AI debug</b>；大程序（1000–10000 行）别让 AI 直接生成，层级/包太多难改。</li>
+        <li>没有编程基础：直接用 AI 完全没问题；改训练/验证/测试窗口长度自己动手跑一遍，数字会很不一样。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>考试口径提醒：</b>「统计上的实现」≠「预测有意义」≠「策略能赚钱」——老师反复强调这是金融课，最后要看数字（numbers），这条主线贯穿整份复习页。</div>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <h2><span class="idx">01</span>本周地图：两个任务、一条主线</h2>
+  <p class="lead">Week 3 标题大致是「股票收益预测 / 选股」，上下半场各一个任务，但评估方案与上周 OLS 完全相同。</p>
+
+  <div class="fig" id="fig-map"><figcaption>图 1 · 本周知识地图（SVG · 代码绘制）</figcaption></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>上周 → 本周上半场：市场收益预测</h4>
+      <p>用美国/中国的宏观预测变量，线性回归预测 <b>S&amp;P 500、CSI 300、恒生指数</b>。本周在 OLS 之外<b>逐个加新方法</b>：forward stepwise、Ridge、Lasso、Elastic Net，之后还有降维方法。</p>
+    </div>
+    <div class="card">
+      <h4>本周下半场：个股收益预测（周频）</h4>
+      <p>用价量数据构造大量技术特征，预测<b>单只股票</b>下周收益，并<b>比较股票排名</b>；引入截面排序标准化、多空组合、PCA/PCR/PLS，最后落到「统计标准 vs 经济标准」。</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    老师把三次课（forecast 3 / forecast 5）都挂在同一篇 <b>2020 年发表的有影响力的资产定价机器学习论文</b>上：它把传统「expected return 的<b>估计</b>问题」改写成「<b>预测</b>问题」，做线性方法的 horse racing，并且<b>用基于收益预测的投资表现来评价可预测性</b>。转写里提到 Dacheng Xiu 是其导师、Bryan Kelly 曾在答辩委员会（2018 年由 Chicago 转去 Yale）；按课程内容通常对应 Gu, Kelly &amp; Xiu 的机器学习资产定价论文。
+    <span class="src">「If after my course you have read any papers, it must be this one.」——课程要求与作业都围绕它</span>
+  </div>
+  <div class="tip"><b>两个支柱（老师原话）：</b>资产定价的前五次课 = ① 市场的时间序列预测；② 截面变异（cross-sectional variation）。本周正是从支柱①切到支柱②的那一节课。</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <h2><span class="idx">02</span>为什么需要「机器学习」：回归不够用在哪</h2>
+  <p class="lead">老师自認最爱 regression（"regression, regression, regression"），但回归在收益预测上有三个硬伤，这就是线性 ML 方法的动机。</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>① 预测变量高度相关</h4>
+      <p>系数估计<b>不稳定</b>、统计推断<b>不正确</b>。金融收益预测里这种共线性「到处都是」，也是引入 penalized OLS 的动机之一。</p>
+    </div>
+    <div class="card">
+      <h4>② 变量太多、观测太少</h4>
+      <p>统计侧讲的是<b>有限样本分析</b>：只有过去几十年的观测。当<b>预测变量数 &gt; 观测数</b>，就是这里所谓的「big data / 高维问题」（高维统计、高维计量是另一个领域，本课不展开）。</p>
+    </div>
+    <div class="card">
+      <h4>③ 信噪比极低</h4>
+      <p>「100 个预测变量里 99 个是噪声」；一堆 β 乘上噪声会<b>把预测炸掉</b>。学术界已挖掘出海量预测因子，业界（BlackRock、Man Group、AQR 等）卖 1000+ signals、300 个非结构化数据源；而亚洲数据集只有 36 年 × 12 月 ≈ 432 个月。</p>
+    </div>
+  </div>
+
+  <div class="fig" id="fig-noise"><figcaption>图 2 · 高维下 OLS 的「系数炸开」与收缩方法的对比示意（SVG · 代码绘制）</figcaption></div>
+
+  <h3>先做标准化，再谈惩罚</h3>
+  <p>用<b>训练样本</b>均值与标准差把预测变量变成 z（均值 0、方差 1），才能做 <i>apple-to-apple</i> 的系数比较：若 G₁ 的方差是 100、G₂ 是 1，β₁ 天然只有 β₂ 的 1/100，同一个惩罚会不公平地偏爱 β₁。<b>Ridge / Lasso / Elastic Net 前必须标准化</b>（包里通常自带这一步）。</p>
+  <div class="formula">
+z<sub>j,t</sub> = (x<sub>j,t</sub> − mean<sub>train</sub>(x<sub>j</sub>)) / sd<sub>train</sub>(x<sub>j</sub>) <span class="cm">// 只用训练样本的矩</span>
+r̂<sub>t+1</sub> = <span class="hl">α̂ + Σ<sub>j</sub> β̂<sub>j</sub> z<sub>j,t+1</sub></span> <span class="cm">// 所有方法最后都回到这个线性预测式</span></div>
+  <div class="warn"><b>β̂<sub>j</sub> = 0 的两种解释：</b>① 这个变量是垃圾；② 左边根本没什么可预测。反过来，找到非零 β̂<sub>j</sub> 是「存在可预测性」的一种定义方式。这也是上周关注系数的原因（in-sample significance）。</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <h2><span class="idx">03</span>统一评估框架：窗口、基准、OoS R²</h2>
+  <p class="lead">本周所有新方法都跑在同一套评估方案上：先切窗口，再选模型，再冻结模型测未来。</p>
+
+  <div class="fig" id="fig-window"><figcaption>图 3 · 训练 / 验证 / 测试滚动窗口（SVG · 代码绘制）</figcaption></div>
+
+  <ul>
+    <li>顺序必须是 <b>Training → Validation → Test</b>：只用过去的数据估计、选模型，然后用冻结的模型评价未来数据。窗口长度由你（或 AI 建议）决定，「数字不那么重要，顺序必须固定」。</li>
+    <li>OLS 没有模型选择，直接合并训练+验证重新估一次；有了 <b>λ（Ridge/Lasso/Elastic Net）或 K（成分个数）</b> 之后，才必须有 validation 窗口。</li>
+    <li>选定 λ 后<b>把训练与验证合并（约 178 个月）重新估计</b>——"don't leave data on the table"，再预测未来。</li>
+  </ul>
+
+  <h3>基准与 out-of-sample R²</h3>
+  <p>市场预测用<b>历史平均 / 移动平均（MA12，也可 MA24 等）</b>作基准，它等价于「所有 β̂=0，只剩 α̂」，是<b>很强的基准</b>；个股预测用 <b>0</b> 作基准（随机游走下收益的最优预测就是 0）。</p>
+  <div class="formula">
+R²<sub>OOS</sub> = 1 − Σ<sub>t</sub>(r<sub>t</sub> − r̂<sub>t</sub>)² / Σ<sub>t</sub>(r<sub>t</sub> − r̄<sub>bench</sub>)² <span class="cm">// 市场：只对 t 求和，r̄ 常取 MA12</span>
+R²<sub>OOS</sub> = 1 − Σ<sub>i</sub>Σ<sub>t</sub>(r<sub>i,t</sub> − r̂<sub>i,t</sub>)² / Σ<sub>i</sub>Σ<sub>t</sub>(r<sub>i,t</sub>)² <span class="cm">// 个股：双求和（约 80 股 × 156 周），基准为 0</span></div>
+  <div class="fig" id="fig-r2"><figcaption>图 4 · R²<sub>OOS</sub> 的正负只由「模型 MSE / 基准 MSE」决定（SVG · 代码绘制）</figcaption></div>
+  <div class="warn"><b>负 R² 不是 bug：</b>「If the MSE from the Ridge model is larger than the MSE from MA12, this guy becomes negative — just that easy.」Ridge 的 OoS R² 为负，即跑输 MA12；OLS 普遍跑输历史平均，亚洲市场尤其出现大幅负值。</div>
+
+  <div class="tip"><b>关于基准的几个数字：</b>短期无风险利率用 3 个月美债年化收益率，月度数据除以 12、周度数据除以 52；美联储把联邦基金利率提到 3.75–4.0%，香港因<b>联系汇率（peg）</b>跟随上调；人民币短债年化约 1%。超额收益 = 股票收益 − 无风险利率；主动收益 = 股票收益 − 市场收益。政府会印钱，不会真违约。</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <h2><span class="idx">04</span>变量选择：Forward Stepwise</h2>
+  <p class="lead">从空集出发，每次加入让 validation MSE 降得最多的那个变量，直到它不再下降。</p>
+
+  <div class="fig" id="fig-forward"><figcaption>图 5 · 课堂实例的 validation MSE 路径与停止点（SVG · 代码绘制）</figcaption></div>
+
+  <table>
+    <tr><th>步骤</th><th>加入的变量</th><th>Validation MSE</th><th>判断</th></tr>
+    <tr><td>0（仅截距）</td><td>—</td><td>≈ 30</td><td>起点</td></tr>
+    <tr><td>1</td><td>time spread（期限利差）</td><td>30 → 28.71</td><td>下降，继续</td></tr>
+    <tr><td>2</td><td>inflation（通胀）</td><td>28.71 → 28.2</td><td>下降，继续</td></tr>
+    <tr><td>3</td><td>unemployment（失业率）</td><td>28.2 → <b>28.4</b></td><td><b>上升 → 停止</b>，保留两因子模型</td></tr>
+  </table>
+
+  <ul>
+    <li><b>为什么用 validation MSE 而不是 training MSE：</b>加变量时 training MSE 永远下降（等价于 R² 永远上升），看不出过拟合；validation MSE 先降后升，正好回答「何时停止加变量 / 何时停止建模」。</li>
+    <li>得到的<b>小模型</b>通常与 full OLS 对比；收益预测信噪比极低，样本外往往是小模型更好——MA12 一个解释变量都没有却表现很好，就是这个道理。</li>
+    <li>Backward stepwise 存在但本课不讲；可解释统计/可解释 ML 传统上追求「模型越来越小」（近两年 LLM 之后风向才转向大模型）。</li>
+  </ul>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <h2><span class="idx">05</span>收缩 / 正则化：Ridge、Lasso、Elastic Net</h2>
+  <p class="lead">不把变量踢出去，而是把 β̂ 压小、甚至压到精确的 0；核心是「在二次损失上加一个惩罚」。</p>
+
+  <div class="formula">
+min<sub>α,β</sub> { <span class="hl">Σ<sub>t</sub>(r<sub>t</sub> − α − β′z<sub>t</sub>)²</span> + <span class="hl">λ · P(β)</span> }，
+P(β) = Σβ<sub>j</sub>² <span class="cm">(Ridge)</span> / Σ|β<sub>j</sub>| <span class="cm">(Lasso)</span> / 两者按 ρ 混合 <span class="cm">(Elastic Net)</span></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>两个极端 + sweet spot</h4>
+      <ul>
+        <li><b>λ = 0</b>：惩罚消失，回到 OLS。</li>
+        <li><b>λ → ∞</b>：所有 β̂ = 0，只剩 α̂ = 历史平均，等于「<b>用一个常数预测所有股票、所有时期</b>」。老师直言这很 crazy，会毁掉截面变异，别把惩罚调到这么大。</li>
+        <li>中间必有一个 <b>sweet spot</b>：试多个 λ（tuning parameter），用 validation 选，再用全部可用数据重估。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>为什么 Lasso 能「精确为零」</h4>
+      <p>Ridge 的 β² 惩罚只会让系数很小、不会恰好等于 0；换成 |β| 后尖点在 0 处，解可以落在尖点上 → <b>变量选择</b>。Lasso 系数通常明显小于 OLS（引入偏差，但以预测为目标时可以不管），且有许多良好性质，Ridge 与 Lasso 是高维统计/统计学习的基石。</p>
+    </div>
+  </div>
+
+  <div class="fig" id="fig-penalty"><figcaption>图 6 · 三种惩罚函数形状：|β| 在 0 处的尖点是变量选择的关键（SVG · 代码绘制）</figcaption></div>
+  <div class="fig" id="fig-path"><figcaption>图 7 · Lasso 正则化路径：λ（对数轴）增大时各系数依次归零（SVG · 代码绘制）</figcaption></div>
+
+  <h3>课堂上的调参实例</h3>
+  <ul>
+    <li><b>Ridge：</b>λ ∈ {.1, 1, 10, 100} 等网格，α̂ 各列相同、β̂ 各异；<b>λ = .1 的 validation MSE 最小</b>，再补 .01 / .0001 等细网格确认。选定后合并 178 个月重估，但 R²<sub>OOS</sub> 为负（输给 MA12）。</li>
+    <li><b>Lasso：</b>λ = 1 / 10 / 100 时所有 β 被压为 0（α̂、validation MSE 完全相同）；细网格 {.001, .005, .01, .03, .1} 里 <b>.001 附近的 sweet spot</b> 给出最小 validation MSE。系数中出现两个精确的 0 → 联邦基金利率、通胀对美股收益可能不重要。</li>
+    <li><b>Elastic Net：</b>Ridge + Lasso 的组合，<b>λ 与 ρ 两个 tuning parameter</b>，课堂上用 3×2 网格在 validation 上挑最小 MSE；λ 大时也能做变量选择。学术界几乎不用它（数学性质少），论文偏爱 Ridge / Lasso。</li>
+    <li><b>方法横评：</b>OLS / Ridge / Lasso / Elastic Net 的 validation MSE 差别非常小（例如 .0102 / .0100 / .0101），<b>统计上无显著差异，谈不上谁 dominate</b>；这也是课堂选择题的考点之一。</li>
+  </ul>
+
+  <h3>用美国宏观变量预测不同市场（结果解读）</h3>
+  <ul>
+    <li>OLS 普遍跑输历史平均；<b>Ridge 在香港表现最好</b>（OoS R² 约 6.1%，美国约 3.2%），Lasso 在香港<b>只选 1 个变量</b>、亚洲选 3 个、美国选入更多——选得少反而可能更好。</li>
+    <li>解释：4 个预测变量里含联邦基金利率与高度相关的通胀；港币与美元挂钩，美国一改货币政策香港必须跟，因此美国宏观变量对港股更「说得通」。</li>
+    <li>MA12 之所以强，是因为它<b>还能产生变异</b>；有些模型的预测几乎是一条直线，而实际收益大幅波动，「用直线去预测这种东西是不可能的」。</li>
+  </ul>
+  <div class="quote">「If you are going to talk to investors in future, they do not care about your model, they care about the story.」——只讲 x₁ x₂、不解释预测变量含义，投资人会觉得你疯了；这也是老师区分「金融学术研究」与「算法黑箱」的地方。<span class="src">配合后面「PCR 载荷可解释」一起记</span></div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <h2><span class="idx">06</span>降维：从 30 个特征到 10 个成分（PCR / PLS）</h2>
+  <p class="lead">变量选择是「丢掉 β=0 的变量」；降维是「不丢，把冗余信息压成少数互不相关的成分」。</p>
+
+  <div class="fig" id="fig-heat"><figcaption>图 8 · 30 个特征的相关性热力图示意（&gt;0.6 视为高度相关）（SVG · 代码绘制）</figcaption></div>
+  <div class="fig" id="fig-pca"><figcaption>图 9 · 累积解释方差与「30 → 10」的降维（SVG · 代码绘制）</figcaption></div>
+
+  <div class="kpi">
+    <div><div class="n">≈ 30</div><div class="l">标准化后的股票特征 / characteristics</div></div>
+    <div><div class="n">≈ 90%</div><div class="l">前 5–10 个主成分可概括的变异</div></div>
+    <div><div class="n">K</div><div class="l">用 validation MSE 选成分个数</div></div>
+    <div><div class="n">12000+</div><div class="l">80 股 × 156 周，单条回归的观测数</div></div>
+  </div>
+
+  <table>
+    <tr><th></th><th>PCR（Principal Component Regression）</th><th>PLS（Partial Least Squares）</th></tr>
+    <tr><td><b>第一步</b></td><td>只用<b>右侧 X</b>生成成分，完全不碰左边收益：对 W<sub>k</sub> 加二次约束（ΣW²=1），<b>最大化 Var(z·W)</b>，且每个成分与之前成分<b>不相关</b></td><td>两侧都碰：构造线性组合，<b>最大化该成分与左侧收益的协方差</b></td></tr>
+    <tr><td><b>第二步</b></td><td colspan="2">完全相同：拿 K 个成分跑回归，得到 α̂ 与 γ̂，再形成线性预测</td></tr>
+    <tr><td><b>优点</b></td><td>数学性质极好，可写出解析形式，衍生出大量研究；载荷可解读</td><td>以<b>收益预测</b>为目标时更好，解释性也更好</td></tr>
+    <tr><td><b>缺点</b></td><td>提取成分时没看 Y，未必最利于预测</td><td><b>没有解析形式</b>、数学性质少，学术论文里少用</td></tr>
+  </table>
+
+  <ul>
+    <li>成分常被称为 <b>statistical factors</b>；对冲基金的 statistical arbitrage 部门做类似的事。</li>
+    <li>PCA 载荷<b>很稠密</b>（几乎 load 在所有特征上），但仍能讲故事：第一主成分偏重 high 52-week gap、downside 20 days、20 日残差波动、RSI 20 日；第二主成分偏重 beta market 60 day 等。</li>
+    <li>PCR / PLS 的 OoS R² 可以为正（约 0.05% 量级），OLS 明显差；validation MSE 各家都在 26.2 附近，几乎一样。</li>
+    <li><b>作业预警：</b>老师说「I can promise you this is the assignment for your homework」——排序、正则化与 PCA 这块很快会考/会做。</li>
+  </ul>
+  <div class="tip"><b>选择 K 的逻辑与选 λ 完全同构：</b>都在 validation 窗口上比 MSE。别回到 30 个成分（那等于没降维），一般取 5–10 个。</div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <h2><span class="idx">07</span>个股数据、截面排序与「反直觉」事实</h2>
+  <p class="lead">下半场切换到周频面板：个股波动远大于指数，所以必须靠排序与组合，而不是死磕单只股票的精确收益。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>数据集长什么样</h4>
+      <ul>
+        <li>恒生指数约 <b>80 只</b>成分股、<b>156 周</b>（约 3 年）；80×156 &gt; 12000 观测。</li>
+        <li>约 <b>30 个技术特征</b>：由 Yahoo Finance 的 O/H/L/C/Volume 构造（momentum 20D、reversal、realized volatility、beta、dollar trading volume、high-low spread、RSI 20D、52-week gap 等），也可加基本面变量。</li>
+        <li>1 周 × 特征 × 股票是一张 panel，156 周叠起来就是 <b>张量 / 三维矩阵</b>。</li>
+        <li>缺失值：恒生银行被汇丰私有化后每周都是空行；金融数据别随手删极端值（可能是危机）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>为什么用「排序」而不是普通标准化</h4>
+      <ul>
+        <li>宏观变量：减训练样本均值、除标准差 → z。</li>
+        <li>个股特征：<b>每期做截面 rank</b>，映射成 0→1（1 = 最高，如最高 earnings/price），或再减 .5 变成 <b>−0.5 → 0.5</b>。</li>
+        <li>排序需<b>每月/每季重排</b>：股价涨了 E/P 变低，股票会在分组间移动。</li>
+        <li>这是学术金融/传统投资业几十年的智慧（Fama、Dimensional Fund Advisors 一脉），CS/工程背景的 quant 常不在意。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fig" id="fig-rank"><figcaption>图 10 · 截面排序标准化与 5 分位多空组合（SVG · 代码绘制）</figcaption></div>
+
+  <h3>因子谱系与两个反直觉点</h3>
+  <ul>
+    <li>MSCI 因子模型八大类：<span class="tag">value</span><span class="tag">size</span><span class="tag">momentum</span><span class="tag">quality</span><span class="tag">yield</span><span class="tag">volatility</span><span class="tag">growth</span><span class="tag">liquidity</span>；Fama（2013 诺奖）与 Fama-French 的 <b>SMB (small minus big)</b>、<b>HML (high minus low)</b> 都来自「按特征排序」。</li>
+    <li><b>动量：</b>按 20 日动量分 5 组，上周赢家继续赢、输家继续输（winner / loser），下周平均收益呈单调趋势。</li>
+    <li><b>反直觉：</b>按已实现波动率分组，<b>高波动组收益反而低、低波动组收益高</b>——「high risk high return」是市场时间序列的直觉，<b>截面变异</b>里未必成立。一句话总结投资史往往不成立。</li>
+    <li><b>look-ahead bias：</b>2018 年那类「300 个信号」的研究多是事后挖掘（ex-post discovery），用过去 40–50 年数据找出来的最好信号当然好看；「明年还能不能用？我们不知道」。</li>
+    <li>港股交易成本（印花税等）在全球偏高；港币与美元挂钩；个股波动远大于 QQQ 一类指数，MicroStrategy 这类股票标准差尤其夸张。</li>
+  </ul>
+  <div class="warn"><b>课程立场：</b>个股层面用 0 作基准对应「随机游走」；但整门课想展示的是 <b>returns are predictable, they are not random walk</b> ——只是极难预测，所以才要靠排序和组合把信号「平均」出来。</div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <h2><span class="idx">08</span>本课高潮：统计标准 vs 经济标准</h2>
+  <p class="lead">标题里的「统计与经济标准」就落在这里：R² 几乎为零，多空组合却能给出约 25% 的年化价差。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>统计标准（statistical criterion）</h4>
+      <ul>
+        <li>看 <b>Validation MSE / R²<sub>OOS</sub></b>，比较<b>精确数值</b>。</li>
+        <li>预测 r̂ 只在 <b>−1% ~ 1%</b> 的窄区间，实际收益波动巨大，甚至<b>符号都可能相反</b>；R² 常在 0.05% 量级或为负。</li>
+        <li>单看 R²「小到你不敢相信它不等于 0」，会得出「收益不可预测」的结论。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>经济标准（economic criterion）</h4>
+      <ul>
+        <li>按 r̂ <b>排序分 5 组</b>（forecast-sorted / forecast-implied long-short portfolio），<b>做多 Q5、做空 Q1</b>。</li>
+        <li>各组平均收益<b>单调递增</b>：预测高收益的股票真的收益高。</li>
+        <li>可用 <b>Spearman 秩相关</b>衡量预测排名与实际排名；Gu/Kelly/Xiu 类优秀论文<b>用经济标准</b>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fig" id="fig-econ"><figcaption>图 11 · 五分位组合的单调收益与 0.48%/周价差（SVG · 代码绘制）</figcaption></div>
+  <div class="fig" id="fig-forecast"><figcaption>图 12 · 窄幅预测 vs 剧烈实际收益：为什么精确数值难、顺序易（SVG · 代码绘制）</figcaption></div>
+  <div class="fig" id="fig-ab"><figcaption>图 13 · 模型 A / B：R² 不同，排名与 Spearman 相关却相同（SVG · 代码绘制）</figcaption></div>
+
+  <div class="kpi">
+    <div><div class="n">+0.20%</div><div class="l">Q5（预测最高组）周收益</div></div>
+    <div><div class="n">−0.28%</div><div class="l">Q1（预测最低组）周收益</div></div>
+    <div><div class="n">0.48%</div><div class="l">多空价差 / 周（另有约 0.3%~0.5% 的例子）</div></div>
+    <div><div class="n">≈ 25%</div><div class="l">0.48% × 52 周的简单年化</div></div>
+  </div>
+
+  <div class="warn">
+    <b>三个必须记住的限定：</b>
+    <ol style="margin:6px 0 0">
+      <li>个股层面对不上很正常——个股波动太大；<b>一旦平均成分组组合，排序才变得相当好</b>。</li>
+      <li>这是<b>历史数据上的策略</b>，已暴露信号 + look-ahead bias，不代表明年还能赚。</li>
+      <li><b>惩罚过大 → 所有 β=0 → 常数预测</b>，截面变异被抹平，经济上完全没有意义；要保留 cross-sectional variation。</li>
+    </ol>
+  </div>
+  <div class="quote">「R² is to compare the exact numbers. The exact numbers are usually really hard to predict, but the ranking of the stocks is easier to predict.」<span class="src">这也是「为什么喜欢 ranking / 截面标准化」的最终答案</span></div>
+  <div class="tip"><b>课后动手：</b>改变训练/验证/测试窗口长度，数字会完全不同；自己写一遍代码，看看哪些「crazy stocks」表现好、哪些差。下周讲「为什么需要线性方法」（相对非线性/树模型等）。</div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+  <h2><span class="idx">09</span>录音转写「术语还原表」</h2>
+  <p class="lead">这份 txt 是自动转写，不少术语被识别成同音怪词；对照下表读原始转写会顺畅很多。</p>
+  <table>
+    <tr><th>转写里出现</th><th>实际是</th><th>转写里出现</th><th>实际是</th></tr>
+    <tr><td>which regression / which penalty</td><td><b>Ridge</b> regression</td><td>last / massle / muscle / lasso</td><td><b>Lasso</b></td></tr>
+    <tr><td>elastic land / elastic net</td><td><b>Elastic Net</b></td><td>panelized / shink(age)</td><td>penalized / <b>shrinkage</b></td></tr>
+    <tr><td>vanking / wanking / went stop</td><td><b>ranking</b> / rank-sort</td><td>hip map / heet map</td><td><b>heat map</b></td></tr>
+    <tr><td>Trish / Sleep first / Ciius</td><td>cheat sheet / <b>syllabus</b> / Canvas</td><td>Voc exam</td><td><b>mock exam</b></td></tr>
+    <tr><td>Swiss fork / sweet form</td><td><b>sweet spot</b></td><td>Ma twelve / 2446</td><td><b>MA12</b> / 长窗口移动平均</td></tr>
+    <tr><td>Hangsong / Hung Sung / Si 300</td><td><b>Hang Seng</b> / CSI 300</td><td>pack（港币与美元）</td><td><b>peg</b>（联系汇率）</td></tr>
+    <tr><td>Pharma / Farmer French</td><td><b>Fama</b> / Fama-French</td><td>co conceptional variation</td><td><b>cross-sectional</b> variation</td></tr>
+    <tr><td>forecast salty portfolio</td><td>forecast-<b>sorted</b> portfolio</td><td>good cat issue / Gu, Kelly, Xiu 类论文</td><td>2020 资产定价机器学习论文</td></tr>
+    <tr><td>week free way / week free rate</td><td><b>risk-free rate</b>（周度）</td><td>reputation Msc / embassy</td><td>validation <b>MSE</b></td></tr>
+  </table>
+  <div class="tip">数字也有转写噪音（如「2o2. O」「26.925A」「negative 148%」「102, 3444 predict」），本页只保留能自洽核对的数；考试以 slides / syllabus 为准。</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="idx">10</span>一页速记：公式卡 + 考点清单</h2>
+
+  <div class="formula">
+<span class="cm">// 1. 标准化（只用训练样本）</span>
+z<sub>j</sub> = (x<sub>j</sub> − μ<sub>train</sub>) / σ<sub>train</sub>
+<span class="cm">// 2. 线性预测（OLS / Ridge / Lasso / EN / PCR / PLS 共用）</span>
+r̂<sub>i,t+1</sub> = α̂ + Σ<sub>j</sub> β̂<sub>j</sub> z<sub>j,i,t</sub>  <span class="cm">或 α̂ + Σ<sub>k</sub> γ̂<sub>k</sub> · PC<sub>k</sub></span>
+<span class="cm">// 3. 带惩罚的目标函数</span>
+min { Σ(r − α − β′z)² + λ·P(β) }，P = Σβ² / Σ|β| / 两者混合(ρ)
+<span class="cm">// 4. 样本外 R 方</span>
+R²<sub>OOS</sub> = 1 − MSE(model) / MSE(benchmark)  <span class="hl">MSE(model) &gt; MSE(bench) ⇒ 负 R²</span>
+<span class="cm">// 5. 经济标准</span>
+Spread = mean(r | Q5) − mean(r | Q1)；年化 ≈ Spread × 52</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>十条主线结论</h4>
+      <ol>
+        <li>回归是老师最爱，但共线性、高维、低信噪比逼出线性 ML 方法。</li>
+        <li>训练 → 验证 → 测试顺序固定；λ 与 K 都在 validation 上选，之后合并数据重估。</li>
+        <li>R²<sub>OOS</sub> 的对手是历史平均/MA12（个股是 0），负 R² 意味着跑输基准。</li>
+        <li>training MSE 随变量单调降，validation MSE 会回升 → 用后者决定何时停。</li>
+        <li>λ=0 是 OLS，λ→∞ 是常数预测；中间找 sweet spot；惩罚前必须标准化。</li>
+        <li>Lasso 用 |β| 得精确零 → 变量选择；Elastic Net 有 λ、ρ 两个调参。</li>
+        <li>PCR 只用 X 最大化方差，PLS 用 X 与 Y 最大化协方差；预测上看 PLS 更好。</li>
+        <li>个股特征是<b>截面排序标准化</b>（0→1 或 −0.5→0.5），不是普通 z-score。</li>
+        <li>R² 小 ≠ 没用；按 r̂ 排序做多空组合能给出约 0.48%/周价差。</li>
+        <li>排名比精确数值易预测；个股噪声大，组合平均后才显现；警惕 look-ahead bias。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>最可能出现在选择题/简答题的点</h4>
+      <ul>
+        <li>为什么不用 training MSE 做模型选择？</li>
+        <li>为什么惩罚前要标准化预测变量？</li>
+        <li>Ridge 与 Lasso 惩罚项的区别、谁能做变量选择？</li>
+        <li>λ 极大时模型退化成什么？（常数/历史平均，会毁掉截面变异）</li>
+        <li>PCA 只用右侧 X、成分互不相关；PLS 最大化协方差；K 怎么选？</li>
+        <li>OoS R² 给数字求正负、与 MA12 比较（简答 ≤10 词）。</li>
+        <li>validation MSE 极接近时能否说某方法 dominate？（不能，统计上无差异）</li>
+        <li>高波动组收益反而低——截面 vs 时间序列的区别。</li>
+        <li>Spearman 秩相关 / 模型 A、B 排名相同但 R² 不同。</li>
+        <li>为什么 300 个已发表信号不能让人赚大钱？（ex-post discovery / look-ahead bias）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>本页依据课堂录音转写整理，仅作复习辅助；数字与考试口径请以 syllabus、slides 与 mock exam 为准。<br>所有插图均为页面内 JavaScript 直接生成 SVG（无外部依赖、无图片文件），可离线打开。</footer>
+
+</main>
+</div>
+
+<script>
+/* ===== 极简 SVG 绘图工具：所有图都由代码生成 ===== */
+const NS = 'http://www.w3.org/2000/svg';
+const C = {blue:'#1f4e79', blue2:'#2f6fb0', orange:'#e07a3f', green:'#2e8b6b',
+           red:'#c2504a', ink:'#1b2733', muted:'#6b7a8d', line:'#dfe8f2', pale:'#eaf2fb',
+           paleO:'#fdf1e9', paleG:'#eaf6f1', white:'#fff'};
+function S(id, w, h){
+  const box = document.getElementById(id);
+  const s = document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox','0 0 '+w+' '+h);
+  s.setAttribute('class','chart');
+  s.setAttribute('role','img');
+  box.insertBefore(s, box.firstChild);
+  return s;
+}
+function E(s,t,a,text){
+  const e=document.createElementNS(NS,t);
+  for(const k in a) e.setAttribute(k,a[k]);
+  if(text!==undefined) e.textContent=text;
+  s.appendChild(e); return e;
+}
+function T(s,x,y,str,o){
+  const d={'font-size':12,'fill':C.ink,'font-family':'WenQuanYi Micro Hei, PingFang SC, Microsoft YaHei, sans-serif'};
+  return E(s,'text',Object.assign(d,o||{}),str);
+}
+function R(s,x,y,w,h,fill,stroke,rx){
+  return E(s,'rect',{x,y,width:w,height:h,fill:fill||C.white,
+    stroke:stroke||'none','stroke-width':stroke?1.2:0,rx:rx||0});
+}
+function L(s,x1,y1,x2,y2,stroke,dash,sw){
+  return E(s,'line',{x1,y1,x2,y2,stroke:stroke||C.line,'stroke-width':sw||1.4,
+    'stroke-dasharray':dash||''});
+}
+function P(s,d,stroke,sw,fill){
+  return E(s,'path',{d:d,stroke:stroke||C.blue2,'stroke-width':sw||2,fill:fill||'none',
+    'stroke-linejoin':'round','stroke-linecap':'round'});
+}
+function DO(s,x,y,r,fill,stroke){
+  return E(s,'circle',{cx:x,cy:y,r:r||4,fill:fill||C.orange,stroke:stroke||'none','stroke-width':1.5});
+}
+function arrow(s,x1,y1,x2,y2,color){
+  L(s,x1,y1,x2,y2,color||C.blue2,'',2);
+  const a=Math.atan2(y2-y1,x2-x1), h=8;
+  P(s,'M'+x2+','+y2+' L'+(x2-h*Math.cos(a-0.45))+','+(y2-h*Math.sin(a-0.45))
+     +' L'+(x2-h*Math.cos(a+0.45))+','+(y2-h*Math.sin(a+0.45))+' Z',color||C.blue2,1,color||C.blue2);
+}
+function label(s,x,y,w,h,title,lines,fill,stroke){
+  R(s,x,y,w,h,fill||C.pale,stroke||C.line,10);
+  T(s,x+w/2,y+21,title,{'text-anchor':'middle','font-size':13.5,'font-weight':700,fill:C.blue});
+  (lines||[]).forEach(function(t,i){ T(s,x+w/2,y+41+i*18,t,{'text-anchor':'middle','font-size':11.8,fill:C.muted}); });
+}
+
+/* ---- 图1 知识地图 ---- */
+(function(){
+  const s=S('fig-map',980,300);
+  T(s,20,22,'Week 3｜同一套评估方案，逐个加方法 → 换到个股截面',{'font-size':14,'font-weight':700,fill:C.blue});
+  label(s,20,44,270,92,'① 市场收益预测（上半场）',['宏观变量 → 指数收益（S&P500 / CSI300 / HSI）','上周 OLS，本周继续加方法'],C.pale);
+  label(s,360,44,250,92,'② 个股收益预测（下半场）',['周频 · 80 股 × 156 周 × 30 特征','预测收益 + 比较股票排名'],C.paleG,C.green);
+  arrow(s,295,90,355,90,C.orange);
+  T(s,325,80,'切换',{'text-anchor':'middle','font-size':11.5,fill:C.orange});
+  label(s,690,44,270,92,'贯穿三次课的核心论文',['2020：估计问题 → 预测问题','用投资表现评价收益可预测性'],C.paleO,C.orange);
+  const names=[['OLS 回归','（上周基线）'],['Forward Stepwise','变量选择'],['Ridge / Lasso','收缩与正则化'],['Elastic Net','λ 与 ρ 双调参'],['PCR / PLS','降维：30 → 10'],['排序 + 多空','经济标准']];
+  names.forEach(function(n,i){
+    const x=20+i*160, y=176;
+    R(s,x,y,148,62,i>=4?C.paleG:C.pale,C.line,9);
+    T(s,x+74,y+25,n[0],{'text-anchor':'middle','font-size':12.6,'font-weight':700,fill:i>=4?C.green:C.blue});
+    T(s,x+74,y+45,n[1],{'text-anchor':'middle','font-size':11.3,fill:C.muted});
+    if(i<5) arrow(s,x+150,y+31,x+158,y+31,C.muted);
+  });
+  L(s,20,258,960,258,C.line,'',1);
+  T(s,490,280,'评估始终不变：Training → Validation（选 λ / K / 停）→ 合并重估 → Test；统计标准 vs 经济标准',
+    {'text-anchor':'middle','font-size':12.5,'fill':C.blue});
+})();
+
+/* ---- 图2 高维下 OLS vs 收缩 ---- */
+(function(){
+  const s=S('fig-noise',980,250);
+  T(s,20,22,'示意：100 个预测变量里 99 个是噪声时，两类方法的系数估计',{'font-size':13.5,'font-weight':700,fill:C.blue});
+  function bars(x0,title,amp,color){
+    T(s,x0+210,48,title,{'text-anchor':'middle','font-size':13,'font-weight':700,fill:color});
+    L(s,x0,150,x0+420,150,C.muted,'',1.2);
+    for(let i=0;i<40;i++){
+      const v=(amp*(Math.sin(i*2.7)*0.55+Math.sin(i*0.83)*0.45));
+      const h=Math.min(100,Math.abs(v)*70);
+      R(s,x0+6+i*10.2,v>0?150-h:152,7.5,h,color,'none',1);
+    }
+    T(s,x0+210,182,'β̂ 幅度',{'text-anchor':'middle','font-size':11.5,fill:C.muted});
+  }
+  bars(30,'OLS：β × 噪声 → 预测被炸开',1.0,C.red);
+  bars(530,'Shrinkage：把 β 压小或压到 0',0.16,C.green);
+  T(s,490,220,'低信噪比 → 惩罚项换来的偏差，换来预测方差的大幅下降',{'text-anchor':'middle','font-size':12.3,fill:C.blue});
+})();
+
+/* ---- 图3 窗口 ---- */
+(function(){
+  const s=S('fig-window',980,250);
+  T(s,20,22,'滚动窗口：顺序固定，只用过去数据，冻结模型后再测未来',{'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=40,w=900,y=60;
+  R(s,x0,y,360,54,C.pale,C.line,8); R(s,x0+360,y,240,54,C.paleO,C.line,8); R(s,x0+600,y,300,54,C.paleG,C.line,8);
+  T(s,x0+180,y+33,'Training（估计 α̂, β̂）',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:C.blue});
+  T(s,x0+480,y+33,'Validation（选 λ / K / 何时停）',{'text-anchor':'middle','font-size':12.6,'font-weight':700,fill:C.orange});
+  T(s,x0+750,y+33,'Test（未来数据，冻结模型）',{'text-anchor':'middle','font-size':12.6,'font-weight':700,fill:C.green});
+  for(let i=1;i<10;i++) L(s,x0+i*90,y,x0+i*90,y+54,'#ffffff88','',1);
+  arrow(s,490,140,490,166,C.orange);
+  R(s,x0,y+122,600,44,'#f2f7fd',C.blue2,8);
+  T(s,x0+300,y+150,'合并训练 + 验证重新估计（课堂例：178 个月）→ 不浪费数据',
+    {'text-anchor':'middle','font-size':12.8,'font-weight':700,fill:C.blue});
+  arrow(s,650,y+144,760,y+144,C.blue2);
+  T(s,830,y+150,'再预测未来',{'text-anchor':'middle','font-size':12,'fill':C.muted});
+  L(s,x0,y+196,x0+900,y+196,C.line,'',1);
+  T(s,490,228,'OLS 无需模型选择，可直接合并；有 λ / K 之后才必须有 validation 窗口',
+    {'text-anchor':'middle','font-size':12.3,'fill':C.muted});
+})();
+
+/* ---- 图4 R² 符号 ---- */
+(function(){
+  const s=S('fig-r2',980,230);
+  T(s,20,22,'R²_OOS = 1 − MSE(model)/MSE(benchmark)：ratio 越过 1 就变负',{'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=90,x1=900,y=110;
+  R(s,x0,y,405,30,C.paleG,'none',5); R(s,x0+405,y,405,30,C.paleO,'none',5);
+  L(s,x0-10,y+58,x1+10,y+58,C.muted,'',1.4);
+  for(let i=0;i<=4;i++){
+    const x=x0+i*202.5;
+    L(s,x,y+54,x,y+64,C.muted,'',1.2);
+    T(s,x,y+80,(i/2).toFixed(1),{'text-anchor':'middle','font-size':11.5,fill:C.muted});
+  }
+  T(s,495,y+104,'ratio = MSE(model) / MSE(benchmark)',{'text-anchor':'middle','font-size':12,fill:C.muted});
+  L(s,x0+405,y-14,x0+405,y+52,C.red,'4 3',1.6);
+  T(s,x0+202,y+18,'R² > 0：跑赢基准',{'text-anchor':'middle','font-size':12.6,'font-weight':700,fill:C.green});
+  T(s,x0+607,y+18,'R² < 0：跑输基准',{'text-anchor':'middle','font-size':12.6,'font-weight':700,fill:C.orange});
+  T(s,x0+405,y-22,'ratio = 1 → R² = 0',{'text-anchor':'middle','font-size':11.8,'fill':C.red});
+  DO(s,x0+405*0.72,y+15,6,C.blue2);
+  T(s,x0+405*0.72,y-2,'MA12 常是很强的基准',{'text-anchor':'middle','font-size':11.3,fill:C.blue2});
+  T(s,495,208,'个股版本：分母基准为 0（随机游走），且要对 i 与 t 双重求和',
+    {'text-anchor':'middle','font-size':12.3,'fill':C.blue});
+})();
+
+/* ---- 图5 Forward stepwise ---- */
+(function(){
+  const s=S('fig-forward',980,330);
+  T(s,20,22,'Forward Stepwise：validation MSE 先降后升，回升处即为停止点',{'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=90,y0=70,y1=250, vals=[30,28.71,28.2,28.4], labs=['仅截距','+ time spread','+ inflation','+ unemployment'];
+  const X=function(i){return x0+90+i*200;}, Y=function(v){return y1-(v-27.6)/(30.4-27.6)*(y1-y0);};
+  for(let v=28;v<=30;v+=0.5){ L(s,x0,Y(v),x0+690,Y(v),'#eef3f9','',1); T(s,x0-10,Y(v)+4,v.toFixed(1),{'text-anchor':'end','font-size':11,fill:C.muted}); }
+  L(s,x0,y0-10,x0,y1,C.muted,'',1.3); L(s,x0,y1,x0+700,y1,C.muted,'',1.3);
+  P(s,'M'+X(0)+','+Y(vals[0])+' L'+X(1)+','+Y(vals[1])+' L'+X(2)+','+Y(vals[2])+' L'+X(3)+','+Y(vals[3]),C.blue2,2.6);
+  vals.forEach(function(v,i){
+    DO(s,X(i),Y(v),6,i===3?C.red:C.blue2);
+    T(s,X(i),Y(v)-14,v.toFixed(2),{'text-anchor':'middle','font-size':12,'font-weight':700,fill:i===3?C.red:C.blue});
+    T(s,X(i),y1+22,labs[i],{'text-anchor':'middle','font-size':11.8,fill:C.muted});
+    T(s,X(i),y1+40,'step '+i,{'text-anchor':'middle','font-size':11,fill:C.muted});
+  });
+  E(s,'circle',{cx:X(3),cy:Y(vals[3]),r:14,fill:'none',stroke:C.red,'stroke-width':1.6,'stroke-dasharray':'4 3'});
+  T(s,X(3)+22,Y(vals[3])+26,'停止：保留两因子模型',{'font-size':12,'font-weight':700,fill:C.red});
+  T(s,490,310,'training MSE 会一路下降（≡ R² 一直上升），只有 validation MSE 能告诉你何时停止',
+    {'text-anchor':'middle','font-size':12.3,'fill':C.blue});
+})();
+
+/* ---- 图6 惩罚函数 ---- */
+(function(){
+  const s=S('fig-penalty',980,270);
+  T(s,20,22,'惩罚函数 P(β) 的形状决定解的性质',{'font-size':13.5,'font-weight':700,fill:C.blue});
+  function panel(ox,title,fn,color,note){
+    const cx=ox+145, cy=160, sc=42;
+    L(s,ox+20,cy,ox+270,cy,C.muted,'',1.2); L(s,cx,50,cx,240,C.muted,'',1.2);
+    T(s,cx,36,title,{'text-anchor':'middle','font-size':12.8,'font-weight':700,fill:color});
+    let d='';
+    for(let i=-100;i<=100;i++){
+      const b=i/40, x=cx+b*sc, y=cy-fn(b)*sc;
+      d+=(i===-100?'M':'L')+x.toFixed(1)+','+Math.max(46,Math.min(238,y)).toFixed(1)+' ';
+    }
+    P(s,d,color,2.4);
+    DO(s,cx,cy-fn(0)*sc,4.5,color);
+    T(s,cx,258,note,{'text-anchor':'middle','font-size':11.5,fill:C.muted});
+  }
+  panel(0,'Ridge：β²',function(b){return b*b;},C.blue2,'底部平滑 → 系数很小但非精确 0');
+  panel(330,'Lasso：|β|',function(b){return Math.abs(b);},C.orange,'0 处有尖点 → 解可落在 0（变量选择）');
+  panel(660,'Elastic Net：ρ·|β|+(1−ρ)·β²',function(b){return 0.5*Math.abs(b)+0.5*b*b;},C.green,'两者折中，λ 与 ρ 都是调参');
+})();
+
+/* ---- 图7 正则化路径 ---- */
+(function(){
+  const s=S('fig-path',980,300);
+  T(s,20,22,'Lasso regularization path（λ 为对数轴）：系数依次被压到精确的 0',{'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=90,x1=900,y0=60,y1=240;
+  for(let i=0;i<=5;i++){ const y=y0+i*(y1-y0)/5; L(s,x0,y,x1,y,'#eef3f9','',1); }
+  L(s,x0,y1,x1,y1,C.muted,'',1.3); L(s,x0,y0-10,x0,y1,C.muted,'',1.3);
+  const ticks=['1e−5','1e−3','.01','.03','.1','1','10','100'];
+  ticks.forEach(function(t,i){ const x=x0+i*(x1-x0)/7; L(s,x,y1,x,y1+6,C.muted,'',1.2);
+    T(s,x,y1+22,t,{'text-anchor':'middle','font-size':11,fill:C.muted}); });
+  T(s,495,y1+46,'λ（惩罚强度）→',{'text-anchor':'middle','font-size':12,'fill':C.blue});
+  const cols=[C.blue2,C.orange,C.green,C.red], base=[1.0,0.72,-0.55,0.36], zero=[5.6,4.3,3.1,2.2];
+  cols.forEach(function(c,k){
+    let d='';
+    for(let i=0;i<=70;i++){
+      const p=i/10, cut=zero[k], v=p>=cut?0:base[k]*Math.pow(1-p/cut,1.25);
+      const x=x0+p/7*(x1-x0), y=150-v*70;
+      d+=(i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1)+' ';
+    }
+    P(s,d,c,2.4);
+  });
+  L(s,x0,150,x1,150,C.muted,'4 3',1.2);
+  T(s,x0+8,44,'λ≈0：等同 OLS',{'font-size':11.8,'fill':C.blue2});
+  T(s,x1-4,44,'λ 极大：全部 β=0 → 只剩 α̂',{'text-anchor':'end','font-size':11.8,'fill':C.red});
+  T(s,495,282,'中间那个 sweet spot 由 validation MSE 决定；选完 λ 要合并训练+验证重新估计',
+    {'text-anchor':'middle','font-size':12.3,'fill':C.blue});
+})();
+
+/* ---- 图8 相关性热力图 ---- */
+(function(){
+  const s=S('fig-heat',980,300);
+  T(s,20,22,'30 个特征的相关矩阵示意：成片的高相关（>0.6）意味着信息冗余',
+    {'font-size':13.5,'font-weight':700,fill:C.blue});
+  const n=16,cs=15,x0=60,y0=48;
+  function corr(i,j){
+    if(i===j) return 1;
+    const a=Math.floor(i/4), b=Math.floor(j/4);
+    if(a===b) return 0.62+0.3*Math.abs(Math.sin(i*1.7+j*0.9));
+    return 0.32*Math.sin(i*2.1+j*1.3);
+  }
+  for(let i=0;i<n;i++) for(let j=0;j<n;j++){
+    const v=corr(i,j), a=Math.min(0.92,0.08+Math.abs(v)*0.8);
+    const col=v>=0? 'rgba(47,111,176,'+a+')' : 'rgba(224,122,63,'+a+')';
+    R(s,x0+j*cs,y0+i*cs,cs-1.2,cs-1.2,col);
+  }
+  T(s,x0+n*cs+18,y0+34,'块内：momentum / volatility / beta',{'font-size':11.8,fill:C.blue});
+  T(s,x0+n*cs+18,y0+56,'同类特征高度相关',{'font-size':11.8,fill:C.blue});
+  T(s,x0+n*cs+18,y0+94,'→ 30 个特征携带的',{'font-size':11.8,fill:C.muted});
+  T(s,x0+n*cs+18,y0+114,'真实信号可能 < 10~20 个',{'font-size':11.8,'fill':C.orange,'font-weight':700});
+  T(s,x0+n*cs+18,y0+150,'处理方式：',{'font-size':11.8,fill:C.muted});
+  T(s,x0+n*cs+18,y0+170,'① 丢变量（Lasso / stepwise）',{'font-size':11.8,fill:C.muted});
+  T(s,x0+n*cs+18,y0+190,'② 压成不相关成分（PCR / PLS）',{'font-size':11.8,fill:C.muted});
+  for(let k=0;k<=4;k++){
+    const x=60+k*70, y=270;
+    R(s,x,y,60,12,'rgba(47,111,176,'+(0.08+k*0.2)+')');
+  }
+  T(s,60,295,'0',{'font-size':11,fill:C.muted}); T(s,340,295,'|相关系数| → 1',{'font-size':11,fill:C.muted});
+})();
+
+/* ---- 图9 PCA 累积方差 ---- */
+(function(){
+  const s=S('fig-pca',980,290);
+  T(s,20,22,'降维：前 5–10 个主成分已能概括约 90% 的变异，K 由 validation MSE 决定',
+    {'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=80,y0=60,y1=220,x1=620;
+  for(let i=0;i<=5;i++){const y=y0+i*(y1-y0)/5;L(s,x0,y,x1,y,'#eef3f9','',1);
+    T(s,x0-10,y+4,(100-i*20)+'%',{'text-anchor':'end','font-size':11,fill:C.muted});}
+  L(s,x0,y1,x1,y1,C.muted,'',1.3);L(s,x0,y0-10,x0,y1,C.muted,'',1.3);
+  const cum=function(k){return 100-62*Math.exp(-k/3.2)-38*Math.exp(-k/14);};
+  let d='';for(let k=0;k<=30;k++){const x=x0+k/30*(x1-x0),y=y1-cum(k)/100*(y1-y0);d+=(k===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1)+' ';}
+  P(s,d,C.blue2,2.6);
+  const kx=x0+10/30*(x1-x0),ky=y1-cum(10)/100*(y1-y0);
+  DO(s,kx,ky,6,C.orange);
+  L(s,kx,ky,kx,y1,C.orange,'4 3',1.4);
+  T(s,kx+10,ky-10,'K≈10 → ≈90%',{'font-size':12,'font-weight':700,fill:C.orange});
+  T(s,x0+270,y1+24,'成分个数 K',{'text-anchor':'middle','font-size':12,fill:C.muted});
+  T(s,x0,42,'累积解释方差',{'font-size':11.5,fill:C.muted});
+  T(s,x1-4,y1+24,'30 = 没降维',{'text-anchor':'end','font-size':11,fill:C.muted});
+  R(s,690,70,250,140,C.paleG,C.line,12);
+  T(s,815,98,'30 个标准化特征',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:C.green});
+  arrow(s,815,112,815,142,C.green);
+  T(s,815,162,'10 个互不相关的成分',{'text-anchor':'middle','font-size':13,'font-weight':700,fill:C.green});
+  T(s,815,186,'第二步：回归得 α̂, γ̂',{'text-anchor':'middle','font-size':11.8,fill:C.muted});
+  T(s,490,268,'PCR：max Var(z·W)，只看右侧 X　｜　PLS：max Cov(z·W, r)，兼顾左侧收益（预测更好，但无解析形式）',
+    {'text-anchor':'middle','font-size':12.2,'fill':C.blue});
+})();
+
+/* ---- 图10 截面排序 ---- */
+(function(){
+  const s=S('fig-rank',980,290);
+  T(s,20,22,'截面排序标准化：每期把 80 只股票按特征排名 → 0~1（或 −0.5~0.5）→ 五分位多空',
+    {'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=60,y=70,n=40,cw=20;
+  for(let i=0;i<n;i++){
+    const v=i/(n-1), col='rgba(47,111,176,'+(0.12+v*0.78)+')';
+    R(s,x0+i*cw,y,cw-2,44,col);
+    if(i%8===0){const g=Math.floor(i/8);
+      T(s,x0+i*cw+34,y+62,'Q'+(g+1),{'text-anchor':'middle','font-size':12,'font-weight':700,fill:C.blue});}
+  }
+  L(s,x0,y+50,x0+n*cw,y+50,C.muted,'',1.2);
+  for(let g=0;g<5;g++){const x=x0+g*8*cw;L(s,x,y+46,x,y+55,C.muted,'',1.2);}
+  T(s,x0,150,'rank 0（最低，如最低 E/P）',{'font-size':11.8,fill:C.muted});
+  T(s,x0+n*cw,150,'rank 1（最高）',{'text-anchor':'end','font-size':11.8,fill:C.muted});
+  T(s,490,172,'平移 −0.5 → 取值落在 −0.5 ~ 0.5，零居中',{'text-anchor':'middle','font-size':12.3,fill:C.blue});
+  R(s,60,196,220,58,C.paleO,C.line,10);
+  T(s,170,220,'SHORT Q1（输家组）',{'text-anchor':'middle','font-size':12.4,'font-weight':700,fill:C.orange});
+  T(s,170,240,'低特征排名',{'text-anchor':'middle','font-size':11.4,fill:C.muted});
+  R(s,700,196,220,58,C.paleG,C.line,10);
+  T(s,810,220,'LONG Q5（赢家组）',{'text-anchor':'middle','font-size':12.4,'font-weight':700,fill:C.green});
+  T(s,810,240,'高特征排名',{'text-anchor':'middle','font-size':11.4,fill:C.muted});
+  arrow(s,290,225,690,225,C.blue2);
+  T(s,490,216,'spread = Q5 − Q1',{'text-anchor':'middle','font-size':12.6,'font-weight':700,fill:C.blue});
+  T(s,490,278,'股价变动会让股票在分组间移动 → 需每月/每季重新排序（rebalancing）',
+    {'text-anchor':'middle','font-size':12.2,'fill':C.muted});
+})();
+
+/* ---- 图11 五分位收益 ---- */
+(function(){
+  const s=S('fig-econ',980,330);
+  T(s,20,22,'按 r̂ 排序的经济证据：五分组平均收益单调递增，多空价差 0.48%/周',
+    {'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=110,y0=70,y1=245, vals=[-0.28,-0.11,0.01,0.10,0.20];
+  const Y=function(v){return 165-v*250;}, X=function(i){return x0+70+i*150;};
+  for(let v=-0.4;v<=0.4001;v+=0.1){L(s,x0-10,Y(v),x0+740,Y(v),'#eef3f9','',1);
+    T(s,x0-16,Y(v)+4,(v*100).toFixed(0)+'%',{'text-anchor':'end','font-size':10.8,fill:C.muted});}
+  L(s,x0-10,Y(0),x0+740,Y(0),C.muted,'',1.4);
+  vals.forEach(function(v,i){
+    const x=X(i),y=Y(v),h=Math.abs(Y(0)-y);
+    R(s,x-36,v>0?y:Y(0),72,h,v>0?'rgba(46,139,107,.82)':'rgba(224,122,63,.82)','none',4);
+    T(s,x,v>0?y-9:Y(0)+h+18,(v>0?'+':'')+(v*100).toFixed(2)+'%',
+      {'text-anchor':'middle','font-size':11.6,'font-weight':700,fill:v>0?C.green:C.orange});
+    T(s,x,265,'Q'+(i+1),{'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:C.blue});
+  });
+  T(s,x0-16,50,'周平均收益',{'text-anchor':'end','font-size':11.5,fill:C.muted});
+  L(s,X(0)-36,Y(vals[4]),X(0)-36,Y(vals[0]),C.blue2,'4 3',1.4);
+  L(s,X(0)-44,Y(vals[4]),X(0)-30,Y(vals[4]),C.blue2,'',1.4);
+  L(s,X(0)-44,Y(vals[0]),X(0)-30,Y(vals[0]),C.blue2,'',1.4);
+  T(s,X(0)-52,155,'0.48%',{'text-anchor':'end','font-size':12.5,'font-weight':700,fill:C.blue2});
+  R(s,820,80,140,150,C.pale,C.line,10);
+  T(s,890,106,'年化估算',{'text-anchor':'middle','font-size':12.4,'font-weight':700,fill:C.blue});
+  T(s,890,140,'0.48% × 52',{'text-anchor':'middle','font-size':12.4,fill:C.muted});
+  T(s,890,172,'≈ 25% / 年',{'text-anchor':'middle','font-size':16,'font-weight':700,fill:C.orange});
+  T(s,890,204,'（历史数据上的策略）',{'text-anchor':'middle','font-size':10.8,fill:C.muted});
+  T(s,490,308,'统计证据（R² ≈ 0.05% 或为负）几乎看不见，经济证据（排序 + 多空）却相当扎实',
+    {'text-anchor':'middle','font-size':12.4,'fill':C.blue});
+})();
+
+/* ---- 图12 预测 vs 实际 ---- */
+(function(){
+  const s=S('fig-forecast',980,260);
+  T(s,20,22,'窄幅预测 vs 剧烈实际收益：精确数值难预测，排序却较易预测',
+    {'font-size':13.5,'font-weight':700,fill:C.blue});
+  const x0=70,x1=900,cy=140;
+  for(let v=-3;v<=3;v++){const y=cy-v*28;L(s,x0,y,x1,y,'#eef3f9','',1);
+    T(s,x0-10,y+4,v+'%',{'text-anchor':'end','font-size':10.8,fill:C.muted});}
+  L(s,x0,cy,x1,cy,C.muted,'',1.3);
+  let dr='',df='';
+  for(let i=0;i<=60;i++){
+    const x=x0+i/60*(x1-x0);
+    const real=2.3*Math.sin(i*0.42)+1.4*Math.sin(i*1.13)+0.8*Math.sin(i*2.7);
+    const fc=0.55*Math.sin(i*0.42)+0.25*Math.sin(i*1.13);
+    dr+=(i===0?'M':'L')+x.toFixed(1)+','+(cy-real*28).toFixed(1)+' ';
+    df+=(i===0?'M':'L')+x.toFixed(1)+','+(cy-fc*28).toFixed(1)+' ';
+  }
+  P(s,dr,C.muted,1.8); P(s,df,C.orange,2.8);
+  R(s,x0,cy-0.9*28,x1-x0,1.8*28,'rgba(224,122,63,.08)');
+  T(s,880,60,'实际收益：波动巨大',{'text-anchor':'end','font-size':12,'fill':C.muted});
+  T(s,880,84,'预测 r̂：约 −1% ~ 1%',{'text-anchor':'end','font-size':12.6,'font-weight':700,fill:C.orange});
+  T(s,490,238,'有时连符号都不同 → 但按 r̂ 把股票排序、平均成组合后，单调趋势就显现出来',
+    {'text-anchor':'middle','font-size':12.3,'fill':C.blue});
+})();
+
+/* ---- 图13 模型 A/B ---- */
+(function(){
+  const s=S('fig-ab',980,300);
+  T(s,20,22,'同一排名，两种 R²：统计标准说 A 更好，经济标准说 A 与 B 一样',
+    {'font-size':13.5,'font-weight':700,fill:C.blue});
+  const stocks=[['股票 1',0.5,1.0,2.0],['股票 2',1.0,2.0,4.0],['股票 3',1.5,3.0,6.0]];
+  const cols=['实际收益 r','模型 A 预测（2×r）','模型 B 预测（4×r）'];
+  cols.forEach(function(c,j){
+    const x=60+j*290;
+    R(s,x,54,260,34,j===0?C.pale:C.paleO,C.line,8);
+    T(s,x+130,77,c,{'text-anchor':'middle','font-size':12.4,'font-weight':700,fill:j===0?C.blue:C.orange});
+  });
+  stocks.forEach(function(st,i){
+    const y=100+i*46;
+    T(s,50,y+24,st[0],{'text-anchor':'end','font-size':12.4,'font-weight':700,fill:C.blue});
+    for(let j=0;j<3;j++){
+      const x=60+j*290, v=st[j+1], w=v/6*230;
+      R(s,x+10,y+8,w,26,j===0?C.blue2:(j===1?'#f0a56f':'#e07a3f'),'none',4);
+      T(s,x+18,y+26,v.toFixed(1)+'%',{'font-size':11.6,fill:'#fff','font-weight':700});
+    }
+  });
+  R(s,60,248,860,40,C.paleG,C.line,9);
+  T(s,490,274,'排名（Q5→Q1）完全相同 → Spearman 秩相关 = 1 → 多空组合结论一致；R²_A > R²_B 只说明 A 的数值更接近',
+    {'text-anchor':'middle','font-size':12.3,'fill':C.green,'font-weight':700});
+})();
+</script>
+</body>
+</html>

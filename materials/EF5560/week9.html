@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 9 · DeFi 借贷与稳定币｜图文复习页</title>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#16212f; --sub:#5b6b7f; --line:#e3e9f1;
+  --teal:#0f766e; --teal-l:#e6f4f1; --blue:#2563eb; --blue-l:#eaf1ff;
+  --amber:#b45309; --amber-l:#fff4e3; --red:#c02828; --red-l:#fdecec;
+  --purple:#6d3fa8; --purple-l:#f2ecfb;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{background:linear-gradient(125deg,#0b2545 0%,#0f766e 62%,#178f7c 100%);color:#fff;padding:44px 6vw 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-130px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 65%)}
+.hero .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.78;margin-bottom:10px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 10px;font-weight:700}
+.hero p{margin:0;opacity:.9;max-width:820px;font-size:14.5px}
+.chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+  padding:4px 13px;font-size:12.5px;letter-spacing:.02em}
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:34px;max-width:1320px;margin:0 auto;padding:30px 30px 80px}
+.toc{position:sticky;top:22px;align-self:start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:16px 12px;max-height:calc(100vh - 44px);overflow:auto;box-shadow:0 2px 12px rgba(20,40,70,.04)}
+.toc h4{margin:2px 8px 10px;font-size:12px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+.toc a{display:block;padding:5px 10px;border-radius:8px;color:var(--sub);font-size:13px;line-height:1.5;
+  border-left:3px solid transparent;transition:.15s}
+.toc a:hover{background:var(--teal-l);color:var(--teal);text-decoration:none}
+.toc a.active{background:var(--teal-l);color:var(--teal);border-left-color:var(--teal);font-weight:700}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 30px 30px;
+  margin-bottom:24px;box-shadow:0 2px 14px rgba(20,40,70,.035);scroll-margin-top:20px}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+h2 .num{font:700 13px var(--mono);color:#fff;background:var(--teal);border-radius:7px;padding:4px 9px;flex:none}
+h3{font-size:16.5px;margin:26px 0 10px;padding-left:11px;border-left:4px solid var(--blue)}
+.lead{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:5px 0}
+b,strong{color:#0b2545}
+code,.f{font-family:var(--mono);background:#f1f5fa;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
+.formula{background:#0b2545;color:#e8f6f4;border-radius:11px;padding:14px 18px;margin:14px 0;
+  font-family:var(--mono);font-size:14px;line-height:1.9;overflow-x:auto}
+.formula .hl{color:#7fe3d1;font-weight:700}
+.formula small{color:#9fb6c9;font-family:inherit}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 7px;font-size:14px;color:var(--teal)}
+.card p,.card li{font-size:13.2px;color:#3b4b60;margin:4px 0}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;font-weight:700;letter-spacing:.02em}
+.t-teal{background:var(--teal-l);color:var(--teal)}
+.t-blue{background:var(--blue-l);color:var(--blue)}
+.t-amber{background:var(--amber-l);color:var(--amber)}
+.t-red{background:var(--red-l);color:var(--red)}
+.t-purple{background:var(--purple-l);color:var(--purple)}
+.note{border-left:4px solid var(--amber);background:var(--amber-l);border-radius:0 10px 10px 0;
+  padding:11px 15px;margin:14px 0;font-size:13.2px;color:#6b4a1d}
+.note.blue{border-color:var(--blue);background:var(--blue-l);color:#274a86}
+.note.red{border-color:var(--red);background:var(--red-l);color:#8a2020}
+.note.teal{border-color:var(--teal);background:var(--teal-l);color:#0b5a54}
+.note b{color:inherit}
+figure{margin:20px 0 6px;background:#fbfcfe;border:1px solid var(--line);border-radius:13px;padding:16px 18px 12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:12.4px;color:var(--sub);margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);line-height:1.6}
+figcaption b{color:var(--teal)}
+.svg-t{font:700 13px sans-serif;fill:#16212f}
+.svg-s{font:11.5px sans-serif;fill:#5b6b7f}
+.svg-n{font:700 12px var(--mono);fill:#0b2545}
+.svg-w{font:700 12.5px var(--mono);fill:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef4f8;color:#0b2545;font-weight:700}
+tr:nth-child(even) td{background:#fafbfd}
+td code{font-size:12px}
+.quiz{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.q .qt{font-weight:700;font-size:14px;margin-bottom:6px}
+.q .qa{font-size:13.2px;color:#3b4b60}
+.q .qk{display:inline-block;margin-top:8px;font-size:12px;background:var(--teal-l);color:var(--teal);
+  border-radius:6px;padding:3px 9px;font-weight:700}
+.calc{background:#f0f7f6;border:1px solid #c9e3de;border-radius:13px;padding:18px 20px;margin:18px 0}
+.calc h4{margin:0 0 10px;font-size:15px;color:var(--teal)}
+.calc-row{display:grid;grid-template-columns:150px 1fr 118px;gap:12px;align-items:center;margin:9px 0;font-size:13px}
+.calc input[type=range]{width:100%;accent-color:var(--teal)}
+.calc .val{font-family:var(--mono);text-align:right;font-size:13px;color:#0b2545}
+.calc-out{margin-top:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  border-top:1px dashed #b8d8d2;padding-top:13px}
+.calc-out .big{font:700 30px var(--mono);color:var(--teal)}
+.calc-out .big.bad{color:var(--red)}
+.calc-out .big.warn{color:var(--amber)}
+.calc-out .txt{font-size:13px;color:#3b4b60}
+.footer{text-align:center;color:var(--sub);font-size:12.5px;padding:0 20px 50px}
+@media(max-width:980px){.layout{grid-template-columns:1fr;padding:20px}.toc{position:static;max-height:none}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:32px 24px}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}section{padding:20px 17px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">FINTECH · WEEK 9 · LECTURE 8 回顾 + LECTURE 9</div>
+  <h1>DeFi 借贷与稳定币 · 图文复习页</h1>
+  <p>从 Aave 的抵押借贷、Health Factor 与清算机制，到 USDC/USDT 的铸造赎回闭环、三种锚定模型、Terra 死亡螺旋与 CBDC。全部图示由 HTML/SVG 代码绘制，配合公式、数字速查与课堂选择题复盘。</p>
+  <div class="chips">
+    <span class="chip">Aave / 超额抵押</span><span class="chip">LTV 60% · 阈值 80%</span>
+    <span class="chip">Health Factor</span><span class="chip">清算奖金 5%</span>
+    <span class="chip">USDC vs USDT</span><span class="chip">GENIUS / CLARITY Act</span>
+    <span class="chip">Terra–Luna</span><span class="chip">SVB 危机</span>
+    <span class="chip">e-CNY / CBDC</span><span class="chip">12/17 考试</span>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>目录</h4>
+  <a href="#s0">00 · 课程物流与截止日期</a>
+  <a href="#s1">01 · 热身：DeFi 与 RWA</a>
+  <a href="#s2">02 · Aave：Alex 的 10 ETH</a>
+  <a href="#s3">03 · LTV / 阈值 / HF</a>
+  <a href="#s4">04 · 清算流程与 5% 奖金</a>
+  <a href="#s5">05 · 资金池收益与银行类比</a>
+  <a href="#s6">06 · 治理、生态与跨链</a>
+  <a href="#s7">07 · 为什么需要稳定币</a>
+  <a href="#s8">08 · 铸造—赎回闭环</a>
+  <a href="#s9">09 · 三种锚定模型 &amp; 港币</a>
+  <a href="#s10">10 · 失败案例：Terra / SVB</a>
+  <a href="#s11">11 · Circle vs Tether / 政策</a>
+  <a href="#s12">12 · 课堂选择题复盘</a>
+  <a href="#s13">13 · 香港生态与 CBDC</a>
+  <a href="#s14">14 · 公式 &amp; 数字速查</a>
+</aside>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="num">00</span>课程物流与截止日期</h2>
+  <p class="lead">开场 0:00–12:00 全是作业、案例研究与考试要求，最容易丢分的是"格式"而不是内容。</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>视频与报告硬性要求</h4><ul>
+      <li>小组最多 <b>3 人</b>，每人应有足够展示时间。</li>
+      <li>用 <b>Zoom 录制</b> presentation（不再是 MP4 文件）；不会用先问 AI。</li>
+      <li><b>录制链接不要设密码</b>——设了老师看不到视频。</li>
+      <li>把 Zoom 录制链接贴在<b>报告第一页</b>，老师从第一页同时读报告与看视频。</li>
+      <li>第一页已更新 case study 要求：<b>务必细读第一页</b>，或让 AI 读第一页回答；AI 答不出再问老师。</li>
+      <li>按指定格式提交，<b>不要交 Word / PDF 文档</b>；把要求 + 作业一起丢给 AI 做合规检查。</li>
+    </ul></div>
+    <div class="card"><h4>十页报告：四问框架</h4><ol>
+      <li>客户与金融需求（customers &amp; financial need）</li>
+      <li>服务与技术（service &amp; technology）</li>
+      <li>商业模式（business model）</li>
+      <li>证据与评估（evidence &amp; assessment）</li>
+    </ol>
+      <p>逐题回答，或按类似框架组织即可，不要求完全照抄。</p>
+      <h4 style="margin-top:12px">用 AI 的红线</h4>
+      <p><span class="tag t-red">不许编</span> 公司名、财务数字必须真实且可溯源；<b>数字要有来源</b>。因为 AI，老师对英文、图表排版、视频质量的期望都<b>高于去年</b>。</p>
+    </div>
+  </div>
+
+  <h3>选公司：避开"撞题"</h3>
+  <p>老师去了周一周二的 <b>Hong Kong Fintech Week</b>，现场 100+ 家公司；可查官网 agenda、sponsors、partners 名单，也让 AI 汇总后挑了约 20 家短名单，分成 8 类：</p>
+  <div class="grid g4">
+    <div class="card"><p>① 支付与跨境服务</p></div><div class="card"><p>② 数字借贷与企业金融</p></div>
+    <div class="card"><p>③ 稳定币与企业支付</p></div><div class="card"><p>④ 代币化基金与证券</p></div>
+    <div class="card"><p>⑤ 数字资产交易与托管</p></div><div class="card"><p>⑥ 数字经纪与财富管理</p></div>
+    <div class="card"><p>⑦ 保险科技</p></div><div class="card"><p>⑧ 合规科技与数字身份</p></div>
+  </div>
+  <p style="font-size:13.2px;color:var(--sub)">举例：Hua Tai、AIA、HashKey Finance。策略建议：选<b>别人不会选</b>的公司，便于差异化、降低"同题比较"的竞争风险；老师一推荐大家就扎堆，所以也可研究金融科技周名单里其余公司。明确被点名"太多人知道／热门别选"：<b>Circle</b>、<b>香港数字绿色债券（汇丰平台）</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 190" role="img" aria-label="课程关键日期时间轴">
+      <line x1="40" y1="92" x2="860" y2="92" stroke="#cbd8e6" stroke-width="3"/>
+      <g font-family="sans-serif">
+        <g><circle cx="90" cy="92" r="8" fill="#2563eb"/><text x="90" y="62" text-anchor="middle" class="svg-n">11/29</text><text x="90" y="122" text-anchor="middle" class="svg-s">HW2 到期</text></g>
+        <g><circle cx="240" cy="92" r="8" fill="#0f766e"/><text x="240" y="62" text-anchor="middle" class="svg-n">12/6</text><text x="240" y="122" text-anchor="middle" class="svg-s">TA 第二次 tutorial</text><text x="240" y="139" text-anchor="middle" class="svg-s">讲两份模拟卷答案</text></g>
+        <g><circle cx="430" cy="92" r="8" fill="#b45309"/><text x="430" y="62" text-anchor="middle" class="svg-n">12/13</text><text x="430" y="122" text-anchor="middle" class="svg-s">最后一次 office hour</text><text x="430" y="139" text-anchor="middle" class="svg-s">之后 TA 不再答疑</text></g>
+        <g><circle cx="640" cy="92" r="10" fill="#c02828"/><text x="640" y="60" text-anchor="middle" class="svg-n" style="fill:#c02828">12/17</text><text x="640" y="122" text-anchor="middle" class="svg-s">期末考试 约 6:30–8:30</text><text x="640" y="139" text-anchor="middle" class="svg-s">教室未定 · 同模拟卷格式</text></g>
+        <g><circle cx="820" cy="92" r="8" fill="#6d3fa8"/><text x="820" y="62" text-anchor="middle" class="svg-n">+24 天</text><text x="820" y="122" text-anchor="middle" class="svg-s">Case study 到期</text><text x="820" y="139" text-anchor="middle" class="svg-s">（周日）</text></g>
+      </g>
+      <text x="450" y="172" text-anchor="middle" class="svg-s">模拟卷约 1–2 周后发放，务必在 12/6 tutorial 前做完；考试相关问题请在 12/13 前问完</text>
+    </svg>
+    <figcaption><b>看图记住：</b>12/13 是"提问截止线"（生病无法应试可另行告知老师）；12/17 考试。老师反复鼓励参加 office hour：每周只有少数几个学生来，可问 TA 对公司选题的意见，TA 不会外泄。</figcaption>
+  </figure>
+
+  <div class="note blue"><b>研究公司的方法论（老师原话）：</b>不能只问 AI"这家公司做什么"。要把 <b>Yahoo Finance</b> 的行情/财务数据、<b>分析师预测报告</b>、<b>财报电话会 transcript</b> 的链接喂给 AI 再让它分析；AI 没有数据订阅（Bloomberg 很贵），必须"给输入 input input"。财报电话会上分析师会追问 CEO/CFO challenging questions，是看穿公司的好材料。</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">01</span>热身回顾：什么是 DeFi、什么是 RWA</h2>
+  <p class="lead">Lecture 8 没讲完，本节课从 Aave 例子接着讲；开场随机点名复习上周内容。</p>
+  <div class="grid g3">
+    <div class="card"><h4>中心化金融 CeFi</h4><p>总有<b>央行 / 中央政府 / 中央管理员</b>管理规则与流程，存在一个"central judge（中央裁判）"。</p></div>
+    <div class="card"><h4>去中心化金融 DeFi</h4><p>就是<b>没有</b>这个中央裁判；用户与客户直接点对点使用服务。学生答"让用户直接使用支付"只算部分正确，对比定义才完整。</p></div>
+    <div class="card"><h4>RWA = Real World Asset</h4><p>现实世界资产上链，课堂举例：<b>黄金、债券</b>。学生还提到健康因子 HF 与"抵押 / 80% / 债务"，正好衔接本节计算。</p></div>
+  </div>
+  <div class="note">课堂还提到"三类区块链资产"的划分；<b>记住 RWA 三个字母的全称</b>是老师当场追问的考点。</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">02</span>Aave 借贷：Alex 的 10 ETH</h2>
+  <p class="lead">Aave = 链上加密借贷资金池（crypto pool for lending）。Alex 持有 10 ETH，每枚 $3,000，共 $30,000；她想拿到 15,000 USDC。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="卖出5ETH与抵押借贷两种方案的资产负债表对比">
+      <g font-family="sans-serif">
+        <text x="20" y="26" class="svg-t">同一目标：拿到 15,000 USDC</text>
+        <!-- left -->
+        <rect x="20" y="44" width="420" height="230" rx="12" fill="#eaf1ff" stroke="#c9d9f8"/>
+        <text x="40" y="70" class="svg-t" style="fill:#2563eb">方案 A · 卖掉 5 ETH</text>
+        <text x="40" y="94" class="svg-s">卖 5 ETH × $3,000 = 15,000 USDC</text>
+        <rect x="40" y="110" width="180" height="34" rx="6" fill="#2563eb"/><text x="130" y="132" text-anchor="middle" class="svg-w">5 ETH = $15,000</text>
+        <rect x="226" y="110" width="180" height="34" rx="6" fill="#7aa5f5"/><text x="316" y="132" text-anchor="middle" class="svg-w">15,000 USDC</text>
+        <text x="40" y="172" class="svg-s">资产合计 $30,000 ｜ 负债 0 ｜ 净值 $30,000</text>
+        <line x1="40" y1="184" x2="406" y2="184" stroke="#c9d9f8"/>
+        <text x="40" y="208" class="svg-s">✗ 失去 5 ETH 的价格敞口</text>
+        <text x="40" y="230" class="svg-s">✗ 无利息、无清算风险</text>
+        <text x="40" y="252" class="svg-s">→ 简单、干净，但不再享受 ETH 上涨</text>
+        <!-- right -->
+        <rect x="460" y="44" width="420" height="230" rx="12" fill="#e6f4f1" stroke="#bfe0d9"/>
+        <text x="480" y="70" class="svg-t" style="fill:#0f766e">方案 B · 抵押 10 ETH 借 15,000 USDC</text>
+        <text x="480" y="94" class="svg-s">10 ETH 全部放进池子作 collateral</text>
+        <rect x="480" y="110" width="180" height="34" rx="6" fill="#0f766e"/><text x="570" y="132" text-anchor="middle" class="svg-w">10 ETH = $30,000</text>
+        <rect x="666" y="110" width="180" height="34" rx="6" fill="#3fa896"/><text x="756" y="132" text-anchor="middle" class="svg-w">+15,000 USDC</text>
+        <rect x="666" y="150" width="180" height="26" rx="6" fill="none" stroke="#c02828" stroke-dasharray="4 3"/><text x="756" y="168" text-anchor="middle" font-size="11.5" fill="#c02828">−15,000 USDC 负债</text>
+        <text x="480" y="196" class="svg-s">净值仍是 $30,000（资产 = 负债 + 权益）</text>
+        <line x1="480" y1="206" x2="846" y2="206" stroke="#bfe0d9"/>
+        <text x="480" y="228" class="svg-s">✓ 保留 10 ETH 全部价格波动敞口</text>
+        <text x="480" y="250" class="svg-s">✗ 要付利息 ✗ 承担清算风险</text>
+      </g>
+      <path d="M443 150 L457 150" stroke="#5b6b7f" stroke-width="2" marker-end="url(#ar)"/>
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b6b7f"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住：</b>两条路净值都是 $30,000，差别在<b>风险结构</b>。借贷让她保留 ETH 敞口（exposure），代价是利息 + 清算风险；ETH 跌时池子会卖掉抵押品换回 15,000 USDC。</figcaption>
+  </figure>
+
+  <h3>为什么清算会被"螺旋放大"</h3>
+  <p>本节课后面用 ETH 现价走势说明：<b>$3,000 → $2,000 → $1,800（甚至更低）</b>。一旦大量仓位同时被清算，更多 ETH 被抛到市场上，又继续压低价格 → 触发更多清算。这就是后文 Terra 螺旋、以及"抵押 / 杠杆 / 融资链接传染"的同一套逻辑。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">03</span>LTV、清算阈值与 Health Factor</h2>
+  <div class="grid g2">
+    <div class="card"><h4>Max LTV = 60%</h4><p>最大可借 = 抵押财富 × 60% = $30,000 × 60% = <b>18,000 USDC</b>。Alex 只借了 15,000，<b>没有借满</b>。</p></div>
+    <div class="card"><h4>清算阈值 = 80%</h4><p>要求 <code>抵押价值 × 80% &gt; 债务价值</code>，否则池子（智能合约）清算抵押品。这个比值叫 <b>Health Factor / H Factor</b>。</p></div>
+  </div>
+
+  <div class="formula">
+HF = <span class="hl">抵押价值 × 清算阈值(80%) ÷ 债务价值</span>
+<small>　// HF &gt; 1 安全；HF &lt; 1 触发清算　｜　抵押价值 = ETH 数量 × ETH 价格</small>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 330" role="img" aria-label="ETH价格与Health Factor关系图">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">HF 随 ETH 价格下跌的轨迹（债务固定 15,000 USDC）</text>
+        <!-- axes -->
+        <line x1="90" y1="270" x2="850" y2="270" stroke="#9aabc0" stroke-width="1.5"/>
+        <line x1="90" y1="60" x2="90" y2="270" stroke="#9aabc0" stroke-width="1.5"/>
+        <text x="470" y="302" text-anchor="middle" class="svg-s">ETH 价格 (USD)  →  高价在左、下跌向右</text>
+        <text x="26" y="166" class="svg-s" transform="rotate(-90 26 166)">Health Factor</text>
+        <!-- grid -->
+        <g stroke="#e6edf5" stroke-dasharray="3 4"><line x1="90" y1="220" x2="850" y2="220"/><line x1="90" y1="170" x2="850" y2="170"/><line x1="90" y1="120" x2="850" y2="120"/><line x1="90" y1="70" x2="850" y2="70"/></g>
+        <g class="svg-s" text-anchor="end"><text x="82" y="274">0.8</text><text x="82" y="224">1.0</text><text x="82" y="174">1.2</text><text x="82" y="124">1.4</text><text x="82" y="74">1.6</text></g>
+        <!-- HF=1 line -->
+        <line x1="90" y1="220" x2="850" y2="220" stroke="#c02828" stroke-width="2" stroke-dasharray="7 5"/>
+        <rect x="700" y="204" width="146" height="17" fill="#fdecec"/><text x="846" y="216" text-anchor="end" font-size="11" fill="#c02828">HF = 1 清算线</text>
+        <!-- polyline: 3000->1.6(y70), 2000->1.067(y~203), 1800->0.96(y~230) -->
+        <polyline points="180,70 430,203 620,230 790,262" fill="none" stroke="#0f766e" stroke-width="3"/>
+        <g>
+          <circle cx="180" cy="70" r="6" fill="#0f766e"/><text x="180" y="56" text-anchor="middle" class="svg-n">HF 1.60</text><text x="180" y="288" text-anchor="middle" class="svg-s">$3,000</text><text x="180" y="104" text-anchor="middle" class="svg-s">30,000×0.8÷15,000</text>
+          <circle cx="430" cy="203" r="6" fill="#b45309"/><text x="430" y="192" text-anchor="middle" class="svg-n" style="fill:#b45309">1.067</text><text x="430" y="288" text-anchor="middle" class="svg-s">$2,000</text><text x="430" y="240" text-anchor="middle" class="svg-s">20,000×0.8÷15,000</text>
+          <circle cx="620" cy="230" r="7" fill="#c02828"/><text x="620" y="252" text-anchor="middle" class="svg-n" style="fill:#c02828">0.96 清算</text><text x="620" y="288" text-anchor="middle" class="svg-s">$1,800</text><text x="620" y="196" text-anchor="middle" class="svg-s">18,000×0.8÷15,000</text>
+        </g>
+        <text x="790" y="288" text-anchor="middle" class="svg-s">继续下跌</text>
+        <path d="M640 228 C680 246 700 256 780 264" fill="none" stroke="#c02828" stroke-width="1.5" marker-end="url(#ar2)"/>
+      </g>
+      <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c02828"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住：</b>价格 $3,000 → $2,000 → $1,800 对应 HF <b>1.6 → 1.067 → 0.96</b>。前两个还"above one"，第三个跌破 1 立刻清算。老师把这类比成期权里的"爆仓"（Bao Chang）。</figcaption>
+  </figure>
+
+  <div class="calc">
+    <h4>交互小工具 · 自己拖一拖 HF</h4>
+    <div class="calc-row"><label>ETH 价格</label><input id="px" type="range" min="600" max="4000" step="50" value="3000"><span class="val" id="pxv">$3,000</span></div>
+    <div class="calc-row"><label>抵押 ETH 数量</label><input id="qty" type="range" min="1" max="20" step="0.5" value="10"><span class="val" id="qtyv">10 ETH</span></div>
+    <div class="calc-row"><label>债务 USDC</label><input id="debt" type="range" min="1000" max="30000" step="500" value="15000"><span class="val" id="debtv">15,000</span></div>
+    <div class="calc-out">
+      <div><div class="svg-s">当前 Health Factor</div><div class="big" id="hf">1.600</div></div>
+      <div class="txt" id="hfmsg">HF &gt; 1，仓位安全（阈值 80%，Max LTV 60%）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">04</span>清算流程与 5% 清算奖金</h2>
+  <p class="lead">ETH 跌到 $1,800、HF = 0.96 时，池子由智能合约启动清算；但<b>不必卖掉全部抵押品</b>，只需卖给"第二清算人"一部分。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 360" role="img" aria-label="Aave清算流程图">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">一次清算，四个角色各得其所</text>
+        <!-- step boxes -->
+        <rect x="20" y="44" width="200" height="86" rx="11" fill="#fdecec" stroke="#f0b9b9"/>
+        <text x="34" y="68" class="svg-t" style="fill:#c02828">① 触发</text><text x="34" y="90" class="svg-s">ETH $1,800 · 抵押 18,000</text><text x="34" y="108" class="svg-s">HF = 0.96 &lt; 1</text>
+        <rect x="240" y="44" width="200" height="86" rx="11" fill="#fff4e3" stroke="#efd3a5"/>
+        <text x="254" y="68" class="svg-t" style="fill:#b45309">② 清算人出场</text><text x="254" y="90" class="svg-s">代还 6,000 USDC</text><text x="254" y="108" class="svg-s">要求 5% bonus（不是天使）</text>
+        <rect x="460" y="44" width="200" height="86" rx="11" fill="#e6f4f1" stroke="#bfe0d9"/>
+        <text x="474" y="68" class="svg-t" style="fill:#0f766e">③ 拿走抵押品</text><text x="474" y="90" class="svg-s">6,000×1.05÷1,800</text><text x="474" y="108" class="svg-s">= 3.5 ETH（≈ 5% 折价）</text>
+        <rect x="680" y="44" width="200" height="86" rx="11" fill="#eaf1ff" stroke="#c9d9f8"/>
+        <text x="694" y="68" class="svg-t" style="fill:#2563eb">④ 仓位恢复健康</text><text x="694" y="90" class="svg-s">剩 6.5 ETH，欠 9,000</text><text x="694" y="108" class="svg-s">HF = 1.04 &gt; 1</text>
+        <g stroke="#8fa6bd" stroke-width="1.6" marker-end="url(#ar3)"><line x1="222" y1="87" x2="238" y2="87"/><line x1="442" y1="87" x2="458" y2="87"/><line x1="662" y1="87" x2="678" y2="87"/></g>
+        <!-- balance bars -->
+        <text x="20" y="166" class="svg-t">清算前后的仓位对比</text>
+        <text x="20" y="196" class="svg-s">清算前</text>
+        <rect x="100" y="182" width="300" height="22" rx="5" fill="#0f766e"/><text x="250" y="198" text-anchor="middle" class="svg-w">抵押 10 ETH = $18,000</text>
+        <rect x="410" y="182" width="250" height="22" rx="5" fill="#c02828"/><text x="535" y="198" text-anchor="middle" class="svg-w">债务 15,000 USDC</text>
+        <text x="20" y="240" class="svg-s">清算后</text>
+        <rect x="100" y="226" width="195" height="22" rx="5" fill="#0f766e"/><text x="197" y="242" text-anchor="middle" class="svg-w">6.5 ETH = $11,700</text>
+        <rect x="305" y="226" width="105" height="22" rx="5" fill="#9fd8ce"/><text x="357" y="242" text-anchor="middle" font-size="11" fill="#0b2545">3.5 ETH 归清算人</text>
+        <rect x="410" y="226" width="150" height="22" rx="5" fill="#c02828"/><text x="485" y="242" text-anchor="middle" class="svg-w">债务 9,000</text>
+        <!-- profit -->
+        <rect x="20" y="274" width="860" height="66" rx="11" fill="#f7fafc" stroke="#e3e9f1"/>
+        <text x="36" y="298" class="svg-s">清算人收益：3.5 ETH × $1,800 = <tspan class="svg-n">$6,300</tspan>，代还 6,000 → 差额 <tspan class="svg-n" fill="#0f766e">$300 ≈ 5% bonus</tspan></text>
+        <text x="36" y="322" class="svg-s">Alex 的代价：失去 3.5 ETH 抵押品，换来 HF 从 0.96 回到 1.04（"暂时安全"，不是"很健康"）；池子只卖出部分抵押品即完成清算</text>
+      </g>
+      <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8fa6bd"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住三个算式：</b>清算人所得 <code>6,000×1.05÷1,800 = 3.5 ETH</code>；新 HF <code>6.5×1,800×0.8÷9,000 = 1.04</code>；奖金 <code>3.5×1,800 − 6,000 = 300</code>。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">05</span>资金池商业模式与供应商收益</h2>
+  <p class="lead">把加密借贷池想成一家银行：供应商 = 存款人，借款人 = 贷款客户，Treasury（智能合约国库）= 银行抽成。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="资金池收益瀑布图">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">1,000,000 USDC 存款如何变成 2.7% 的供应商回报</text>
+        <!-- bars -->
+        <g>
+          <rect x="30" y="60" width="150" height="54" rx="7" fill="#2563eb"/><text x="105" y="82" text-anchor="middle" class="svg-w">供应商存入</text><text x="105" y="101" text-anchor="middle" class="svg-w">1,000,000</text>
+          <rect x="210" y="60" width="150" height="54" rx="7" fill="#0f766e"/><text x="285" y="82" text-anchor="middle" class="svg-w">借出 600,000</text><text x="285" y="101" text-anchor="middle" class="svg-w">利用率 60%</text>
+          <rect x="390" y="60" width="150" height="54" rx="7" fill="#3fa896"/><text x="465" y="82" text-anchor="middle" class="svg-w">借款利息 5%</text><text x="465" y="101" text-anchor="middle" class="svg-w">= 30,000</text>
+          <rect x="570" y="60" width="150" height="54" rx="7" fill="#b45309"/><text x="645" y="82" text-anchor="middle" class="svg-w">储备因子 10%</text><text x="645" y="101" text-anchor="middle" class="svg-w">→ 国库 3,000</text>
+          <rect x="750" y="60" width="130" height="54" rx="7" fill="#6d3fa8"/><text x="815" y="82" text-anchor="middle" class="svg-w">供应商得</text><text x="815" y="101" text-anchor="middle" class="svg-w">27,000</text>
+          <g stroke="#8fa6bd" stroke-width="1.5" marker-end="url(#ar4)"><line x1="182" y1="87" x2="208" y2="87"/><line x1="362" y1="87" x2="388" y2="87"/><line x1="542" y1="87" x2="568" y2="87"/><line x1="722" y1="87" x2="748" y2="87"/></g>
+        </g>
+        <!-- utilization bar -->
+        <text x="30" y="152" class="svg-s">资金去向（1,000,000 = 100%）</text>
+        <rect x="30" y="162" width="840" height="34" rx="6" fill="#e6edf5"/>
+        <rect x="30" y="162" width="504" height="34" rx="6" fill="#0f766e"/><text x="282" y="184" text-anchor="middle" class="svg-w">已借出 600,000（60%）</text>
+        <rect x="534" y="162" width="336" height="34" rx="6" fill="#8fd0c5"/><text x="702" y="184" text-anchor="middle" font-size="12" fill="#0b2545">剩余可提现 400,000（40%）</text>
+        <!-- result -->
+        <rect x="30" y="216" width="840" height="86" rx="11" fill="#f0f7f6" stroke="#bfe0d9"/>
+        <text x="48" y="242" class="svg-n" font-size="15">供应商收益率 = 27,000 ÷ 1,000,000 = 2.7%</text>
+        <text x="48" y="266" class="svg-s">这是"激励与运营成本之前"的数字，只会更低； Treasury 收入 = 30,000 × 10% = 3,000</text>
+        <text x="48" y="288" class="svg-s">现代银行体系里，利差约 50% 归银行、50% 归存款人；链上借贷无需网点与大量员工，成本远低 → 供应商可拿更高回报</text>
+      </g>
+      <defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8fa6bd"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住：</b><code>供应商收益 = 借出额 × 借款利率 × (1 − 储备因子) ÷ 总存款</code>。利率随借款需求变动：借款需求下降 → 利率从 5% 降到 4% → 供应商回报全盘改变（Aave 主要收入就是借款利息）。</figcaption>
+  </figure>
+
+  <div class="note red"><b>课堂多选题（必考思路）：</b>池有 1 亿存款、9,000 万借出、1,000 万可用；供应商立刻要提 3,000 万，且无新存款、无还款 → 结论 <b>B：无法立即兑付，这是流动性问题</b>。<br>
+  A 错：抵押品不提供即时现金；C 错：<b>无法兑付 ≠ 信用损失</b>（贷款仍可全额收回，无信用风险）；D 错：加息吸引新资金需要时间，不会立刻变出 2,000 万现金。<br>
+  老师类比：有人到分行要取 30 亿现金，全城分行加起来也不够，需要等几天——<b>银行也是如此</b>。</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">06</span>Aave 生态、治理与"去中心化的反讽"</h2>
+  <div class="grid g2">
+    <div class="card"><h4>谁定 60% / 80% 这些数字？</h4><p><b>治理代币（governance token）</b>，Aave 体系里还有 <b>GHO</b> 稳定币扩展产品线。规则由委员会/人制定，<b>持币最多者声音最大</b> → "DeFi 未必那么去中心化"。</p>
+      <p>约束机制：大户若乱来，其他人会卖出治理代币离场，代币贬值，大户自身财富也缩水，所以只能做"合理的事"。</p></div>
+    <div class="card"><h4>两位创始人，两条教训</h4><p><b>Chris Christensen</b>：MakerDAO 用超额抵押造 DAI，后演化为 <b>Sky / USDS</b>、储蓄代理、更多链下资产 → <span class="tag t-teal">治理必须适配资产负债表</span></p>
+      <p><b>ETHLend</b>：早期点对点撮合借贷双方，现实中很难匹配（不找银行只能找父母朋友）→ 转向 Aave 池化 → <span class="tag t-blue">新市场需要可扩展的撮合设计</span>，这是<b>经济机制</b>任务，不只是计算机科学。</p></div>
+  </div>
+
+  <h3>生态里的四类"代币给了持有人什么"</h3>
+  <div class="grid g4">
+    <div class="card"><h4>Aave / Sky 收益</h4><p>Aave 收入主要来自借款利息，供应商赚借款人付的利息；<b>Sky</b> 协议收入 = 利差 + 其他投资策略，用于支撑设定的储蓄率。风险：ETH 抵押品暴跌带来抵押损失/清算风险。</p></div>
+    <div class="card"><h4>跨链 claim</h4><p>在一条链锁定抵押，在目标链 <b>mint</b> claim tokens；归还时 <b>burn</b> tokens，验证后取回原抵押。类比：内地有抵押、香港无收入，仍可在港借钱买房。</p></div>
+    <div class="card"><h4>Sandbox Land NFT</h4><p>游戏平台里的虚拟地产，可发布/出租空间给其他游戏；游戏版权仍归创作者，但运行在别人的元宇宙 NFT 上就要付租金。</p></div>
+    <div class="card"><h4>香港数字绿色债券</h4><p>政府承担票息与本金，<b>HSBC 只提供平台</b>。老师提醒：很多人已知道，<b>不建议选作 case study</b>。</p></div>
+  </div>
+  <div class="note teal"><b>词汇：</b><code>mint</code> = 创造/铸造；<code>burn</code> = 销毁/减少；<code>mean</code>（课堂口误，实为 mint）在跨链语境里指"在目标链生成"。</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">07</span>为什么需要稳定币：从港币说起</h2>
+  <p class="lead">区块链高效、快速，但 BTC/ETH 价格波动让人担心清算风险 → 想要"更稳定的抵押品"。USDC 目标 1:1 锚定美元；老师把它<b>类比成港币</b>。</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>港币 ≈ USDC</h4><p>港币与美元挂钩 <b>7.75–7.85</b>；三家发钞行发行 1 港元需备 1 美元储备。港币是政府货币，USDC 是区块链稳定币，但<b>背后都是同一资产：美元</b>。</p>
+      <p>为什么持有港币？不因为它利息高，而是你在香港读书/工作/生活需要现金；卖出港股后拿着港元，可以持有、转给朋友、下周再买股票。</p></div>
+    <div class="card"><h4>为什么愿意持有 USDC？</h4><ul>
+      <li>链上卖出资产后可<b>持有 / 转账 / 再买</b>，不必回到银行体系；</li>
+      <li><b>资本利得税</b>：香港几乎不收资本利得税，美国按所得税率征收；链上收款不经过本地银行系统，很多地方难以征税（也是代币化股票的动机）；</li>
+      <li><b>没有银行卡</b>的人（equipment / 无银行账户人群）；</li>
+      <li><b>小国本币天天贬值</b>：非洲、南美小国货币波动堪比 BTC，需要价值稳定的东西。中国/美国这类大国反而用处不大。</li>
+    </ul></div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 320" role="img" aria-label="USDC与USDT价格区间与供应量对比">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">"目标 1 美元" ≠ "市价永远等于 1 美元"</text>
+        <!-- price axis -->
+        <line x1="90" y1="130" x2="850" y2="130" stroke="#9aabc0" stroke-width="1.5"/>
+        <g class="svg-s" text-anchor="middle"><text x="140" y="150">0.998</text><text x="330" y="150">0.9994</text><text x="520" y="150">1.0000</text><text x="710" y="150">1.003</text></g>
+        <line x1="520" y1="52" x2="520" y2="140" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="520" y="44" text-anchor="middle" class="svg-n" style="fill:#0f766e">目标 $1</text>
+        <!-- bands -->
+        <rect x="470" y="70" width="100" height="20" rx="9" fill="#0f766e" opacity=".85"/>
+        <text x="330" y="85" text-anchor="middle" class="svg-n" style="fill:#0f766e">USDC 现价 0.9994</text><circle cx="330" cy="80" r="5" fill="#0f766e"/>
+        <text x="330" y="106" text-anchor="middle" class="svg-s">24h 约 0.99975–1.00025，52 周也贴近 1</text>
+        <rect x="140" y="112" width="570" height="14" rx="7" fill="#b45309" opacity=".55"/>
+        <text x="470" y="182" text-anchor="middle" class="svg-s" style="fill:#b45309">USDT 波动区间更宽：可到 0.998 / 1.003，甚至 0.899（储备信心受质疑时）</text>
+        <!-- supply -->
+        <text x="20" y="216" class="svg-t">供应量（十亿美元）</text>
+        <text x="20" y="246" class="svg-s">USDT</text><rect x="90" y="232" width="736" height="22" rx="5" fill="#b45309"/><text x="458" y="248" text-anchor="middle" class="svg-w">184（另一处口径 183）· 供应更大，但更不贴 1</text>
+        <text x="20" y="280" class="svg-s">USDC</text><rect x="90" y="266" width="288" height="22" rx="5" fill="#0f766e"/><text x="234" y="282" text-anchor="middle" class="svg-w">70–72 · 更贴近 1</text>
+        <text x="392" y="282" class="svg-s">其他 ≈ 48　→ 全市场约 300（2020 年还不足 1–2）</text>
+      </g>
+    </svg>
+    <figcaption><b>看图记住：</b><b>价格目标由发行人承诺，市场价格由买卖决定</b>。USDC 更稳但规模小，USDT 规模最大但波动区间更宽；前两名之后"第三名远远落后"，所以又回到少数发行人（规模经济，和微信支付/支付宝同理）。转写中价格与供应量出现多个口径（70/72、183/184），考试以课件数字为准。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">08</span>铸造—赎回闭环 &amp; 四大功能</h2>
+  <p class="lead">最关键的一步不是"能买"，而是"<b>能换回去</b>"。这正是 Q 币与稳定币的分水岭。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 340" role="img" aria-label="稳定币铸造与赎回闭环">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">用户 ⇄ 发行人 ⇄ 储备资产：闭环才构成"货币"</text>
+        <!-- nodes -->
+        <rect x="30" y="110" width="160" height="76" rx="12" fill="#eaf1ff" stroke="#c9d9f8"/>
+        <text x="110" y="140" text-anchor="middle" class="svg-t">用户 / 持有人</text><text x="110" y="162" text-anchor="middle" class="svg-s">钱包 dollars</text>
+        <rect x="370" y="110" width="160" height="76" rx="12" fill="#e6f4f1" stroke="#bfe0d9"/>
+        <text x="450" y="140" text-anchor="middle" class="svg-t">发行人</text><text x="450" y="162" text-anchor="middle" class="svg-s">Circle / Tether</text>
+        <rect x="710" y="110" width="160" height="76" rx="12" fill="#fff4e3" stroke="#efd3a5"/>
+        <text x="790" y="136" text-anchor="middle" class="svg-t">储备资产</text><text x="790" y="156" text-anchor="middle" class="svg-s">0–3 个月短期美债</text><text x="790" y="174" text-anchor="middle" class="svg-s">货币基金 / SGOV 类 ETF</text>
+        <!-- mint arrows -->
+        <path d="M192 132 L366 132" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ar5)"/>
+        <text x="279" y="122" text-anchor="middle" class="svg-n" style="fill:#0f766e">① 交 1 USD → mint 1 token</text>
+        <path d="M532 132 L706 132" stroke="#b45309" stroke-width="2.4" marker-end="url(#ar6)"/>
+        <text x="619" y="122" text-anchor="middle" class="svg-s" style="fill:#b45309">② 用美元买入合格流动储备</text>
+        <!-- redeem arrows -->
+        <path d="M366 170 L192 170" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ar7)"/>
+        <text x="279" y="190" text-anchor="middle" class="svg-n" style="fill:#2563eb">④ 赎回：1 token → 1 USD − 费用</text>
+        <path d="M706 170 L532 170" stroke="#6d3fa8" stroke-width="2.4" marker-end="url(#ar8)"/>
+        <text x="619" y="192" text-anchor="middle" class="svg-s" style="fill:#6d3fa8">③ 卖出对应储备换回现金</text>
+        <!-- short term bond note -->
+        <rect x="30" y="222" width="840" height="98" rx="11" fill="#f7fafc" stroke="#e3e9f1"/>
+        <text x="48" y="248" class="svg-n">为什么是短期美债？</text>
+        <text x="48" y="270" class="svg-s">价格几乎是一条直线、月末派息会出现小 bump；收益率约 3.1%–3.6%（课堂另处按 4% 举例）。储备利息归发行人（Circle 主要收入），不归持币人。</text>
+        <text x="48" y="292" class="svg-s">Q 币反例：1 元买 1 Q 币，但腾讯不会按 1 元兑回 → 没有第 ④ 步 → 不是货币。同理不能拿 Q 币还朋友 10 元、不能付工资。</text>
+        <text x="48" y="312" class="svg-s" style="fill:#c02828">价格目标本身不构成银行存款：银行美元是对银行的债权、走银行系统；钱包美元是代币，须「赎回」或「按市价卖出」才能变回银行钱，有费用与处理时间。</text>
+      </g>
+      <defs>
+        <marker id="ar5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#0f766e"/></marker>
+        <marker id="ar6" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b45309"/></marker>
+        <marker id="ar7" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2563eb"/></marker>
+        <marker id="ar8" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6d3fa8"/></marker>
+      </defs>
+    </svg>
+    <figcaption><b>看图记住：</b>稳定币 = "旨在让代币贴近参考值（1 美元）的产品"。<b>市价成交可能偏离 1，但向发行人赎回恒为 1:1（扣费）</b>。类似微信支付转回银行卡：超过一定额度也要收费。</figcaption>
+  </figure>
+
+  <h3>端到端四大功能</h3>
+  <div class="grid g4">
+    <div class="card"><h4>① 发行与赎回</h4><p>issue &amp; redeem，闭环的入口与出口。</p></div>
+    <div class="card"><h4>② 持有与背书</h4><p>hold &amp; backing，储备资产支撑信心。</p></div>
+    <div class="card"><h4>③ 转账与结算</h4><p>transfer &amp; settle；Q 币能转给朋友但不能用来"付账"，差别在这里。</p></div>
+    <div class="card"><h4>④ 治理与监督</h4><p>govern &amp; supervise：发行人改规则、<b>冻结活动</b>、处理故障 → 又回到中心化管理员，不同于 BTC/ETH 依赖计算/质押确认交易。</p></div>
+  </div>
+  <div class="note blue"><b>银行美元 vs 钱包美元支付路径：</b>企业持"对银行的债权"→ 先存款到银行 → 通过银行系统付款；或持稳定币代币 → 转到兼容钱包 → 对方选择<b>赎回</b>或<b>按市价卖出</b>换回银行美元。若员工工资必须从银行账户出，供应商就必须完成这一步，这通常是稳定币支付的终点。</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="num">09</span>三种锚定模型 &amp; 港币的"储备 + 算法"</h2>
+  <div class="grid g3">
+    <div class="card" style="border-color:#8fd0c5;background:#f0faf8"><h4>① 链下储备 <span class="tag t-teal">市场胜出</span></h4><p>每 1 代币备 1 美元 / 短期美债，可随时向发行人赎回。<b>这是被市场检验后留下的模型</b>，不是数学证明出来的。</p><p>FINTECH 规律：很多公司试新模型，多数失败，活下来的成为伟大公司；Fintech 不是由学术界写成的。</p></div>
+    <div class="card" style="border-color:#f0b9b9;background:#fff7f7"><h4>② 链上加密抵押 <span class="tag t-red">已失败</span></h4><p>用 BTC/ETH 作储备，抵押品价值会暴跌 → "不能叫 stablecoin，该叫 unstable coin"。与前面 ETH 抵押清算同源。</p></div>
+    <div class="card" style="border-color:#f0b9b9;background:#fff7f7"><h4>③ 算法 / 交易算法 <span class="tag t-red">已失败</span></h4><p>不靠储备，靠增发与套利机制维持价格；Terra/UST 是代表，2022 年崩盘。详见第 10 节。</p></div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 250" role="img" aria-label="港币联系汇率区间与金管局干预">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">港币 = 链下储备 + 算法（HKMA 在区间边界干预）</text>
+        <rect x="90" y="60" width="720" height="60" fill="#eef4f8"/>
+        <rect x="240" y="60" width="420" height="60" fill="#e6f4f1"/>
+        <line x1="240" y1="48" x2="240" y2="140" stroke="#0f766e" stroke-width="2.5"/>
+        <line x1="660" y1="48" x2="660" y2="140" stroke="#0f766e" stroke-width="2.5"/>
+        <text x="240" y="42" text-anchor="middle" class="svg-n" style="fill:#0f766e">7.75 下限</text>
+        <text x="660" y="42" text-anchor="middle" class="svg-n" style="fill:#0f766e">7.85 上限</text>
+        <text x="450" y="96" text-anchor="middle" class="svg-t" style="fill:#0f766e">允许区间：7.75 – 7.85 HKD/USD</text>
+        <text x="140" y="96" text-anchor="middle" class="svg-s" style="fill:#c02828">低于 7.75</text>
+        <text x="760" y="96" text-anchor="middle" class="svg-s" style="fill:#c02828">高于 7.85</text>
+        <path d="M150 150 L200 150" stroke="#2563eb" stroke-width="2" marker-end="url(#ar9)"/>
+        <text x="120" y="176" class="svg-s" style="fill:#2563eb">HKMA 卖港币、买美元 → 压低汇率</text>
+        <path d="M750 150 L700 150" stroke="#b45309" stroke-width="2" marker-end="url(#ar10)"/>
+        <text x="680" y="176" class="svg-s" style="fill:#b45309">HKMA 买港币、卖美元 → 压低汇率</text>
+        <rect x="90" y="196" width="720" height="40" rx="8" fill="#f7fafc" stroke="#e3e9f1"/>
+        <text x="450" y="221" text-anchor="middle" class="svg-s">发钞行须有足额美元储备；算法只是"第二道防线"——这一点正是算法稳定币想抄却漏掉的部分</text>
+      </g>
+      <defs><marker id="ar9" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2563eb"/></marker>
+        <marker id="ar10" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b45309"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住：</b>稳定币的三种模型里，<b>港币式"储备 + 边界干预"才稳</b>；纯算法缺了链下储备这一半，信心一失就崩。老师特别提醒：四年前讲稳定币，Terra/UST 还会被当成"获胜案例"，几年后失败——今天的 USDC/USDT 也未必是终局。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="num">10</span>失败案例：Terra/UST–Luna 死亡螺旋 &amp; SVB 危机</h2>
+
+  <h3>Terra/UST：算法锚定怎么失效</h3>
+  <p>机制：UST 跌破 1 美元 → <b>burn UST，mint 等值（1 美元）的 Luna</b>；1 美元 Luna 可换 1 UST，反向也行。交易者买入折价的 UST 去赎回套利，把价格推回 1 —— <b>前提是 Luna 保有市值与流动性</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="UST Luna 死亡螺旋循环图">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">信心一旦同时消失，锚定关系还在、美元锚却没了</text>
+        <!-- cycle nodes -->
+        <g>
+          <rect x="330" y="46" width="240" height="46" rx="10" fill="#fdecec" stroke="#f0b9b9"/><text x="450" y="75" text-anchor="middle" class="svg-n" style="fill:#c02828">UST 跌破 $1（0.98 / 0.9）</text>
+          <rect x="640" y="130" width="230" height="46" rx="10" fill="#fff4e3" stroke="#efd3a5"/><text x="755" y="159" text-anchor="middle" class="svg-s" style="fill:#b45309">burn UST、mint 更多 Luna</text>
+          <rect x="470" y="224" width="230" height="46" rx="10" fill="#fff4e3" stroke="#efd3a5"/><text x="585" y="253" text-anchor="middle" class="svg-s" style="fill:#b45309">Luna 供应膨胀 → 价格更低</text>
+          <rect x="40" y="130" width="240" height="46" rx="10" fill="#fdecec" stroke="#f0b9b9"/><text x="160" y="159" text-anchor="middle" class="svg-s" style="fill:#c02828">对 UST 与 Luna 同时失去信心</text>
+          <path d="M570 70 C680 76 750 100 755 128" fill="none" stroke="#c02828" stroke-width="2" marker-end="url(#ar11)"/>
+          <path d="M700 178 C660 210 640 230 620 246" fill="none" stroke="#c02828" stroke-width="2" marker-end="url(#ar11)"/>
+          <path d="M470 247 C340 250 220 210 175 178" fill="none" stroke="#c02828" stroke-width="2" marker-end="url(#ar11)"/>
+          <path d="M120 128 C160 80 260 52 328 66" fill="none" stroke="#c02828" stroke-width="2" marker-end="url(#ar11)"/>
+        </g>
+        <rect x="40" y="46" width="270" height="70" rx="10" fill="#f0f7f6" stroke="#bfe0d9"/>
+        <text x="56" y="70" class="svg-s">最初：1 Luna ↔ 1 UST</text><text x="56" y="92" class="svg-s">后来：10 Luna ↔ 1 UST</text>
+        <text x="56" y="110" class="svg-s" style="fill:#c02828">与美元的连接断了</text>
+        <text x="450" y="292" text-anchor="middle" class="svg-s">Redemption Spree → 波动性代币增发 → 抵押损失 / 清算 / 提现 → 经抵押、杠杆、融资链接传染</text>
+      </g>
+      <defs><marker id="ar11" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#c02828"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住：</b>"区块链标签本身承载不了这些"。UST 与 Luna 之间始终有 1:1 连接，但<b>没有与美元的连接</b>；这就是算法稳定币 2022 年失败的核心。数学里有"永远为真"，Fintech 里只有"活下来的模型"。</figcaption>
+  </figure>
+
+  <h3>SVB 危机：储备托管风险与"最终兜底人"</h3>
+  <figure>
+    <svg viewBox="0 0 900 220" role="img" aria-label="SVB危机时间线">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">2023 年 3 月：Circle 的储备放在 Silicon Valley Bank</text>
+        <line x1="60" y1="100" x2="840" y2="100" stroke="#cbd8e6" stroke-width="3"/>
+        <g><circle cx="120" cy="100" r="8" fill="#c02828"/><text x="120" y="80" text-anchor="middle" class="svg-s">SVB 挤兑</text><text x="120" y="130" text-anchor="middle" class="svg-s">33 亿储备 / 占 8%</text></g>
+        <g><circle cx="320" cy="100" r="8" fill="#b45309"/><text x="320" y="80" text-anchor="middle" class="svg-s">储备能否取出存疑</text><text x="320" y="130" text-anchor="middle" class="svg-s">→ 赎回承诺受质疑</text></g>
+        <g><circle cx="520" cy="100" r="8" fill="#b45309"/><text x="520" y="80" text-anchor="middle" class="svg-s">USDC 价格 dip</text><text x="520" y="130" text-anchor="middle" class="svg-s">大家抢着赎回</text></g>
+        <g><circle cx="700" cy="100" r="9" fill="#0f766e"/><text x="700" y="78" text-anchor="middle" class="svg-n" style="fill:#0f766e">3/12 美国当局</text><text x="700" y="130" text-anchor="middle" class="svg-s">宣布保护所有 SVB 存款人</text></g>
+        <g><circle cx="820" cy="100" r="8" fill="#2563eb"/><text x="820" y="80" text-anchor="middle" class="svg-s">3/13 可取款</text><text x="820" y="130" text-anchor="middle" class="svg-s">危机解除、价格回升</text></g>
+        <text x="450" y="172" text-anchor="middle" class="svg-s">首批声明只提"美国存款人"；中国存款人不在第一批 → 跨境投资要留意本国政府先保护本国公民</text>
+        <text x="450" y="198" text-anchor="middle" class="svg-s" style="fill:#0f766e">教学点：DeFi 没有"最终兜底人 / last backstop"；这次救场的是美国政府（美联储式干预）</text>
+      </g>
+    </svg>
+    <figcaption><b>课堂案例题：</b>你是 CFO，持 100 万 USDC，周一要付 80 万；dealer 出价 <b>0.9</b> 收 USDC 并给你"周一前可用的美元"。按 0.9 计算需卖出约 <code>800,000 ÷ 0.9 ≈ 888,889 USDC</code>。要不要等赎回？不知道（储备可能没了）；短期信贷额度是否更便宜？也不知道（需要抵押品，而抵押品价值可能下跌）。<b>危机里没有确定答案，这正是考点。</b></figcaption>
+  </figure>
+
+  <div class="note red"><b>另一则课堂新闻（转写口径）：</b>某大型交易所热钱包被盗（转写记 63 亿美元、20 分钟内，史上最大），平台暂停提币并承诺用公司资金全额赔付；BTC/ETH 被转走就没了，但 <b>USDT/USDC 被发行人标记地址、冻结并归还</b>。结论：稳定币真的很中心化，发行人能追踪地址；也再次说明需要"final backstop"。AI 辅助让网络攻击更容易，加密货币没那么安全。<span class="tag t-amber">数字以课件/新闻核实为准</span></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2><span class="num">11</span>Circle vs Tether、储备收入与政策</h2>
+  <div class="grid g2">
+    <div class="card"><h4>Circle / USDC <span class="tag t-blue">上市公司</span></h4><p>需遵守监管、披露大量信息，"加密行业的好公民"；与银行、支付基金合作连接银行美元与 USDC；分销商 <b>Coinbase</b> 需收分销费。财报电话会（11/4）后股价开盘震荡。</p></div>
+    <div class="card"><h4>Tether / USDT <span class="tag t-amber">私营公司</span></h4><p>信息披露少、监管成本低；自称 2025 年利润超 100 亿（口径远大于 Circle），供应量 183–184B 也远大于 USDC 的 72B。老师："如果我要用稳定币，我会选 USDT"（因为 USDC 太合规）。</p></div>
+  </div>
+  <p style="font-size:13.2px;color:var(--sub)">两家都要做<b>储备证明 reserve attestation</b>：聘请审计机构确认储备足额。历史上被质疑储备不足时，价格会偏离到 0.899 一类水平；转写中还出现过更低/更高的历史极值口径，考试请以课件为准。香港今年批出两张稳定币牌照的发行人、以及 HashKey / OSL 自称"香港的 Coinbase"，属于<b>分销 / 钱包 / 交易所</b>层，不是发行人。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 300" role="img" aria-label="Circle收入结构与美债持有规模对比">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">Circle 2025 年报口径（十亿美元）与"储备收入"逻辑</text>
+        <g class="svg-s"><text x="20" y="66">储备利息收入</text><text x="20" y="100">分销/运营成本</text><text x="20" y="134">支付与服务收入</text><text x="20" y="168">税前利润（约）</text></g>
+        <rect x="150" y="50" width="520" height="22" rx="5" fill="#0f766e"/><text x="410" y="66" text-anchor="middle" class="svg-w">2.6</text>
+        <rect x="150" y="84" width="332" height="22" rx="5" fill="#c02828"/><text x="316" y="100" text-anchor="middle" class="svg-w">1.66（含付给 Coinbase）</text>
+        <rect x="150" y="118" width="22" height="22" rx="5" fill="#2563eb"/><text x="182" y="134" class="svg-n">0.11</text>
+        <rect x="150" y="152" width="200" height="22" rx="5" fill="#6d3fa8"/><text x="250" y="168" text-anchor="middle" class="svg-w">≈ 1.0</text>
+        <line x1="150" y1="186" x2="860" y2="186" stroke="#e3e9f1"/>
+        <text x="20" y="212" class="svg-t">稳定币 ≈ 300B 意味着什么：短债需求 ≈ 一个"中型持有者"</text>
+        <g class="svg-s"><text x="20" y="240">日本 / 英国（万亿级）</text><text x="20" y="262">中国 ≈ 590B</text><text x="20" y="284">香港 ≈ 261B ｜ 稳定币 ≈ 300B</text></g>
+        <rect x="230" y="226" width="600" height="16" rx="4" fill="#cbd8e6"/>
+        <rect x="230" y="248" width="290" height="16" rx="4" fill="#2563eb"/>
+        <rect x="230" y="270" width="150" height="16" rx="4" fill="#0f766e"/><rect x="384" y="270" width="150" height="16" rx="4" fill="#b45309"/>
+        <text x="20" y="298" class="svg-s" style="fill:#0f766e">→ 发行稳定币就要买短期美债，规模越大越"维护美元主导地位"；这也是中国选择 CBDC 另一条路径的地缘原因</text>
+      </g>
+    </svg>
+    <figcaption><b>看图记住：</b>稳定币公司最大收入是<b>储备利息</b>，最大风险是<b>利率</b>：若美联储把利率从 ~4% 降到 2%，收入大幅缩水而成本省不掉甚至更高，利润可归零或转负 → 所以趁高利率环境 IPO、并尽快多元化业务。GENIUS Act 要求合格流动储备=短期国债/货币基金（3 个月，不是 1 年/10 年/30 年），所以发行人不能像保险公司那样随便做长期投资策略。</figcaption>
+  </figure>
+
+  <h3>政策：GENIUS Act 与 CLARITY Act</h3>
+  <div class="grid g2">
+    <div class="card"><h4>GENIUS Act <span class="tag t-teal">已生效</span></h4><ul>
+      <li>约 5 年两党工作成果，2025/6/19 签署；参议院近 70 票"近乎超级多数"，众议院票差更大；过去两年<b>唯一</b>通过的重磅两党立法。</li>
+      <li>要求<b>每发行 1 美元至少有 1 美元合格流动储备</b>，并由注册会计师事务所<b>月度</b>核查储备报告。</li>
+      <li><b>禁止发行人直接向持币人支付利息</b> → 稳定币不是投资品。</li>
+      <li>两党都支持，因为它强化美元竞争力、改善支付体系、保住美元国际地位。香港允许港元稳定币也是同理（港币已钉住美元）。</li>
+    </ul></div>
+    <div class="card"><h4>CLARITY Act <span class="tag t-amber">推进中</span></h4><ul>
+      <li>Circle CEO 在电话会上说，年底前可能重新推动，且有不少民主党领袖想做成；"Circle is purple"（紫 = 红蓝之间）——共和党中期选举失利、民主党控制参众两院后的立场表态。</li>
+      <li>拟允许"储蓄账户式"的持有收益 / 无活动也拿回报；<b>若真付息，稳定币就变成投资品</b>。</li>
+      <li>老师提示：怎么监管加密交易所是更党派化的议题，但数字美元立法不是。</li>
+    </ul></div>
+  </div>
+  <div class="note"><b>学生当场的好问题：</b>"长期低于 1 美元，为什么还要持有、不是亏钱吗？" → 老师：<b>稳定币不是投资</b>（像 Q 币，用于消费与转账），没有利息；市价卖出大多略低于 1（对方知道 1 美元另有用途），<b>1:1 来自向 Circle 赎回</b>。若 CLARITY Act 让它付息，性质才会变成投资。</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2><span class="num">12</span>课堂选择题复盘（考试同格式）</h2>
+  <p class="lead">老师明确：<b>不许用计算器、不许用电脑</b>，都是口算级。两份模拟卷与期末同格式，12/6 由 TA 讲答案。</p>
+  <div class="quiz">
+    <div class="q"><div class="qt">Q1 · 1 亿存款 / 9,000 万借出，供应商立即提 3,000 万</div>
+      <div class="qa">只有 1,000 万可用、无新存款与还款 → 选 <b>B：流动性不足，无法即时兑付</b>。逐项排除：抵押品不产生即时现金；贷款可全额收回 ≠ 信用损失；加息吸储需时间。</div>
+      <div class="qk">考点：流动性 ≠ 信用风险</div></div>
+    <div class="q"><div class="qt">Q2 · 10 亿储备、年化 3%，付分销伙伴 60% 储备收入</div>
+      <div class="qa">利息 = 1B × 3% = <b>3,000 万</b>；付掉 60% 后剩 40% = <b>1,200 万</b> → 答案 <b>C</b>。<span class="tag t-amber">转写中讲师一度口误说 330 million，随即更正为 30 million</span></div>
+      <div class="qk">考点：储备收入 − 分销成本</div></div>
+    <div class="q"><div class="qt">Q3 · 稳定币 0.98，合格交易者买 1,000 枚立刻按 1 美元赎回，费用共 5 美元</div>
+      <div class="qa">毛利 = (1 − 0.98) × 1,000 = 20；净利 = 20 − 5 = <b>15 美元</b> → 答案 <b>D</b>。这就是 SVB 式折价后的套利，套利把价格推回锚定。</div>
+      <div class="qk">考点：赎回套利与费用</div></div>
+    <div class="q"><div class="qt">Q4 · 美国公司付海外供应商：稳定币转账 1 + 换汇 8 + 赎回 4 美元 vs 银行 10 美元</div>
+      <div class="qa">稳定币合计 <b>13 &gt; 10</b>，<b>银行更便宜</b>（反直觉题）。原因：只要离开链、回到银行钱，换汇与赎回成本就上来了；钱留在链上只花 1 美元。现实中走 SWIFT 的 10 美元会远高于此，稳定币通常更便宜。</div>
+      <div class="qk">考点：成本发生在"出入链"的环节</div></div>
+    <div class="q"><div class="qt">Q5 · 100M 储备、4% 短债利率、分销与运营 2M；两年后降到 2%？</div>
+      <div class="qa">现在收入 4M − 2M = 2M 利润；降息后收入 2M，成本难降甚至更高 → 利润归零/转负。持币人<b>不拿利息</b>（GENIUS Act 禁止）。</div>
+      <div class="qk">考点：利率是稳定币公司最大风险</div></div>
+  </div>
+  <div class="note blue"><b>跨境痛点（理解 Q4 的背景）：</b>银行营业时间外、周末想转钱给美国朋友很难；香港银行账户转深圳账户极难——不能转人民币（外汇管制），转港币/美元还要回深圳向银行出示劳动合同证明资金合法来源。小国非洲/南美场景则相反：稳定币能 24/7 转账、规避本币贬值，特别有用。AI agent 未来一天做大量小额交易，也可能落在链上（Circle 在财报电话会提过这个方向）。</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2><span class="num">13</span>香港稳定币生态、中国政策与 CBDC</h2>
+
+  <figure>
+    <svg viewBox="0 0 900 230" role="img" aria-label="香港稳定币生态角色链">
+      <g font-family="sans-serif">
+        <text x="20" y="24" class="svg-t">同样的三层结构：发行人 → 分销/托管 → 客户</text>
+        <rect x="20" y="56" width="180" height="80" rx="11" fill="#eaf1ff" stroke="#c9d9f8"/>
+        <text x="110" y="86" text-anchor="middle" class="svg-t">客户</text><text x="110" y="108" text-anchor="middle" class="svg-s">持有 / 支付 / 收款</text>
+        <rect x="250" y="56" width="190" height="80" rx="11" fill="#e6f4f1" stroke="#bfe0d9"/>
+        <text x="345" y="82" text-anchor="middle" class="svg-t">持牌发行人</text><text x="345" y="103" text-anchor="middle" class="svg-s">HSBC · Anchorpoint</text><text x="345" y="121" text-anchor="middle" class="svg-s">（含渣打，港元稳定币）</text>
+        <rect x="490" y="56" width="190" height="80" rx="11" fill="#fff4e3" stroke="#efd3a5"/>
+        <text x="585" y="82" text-anchor="middle" class="svg-t">分销商 / 托管</text><text x="585" y="103" text-anchor="middle" class="svg-s">HashKey · OSL</text><text x="585" y="121" text-anchor="middle" class="svg-s">钱包、交易所、托管</text>
+        <rect x="730" y="56" width="150" height="80" rx="11" fill="#eaf1ff" stroke="#c9d9f8"/>
+        <text x="805" y="86" text-anchor="middle" class="svg-t">另一端客户</text><text x="805" y="108" text-anchor="middle" class="svg-s">收款 / 使用</text>
+        <g stroke="#8fa6bd" stroke-width="1.8" marker-end="url(#ar12)"><line x1="202" y1="96" x2="248" y2="96"/><line x1="442" y1="96" x2="488" y2="96"/><line x1="682" y1="96" x2="728" y2="96"/></g>
+        <rect x="20" y="152" width="860" height="62" rx="10" fill="#f7fafc" stroke="#e3e9f1"/>
+        <text x="36" y="176" class="svg-s">2026 年 4 月发出两张牌照：HSBC 一家尚无更新；Anchorpoint Financial（含渣打）8 月底在以太坊有限推出，面向分销商。</text>
+        <text x="36" y="198" class="svg-s">发行人只管发行，不提供钱包/分销渠道；分销商承担托管与流通 —— 与美国案例（Circle → Coinbase）同构。</text>
+      </g>
+      <defs><marker id="ar12" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8fa6bd"/></marker></defs>
+    </svg>
+    <figcaption><b>看图记住：</b>稳定币减少的是"链上交易之间回到银行钱"的需求，但用户仍依赖少数发行人、<b>储备托管方与赎回渠道</b>——所以最后又回到中心化（规模经济）。</figcaption>
+  </figure>
+
+  <h3>中国为什么走另一条路</h3>
+  <div class="grid g3">
+    <div class="card"><h4>资本流动监测</h4><p>很多国家都没有自由资本流动，只有香港、新加坡这类小型国际金融中心真正自由；中国 5 万美元换汇额度并不特殊。加密转账难监控、易被犯罪利用。</p></div>
+    <div class="card"><h4>消费者保护</h4><p>代币"看起来像受保险的银行钱"，但 Terra/USD、DAI 等失败案例很多；过去 15 年国内诈骗案也多。谁也不知道 USDC/USDT 是不是终局版本。</p></div>
+    <div class="card"><h4>货币主权</h4><p>小国用美元稳定币没问题（本币贬值）；大国不行。港币已钉住美元、没有独立货币政策，所以香港可以；内地必须走 e-CNY / CBDC。</p></div>
+  </div>
+
+  <h3>CBDC：央行数字货币</h3>
+  <div class="grid g2">
+    <div class="card"><h4>定义与分类</h4><p>官方定义：<b>央行发行的法定货币（fiat money）</b>，与私企发行的私人稳定币根本不同。<b>零售 CBDC</b>：你我用的 e-CNY，用于转账消费（现已可进银行账户、微信支付/支付宝，甚至香港银行账户，但仍需要"为什么要用它"的激励）；<b>批发 CBDC</b>：金融机构之间。</p>
+      <p>代币化存款：类似华夏代币化基金，代表商业银行货币跑在可编程基础设施上；公共基础设施减少特定摩擦，政府发行提供<b>宏观可信度</b>。</p></div>
+    <div class="card"><h4>央行为什么要探索</h4><ul>
+      <li>国内效率 / 普惠金融：<b>对中国不是主因</b>（微信支付、支付宝已无处不在）；</li>
+      <li><b>货币主权</b>：不能依赖美元稳定币；</li>
+      <li><b>跨境结算</b>：出口收的是美元、仍靠 SWIFT；CIPS 是平行系统但使用国少。俄罗斯被踢出 SWIFT 的教训 → 需要 plan A–G，CBDC 是 CIPS 之外的备选；</li>
+      <li>跨境 CBDC 需要<b>央行间双边协调</b>：e-CNY ↔ e-HKD ↔ 新加坡，即 m-CBDC / 多央行实验；稳定币跨境天然容易，CBDC 要两国签了协调才行。</li>
+    </ul></div>
+  </div>
+  <div class="note teal"><b>别混淆：</b>稳定币是<b>支付工具</b>；<b>代币化货币市场基金</b>（华夏 China AMC、SGOVUSD、iShares 三个月代币化国债 ETF）是<b>投资品</b>——每月派息/分红，不能拿来买其他商品服务，也不能当转账支付。稳定币储备利息归发行人（Circle 主要收入），不归持币人。</div>
+  <p style="font-size:13px;color:var(--sub)">讲师收尾：还有 slides 没讲完，"下周回来继续"。</p>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2><span class="num">14</span>公式 &amp; 数字速查 / 考前清单</h2>
+  <h3>必背公式</h3>
+  <div class="formula">
+最大可借 = 抵押价值 × Max LTV(60%)　<span class="hl">30,000 × 0.6 = 18,000</span>
+HF = 抵押价值 × 清算阈值(80%) ÷ 债务　<span class="hl">HF &lt; 1 → 清算</span>
+清算人获得抵押品 = 代还额 × (1 + bonus) ÷ 抵押品价格　<span class="hl">6,000×1.05÷1,800 = 3.5 ETH</span>
+利用率 U = 借出额 ÷ 总存款　<span class="hl">600,000 ÷ 1,000,000 = 60%</span>
+供应商收益率 = 借出额 × 借款利率 × (1 − 储备因子) ÷ 总存款　<span class="hl">600,000×5%×90%÷1,000,000 = 2.7%</span>
+赎回套利净利 = (1 − 市价) × 数量 − 费用　<span class="hl">(1−0.98)×1,000 − 5 = 15</span>
+  </div>
+
+  <h3>数字速查表</h3>
+  <table>
+    <tr><th>项目</th><th>数值</th><th>出现语境</th></tr>
+    <tr><td>Alex 初始仓位</td><td><code>10 ETH × $3,000 = $30,000</code>；想借 <code>15,000 USDC</code></td><td>两种方案对比</td></tr>
+    <tr><td>Max LTV / 清算阈值</td><td><code>60%</code> → 18,000 上限；<code>80%</code> → HF 公式</td><td>Aave 参数</td></tr>
+    <tr><td>HF 三个点位</td><td><code>1.60 → 1.067 → 0.96</code>（价格 3000 → 2000 → 1800）</td><td>清算触发</td></tr>
+    <tr><td>清算后</td><td><code>6.5 ETH / 9,000 USDC / HF 1.04</code>；奖金 <code>300 = 5%</code></td><td>第二清算人</td></tr>
+    <tr><td>池子收益</td><td><code>1M 存 / 600k 借 / 5% / 10% 储备因子 → 2.7%</code>；国库 3,000</td><td>供应商回报</td></tr>
+    <tr><td>稳定币规模</td><td>总 <code>≈300B</code>；USDT <code>183–184B</code>、USDC <code>70–72B</code>、其他 <code>≈48B</code></td><td>市场规模（2020 年 &lt;1–2B）</td></tr>
+    <tr><td>价格带</td><td>USDC <code>0.9994</code>，24h 约 <code>0.99975–1.00025</code>；USDT 可到 <code>0.998 / 1.003</code></td><td>目标 ≠ 市价</td></tr>
+    <tr><td>短期美债收益率</td><td><code>3.1%–3.6%</code>（举例按 4%；降息情景 2%）</td><td>发行人收入与利率风险</td></tr>
+    <tr><td>Circle 2025 年报</td><td>储备收入 <code>2.6B</code>／分销成本 <code>1.66B</code>／其他 <code>0.11B</code>／税前 <code>≈1B</code></td><td>收入结构</td></tr>
+    <tr><td>SVB 危机</td><td>Circle <code>3.3B</code> 在 SVB，占储备 <code>8%</code>；3/12 宣布保护、3/13 可取款</td><td>2023 年 3 月</td></tr>
+    <tr><td>GENIUS Act</td><td><code>2025/6/19</code> 签署；1:1 合格流动储备、月度核查、禁直接付息</td><td>美国监管</td></tr>
+    <tr><td>港币区间</td><td><code>7.75 – 7.85 HKD/USD</code></td><td>储备 + 算法类比</td></tr>
+  </table>
+
+  <h3>一页纸考前清单</h3>
+  <div class="grid g2">
+    <div class="card"><h4>概念辨析</h4><ul>
+      <li>CeFi 有中央裁判 / DeFi 没有；但治理代币与发行人让 DeFi"没那么去中心化"。</li>
+      <li><b>价格目标 ≠ 银行存款</b>；<b>赎回 ≠ 市价卖出</b>（前者 1:1 扣费，后者接近但不等于 1）。</li>
+      <li><b>流动性不足 ≠ 信用损失</b>；<b>ETF/代币化基金 ≠ 稳定币</b>（投资 vs 支付）。</li>
+      <li><b>稳定币不是投资</b>：无利息（GENIUS 禁止），CLARITY 若付息才变投资。</li>
+      <li>CBDC 是央行法定货币；零售 / 批发；靠央行双边协调做跨境。</li>
+    </ul></div>
+    <div class="card"><h4>交卷前检查（呼应老师要求）</h4><ul>
+      <li>所有数字、公司名真实且<b>标注来源</b>；不要用 AI 生成的假数。</li>
+      <li>报告按四问框架、指定格式；Zoom 链接无密码、放第一页。</li>
+      <li>12/13 前问完考试问题；模拟卷在 12/6 前做完；考试 12/17、无计算器。</li>
+      <li>图上凡是转写中多个口径并存的数字（70/72、183/184、财报意外幅度、被盗金额等），<b>以课件与 Yahoo Finance 为准</b>。</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="footer">Week 9 复习页 · 依据课堂录音转写整理 · 全部图示由内嵌 SVG 代码绘制 · 数字口径请以课件/官方来源复核</div>
+
+<script>
+// 目录滚动高亮
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY+130,idx=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+// Health Factor 交互计算器
+(function(){
+  var px=document.getElementById('px'),qty=document.getElementById('qty'),debt=document.getElementById('debt');
+  var pxv=document.getElementById('pxv'),qtyv=document.getElementById('qtyv'),debtv=document.getElementById('debtv');
+  var hf=document.getElementById('hf'),msg=document.getElementById('hfmsg');
+  function fmt(n){return n.toLocaleString('en-US')}
+  function calc(){
+    var p=+px.value,q=+qty.value,d=+debt.value;
+    var col=q*p*0.8, v=col/d, ltv=d/(q*p);
+    pxv.textContent='$'+fmt(p);qtyv.textContent=q+' ETH';debtv.textContent=fmt(d);
+    hf.textContent=v.toFixed(3);hf.className='big';
+    if(v<1){hf.classList.add('bad');msg.innerHTML='<b>HF &lt; 1 → 池子清算抵押品</b>。当前 LTV = '+(ltv*100).toFixed(1)+'%（Max LTV 60%）。';}
+    else if(v<1.1){hf.classList.add('warn');msg.innerHTML='接近清算线，ETH 再跌一点就会跌破 1。当前 LTV = '+(ltv*100).toFixed(1)+'%。';}
+    else{msg.innerHTML='HF &gt; 1，仓位安全（阈值 80%，Max LTV 60%）。当前 LTV = '+(ltv*100).toFixed(1)+'%。';}
+  }
+  [px,qty,debt].forEach(function(e){e.addEventListener('input',calc)});calc();
+})();
+</script>
+</body>
+</html>

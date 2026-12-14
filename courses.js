@@ -126,5 +126,54 @@ const courses = [
   }
 ] },
   { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", room: "4307", venue: "4307 Teaching Studio (Computer Lab)", building: "Li Dak Sum Yip Yio Chin A Bldg", seat: "0050", art: "analysis", lessons: [] },
-  { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "0179", art: "finance", lessons: [] }
+  { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "0179", art: "finance", lessons: [
+  {
+    "title": "Week 1　AI in Finance · 第 1 讲",
+    "file": "materials/EF5560/week1.html"
+  },
+  {
+    "title": "Week 2　收益可预测性与样本外设计",
+    "file": "materials/EF5560/week2.html"
+  },
+  {
+    "title": "Week 3　股票收益预测",
+    "file": "materials/EF5560/week3.html"
+  },
+  {
+    "title": "Week 4　机器学习与市场预测",
+    "file": "materials/EF5560/week4.html"
+  },
+  {
+    "title": "Week 5　Alpha 与 Beta",
+    "file": "materials/EF5560/week5.html"
+  },
+  {
+    "title": "Week 6　区块链贸易金融与去中心化困境",
+    "file": "materials/EF5560/week6.html"
+  },
+  {
+    "title": "Week 7　加密货币下行与企业",
+    "file": "materials/EF5560/week7.html"
+  },
+  {
+    "title": "Week 8　DeFi、NFT 与资产代币化",
+    "file": "materials/EF5560/week8.html"
+  },
+  {
+    "title": "Week 9　DeFi 借贷与稳定币",
+    "file": "materials/EF5560/week9.html"
+  },
+  {
+    "title": "Week 10　CBDC、稳定币与支付系统",
+    "file": "materials/EF5560/week10.html"
+  },
+  {
+    "title": "Week 11　金融科技期末复习",
+    "file": "materials/EF5560/week11.html"
+  },
+  {
+    "title": "Week 12　借贷、智能投顾与安全",
+    "file": "materials/EF5560/week12.html"
+  }
+] }
 ];

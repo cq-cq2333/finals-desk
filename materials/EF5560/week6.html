@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 6 复习页｜区块链贸易金融与去中心化困境</title>
+<style>
+:root{
+  --bg:#f3f7fa; --card:#ffffff; --ink:#152b40; --muted:#5d7387; --line:#dce6ee;
+  --teal:#0d7d84; --teal-l:#e2f2f2; --teal-d:#0a5f65;
+  --orange:#d17a29; --orange-l:#fdf1e1; --red:#bd4640; --red-l:#fbeceb;
+  --navy:#0e2942; --shadow:0 4px 22px rgba(16,44,70,.07);
+}
+body.dark{
+  --bg:#0c1a28; --card:#132639; --ink:#e7f0f7; --muted:#9bb0c2; --line:#294158;
+  --teal:#4fc4c8; --teal-l:#123b43; --teal-d:#7adfe1;
+  --orange:#efab60; --orange-l:#3d2c18; --red:#f08a83; --red-l:#3b2022;
+  --navy:#081421; --shadow:0 4px 22px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#13445c 60%,var(--teal-d) 100%);color:#fff;padding:52px 0 44px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 50px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:#9fd8dc;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:36px;line-height:1.3;margin:0 0 14px;font-weight:700;letter-spacing:.5px}
+.sub{color:#c9dfe8;font-size:16px;max-width:760px;margin:0 0 22px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:12.5px;color:#e5f3f6}
+#themeBtn{position:absolute;right:24px;top:26px;z-index:3;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+#themeBtn:hover{background:rgba(255,255,255,.22)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(16,44,70,.05)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;padding:13px 13px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--teal)}
+nav a.on{color:var(--teal);border-bottom-color:var(--teal);font-weight:700}
+
+/* ---------- layout ---------- */
+main{padding:34px 0 70px}
+section{margin-bottom:52px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.sec-num{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--teal);background:var(--teal-l);border-radius:6px;padding:3px 10px}
+h2{font-size:23px;margin:0;letter-spacing:.4px}
+.sec-en{font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin-left:auto}
+h3{font-size:17px;margin:26px 0 10px;color:var(--teal-d)}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:28px}}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+b,strong{color:var(--teal-d)}
+body.dark b,body.dark strong{color:var(--teal)}
+.hl{background:linear-gradient(transparent 62%,var(--orange-l) 62%);font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:6px;background:var(--teal-l);color:var(--teal-d);margin-right:6px;font-weight:600}
+body.dark .tag{color:var(--teal)}
+.tag.o{background:var(--orange-l);color:var(--orange)}
+.tag.r{background:var(--red-l);color:var(--red)}
+.note{border-left:4px solid var(--orange);background:var(--orange-l);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px}
+.warn{border-left:4px solid var(--red);background:var(--red-l);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px}
+.takeaway{border-left:4px solid var(--teal);background:var(--teal-l);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px}
+
+/* ---------- figure ---------- */
+figure{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-top:6px}
+figcaption b{color:var(--teal-d)}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .box-t{fill:var(--teal-l);stroke:var(--teal);stroke-width:1.5}
+svg .box-o{fill:var(--orange-l);stroke:var(--orange);stroke-width:1.5}
+svg .box-r{fill:var(--red-l);stroke:var(--red);stroke-width:1.5}
+svg .box-n{fill:var(--navy);stroke:var(--navy);stroke-width:1.5}
+svg .t{fill:var(--ink);font-size:14px;font-family:inherit;font-weight:600}
+svg .tb{fill:var(--ink);font-size:15px;font-family:inherit;font-weight:700}
+svg .ts{fill:var(--muted);font-size:11.5px;font-family:inherit}
+svg .tw{fill:#fff;font-size:14px;font-family:inherit;font-weight:700}
+svg .tws{fill:#cfe6ec;font-size:11.5px;font-family:inherit}
+svg .tt{fill:var(--teal-d);font-size:13px;font-family:inherit;font-weight:700}
+svg .to{fill:var(--orange);font-size:13px;font-family:inherit;font-weight:700}
+svg .tr{fill:var(--red);font-size:13px;font-family:inherit;font-weight:700}
+svg .arr{stroke:var(--teal);stroke-width:2;fill:none}
+svg .arr-o{stroke:var(--orange);stroke-width:2;fill:none;stroke-dasharray:5 4}
+svg .arr-r{stroke:var(--red);stroke-width:2;fill:none;stroke-dasharray:5 4}
+svg .dash{stroke:var(--line);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+svg [data-tip]{cursor:help}
+svg [data-tip]:hover{filter:brightness(.94)}
+#tip{position:fixed;z-index:99;pointer-events:none;display:none;max-width:280px;background:var(--navy);color:#fff;font-size:12.5px;line-height:1.6;padding:9px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600;font-size:13px}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--teal-l)}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal-d);white-space:nowrap}
+body.dark td.num{color:var(--teal)}
+
+/* ---------- interactive ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button.btn{font-family:inherit;font-size:13.5px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:8px;padding:7px 15px;cursor:pointer}
+button.btn:hover{opacity:.88}
+button.btn.ghost{background:transparent;color:var(--teal)}
+button.btn.warn{background:transparent;border-color:var(--orange);color:var(--orange)}
+input[type=text]{font-family:inherit;font-size:14px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:130px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat div{flex:1 1 150px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.stat span{display:block;font-size:11.5px;color:var(--muted)}
+.stat strong{font-size:19px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+body.dark .stat strong{color:var(--teal)}
+.badge-ok{color:var(--teal);font-weight:700}
+.badge-no{color:var(--red);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;color:var(--teal-d);font-size:15px}
+body.dark summary{color:var(--teal)}
+details[open] summary{margin-bottom:10px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.answer{background:var(--teal-l);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <button id="themeBtn">切换深色模式</button>
+  <div class="wrap">
+    <div class="kicker">Week 6 · Fintech 下半场 · 课堂录音整理</div>
+    <h1>区块链贸易金融与「去中心化」困境</h1>
+    <p class="sub">从「为什么需要金融服务」出发，走到共享账本、哈希与签名，再落到出口应收账款融资与航运网络的失败案例。核心只有一句话：<b style="color:#ffd8a8">中国用区块链要的是「不可篡改的共享历史」，而西方叙事追求「去中心化」；后者在真实商业里最难成立。</b></p>
+    <div class="chips">
+      <span class="chip">三大金融功能：Payment / Lending / Investment</span>
+      <span class="chip">Shared history · Hash · Signature</span>
+      <span class="chip">SAFE 跨境金融服务平台</span>
+      <span class="chip">商业可行性 Benefit &gt; Cost</span>
+      <span class="chip">短答题不超过 3 行</span>
+    </div>
+  </div>
+</header>
+
+<nav id="topnav"><div class="wrap">
+  <a href="#map" class="on">知识地图</a>
+  <a href="#s1">01 金融为何存在</a>
+  <a href="#s2">02 技术改了什么</a>
+  <a href="#s3">03 区块链机理</a>
+  <a href="#s4">04 贸易金融</a>
+  <a href="#s5">05 中国式应用</a>
+  <a href="#s6">06 去中心化困境</a>
+  <a href="#s7">07 可编程与算账</a>
+  <a href="#s8">08 考点速查</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ 知识地图 ============ -->
+<section id="map">
+  <div class="sec-head"><span class="sec-num">MAP</span><h2>整堂课的逻辑链</h2><span class="sec-en">From demand to dilemma</span></div>
+  <div class="card">
+    <p>教授反复强调：判断任何一家 Fintech 公司，第一件事是问 <span class="hl">需求从哪里来（what is the demand）</span>。本讲也照这个顺序展开——先有金融服务的成本，才有技术；先有账本，才有共享账本；先有共享账本解决了贸易融资，才反衬出「没人能强制大家加入」的去中心化困境。</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 1000 210" role="img" aria-label="课程逻辑链流程图">
+      <g data-tip="淘宝商家要收款、付供应商、发工资、管闲置现金——这就是金融服务的原初需求。">
+        <rect class="box-t" x="8" y="55" width="140" height="76" rx="10"/>
+        <text class="t" x="78" y="86" text-anchor="middle">真实商业场景</text>
+        <text class="ts" x="78" y="108" text-anchor="middle">商家 / 账期 / 现金</text>
+      </g>
+      <g data-tip="支付、借贷、投资；贵在信息核验、人工处理、跨机构记录比对。">
+        <rect class="box" x="180" y="55" width="140" height="76" rx="10"/>
+        <text class="t" x="250" y="86" text-anchor="middle">三大金融功能</text>
+        <text class="ts" x="250" y="108" text-anchor="middle">成本高在哪</text>
+      </g>
+      <g data-tip="数据模型、自动化（digitization→LLM→agent）、互联系统减少重复核验。">
+        <rect class="box" x="352" y="55" width="140" height="76" rx="10"/>
+        <text class="t" x="422" y="86" text-anchor="middle">技术三路径</text>
+        <text class="ts" x="422" y="108" text-anchor="middle">Fintech 分层</text>
+      </g>
+      <g data-tip="ledger + hash + private/public key + 共识激励；产出 shared history。">
+        <rect class="box-t" x="524" y="55" width="140" height="76" rx="10"/>
+        <text class="t" x="594" y="86" text-anchor="middle">共享账本</text>
+        <text class="ts" x="594" y="108" text-anchor="middle">不可篡改 / 可验证</text>
+      </g>
+      <g data-tip="出口商今天发货、60 天后收款；银行看应收账款放贷，需防重复融资。">
+        <rect class="box-o" x="696" y="55" width="140" height="76" rx="10"/>
+        <text class="t" x="766" y="86" text-anchor="middle">贸易金融</text>
+        <text class="ts" x="766" y="108" text-anchor="middle">SAFE · 应收账款</text>
+      </g>
+      <g data-tip="航运信息共享网络无中央强制、各方自担接入成本、商业数据敏感，2022 停运。">
+        <rect class="box-r" x="868" y="55" width="124" height="76" rx="10"/>
+        <text class="t" x="930" y="86" text-anchor="middle">去中心化困境</text>
+        <text class="ts" x="930" y="108" text-anchor="middle">没人必须加入</text>
+      </g>
+      <path class="arr" d="M148 93 H178" marker-end="url(#arrow)"/>
+      <path class="arr" d="M320 93 H350" marker-end="url(#arrow)"/>
+      <path class="arr" d="M492 93 H522" marker-end="url(#arrow)"/>
+      <path class="arr" d="M664 93 H694" marker-end="url(#arrow)"/>
+      <path class="arr" d="M836 93 H866" marker-end="url(#arrow)"/>
+      <text class="ts" x="8" y="172">有中央机构（SAFE / 政府）→ 能强制参与 → 共享账本成立</text>
+      <text class="ts" x="560" y="172">无中央机构 → 参与取决于别人是否也参与 → 商业可行性不成立</text>
+      <path class="dash" d="M8 182 H524"/><path class="arr-r" d="M524 182 H992"/>
+    </svg>
+    <figcaption><b>读图：</b>绿色是「成立」的一侧，红色是「困境」的一侧；分水岭不是技术，而是<b>有没有一个可信的中央组织能强制或激励所有人加入</b>。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>金融为什么存在，又为什么贵</h2><span class="sec-en">Why financial service is costly</span></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">三大功能</h3>
+      <ul>
+        <li><b>Payment 支付</b>：消费者付款、商家收款、商家与平台结算。教授称「the first most important financial service」。</li>
+        <li><b>Lending 借贷</b>：今天要付供应商和员工，60/90 天后才收回货款 → 拿 <b>receivable（应收账款）</b> 向银行借营运资金。</li>
+        <li><b>Investment / Cash management</b>：闲置现金买短期国债（美国）或银行理财（中国），保证月底发得出工资。</li>
+      </ul>
+      <div class="note">前五讲都在讲投资，但教授提醒：<b>投资业相对很小</b>，金融业的大头其实是 payment 与 lending。这也是本讲的重心。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Fintech 是什么（教授口径）</h3>
+      <p>「Fintech / technological finance（科技金融）」<span class="hl">不是学术界定义的词，是从业者定义的</span>：把新技术加进金融服务、试图改善这三大功能，就叫 Fintech。中国现在更常说「科技金融」，两者差别教授直言「I don't know」。</p>
+      <p>课程安排说明：Fintech 本该占一整个学期，AI in finance 也该单独一学期；被压缩进一门课，所以<b>全部只是 brief introduction</b>。没有合适教材，讲义由教授自己逐年做，课程以「公司案例」而非模型串联。</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="三大金融功能与三类成本">
+      <text class="tb" x="20" y="26">需求侧：一个淘宝商家</text>
+      <text class="tb" x="560" y="26">供给侧：为什么这些服务很贵</text>
+      <g data-tip="Payment：收客户钱、给平台结算；FPS 只做通道，仍依赖商业银行账户。">
+        <rect class="box-t" x="20" y="42" width="210" height="62" rx="10"/>
+        <text class="t" x="125" y="68" text-anchor="middle">① Payment 支付</text>
+        <text class="ts" x="125" y="88" text-anchor="middle">收款 / 付款 / 平台结算</text>
+      </g>
+      <g data-tip="Lending：应收账款融资、营运资金缺口；无抵押需核验真实经营。">
+        <rect class="box-o" x="20" y="118" width="210" height="62" rx="10"/>
+        <text class="t" x="125" y="144" text-anchor="middle">② Lending 借贷</text>
+        <text class="ts" x="125" y="164" text-anchor="middle">receivable / working capital</text>
+      </g>
+      <g data-tip="Investment：现金管理，美国买短期国债、中国买理财产品。">
+        <rect class="box" x="20" y="194" width="210" height="62" rx="10"/>
+        <text class="t" x="125" y="220" text-anchor="middle">③ Investment 投资</text>
+        <text class="ts" x="125" y="240" text-anchor="middle">现金管理 / 理财</text>
+      </g>
+      <path class="arr" d="M230 73 H300"/><path class="arr" d="M230 149 H300"/><path class="arr" d="M230 225 H300"/>
+      <g data-tip="银行要核验：是否真实经营、销售能否支撑还款、抵押物是否属于本人且未二次抵押。">
+        <rect class="box" x="300" y="42" width="200" height="62" rx="10"/>
+        <text class="t" x="400" y="68" text-anchor="middle">信息核验 Verification</text>
+        <text class="ts" x="400" y="88" text-anchor="middle">专业团队判断真实业务</text>
+      </g>
+      <g data-tip="雇大量员工处理单据、客服电话、人工 review；呼叫中心成本会转嫁到服务费。">
+        <rect class="box" x="300" y="118" width="200" height="62" rx="10"/>
+        <text class="t" x="400" y="144" text-anchor="middle">人工处理 Processing</text>
+        <text class="ts" x="400" y="164" text-anchor="middle">单据 / 客服 / human review</text>
+      </g>
+      <g data-tip="店铺、支付机构、银行之间要互相比对记录是否一致，这就是 coordination。">
+        <rect class="box" x="300" y="194" width="200" height="62" rx="10"/>
+        <text class="t" x="400" y="220" text-anchor="middle">跨机构协调 Coordination</text>
+        <text class="ts" x="400" y="240" text-anchor="middle">record comparison / match</text>
+      </g>
+      <path class="arr-o" d="M500 73 H548"/><path class="arr-o" d="M500 149 H548"/><path class="arr-o" d="M500 225 H548"/>
+      <rect class="box-n" x="548" y="42" width="170" height="214" rx="12"/>
+      <text class="tw" x="633" y="112" text-anchor="middle">成本高</text>
+      <text class="tws" x="633" y="140" text-anchor="middle">整个金融行业</text>
+      <text class="tws" x="633" y="160" text-anchor="middle">都在为这些</text>
+      <text class="tws" x="633" y="180" text-anchor="middle">核验与协调</text>
+      <text class="tws" x="633" y="200" text-anchor="middle">工作付费</text>
+      <g data-tip="Fintech 就是给这三大功能加技术组件，让 benefit 大于 cost。">
+        <rect class="box-t" x="760" y="96" width="220" height="106" rx="12"/>
+        <text class="t" x="870" y="130" text-anchor="middle">Fintech = 技术组件</text>
+        <text class="ts" x="870" y="154" text-anchor="middle">改善三大功能</text>
+        <text class="ts" x="870" y="176" text-anchor="middle">前提：Benefit &gt; Cost</text>
+      </g>
+      <path class="arr" d="M718 149 H758" marker-end="url(#arrow)"/>
+      <text class="ts" x="760" y="240">消费者得到：更快的服务（quicker service）或更低的费用（lower fees）</text>
+    </svg>
+    <figcaption><b>图 1：</b>左边是需求，中间三类成本是「为什么贵」的答案，右边是 Fintech 的切入点。<b>后面所有区块链应用，本质上都在削减「信息核验」与「跨机构协调」这两块成本。</b></figcaption>
+  </figure>
+
+  <div class="takeaway"><b>一句话记忆：</b>金融服务贵，不是因为钱本身贵，而是因为<b>「证明这件事是真的」很贵</b>——证明你在真实经营、证明房子没被抵押两次、证明这张发票没在别家银行借过钱。</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>技术到底改了什么 + Fintech 分层蛋糕</h2><span class="sec-en">Data · Automation · Connected systems</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 250" role="img" aria-label="技术改变金融的三条路径">
+      <g data-tip="过去 10–15 年大数据支持信贷决策：贷给谁、违约概率、该收多少利率——不同的人拿到不同利率。">
+        <rect class="box-t" x="20" y="30" width="300" height="180" rx="12"/>
+        <text class="tb" x="170" y="62" text-anchor="middle">① 数据与模型</text>
+        <text class="ts" x="170" y="88" text-anchor="middle">big data / data analytics</text>
+        <line class="dash" x1="45" y1="102" x2="295" y2="102"/>
+        <text class="t" x="170" y="128" text-anchor="middle">谁借了能还？违约率？</text>
+        <text class="t" x="170" y="152" text-anchor="middle">该收多少利率？</text>
+        <text class="ts" x="170" y="184" text-anchor="middle">→ 差异化定价</text>
+      </g>
+      <g data-tip="digitization（约 20–25 年前起）→ LLM → agents；AI 客服甚至 AI 对 AI 谈退款。">
+        <rect class="box-o" x="350" y="30" width="300" height="180" rx="12"/>
+        <text class="tb" x="500" y="62" text-anchor="middle">② 自动化</text>
+        <text class="ts" x="500" y="88" text-anchor="middle">digitization → LLM → agent</text>
+        <line class="dash" x1="375" y1="102" x2="625" y2="102"/>
+        <text class="t" x="500" y="128" text-anchor="middle">减少 manual work</text>
+        <text class="ts" x="500" y="152" text-anchor="middle">例：用 AI 与电商客服谈 refund</text>
+        <text class="ts" x="500" y="184" text-anchor="middle">「AI talk to AI, this is fun」</text>
+      </g>
+      <g data-tip="西方多 App/多系统，连接两个系统需大量核验；中国靠微信、支付宝等 mega app，重复核验被内部化。">
+        <rect class="box" x="680" y="30" width="300" height="180" rx="12"/>
+        <text class="tb" x="830" y="62" text-anchor="middle">③ 互联系统</text>
+        <text class="ts" x="830" y="88" text-anchor="middle">connected systems</text>
+        <line class="dash" x1="705" y1="102" x2="955" y2="102"/>
+        <text class="t" x="830" y="128" text-anchor="middle">减少 repeated check</text>
+        <text class="ts" x="830" y="152" text-anchor="middle">美 / 欧尤其需要；中国靠大平台</text>
+        <text class="ts" x="830" y="184" text-anchor="middle">→ 本讲区块链属于这一条</text>
+      </g>
+      <path class="dash" d="M20 230 H980"/>
+      <text class="ts" x="20" y="246">共同结果：quicker service / lower fees；但服务提供方要付出成本，只有 benefit &gt; cost 时才会真正被采用</text>
+    </svg>
+    <figcaption><b>图 2：</b>三条技术路径。<b>区块链属于第 ③ 条</b>——它不是造新钱，而是让多个机构共享一份记录、少做重复核验。</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Fintech 分层蛋糕">
+      <text class="tb" x="20" y="26">「Fintech Cake」——类比黄仁勋的 AI 蛋糕</text>
+      <g data-tip="客户层：大多数人用手机完成 payment / lending / investment。">
+        <polygon class="box-n" points="170,50 830,50 790,102 210,102"/>
+        <text class="tw" x="500" y="82" text-anchor="middle">① 客户层 Customer：手机上的一切</text>
+      </g>
+      <g data-tip="App 界面层：Alipay / WeChat Pay / Futu 等，让你访问不同功能与选项。">
+        <polygon class="box-t" points="210,108 790,108 752,160 248,160"/>
+        <text class="t" x="500" y="140" text-anchor="middle">② App 界面层：Alipay / WeChat Pay / Futu</text>
+      </g>
+      <g data-tip="基础设施层：payments & data。香港 FPS 只提供通道，仍依赖商业银行账户网络，已扩展至东南亚。">
+        <polygon class="box" points="248,166 752,166 714,218 286,218"/>
+        <text class="t" x="500" y="198" text-anchor="middle">③ 基础设施层：Payments &amp; Data（FPS 等）</text>
+      </g>
+      <g data-tip="底层治理与风险：监管、合规、网络安全；也是当下最重要的就业方向。">
+        <polygon class="box-o" points="286,224 714,224 676,276 324,276"/>
+        <text class="t" x="500" y="256" text-anchor="middle">④ 底层：Governance &amp; Risk（合规 / 监管 / 风控）</text>
+      </g>
+      <text class="ts" x="690" y="76">消费者</text>
+      <text class="ts" x="690" y="134">平台公司</text>
+      <text class="ts" x="690" y="192">通道与数据</text>
+      <text class="ts" x="690" y="250">规则与安全</text>
+    </svg>
+    <figcaption><b>图 3：</b>教授用四层蛋糕理解 Fintech 产品。<b>越往下越「重」、越受监管</b>；本讲的贸易金融平台横跨第 ③ 与第 ④ 层。</figcaption>
+  </figure>
+
+  <div class="card">
+    <h3 style="margin-top:0">后续课次与考核形式（会影响复习优先级）</h3>
+    <ul>
+      <li>Class 7：钱包与加密借贷、区块链/加密案例；Class 8–9：稳定币、CBDC / e-CNY；Class 10：支付系统（Alipay、Stripe）、嵌入式金融、借贷与众筹；Class 12：智能投顾（robo advising，教授认为已不流行）。</li>
+      <li>今年改为<b>自己录视频做 presentation</b>（教授提到 AI 也会检测视频）；不想要 paper questions。</li>
+      <li>Final project 四问：<span class="hl">需求从哪来 → 什么公司能活下来、在做什么 → 未来几年财务预测 → 值不值得投资</span>。教授特别想看到他不知道的新公司，尤其是 <b>cybersecurity / regtech</b> 公司。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>区块链机理：账本、哈希、签名、共识</h2><span class="sec-en">Ledger · Hash · Signature · Consensus</span></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">关键词：Shared history</h3>
+      <p><b>Ledger（账本）</b>记录 balances（余额）、ownership（所有权）、obligations（债务/义务）。银行与企业各自记账；上市公司披露的财报主要也是账本。</p>
+      <p>区块链 = <span class="hl">把成批记录链接起来，用约定规则维护一份 shared history（共享历史）</span>。教授强调：这是「为什么要用区块链」的答案。中国应用最看重的就是 <b>share history + 不可篡改（unamendable）</b>，而不是去中心化——「decentralization 是西方哲学」。</p>
+      <p><b>谁可读写？</b>银行场景多为 <b>permissioned network（许可网络）</b>：只有获批机构能参与、能看见「谁拿这张应收账款向哪家银行借了钱」，属于 restricted assets。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">哈希与签名分别证明什么</h3>
+      <p><b>Hash 是数字指纹（fingerprint），不只是密码</b>：消息一旦改动（Alice pays Bob 1 token → 10 tokens），哈希就变，旧签名立刻失效。</p>
+      <p><b>签名 = 授权证明</b>：Alice 用 private key 对消息哈希签名，Bob 用 Alice 的 public key 验证。但这<b>只证明授权与消息为真</b>，还要第二步：<b>网络检查 available funds</b>，交易才会被纳入区块。</p>
+      <div class="warn"><b>易错点：</b>「签名验证通过」≠「可以付款」。余额检查是独立的一步，双花攻击正是在这一步被拦下。</div>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 230" role="img" aria-label="一笔链上交易的四个步骤">
+      <text class="tb" x="20" y="26">一笔交易从签名到入块：Alice pays Bob 1 token</text>
+      <g data-tip="Alice 用私钥对 Message A 的哈希签名；Bob 用 Alice 公钥验证。">
+        <rect class="box-t" x="20" y="46" width="215" height="112" rx="10"/>
+        <text class="t" x="127" y="76" text-anchor="middle">① Sign &amp; Verify</text>
+        <text class="ts" x="127" y="100" text-anchor="middle">私钥签名 / 公钥验证</text>
+        <text class="ts" x="127" y="122" text-anchor="middle">证明 authorization + 消息为真</text>
+        <text class="ts" x="127" y="142" text-anchor="middle">（哈希改动 → 签名失效）</text>
+      </g>
+      <g data-tip="钱包如 HashKey、Coinbase 提交付款指令到网络。">
+        <rect class="box" x="265" y="46" width="205" height="112" rx="10"/>
+        <text class="t" x="367" y="76" text-anchor="middle">② Submit</text>
+        <text class="ts" x="367" y="100" text-anchor="middle">Alice 用钱包提交指令</text>
+        <text class="ts" x="367" y="122" text-anchor="middle">HashKey / Coinbase</text>
+        <text class="ts" x="367" y="142" text-anchor="middle">向网络 sign and submit</text>
+      </g>
+      <g data-tip="去中心化网络做授权检查与可用余额检查；靠共识与经济激励让众人愿意维护网络。">
+        <rect class="box-o" x="500" y="46" width="215" height="112" rx="10"/>
+        <text class="t" x="607" y="76" text-anchor="middle">③ Network Checks</text>
+        <text class="ts" x="607" y="100" text-anchor="middle">授权 + 可用资金</text>
+        <text class="ts" x="607" y="122" text-anchor="middle">consensus &amp; economic incentive</text>
+        <text class="ts" x="607" y="142" text-anchor="middle">人人可成为网络，靠激励工作</text>
+      </g>
+      <g data-tip="区块 100/101/102 依次引用前一块哈希；每笔交易加一个块。">
+        <rect class="box-t" x="745" y="46" width="235" height="112" rx="10"/>
+        <text class="t" x="862" y="76" text-anchor="middle">④ Include in Block</text>
+        <text class="ts" x="862" y="100" text-anchor="middle">Block 100 → 101 → 102</text>
+        <text class="ts" x="862" y="122" text-anchor="middle">引用前块哈希 + 本笔签名</text>
+        <text class="ts" x="862" y="142" text-anchor="middle">历史难以改写（reorganization risk↓）</text>
+      </g>
+      <path class="arr" d="M235 102 H263" marker-end="url(#arrow)"/>
+      <path class="arr" d="M470 102 H498" marker-end="url(#arrow)"/>
+      <path class="arr" d="M715 102 H743" marker-end="url(#arrow)"/>
+      <text class="ts" x="20" y="190">对照：Alipay / WeChat Pay 由公司（中心化系统）核验；此处由网络核验——谁来验证，正是中心化与去中心化的分界。</text>
+      <text class="ts" x="20" y="212">集中式验证的好处：难以改写历史陈述（reduce reorganization risk）；代价：需要验证更多区块，可能等更久。</text>
+    </svg>
+    <figcaption><b>图 4：</b>签名→提交→网络检查→入块。<b>「哈希 / 签名」与「余额 / 共识」是两套不同的机制</b>，选择题常在这里设陷阱。</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 1000 250" role="img" aria-label="哈希链与双花失败">
+      <text class="tb" x="20" y="26">哈希链：每笔交易加一块，块块引用前块</text>
+      <g data-tip="Alice pays Bob：块 100，引用 99 的哈希。">
+        <rect class="box-t" x="20" y="46" width="200" height="88" rx="10"/>
+        <text class="t" x="120" y="76" text-anchor="middle">Block 99 → 100</text>
+        <text class="ts" x="120" y="100" text-anchor="middle">Alice → Bob 1 token</text>
+        <text class="ts" x="120" y="120" text-anchor="middle">hash + pub/priv key</text>
+      </g>
+      <g data-tip="Bob pays Candace：教授用女儿的名字举例。">
+        <rect class="box-t" x="260" y="46" width="200" height="88" rx="10"/>
+        <text class="t" x="360" y="76" text-anchor="middle">Block 100 → 101</text>
+        <text class="ts" x="360" y="100" text-anchor="middle">Bob → Candace 1 token</text>
+        <text class="ts" x="360" y="120" text-anchor="middle">hash + pub/priv key</text>
+      </g>
+      <g data-tip="Candace pays Felix：教授用儿子的名字举例。">
+        <rect class="box-t" x="500" y="46" width="200" height="88" rx="10"/>
+        <text class="t" x="600" y="76" text-anchor="middle">Block 101 → 102</text>
+        <text class="ts" x="600" y="100" text-anchor="middle">Candace → Felix 1 token</text>
+        <text class="ts" x="600" y="120" text-anchor="middle">hash + pub/priv key</text>
+      </g>
+      <path class="arr" d="M220 90 H258" marker-end="url(#arrow)"/>
+      <path class="arr" d="M460 90 H498" marker-end="url(#arrow)"/>
+      <g data-tip="Alice 只有 1 token 却发起两笔：签名有效，但网络余额检查会拒绝第二笔——double spending 被拦。">
+        <rect class="box-r" x="740" y="40" width="240" height="100" rx="10"/>
+        <text class="tr" x="860" y="68" text-anchor="middle">Double Spending 失败</text>
+        <text class="ts" x="860" y="92" text-anchor="middle">同一 token 想花两次</text>
+        <text class="ts" x="860" y="112" text-anchor="middle">签名没问题 → 余额检查失败</text>
+        <text class="ts" x="860" y="130" text-anchor="middle">第二笔被网络拒绝</text>
+      </g>
+      <path class="dash" d="M700 90 H738"/>
+      <line class="dash" x1="20" y1="164" x2="980" y2="164"/>
+      <text class="tb" x="20" y="192">中心化 vs 去中心化（教授结论）</text>
+      <g data-tip="若真信任可信组织，传统数据库最高效；中国用户习惯微信/支付宝/央行的集中系统。">
+        <rect class="box" x="20" y="204" width="465" height="36" rx="8"/>
+        <text class="t" x="252" y="227" text-anchor="middle">信任中心组织（Tencent / Ali / 政府）→ 常规数据库最高效</text>
+      </g>
+      <g data-tip="不想要中心组织、不信任政府 → 需要协议社区、去中心化网络与共识激励。">
+        <rect class="box-o" x="515" y="204" width="465" height="36" rx="8"/>
+        <text class="t" x="747" y="227" text-anchor="middle">不信任中心 → 协议社区治理 / 共识 / 无警察可求助</text>
+      </g>
+    </svg>
+    <figcaption><b>图 5：</b>链式引用使历史不可改；双花在「可用资金检查」处被拦。<b>教授本人明确表示不是去中心化的粉丝</b>：「 centralized system is the most efficient case」。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>主案例：贸易金融与 SAFE 共享平台</h2><span class="sec-en">Trade finance · Receivable · Duplicate financing</span></div>
+
+  <div class="card">
+    <p><b>需求（务必能讲清楚）：</b>出口商<b>今天发货</b>，海外买家 <b>60 天后付款</b>。这张未付发票就是 <b>receivable（应收账款，会计术语）</b>，中间的时间差就是 <b>working capital gap（营运资金缺口）</b>——现在就得付供应商、发工资、进下一批货。银行据此放贷：出口商拿现金，等买家 60 天后付款再还债。</p>
+    <p><b>提前拿钱有价格：</b>课堂算例 <span class="hl">600,000 × 6% × 60/360 = 6,000</span>（按 360 天基准的 60 天利息）。另有 8% 贷款、400,000 资金成本、expected credit loss 等成本项用于说明银行自己也要算账。</p>
+    <p><b>风险不止一头：</b>交付纠纷（delivery dispute）会让买家拒付/退货，60 天拖成 180 天；中国汽车厂商承诺 90 天付供应商、实际拖到 180 天以上，形成「三角债」。<b>区块链能加快单据核验、让贷款更早到账，但不改变 default risk</b>——买家破产照样还不上。</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 270" role="img" aria-label="出口商 60 天资金缺口时间轴">
+      <text class="tb" x="20" y="26">一条时间轴看懂贸易金融的需求</text>
+      <line class="arr" x1="60" y1="120" x2="940" y2="120" marker-end="url(#arrow)"/>
+      <circle cx="120" cy="120" r="7" fill="var(--teal)"/>
+      <circle cx="700" cy="120" r="7" fill="var(--orange)"/>
+      <text class="t" x="120" y="100" text-anchor="middle">Day 0 发货</text>
+      <text class="t" x="700" y="100" text-anchor="middle">Day 60 买家付款</text>
+      <g data-tip="出口商今天就要付供应商和员工，现金却要 60 天后才回来。">
+        <rect class="box-o" x="180" y="140" width="440" height="56" rx="10"/>
+        <text class="t" x="400" y="164" text-anchor="middle">Working Capital Gap 营运资金缺口</text>
+        <text class="ts" x="400" y="184" text-anchor="middle">现在要付：供应商 / 工资 / 下一批库存</text>
+      </g>
+      <g data-tip="把应收账款拿去银行融资：今天拿到现金，60 天后用买家付款还本息。">
+        <rect class="box-t" x="180" y="42" width="440" height="48" rx="10"/>
+        <text class="t" x="400" y="72" text-anchor="middle">银行以 receivable 放贷 → 立刻拿到现金</text>
+      </g>
+      <path class="arr-o" d="M400 90 V116"/>
+      <g data-tip="600,000 × 6% × 60/360 = 6,000，这就是提前 60 天拿到钱的成本。">
+        <rect class="box" x="660" y="42" width="300" height="48" rx="10"/>
+        <text class="t" x="810" y="72" text-anchor="middle">资金时间价值：利息 ≈ 6,000</text>
+      </g>
+      <g data-tip="交付纠纷、买家破产、退货 → 60 天可能变成 180 天；技术不消除违约风险。">
+        <rect class="box-r" x="660" y="140" width="300" height="56" rx="10"/>
+        <text class="tr" x="810" y="164" text-anchor="middle">Default / Delivery Dispute</text>
+        <text class="ts" x="810" y="184" text-anchor="middle">买家不付 = 银行仍可能收不回</text>
+      </g>
+      <text class="tb" x="20" y="230">Fintech 的改进点</text>
+      <text class="ts" x="20" y="252">faster document verification（更快核验单据）→ make the loan available sooner（更早放款）→ 减少 6,000 之外的等待与人工成本；错误率示意 12% → 4%，但违约率不变。</text>
+    </svg>
+    <figcaption><b>图 6：</b>需求 = 时间差；供给 = 应收账款融资；技术 = 缩短核验与放款时间。<b>「提效」与「降风险」要分开回答</b>，这是课堂反复追问的点。</figcaption>
+  </figure>
+
+  <h3>共享账本到底解决了什么：防重复融资</h3>
+  <div class="card">
+    <p><b>SAFE = State Administration of Foreign Exchange（国家外汇管理局）</b>。出口商通过 SAFE 跨境金融服务平台提交贸易单据，参与银行都能看到：银行核验海关单据、确认交易真实，并以此支持自身信贷决策。<b>因为 SAFE 是中央机构，可以强制参与</b>——这正是它与后面航运网络案例的根本差别。</p>
+    <div class="note"><b>课堂算例：</b>一笔 1,000,000 的应收账款，融资上限设为 <b>80%</b>。Bank A 已贷 600,000，于是<b>剩余容量只有 200,000</b>。若出口商再向 Bank B 申请 600,000，而 Bank B 看不到 Bank A 的那笔贷款，就会超额放贷 → 这就是 <b>double borrowing / duplicate financing</b>。共享账本让 Bank B 必须先知道已有债务。</div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 280" role="img" aria-label="共享账本防止重复融资">
+      <text class="tb" x="20" y="26">同一张 1,000,000 应收账款，三家视角</text>
+      <rect class="box-n" x="20" y="44" width="300" height="196" rx="12"/>
+      <text class="tw" x="170" y="76" text-anchor="middle">Shared Ledger 共享账本</text>
+      <text class="tws" x="170" y="102" text-anchor="middle">应收 1,000,000 · 上限 80%</text>
+      <text class="tws" x="170" y="126" text-anchor="middle">Bank A 已贷 600,000</text>
+      <text class="tws" x="170" y="150" text-anchor="middle">剩余可贷 200,000</text>
+      <line class="dash" x1="45" y1="166" x2="295" y2="166"/>
+      <text class="tws" x="170" y="192" text-anchor="middle">不可篡改 · 各参与行可见</text>
+      <text class="tws" x="170" y="216" text-anchor="middle">（permissioned / restricted assets）</text>
+      <g data-tip="Bank A 已放款 600,000，记录已写入共享账本。">
+        <rect class="box-t" x="360" y="44" width="280" height="76" rx="10"/>
+        <text class="t" x="500" y="74" text-anchor="middle">Bank A：已贷 600,000 ✓</text>
+        <text class="ts" x="500" y="98" text-anchor="middle">记录可被其他银行读到</text>
+      </g>
+      <g data-tip="Bank B 若看不到已有贷款，会误以为还有 600,000 空间，形成超额融资。">
+        <rect class="box-r" x="360" y="140" width="280" height="100" rx="10"/>
+        <text class="tr" x="500" y="170" text-anchor="middle">Bank B 拟再贷 600,000 ✗</text>
+        <text class="ts" x="500" y="194" text-anchor="middle">实际剩余容量仅 200,000</text>
+        <text class="ts" x="500" y="216" text-anchor="middle">共享记录 → 立即识别超额</text>
+      </g>
+      <path class="arr" d="M320 82 H358" marker-end="url(#arrow)"/>
+      <path class="arr-r" d="M320 190 H358"/>
+      <g data-tip="课堂明确：区块链系统提升效率（错误 12% → 4%），但不改变 default way / default risk；买家破产、无钱支付仍会发生。">
+        <rect class="box-o" x="680" y="44" width="300" height="196" rx="12"/>
+        <text class="to" x="830" y="76" text-anchor="middle">边界：改善了什么、没改善什么</text>
+        <text class="ts" x="830" y="106" text-anchor="middle">✓ 减少重复核验 / 单据错误 12% → 4%</text>
+        <text class="ts" x="830" y="130" text-anchor="middle">✓ 更快核验、更早放款、省人力</text>
+        <text class="ts" x="830" y="154" text-anchor="middle">✓ 防止同一应收重复融资</text>
+        <line class="dash" x1="705" y1="170" x2="955" y2="170"/>
+        <text class="ts" x="830" y="194" text-anchor="middle">✗ 不改变买家违约 / 破产风险</text>
+        <text class="ts" x="830" y="218" text-anchor="middle">✗ 借款额、利率、期限仍由信贷规则定</text>
+      </g>
+      <text class="ts" x="20" y="266">衡量效益的可比指标：reducing time、reducing cost、reducing staff cost；利润改善 500 → 1000 来自 efficiency gains / lower cost。</text>
+    </svg>
+    <figcaption><b>图 7：</b>「共享历史」的价值 = 让 Bank B 看见 Bank A 的记录。<b>右侧边界是短答题最容易丢分的地方</b>：效率提升 ≠ 信用风险下降。</figcaption>
+  </figure>
+
+  <h3>动手试：哈希就是数字指纹</h3>
+  <div class="panel">
+    <p style="font-size:14.5px;color:var(--muted);margin-bottom:6px">课堂例子：发票原额 10,000 登记上链得到 <b>hash A</b>；有人偷偷改成 90,000 再拿去借钱，得到 <b>hash B</b>。比对 A / B 即可发现篡改。下面用代码模拟这个「指纹比对」过程。</p>
+    <div class="controls">
+      <label style="font-size:13.5px">发票金额</label>
+      <input type="text" id="invoiceVal" value="10000">
+      <button class="btn" id="btnRegister">① 登记上链（生成 hash A）</button>
+      <button class="btn ghost" id="btnCompare">② 提交给 Bank B 比对</button>
+      <button class="btn warn" id="btnReset">重置</button>
+    </div>
+    <figure style="box-shadow:none;margin:0;border:none;padding:0">
+      <svg viewBox="0 0 900 170" id="hashSvg" role="img" aria-label="哈希比对示意">
+        <g>
+          <rect class="box-t" x="20" y="26" width="240" height="106" rx="10"/>
+          <text class="t" x="140" y="56" text-anchor="middle">原始登记</text>
+          <text class="ts" x="140" y="82" text-anchor="middle" id="hAmt">发票 10,000</text>
+          <text class="tt" x="140" y="108" text-anchor="middle" id="hA">hash A：等待登记</text>
+        </g>
+        <g>
+          <rect class="box" x="330" y="26" width="240" height="106" rx="10"/>
+          <text class="t" x="450" y="56" text-anchor="middle">本次提交</text>
+          <text class="ts" x="450" y="82" text-anchor="middle" id="hAmt2">发票 10,000</text>
+          <text class="tt" x="450" y="108" text-anchor="middle" id="hB">hash B：尚未比对</text>
+        </g>
+        <g>
+          <rect class="box" x="660" y="26" width="220" height="106" rx="10" id="hResultBox"/>
+          <text class="t" x="770" y="72" text-anchor="middle" id="hResult">等待比对</text>
+          <text class="ts" x="770" y="98" text-anchor="middle" id="hResultSub">改金额后再试一次</text>
+        </g>
+        <path class="arr" d="M260 79 H328" marker-end="url(#arrow)"/>
+        <path class="arr" d="M570 79 H658" marker-end="url(#arrow)"/>
+        <text class="ts" x="20" y="156">提示：把金额改成 90000 后点「提交给 Bank B 比对」，看指纹如何失配；改回 10000 再比对则通过。</text>
+      </svg>
+    </figure>
+    <div class="stat">
+      <div><span>数字指纹作用</span><strong>1 处改动 → 全变</strong></div>
+      <div><span>可解决的问题</span><strong>重复报销 / 假发票</strong></div>
+      <div><span>仍需注意</span><strong>文件没变 ≠ 货真发了</strong></div>
+    </div>
+  </div>
+  <div class="warn">教授特别提醒：<b>「发票文件本身没被改」不等于「货真的发了」</b>。哈希能证明文件自登记后未被改动，但登记时的真实性仍需海关单据、电商平台等<b>中心化权威系统</b>来核验。另外，共享账本记录的是「最新报销状态」，不是一个永不改变的发票文件。</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>中国式区块链应用：共享历史，而非去中心化</h2><span class="sec-en">Share history · Unamendable</span></div>
+
+  <figure>
+    <svg viewBox="0 0 1000 320" role="img" aria-label="中国区块链应用辐射图">
+      <g data-tip="中国内地禁止 crypto trading，token 一词少用，但区块链应用随处可见；最看重共享历史与不可篡改。">
+        <rect class="box-n" x="360" y="118" width="280" height="84" rx="12"/>
+        <text class="tw" x="500" y="152" text-anchor="middle">Shared History + Unamendable</text>
+        <text class="tws" x="500" y="178" text-anchor="middle">中国采用区块链的核心理由</text>
+      </g>
+      <g data-tip="SAFE 跨境金融服务平台：出口单据、海关核验、防止同一应收账款重复融资。">
+        <rect class="box-t" x="30" y="24" width="270" height="76" rx="10"/>
+        <text class="t" x="165" y="54" text-anchor="middle">① 贸易金融 / 出口单据</text>
+        <text class="ts" x="165" y="78" text-anchor="middle">SAFE 平台 · 防重复融资</text>
+      </g>
+      <g data-tip="员工 A 与员工 B 用同一 invoice ID 报销，共享记录立即标记 duplicate reimbursement。">
+        <rect class="box-t" x="700" y="24" width="270" height="76" rx="10"/>
+        <text class="t" x="835" y="54" text-anchor="middle">② 电子发票 / 重复报销</text>
+        <text class="ts" x="835" y="78" text-anchor="middle">invoice ID 匹配 · 800 RMB</text>
+      </g>
+      <g data-tip="Penn State 毕业证难核验，放链上可查且任何改动可见；也可用于法院电子证据。">
+        <rect class="box-o" x="30" y="220" width="270" height="76" rx="10"/>
+        <text class="t" x="165" y="250" text-anchor="middle">③ 学历 / 司法记录</text>
+        <text class="ts" x="165" y="274" text-anchor="middle">学历核验 · 电子证据入链</text>
+      </g>
+      <g data-tip="中国选择 CBDC / e-CNY 这条不同路径；香港推稳定币发牌与政策。">
+        <rect class="box-o" x="700" y="220" width="270" height="76" rx="10"/>
+        <text class="t" x="835" y="250" text-anchor="middle">④ 数字资产：CBDC 路径</text>
+        <text class="ts" x="835" y="274" text-anchor="middle">e-CNY / 香港稳定币发牌</text>
+      </g>
+      <path class="arr" d="M300 62 Q360 62 420 130"/>
+      <path class="arr" d="M700 62 Q640 62 580 130"/>
+      <path class="arr" d="M300 258 Q360 258 420 190"/>
+      <path class="arr" d="M700 258 Q640 258 580 190"/>
+      <text class="ts" x="20" y="312">背景：十年前谈 blockchain、五年前谈 metaverse、现在谈 AI；内地禁的是交易与 token，不是区块链应用本身。</text>
+    </svg>
+    <figcaption><b>图 8：</b>四个应用共享同一套逻辑——<b>多方要用同一份记录，且记录不能被偷偷改</b>。中心是「共享历史」，不是「去中心化」。</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">重复报销的小例子</h3>
+      <p>员工 A 用 invoice ID「shenzhen 1o4a」报销 800 RMB；员工 B「not very smart」用同一 ID 再报一次。<b>匹配 invoice ID 就能标记重复</b>，共享账本还能显示最新报销状态（up-to-date reimbursement status），避免重复核验。早年广州街头有人叫卖发票，正是因为报销链条存在套利空间。</p>
+      <p>教授还提到：把大学毕业证放链上，任何人可验证「是否 Penn State 毕业」，且任何改动都会留痕；这在法院电子证据中同样是好应用。但他也笑说大学未必愿意做，因为<b>担心成本</b>——又回到 benefit &gt; cost。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">中国与香港的数字资产路径</h3>
+      <ul>
+        <li>内地居民 <b>crypto trading 被禁</b>，但学术研究 Bitcoin 没问题；香港是观察 crypto / digital wallet / stable coin 的唯一窗口。</li>
+        <li>香港已就稳定币发出牌照（课堂提到两组由商业银行主导的机构），政策去年定案、今年 3 月发牌，具体规则仍在博弈。</li>
+        <li>中国内地走 <b>CBDC / e-CNY</b> 的不同路径，与美元主导体系不同；教授认为中国政府并无让人民币取代美元的意图（「we never have that ambition」，因为取代会带来大量义务）。</li>
+      </ul>
+      <div class="takeaway" style="margin-bottom:0"><b>就业提示：</b>regulation &amp; compliance 是 Fintech 招人最多但没人能教的方向——政策还在制定中；想找机会可看 <b>香港科学园 Science Park</b> 的政府资助项目，其目标不是纯商业，而是做商业公司不愿投入的研发。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>标题里的「困境」：为什么去中心化网络会失败</h2><span class="sec-en">The decentralized dilemma</span></div>
+
+  <div class="card">
+    <p><b>案例：</b>2018 年，中远海运等大型航运企业想共享船舶在海上从哪个港口到哪个港口的信息，需要承运人、港口、货代等多方共同贡献数据。这类全球航运共享系统在 <b>2022 年停运</b>，课堂给出的原因是 <span class="hl">insufficient global industry collaborations（全球行业协作不足）与 commercial viability 不成立</span>。</p>
+    <div class="grid3">
+      <div class="note" style="margin:0"><b>自担成本</b><br>每个参与者都要承担自己的 integration cost；小承运人、小港口觉得太贵。</div>
+      <div class="note" style="margin:0"><b>收益靠别人</b><br>加入的价值取决于网络里其他人是否也加入（value for joining depends on participation elsewhere）。</div>
+      <div class="note" style="margin:0"><b>没人能强制</b><br>没有中央政府/机构能像 SAFE 那样要求所有人接入；商业敏感数据、各国海关文书规则不一更加剧阻力。</div>
+    </div>
+    <p style="margin-top:14px">香港的延伸案例：许多小承运人从香港运货到东南亚，需要记录才能从香港银行拿到融资。<b>要让他们加入，就得给 incentive</b>，否则「they will be not interested to join, too expensive」。港口同理：大港（香港、上海、纽约）量足够大愿意付，小港不愿意。</p>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:0">交互图：点击节点，看「参与人数」如何决定网络价值</h3>
+    <p style="font-size:14.5px;color:var(--muted);margin-bottom:4px">把课堂的定性结论画成可操作的小模型：<b>点击任一节点切换「加入 / 退出」</b>。只有已加入节点之间才产生共享记录链路；链路数按 n(n−1)/2 增长，而每个参与者的接入成本是固定的。</p>
+    <div class="controls">
+      <button class="btn" id="btnAll">全部加入</button>
+      <button class="btn ghost" id="btnNone">几乎没人加入</button>
+      <button class="btn warn" id="btnInit">回到初始（2018 起步）</button>
+      <span style="font-size:13px;color:var(--muted)">绿 = 已加入，灰 = 未加入，虚线 = 潜在链路</span>
+    </div>
+    <figure style="box-shadow:none;margin:0;border:none;padding:0">
+      <svg viewBox="0 0 900 400" id="netSvg" role="img" aria-label="去中心化网络参与博弈图"></svg>
+    </figure>
+    <div class="stat">
+      <div><span>已加入参与者</span><strong id="statN">2 / 8</strong></div>
+      <div><span>可共享记录链路</span><strong id="statL">1</strong></div>
+      <div><span>人均净收益（示意）</span><strong id="statV">−2.0</strong></div>
+      <div><span>商业可行性判定</span><strong id="statC" style="font-size:15px">不成立</strong></div>
+    </div>
+    <div class="warn" id="netConclusion" style="margin-bottom:0">参与者太少 → 人均收益覆盖不了接入成本 → 没人愿先加入 → 陷入僵局。这就是 2022 年停运的逻辑。</div>
+  </div>
+
+  <h3>更大一层的困境：全球贸易没有「全球货币」</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">货币三功能（教授讲给女儿的版本）</h3>
+      <ol>
+        <li><b>Debt note / 政府欠条</b>：港币上写「promise to pay the bearer on demand」，是发钞银行（政府指定）欠持有人的债务，因此可以拿来交换。</li>
+        <li><b>Unit of account / 计价单位</b>：香港的价格与债务以港币标示，深圳以人民币标示。</li>
+        <li><b>Store of value / 价值储藏</b>：不今天花完，留作退休、子女教育；存银行还有利息（货币有时间价值）。</li>
+      </ol>
+      <p>发钞是 <b>centralized authorization</b>（中央政府 / 央行）。大国货币相对稳定，小国可能因恶性通胀让 100 块一年后只值 50 块 → 不信任政府的人想要去中心化系统。此外全球贸易中许多国家不愿用美元（会面临美国制裁），但<b>从来没有真正的 global currency</b>。谁来做中心？美国公司中国承运人不加入，中国公司美国承运人不加入——与航运网络同一个死结。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Bitcoin 的动机与局限</h3>
+      <p><b>动机：</b>中本聪（转写作 Suboshi）是无人知晓身份的匿名者，发布设计并开源；Bitcoin 提供一套「shared rules + independent verification」的去中心化网络，满足不信任政府者的需求。课堂提到约 17 年历史、首笔 10 BTC 转账、CZ 与 Shen Yu 等名人，以及由 protocol community 治理：<b>有人欠钱不还，没有警察可找，只能靠不可改的记录证明「欠 1000 而非 900」</b>。</p>
+      <p><b>局限：</b>价格波动带来 exchange risk（难以用它标菜单价）；钱包丢失的 <b>custodial risk</b>（类比银行存款保险：香港 50 万、美国/内地各有上限）；被广泛视作洗钱工具、接受度仍很有限；稳定币利率则跟随发行国短期利率（人民币约 1.x%，美元约 4.x%）。</p>
+      <div class="note" style="margin-bottom:0"><b>治理风险真题影子：</b>某美国资管要求两名员工批准 crypto transfer，两人却共用一个管理员密码 → 必须<b>独立检查一次审批究竟授权了什么</b>（independently check what an approval will authorize）；曾有审批把钱包控制权交给攻击者。</div>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 240" role="img" aria-label="中心化与去中心化对照">
+      <text class="tb" x="20" y="26">把两个案例并排看：成败只差「有没有中央权威」</text>
+      <g data-tip="SAFE 是中央机构，可强制参与；出口商、海关、银行共享一份不可篡改历史。">
+        <rect class="box-t" x="20" y="44" width="460" height="160" rx="12"/>
+        <text class="tt" x="250" y="74" text-anchor="middle">✓ SAFE 跨境金融服务平台</text>
+        <text class="ts" x="250" y="100" text-anchor="middle">中央机构可强制参与 · 许可网络 · restricted assets</text>
+        <text class="ts" x="250" y="124" text-anchor="middle">价值：共享历史、不可篡改、防重复融资</text>
+        <text class="ts" x="250" y="148" text-anchor="middle">各方有明确收益：更快放款、更少核验、更低风险</text>
+        <text class="ts" x="250" y="176" text-anchor="middle">→ 集中式平台也能提供 shared history，且最高效</text>
+      </g>
+      <g data-tip="无中央机构强制；各方自担接入成本、商业数据敏感、各国规则不同；2022 停运。">
+        <rect class="box-r" x="520" y="44" width="460" height="160" rx="12"/>
+        <text class="tr" x="750" y="74" text-anchor="middle">✗ 全球航运信息共享网络</text>
+        <text class="ts" x="750" y="100" text-anchor="middle">无中央权威 · 加入自愿 · 各自承担 integration cost</text>
+        <text class="ts" x="750" y="124" text-anchor="middle">阻力：商业敏感数据、各国海关文书规则不一</text>
+        <text class="ts" x="750" y="148" text-anchor="middle">价值取决于别人是否加入 → 先加入者吃亏</text>
+        <text class="ts" x="750" y="176" text-anchor="middle">→ 协作不足、商业可行性不成立，2022 停运</text>
+      </g>
+      <text class="ts" x="20" y="228">教授立场：若真有可信的大公司或政府，conventional database 就够且最高效；去中心化是「不信任」的代价，不是技术升级。</text>
+    </svg>
+    <figcaption><b>图 9：</b>本讲标题「去中心化困境」的答案——<b>技术没问题，激励结构有问题</b>。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>可编程金融与「算账」：Benefit &gt; Cost</h2><span class="sec-en">Programmable payments · Payback</span></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Kinexys / JPMorgan 类可编程支付</h3>
+      <p>JPMorgan Chase 是<b>商业银行</b>（教授纠正「投资银行」的说法，类比中国建设银行）。其 Kinexys digital payments 用 <b>blockchain deposit account</b> 做准实时转账：因为链上转账实时，企业司库能降低闲置现金。</p>
+      <ul>
+        <li><b>余额规则替代人工指令</b>：若某子公司要求至少 1,000,000，余额跌到 0.7M，程序自动从现金充裕的分支划 0.3M；<b>银行工作时间之外也能执行</b>。</li>
+        <li><b>闲置现金 2M → 1.2M</b>：省下的 0.8M 若买美国短债，机会收益约 <b>42,000 / 年</b>——这是「省了多少钱」的量化口径。</li>
+        <li><b>Repo 场景</b>：交易商白天（10am–4pm）需 12M 现金，贷方给现金、交易商给抵押品，还款后释放抵押；课堂引述日均回购量 <b>368 billion USD</b>（2026 年 4 月口径）。</li>
+      </ul>
+      <p style="margin-bottom:0">美国的东西岸时差、银行 cutoff、各分支现金不均，都是「可编程余额规则」的需求来源。教授还开玩笑：厂商问他愿不愿意花 10,000 买这套设备，他说「I'm not that stupid」，但愿意为可持续升级的服务按月付费。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">平台公司怎么赚钱、怎么决定要不要上系统</h3>
+      <p><b>收入侧（支付平台算例）：</b>100,000 笔/月 × 平均每笔 40 美元 = <b>4,000,000 交易额</b>；向商户收 <b>0.5%</b> 费率 → 收入 <b>20,000</b>。消费者永不付费，付费的是商户。成本侧包括 processing、customer support、losses、compliance，收入减成本才是利润。</p>
+      <p><b>投资回收期算例：</b>建系统 300,000，年节省 180,000，但要雇人运维 60,000 → <b>净年省 120,000 → 简单回收期 2.5 年</b>。教授用它解释：为什么这么多新技术公司却不愿意采用——<span class="hl">很多时候财务上不 make sense</span>。</p>
+      <p style="margin-bottom:0"><b>规模效应（香港的士例子）：</b>固定成本 + 每笔变动成本，量越大单笔平均成本越低；香港体量小，需为 AlipayHK / WeChat Pay HK 单建系统，费率就高，老司机还嫌回款慢（满 1000 才结算、2–3 天、1–2% 手续费），于是拒收电子支付。政府今年 4 月起强制，教授认为小政府本应补贴但动作慢。</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1000 300" role="img" aria-label="可编程余额规则与闲置现金">
+      <text class="tb" x="20" y="26">① 可编程余额规则：一条规则取代反复的人工调拨指令</text>
+      <g data-tip="子公司账户最低要求 1,000,000；跌到 0.7M 触发规则。">
+        <rect class="box-o" x="20" y="44" width="250" height="94" rx="10"/>
+        <text class="t" x="145" y="74" text-anchor="middle">子公司 A：最低 1.0M</text>
+        <text class="to" x="145" y="102" text-anchor="middle">当前 0.7M（触发）</text>
+        <text class="ts" x="145" y="124" text-anchor="middle">缺口 0.3M</text>
+      </g>
+      <g data-tip="程序扫描有闲置现金的分支/补贴账户，自动划拨，可在银行工作时间外执行。">
+        <rect class="box-t" x="360" y="44" width="280" height="94" rx="10"/>
+        <text class="t" x="500" y="74" text-anchor="middle">Programmable Instruction</text>
+        <text class="ts" x="500" y="102" text-anchor="middle">自动寻找闲置现金分支</text>
+        <text class="ts" x="500" y="124" text-anchor="middle">替代 repeated manual transfer</text>
+      </g>
+      <g data-tip="链上转账准实时，因此不必预先留存大量闲置现金。">
+        <rect class="box" x="730" y="44" width="250" height="94" rx="10"/>
+        <text class="t" x="855" y="74" text-anchor="middle">划入 0.3M → 回到 1.0M</text>
+        <text class="ts" x="855" y="102" text-anchor="middle">near real-time transfer</text>
+        <text class="ts" x="855" y="124" text-anchor="middle">非工作时间也可运行</text>
+      </g>
+      <path class="arr" d="M270 91 H358" marker-end="url(#arrow)"/>
+      <path class="arr" d="M640 91 H728" marker-end="url(#arrow)"/>
+      <text class="tb" x="20" y="174">② 闲置现金的机会成本：省下来的钱能生钱</text>
+      <rect class="box" x="20" y="190" width="960" height="46" rx="8"/>
+      <rect class="box-t" x="20" y="190" width="576" height="46" rx="8"/>
+      <text class="ts" x="40" y="219">采用前 idle cash 2,000,000</text>
+      <text class="tt" x="580" y="219" text-anchor="end">采用后仅 1,200,000</text>
+      <text class="ts" x="970" y="219" text-anchor="end">省 800,000 → 买短债 ≈ 42,000 / 年</text>
+      <text class="ts" x="20" y="264">对照：教授说「利润从 500 到 1000」的改善来自 efficiency gains 或 lower cost；效益衡量口径是 reducing time / reducing cost / reducing staff cost。</text>
+      <text class="ts" x="20" y="288">众筹一例（Class 10）：1000 名学生 × 10 = 10,000 拍片，backers 不拿财务回报，拿首排座位或签名——另一种「需求与回报」的设计。</text>
+    </svg>
+    <figcaption><b>图 10：</b>可编程 = 把「余额规则」写成代码；省下的闲置现金是<b>机会成本</b>，正好对应前面 6,000 利息的「资金时间价值」。</figcaption>
+  </figure>
+
+  <figure>
+    <svg viewBox="0 0 1000 220" role="img" aria-label="系统投资回收期测算">
+      <text class="tb" x="20" y="26">③ 为什么公司不采用：一张简单的回收期图</text>
+      <g data-tip="一次性投入 300,000。">
+        <rect class="box-r" x="20" y="44" width="210" height="76" rx="10"/>
+        <text class="t" x="125" y="74" text-anchor="middle">Setup cost</text>
+        <text class="tr" x="125" y="102" text-anchor="middle">−300,000</text>
+      </g>
+      <g data-tip="年节省 180,000，但要雇人运维 60,000，净年省 120,000。">
+        <rect class="box-t" x="270" y="44" width="220" height="76" rx="10"/>
+        <text class="t" x="380" y="74" text-anchor="middle">年节省 180,000</text>
+        <text class="ts" x="380" y="102" text-anchor="middle">− 运维 60,000 = 净 120,000</text>
+      </g>
+      <g data-tip="300,000 / 120,000 = 2.5 年；这就是公司犹豫的原因。">
+        <rect class="box-o" x="530" y="44" width="210" height="76" rx="10"/>
+        <text class="t" x="635" y="74" text-anchor="middle">Simple Payback</text>
+        <text class="to" x="635" y="102" text-anchor="middle">2.5 年</text>
+      </g>
+      <g data-tip="规模效应：交易量越大，单笔平均成本越低；香港体量小，费率高、的士司机拒用。">
+        <rect class="box" x="780" y="44" width="200" height="76" rx="10"/>
+        <text class="t" x="880" y="74" text-anchor="middle">规模效应</text>
+        <text class="ts" x="880" y="102" text-anchor="middle">量大 → 单笔成本低</text>
+      </g>
+      <path class="arr" d="M230 82 H268" marker-end="url(#arrow)"/>
+      <path class="arr" d="M490 82 H528" marker-end="url(#arrow)"/>
+      <path class="arr-o" d="M740 82 H778"/>
+      <line class="dash" x1="20" y1="146" x2="980" y2="146"/>
+      <text class="ts" x="20" y="172">支付平台收入侧：100,000 笔 × 40 = 4,000,000 volume；商户付 0.5% → revenue 20,000；再减 processing / customer support / losses / compliance = profit。</text>
+      <text class="ts" x="20" y="196">判断顺序：需求是否真实 → 量是否足够摊薄固定成本 → 年净节省能否覆盖投入 → 参与者是否都拿到足够 incentive。</text>
+    </svg>
+    <figcaption><b>图 11：</b>教授反复回到这条底线：<b>Fintech 能不能落地，最后是一道财务题</b>，不是技术题。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2>考点速查、术语表与复习建议</h2><span class="sec-en">Cheat sheet</span></div>
+
+  <h3>关键数字速查</h3>
+  <table>
+    <thead><tr><th style="width:26%">数字</th><th>课堂里的含义</th></tr></thead>
+    <tbody>
+      <tr><td class="num">100,000 × $40 = 4M</td><td>支付平台月交易额；0.5% 商户费率 → 20,000 收入；消费者不付费、商户付费</td></tr>
+      <tr><td class="num">600,000 × 6% × 60/360 = 6,000</td><td>提前 60 天拿到应收账款现金的利息成本，即资金的时间价值</td></tr>
+      <tr><td class="num">1M / 80% / 600k / 200k</td><td>应收账款 1,000,000、融资上限 80%；Bank A 已贷 600,000 → 剩余仅 200,000，Bank B 再贷 600,000 会超额</td></tr>
+      <tr><td class="num">10,000 → 90,000</td><td>发票被偷偷改额，hash A ≠ hash B，指纹失配即发现篡改</td></tr>
+      <tr><td class="num">12% → 4%</td><td>区块链系统改善单据/核验效率；<b>但不改变 default risk</b></td></tr>
+      <tr><td class="num">2M → 1.2M；≈ 42,000/年</td><td>准实时转账降低闲置现金，省下部分买短期国债的机会收益</td></tr>
+      <tr><td class="num">1.0M → 0.7M → 划 0.3M</td><td>可编程余额规则自动调拨，替代重复人工指令</td></tr>
+      <tr><td class="num">300,000 / 180,000 / 60,000 / 2.5 年</td><td>系统投入、年节省、年运维、简单回收期；解释「新技术为何不被采用」</td></tr>
+      <tr><td class="num">368 billion USD</td><td>课堂引述的日均回购（repo）成交量；日内流动性需求巨大</td></tr>
+      <tr><td class="num">12 million / 10am–4pm</td><td>交易商日内现金需求与抵押品互换流程（lender 给现金、dealer 给 collateral）</td></tr>
+      <tr><td class="num">1,000 × 10 = 10,000</td><td>众筹拍片；backers 拿非财务回报（首排、签名），不是股权或利息</td></tr>
+      <tr><td class="num">约 17 年</td><td>Bitcoin 历史（课堂口径）；首笔转账 10 BTC；中本聪匿名开源</td></tr>
+    </tbody>
+  </table>
+
+  <h3>最可能考的三道题</h3>
+  <details>
+    <summary>Q1｜短答题：评估一个贸易金融平台——一家中国银行用共享平台核验出口单据并做应收账款融资</summary>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:4px">教授明确：<b>short answer 不超过三行，写超过三行必错</b>。按「需求 → 机制 → 边界」三行写完。</p>
+    <div class="answer">
+      <b>① 需求：</b>出口商今天发货、60 天后收款，形成 working capital gap，需以 receivable 向银行融资。<br>
+      <b>② 机制：</b>平台提供不可篡改的 shared history，银行核验海关/贸易单据并看见其他银行已放的贷款，防止同一应收账款 duplicate financing，放款更快、核验成本更低。<br>
+      <b>③ 边界：</b>只提效率不消除 default risk；买家破产或交付纠纷时银行仍可能收不回钱。
+    </div>
+  </details>
+  <details>
+    <summary>Q2｜选择题：哪项检查最直接改善对未授权转账的控制？为什么签名不够？</summary>
+    <div class="answer">
+      <b>答：</b>独立核验一次审批实际授权了什么（两名员工共用管理员密码 = 形同虚设；曾有审批把钱包控制权交给攻击者）。<br>
+      <b>签名只证明 authorization 与消息为真</b>；网络还需第二步检查 available funds，双花攻击正是在这一步被拦。哈希被改动则旧签名失效。
+    </div>
+  </details>
+  <details>
+    <summary>Q3｜为什么去中心化航运网络 2022 年停运，而 SAFE 平台能成立？</summary>
+    <div class="answer">
+      <b>SAFE：</b>中央机构可强制参与，许可网络内共享历史，各方收益明确（更快放款、更少核验、防重复融资）。<br>
+      <b>航运网络：</b>无中央权威，各方自担 integration cost，商业敏感数据不愿共享、各国文书规则不一；加入价值取决于别人是否加入 → 协作不足、commercial viability 不成立。<br>
+      <b>结论：</b>差别在激励与治理结构，不在技术；给小承运人/小港口 incentive 才可能破局。
+    </div>
+  </details>
+
+  <h3>术语中英对照</h3>
+  <table>
+    <thead><tr><th style="width:30%">English</th><th>中文与课堂语境</th></tr></thead>
+    <tbody>
+      <tr><td><b>Ledger / Shared history</b></td><td>账本 / 共享历史。记录 balances、ownership、obligations；本讲最核心关键词</td></tr>
+      <tr><td><b>Hash / Digital fingerprint</b></td><td>哈希 / 数字指纹。消息一改哈希即变，旧签名失效</td></tr>
+      <tr><td><b>Private key / Public key / Signature</b></td><td>私钥 / 公钥 / 签名。只证明授权与消息真实，不证明余额充足</td></tr>
+      <tr><td><b>Double spending / Consensus</b></td><td>双花 / 共识。靠 economic incentive 让众人维护网络，并做余额检查</td></tr>
+      <tr><td><b>Permissioned network / Restricted assets</b></td><td>许可网络 / 受限资产。仅获批机构可读写，银行场景常见</td></tr>
+      <tr><td><b>Reorganization risk</b></td><td>重组风险。集中/链式验证使历史难以改写</td></tr>
+      <tr><td><b>Receivable / Working capital gap</b></td><td>应收账款 / 营运资金缺口。贸易金融的需求源头</td></tr>
+      <tr><td><b>SAFE</b></td><td>State Administration of Foreign Exchange，国家外汇管理局；跨境金融服务平台</td></tr>
+      <tr><td><b>Duplicate financing / reimbursement</b></td><td>重复融资 / 重复报销。共享账本最典型的两类应用</td></tr>
+      <tr><td><b>Custodial risk / Exchange risk</b></td><td>托管风险（钱包丢失）/ 汇率波动风险。Bitcoin 的两大局限</td></tr>
+      <tr><td><b>Store of value / Unit of account / Debt note</b></td><td>价值储藏 / 计价单位 / 政府欠条。货币三功能，发钞靠 centralized authorization</td></tr>
+      <tr><td><b>CBDC / e-CNY / Stable coin / FPS</b></td><td>央行数字货币 / 数字人民币 / 稳定币 / 香港快速支付系统（只做通道，依赖银行账户）</td></tr>
+      <tr><td><b>Commercial viability / Integration cost</b></td><td>商业可行性 / 接入成本。去中心化困境的两个关键词</td></tr>
+      <tr><td><b>Idle cash / Repo / Payback period</b></td><td>闲置现金 / 回购 / 回收期。衡量效益与 decide 是否采用的口径</td></tr>
+    </tbody>
+  </table>
+
+  <div class="takeaway"><b>复习路线建议：</b>先背「三大功能 → 三类成本 → 三条技术路径」这条链；再用图 6/7 把贸易金融的需求、机制、边界讲成三行；最后用交互网络图理解「为什么共享账本在中国成立、在去中心化航运网络失败」。所有数字题本质上都在问同一件事：<b>benefit 是否大于 cost，以及谁来承担 cost</b>。</div>
+</section>
+
+</main>
+
+<footer><div class="wrap">依据课堂录音转写整理 · Week 6 区块链贸易金融与去中心化困境 · 图示均由页面内代码（SVG / JavaScript）绘制，无外部图片依赖 · 数字与案例口径以课堂讲述为准</div></footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+  /* ---------- 为每张 SVG 注入统一 defs（箭头、渐变），实现代码绘图复用 ---------- */
+  var svgs = Array.prototype.slice.call(document.querySelectorAll('svg'));
+  svgs.forEach(function(svg, i){
+    var defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+    defs.innerHTML =
+      '<marker id="arrow'+i+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'+
+      '<path d="M0 0 L10 5 L0 10 z" fill="var(--teal)"/></marker>'+
+      '<marker id="arrowR'+i+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'+
+      '<path d="M0 0 L10 5 L0 10 z" fill="var(--red)"/></marker>';
+    svg.insertBefore(defs, svg.firstChild);
+    svg.querySelectorAll('[marker-end]').forEach(function(el){
+      var v = el.getAttribute('marker-end');
+      if(v.indexOf('#arrowR')>-1) el.setAttribute('marker-end','url(#arrowR'+i+')');
+      else if(v.indexOf('#arrow')>-1) el.setAttribute('marker-end','url(#arrow'+i+')');
+    });
+  });
+
+  /* ---------- 悬浮解释 ---------- */
+  var tip = document.getElementById('tip');
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('mouseenter',function(e){
+      tip.textContent = el.getAttribute('data-tip'); tip.style.display='block'; move(e);
+    });
+    el.addEventListener('mousemove',move);
+    el.addEventListener('mouseleave',function(){ tip.style.display='none'; });
+  });
+  function move(e){
+    var x=e.clientX+14, y=e.clientY+14;
+    if(x+290>window.innerWidth) x=e.clientX-290;
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  }
+
+  /* ---------- 导航高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  if('IntersectionObserver' in window){
+    var ob = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+en.target.id); });
+        }
+      });
+    },{rootMargin:'-70px 0px -70% 0px'});
+    document.querySelectorAll('section').forEach(function(s){ ob.observe(s); });
+  }
+
+  /* ---------- 深色模式 ---------- */
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    document.body.classList.toggle('dark');
+    this.textContent = document.body.classList.contains('dark') ? '切换浅色模式' : '切换深色模式';
+    drawNet();
+  });
+
+  /* ---------- 交互一：哈希指纹比对 ---------- */
+  function fakeHash(s){
+    var h=5381;
+    for(var i=0;i<s.length;i++){ h=(((h<<5)+h)+s.charCodeAt(i))>>>0; }
+    var hex=('00000000'+h.toString(16).toUpperCase()).slice(-8);
+    return hex.match(/.{2}/g).join(':');
+  }
+  var registered=null;
+  var elVal=document.getElementById('invoiceVal'),
+      hA=document.getElementById('hA'), hB=document.getElementById('hB'),
+      hAmt=document.getElementById('hAmt'), hAmt2=document.getElementById('hAmt2'),
+      res=document.getElementById('hResult'), resSub=document.getElementById('hResultSub'),
+      resBox=document.getElementById('hResultBox');
+  function setResult(ok,title,sub){
+    res.textContent=title; resSub.textContent=sub;
+    res.setAttribute('class', ok?'tt':'tr');
+    resBox.setAttribute('class', ok?'box-t':'box-r');
+  }
+  document.getElementById('btnRegister').addEventListener('click',function(){
+    var v=elVal.value.trim()||'0';
+    registered=fakeHash(v);
+    hAmt.textContent='发票 '+v; hA.textContent='hash A：'+registered;
+    hB.textContent='hash B：尚未比对'; hAmt2.textContent='发票 '+v;
+    setResult(true,'已登记','改金额后再点比对');
+  });
+  document.getElementById('btnCompare').addEventListener('click',function(){
+    if(!registered){ setResult(false,'请先登记','点①生成 hash A'); return; }
+    var v=elVal.value.trim()||'0', b=fakeHash(v);
+    hAmt2.textContent='发票 '+v; hB.textContent='hash B：'+b;
+    if(b===registered) setResult(true,'✓ 指纹匹配','记录自登记后未被改动');
+    else setResult(false,'✗ 指纹失配','文件被改动 → 旧签名/记录失效');
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){
+    registered=null; elVal.value='10000';
+    hAmt.textContent='发票 10,000'; hA.textContent='hash A：等待登记';
+    hAmt2.textContent='发票 10,000'; hB.textContent='hash B：尚未比对';
+    res.setAttribute('class','t'); resBox.setAttribute('class','box');
+    res.textContent='等待比对'; resSub.textContent='改金额后再试一次';
+  });
+
+  /* ---------- 交互二：网络参与博弈（纯代码绘制 SVG） ---------- */
+  var nodes=[
+    {n:'香港港口',t:'港口',x:150,y:80},
+    {n:'上海港口',t:'港口',x:450,y:56},
+    {n:'承运人 A',t:'承运人',x:750,y:80},
+    {n:'承运人 B',t:'承运人',x:820,y:200},
+    {n:'承运人 C',t:'承运人',x:640,y:330},
+    {n:'货代',t:'货代',x:450,y:290},
+    {n:'香港银行',t:'银行',x:220,y:300},
+    {n:'东南亚港口',t:'港口',x:80,y:200}
+  ];
+  var joined=[true,false,true,false,false,false,false,false];
+  var net=document.getElementById('netSvg');
+  var NS='http://www.w3.org/2000/svg';
+  function mk(tag,attrs,text){
+    var e=document.createElementNS(NS,tag);
+    for(var k in attrs) e.setAttribute(k,attrs[k]);
+    if(text!=null) e.textContent=text;
+    return e;
+  }
+  function drawNet(){
+    while(net.firstChild) net.removeChild(net.firstChild);
+    var g=mk('g',{});
+    // 潜在链路（虚线）
+    for(var i=0;i<nodes.length;i++) for(var j=i+1;j<nodes.length;j++){
+      g.appendChild(mk('line',{x1:nodes[i].x,y1:nodes[i].y,x2:nodes[j].x,y2:nodes[j].y,
+        stroke:'var(--line)','stroke-width':1,'stroke-dasharray':'4 5',opacity:.75}));
+    }
+    // 已加入节点之间的共享记录链路
+    var links=0;
+    for(i=0;i<nodes.length;i++) for(j=i+1;j<nodes.length;j++){
+      if(joined[i]&&joined[j]){
+        links++;
+        g.appendChild(mk('line',{x1:nodes[i].x,y1:nodes[i].y,x2:nodes[j].x,y2:nodes[j].y,
+          stroke:'var(--teal)','stroke-width':2,opacity:.85}));
+      }
+    }
+    net.appendChild(g);
+    // 节点
+    nodes.forEach(function(nd,i){
+      var grp=mk('g',{style:'cursor:pointer'});
+      var cls=joined[i]?'box-t':'box';
+      grp.appendChild(mk('circle',{cx:nd.x,cy:nd.y,r:30,class:cls}));
+      var label=mk('text',{x:nd.x,y:nd.y+4,'text-anchor':'middle',class:joined[i]?'tt':'ts'},nd.t);
+      grp.appendChild(label);
+      grp.appendChild(mk('text',{x:nd.x,y:nd.y+46,'text-anchor':'middle',class:'ts'},nd.n));
+      grp.appendChild(mk('text',{x:nd.x,y:nd.y-38,'text-anchor':'middle',class:'ts'},joined[i]?'已加入':'未加入'));
+      grp.addEventListener('click',function(){ joined[i]=!joined[i]; drawNet(); });
+      grp.addEventListener('mouseenter',function(e){
+        tip.textContent=nd.n+'（'+nd.t+'）：'+(joined[i]?'已承担接入成本并贡献数据':'担心成本 / 数据敏感，尚未加入')+'。点击可切换。';
+        tip.style.display='block'; move(e);
+      });
+      grp.addEventListener('mousemove',move);
+      grp.addEventListener('mouseleave',function(){ tip.style.display='none'; });
+      net.appendChild(grp);
+    });
+    // 统计
+    var n=joined.filter(Boolean).length;
+    var per = n>0 ? (links/n*2 - 3) : -3;   // 示意：人均共享收益 − 固定接入成本
+    document.getElementById('statN').textContent=n+' / 8';
+    document.getElementById('statL').textContent=links;
+    var pv=document.getElementById('statV');
+    pv.textContent=(per>=0?'+':'')+per.toFixed(1);
+    pv.style.color = per>=0 ? 'var(--teal)' : 'var(--red)';
+    var ok = n>=5 && per>=0;
+    var c=document.getElementById('statC');
+    c.textContent = ok ? '成立' : '不成立';
+    c.style.color = ok ? 'var(--teal)' : 'var(--red)';
+    var conc=document.getElementById('netConclusion');
+    conc.innerHTML = ok
+      ? '参与者足够多 → 共享链路按 n(n−1)/2 增长，人均收益覆盖接入成本 → 网络才可能自我维持。<b>关键不是技术，而是先让足够多人有 incentive 加入。</b>'
+      : '参与者太少 → 人均收益覆盖不了接入成本 → 没人愿先加入 → 陷入僵局。<b>叠加商业敏感数据、各国海关文书规则不一、无中央机构强制，这就是 2022 年停运的逻辑。</b>';
+  }
+  document.getElementById('btnAll').addEventListener('click',function(){ joined=joined.map(function(){return true;}); drawNet(); });
+  document.getElementById('btnNone').addEventListener('click',function(){ joined=joined.map(function(){return false;}); drawNet(); });
+  document.getElementById('btnInit').addEventListener('click',function(){ joined=[true,false,true,false,false,false,false,false]; drawNet(); });
+  drawNet();
+})();
+</script>
+</body>
+</html>
