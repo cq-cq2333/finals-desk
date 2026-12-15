@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11 复习页 · Python 函数与语言模型</title>
+<style>
+:root{
+  --bg:#f5f7fc; --card:#ffffff; --ink:#16213a; --muted:#5e6c8b; --line:#e3e9f4;
+  --blue:#2f6df6; --blue-l:#eaf1ff; --green:#0f9d76; --green-l:#e6f7f1;
+  --red:#dc4a4e; --red-l:#fdeceb; --orange:#e8891c; --orange-l:#fff2e2;
+  --purple:#7757e6; --purple-l:#f0ecff; --code:#101a2e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+a{color:var(--blue);text-decoration:none}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(125deg,#101a34 0%,#1d3266 55%,#2f6df6 130%);color:#fff;padding:52px 0 40px}
+.hero .kicker{font-size:13px;letter-spacing:.18em;color:#9fc0ff;font-weight:600}
+.hero h1{margin:10px 0 8px;font-size:34px;line-height:1.3;letter-spacing:.5px}
+.hero p{margin:0;color:#c9d8f5;font-size:15px;max-width:760px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  padding:5px 13px;border-radius:99px;font-size:13px}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(24,45,95,.06)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px}
+nav a{white-space:nowrap;font-size:13.5px;color:var(--muted);padding:6px 12px;border-radius:99px;font-weight:600}
+nav a:hover{background:var(--blue-l);color:var(--blue)}
+nav a.active{background:var(--blue);color:#fff}
+/* ---------- layout ---------- */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 32px;margin:24px 0;box-shadow:0 6px 26px rgba(24,45,95,.045);scroll-margin-top:70px}
+h2{margin:0 0 4px;font-size:24px;letter-spacing:.3px}
+h2 .num{display:inline-block;font-size:13px;color:#fff;background:var(--blue);border-radius:8px;
+  padding:2px 9px;vertical-align:middle;margin-right:10px;letter-spacing:0}
+h3{margin:28px 0 10px;font-size:17.5px;padding-left:11px;border-left:4px solid var(--blue)}
+h4{margin:18px 0 8px;font-size:15px;color:var(--muted)}
+.lead{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:6px 0}
+b,strong{color:#0d1a35}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;
+  background:#eef2fa;color:#24407c;padding:2px 6px;border-radius:5px}
+pre{background:var(--code);color:#dbe6ff;padding:16px 18px;border-radius:12px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.65}
+pre code{background:none;color:inherit;padding:0}
+pre .c{color:#7b8db3} pre .k{color:#8fd0ff} pre .s{color:#a8e6b8} pre .n{color:#ffc98a}
+/* ---------- badges / callouts ---------- */
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px;margin-right:6px}
+.t-red{background:var(--red-l);color:var(--red)} .t-green{background:var(--green-l);color:var(--green)}
+.t-blue{background:var(--blue-l);color:var(--blue)} .t-orange{background:var(--orange-l);color:var(--orange)}
+.t-purple{background:var(--purple-l);color:var(--purple)}
+.box{border-radius:12px;padding:14px 18px;margin:14px 0;font-size:14.5px}
+.box-red{background:var(--red-l);border-left:5px solid var(--red)}
+.box-orange{background:var(--orange-l);border-left:5px solid var(--orange)}
+.box-green{background:var(--green-l);border-left:5px solid var(--green)}
+.box-blue{background:var(--blue-l);border-left:5px solid var(--blue)}
+.box .h{font-weight:800;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.mini .t{font-weight:750;margin-bottom:6px;font-size:14.5px}
+.mini p{margin:4px 0;color:#3d4a66;font-size:13.5px}
+/* ---------- figure ---------- */
+.figure{background:#fbfcff;border:1px dashed #cfdaf0;border-radius:14px;padding:18px 18px 12px;margin:18px 0}
+.figure svg{width:100%;height:auto;display:block;font-family:inherit}
+.figure .cap{font-size:12.8px;color:var(--muted);margin-top:10px;border-top:1px solid #edf1f9;padding-top:9px}
+.svgtext{font-size:13px;fill:var(--ink)}
+.svgtitle{font-size:14px;font-weight:750;fill:#1d2c50}
+.svgsmall{font-size:11.5px;fill:var(--muted)}
+.svgmono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f0f4fc;font-weight:750;color:#243355}
+tbody tr:nth-child(even){background:#fafbff}
+/* ---------- interactive ---------- */
+.demo{background:#fbfcff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.demo input[type=text]{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;padding:9px 12px;
+  border:1px solid #cbd7ee;border-radius:9px;width:190px;outline:none}
+.demo input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:14px;
+  font-weight:700;cursor:pointer;margin-left:8px}
+.btn:hover{background:#1f57d8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid #cbd7ee;background:#fff;border-radius:8px;padding:5px 11px;font-size:13px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.chip:hover{background:var(--blue-l);border-color:var(--blue)}
+#bugOut{margin-top:12px;font-size:14px;padding:12px 14px;border-radius:10px;background:#eef2fa}
+.ngram-row{cursor:pointer}
+.ngram-row:hover{opacity:.85}
+.checklist{list-style:none;padding:0}
+.checklist li{background:#fbfcff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;
+  margin:8px 0;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.checklist input{margin-top:6px;accent-color:var(--blue)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 46px}
+@media(max-width:760px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  section.card{padding:22px 18px}
+  .hero h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">WEEK 11 · LECTURE 10 → LECTURE 11</div>
+    <h1>Python 函数 与 语言模型 · 复习页</h1>
+    <p>从函数参数规则、模块导入，到石头剪刀布综合练习，再到传统语言模型与 N-gram：一页把课堂逻辑与考点串起来。所有示意图均由页面内 SVG 代码绘制，用于辅助理解，非课件原图。</p>
+    <div class="meta">
+      <span>课堂时长 2h13min</span><span>Lecture 10 收尾</span><span>Lecture 11 开篇</span>
+      <span>期末：12/16 · 3 小时 · 占比 30%</span><span>开卷但仅限纸质</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#s0" class="active">考核速览</a>
+  <a href="#s1">参数规则</a>
+  <a href="#s2">默认值 &amp; MCQ</a>
+  <a href="#s3">模块与包</a>
+  <a href="#s4">RPS 综合练习</a>
+  <a href="#s5">语言模型基础</a>
+  <a href="#s6">N-gram</a>
+  <a href="#s7">应用与幻觉</a>
+  <a href="#s8">考前清单</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ 0 ============ -->
+<section class="card" id="s0">
+  <h2><span class="num">00</span>课程安排与考核速览</h2>
+  <p class="lead">开场 15 分钟讲清小组项目、作业 4 与期末考规则——这些不是知识点，但直接影响提交动作。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 190" role="img"><title>本周到期末的时间轴</title>
+      <line x1="60" y1="96" x2="930" y2="96" stroke="#c9d8f5" stroke-width="4" stroke-linecap="round"/>
+      <g>
+        <circle cx="90" cy="96" r="10" fill="#2f6df6"/><circle cx="90" cy="96" r="18" fill="none" stroke="#2f6df6" opacity=".25" stroke-width="6"/>
+        <text x="90" y="62" text-anchor="middle" class="svgtitle">本周课</text>
+        <text x="90" y="132" text-anchor="middle" class="svgsmall">讲完 L10 + 开讲 L11</text>
+        <text x="90" y="149" text-anchor="middle" class="svgsmall">下周讲往年考题</text>
+      </g>
+      <g>
+        <circle cx="330" cy="96" r="10" fill="#7757e6"/>
+        <text x="330" y="62" text-anchor="middle" class="svgtitle">明天发布 Assignment 4</text>
+        <text x="330" y="132" text-anchor="middle" class="svgsmall">最后一份个人作业</text>
+        <text x="330" y="149" text-anchor="middle" class="svgsmall">有一周多时间，下周末截止</text>
+      </g>
+      <g>
+        <circle cx="590" cy="96" r="10" fill="#e8891c"/>
+        <text x="590" y="62" text-anchor="middle" class="svgtitle">复习周周五</text>
+        <text x="590" y="132" text-anchor="middle" class="svgsmall">小组项目截止</text>
+        <text x="590" y="149" text-anchor="middle" class="svgsmall">书面报告 + 视频链接</text>
+      </g>
+      <g>
+        <circle cx="880" cy="96" r="10" fill="#dc4a4e"/><circle cx="880" cy="96" r="18" fill="none" stroke="#dc4a4e" opacity=".25" stroke-width="6"/>
+        <text x="880" y="62" text-anchor="middle" class="svgtitle">12 月 16 日 期末考</text>
+        <text x="880" y="132" text-anchor="middle" class="svgsmall">3 小时 · 总评 30%</text>
+        <text x="880" y="149" text-anchor="middle" class="svgsmall">考试周第二周中段</text>
+      </g>
+      <text x="495" y="180" text-anchor="middle" class="svgsmall">下周结课：完成 L11 最后一个练习，并用后半节课过往年期末题</text>
+    </svg>
+    <div class="cap">读图：先记住两个「截止」，再安排复习节奏；期末考不早不晚，复习时间充足。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="mini"><div class="t"><span class="tag t-orange">提交</span>小组项目交付物</div>
+      <p>① 书面报告；② 视频演示<strong>链接</strong>（不在课堂展示）。链接可直接贴提交框，也可放在一个 Word 文档里；Zoom / 腾讯会议 / YouTube 私密视频均可，只要讲师能访问。</p>
+      <p>幻灯片可选交（录像里已能看见）。录制约 15 分钟，全员出镜/参与「非强制但强烈推荐」，纯念稿不推荐——评分较主观。</p>
+      <p>报告格式、引用格式、查重/AI 检测：无硬性要求，只需正确标注参考文献。</p>
+    </div>
+    <div class="mini"><div class="t"><span class="tag t-red">规则</span>期末考试形式</div>
+      <p>Canvas 开一个提交窗口，考时发布试卷与必要数据文件；<strong>开头 10–15 分钟</strong>联网下载，随后断网，<strong>最后 10–15 分钟</strong>恢复网络用于提交。</p>
+      <p>题型：选择题 + Excel 题；Python 与大模型内容<strong>只出现在选择题</strong>。题型与作业、幻灯片一致，不会有意外。</p>
+      <p>开卷：可带任意<strong>纸质</strong>材料（打印讲义、笔记、任意张纸）；任何<strong>电子材料禁止</strong>（U 盘、本地 Jupyter notebook、Canvas 下载的 Excel 文件等）。</p>
+    </div>
+  </div>
+  <div class="box box-blue"><div class="h">讲师给的定心丸</div>
+    期末只占 30%，且 3 小时题量大，单道题权重低——卡在一道大题 Excel 上也不致命。另外 LOQ（Learning Outcome Questionnaire）是可选问卷，12 月内完成即可。</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="card" id="s1">
+  <h2><span class="num">01</span>Lecture 10 收尾：参数、关键字与铁律</h2>
+  <p class="lead">上周结束在 LGB 规则（Local → Global → Built-in 的命名空间查找顺序），本周从「多个输入参数怎么传」继续。</p>
+
+  <div class="box box-blue"><div class="h">课堂示例函数</div>
+    <code>student_info(name, age, gender, faculty, year)</code>：函数体很简单，把 5 个输入打包成字典返回。重点不在函数体，而在<strong>调用时如何区分位置参数与关键字参数</strong>。</div>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 400" role="img"><title>位置参数与关键字参数的映射对比</title>
+      <text x="20" y="26" class="svgtitle">定义时的形参（局部 dummy variables）</text>
+      <g>
+        <rect x="20" y="38" width="170" height="36" rx="8" fill="#eaf1ff" stroke="#2f6df6"/>
+        <rect x="205" y="38" width="170" height="36" rx="8" fill="#eaf1ff" stroke="#2f6df6"/>
+        <rect x="390" y="38" width="170" height="36" rx="8" fill="#eaf1ff" stroke="#2f6df6"/>
+        <rect x="575" y="38" width="170" height="36" rx="8" fill="#eaf1ff" stroke="#2f6df6"/>
+        <rect x="760" y="38" width="195" height="36" rx="8" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="105" y="61" text-anchor="middle" class="svgmono" fill="#24407c">name</text>
+        <text x="290" y="61" text-anchor="middle" class="svgmono" fill="#24407c">age</text>
+        <text x="475" y="61" text-anchor="middle" class="svgmono" fill="#24407c">gender</text>
+        <text x="660" y="61" text-anchor="middle" class="svgmono" fill="#24407c">faculty</text>
+        <text x="857" y="61" text-anchor="middle" class="svgmono" fill="#24407c">year</text>
+        <text x="105" y="90" text-anchor="middle" class="svgsmall">位置 1</text>
+        <text x="290" y="90" text-anchor="middle" class="svgsmall">位置 2</text>
+        <text x="475" y="90" text-anchor="middle" class="svgsmall">位置 3</text>
+        <text x="660" y="90" text-anchor="middle" class="svgsmall">位置 4</text>
+        <text x="857" y="90" text-anchor="middle" class="svgsmall">位置 5</text>
+      </g>
+      <line x1="20" y1="106" x2="960" y2="106" stroke="#e3e9f4"/>
+
+      <text x="20" y="134" class="svgtitle" fill="#0f9d76">① 全是位置参数 positional：按顺序一一对应，靠「第几个」决定是谁</text>
+      <g>
+        <rect x="20" y="146" width="170" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <rect x="205" y="146" width="170" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <rect x="390" y="146" width="170" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <rect x="575" y="146" width="170" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <rect x="760" y="146" width="195" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <text x="105" y="168" text-anchor="middle" class="svgmono">'Jane Doe'</text>
+        <text x="290" y="168" text-anchor="middle" class="svgmono">20</text>
+        <text x="475" y="168" text-anchor="middle" class="svgmono">'F'</text>
+        <text x="660" y="168" text-anchor="middle" class="svgmono">'business'</text>
+        <text x="857" y="168" text-anchor="middle" class="svgmono">2017</text>
+        <g stroke="#0f9d76" stroke-width="1.6" stroke-dasharray="4 3">
+          <line x1="105" y1="100" x2="105" y2="146"/><line x1="290" y1="100" x2="290" y2="146"/>
+          <line x1="475" y1="100" x2="475" y2="146"/><line x1="660" y1="100" x2="660" y2="146"/>
+          <line x1="857" y1="100" x2="857" y2="146"/>
+        </g>
+      </g>
+
+      <text x="20" y="222" class="svgtitle" fill="#dc4a4e">② 混用：前两个位置参数（绿），之后全是关键字参数（红），顺序可打乱</text>
+      <g>
+        <rect x="20" y="234" width="170" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <rect x="205" y="234" width="170" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <rect x="390" y="234" width="170" height="34" rx="8" fill="#fdeceb" stroke="#dc4a4e"/>
+        <rect x="575" y="234" width="170" height="34" rx="8" fill="#fdeceb" stroke="#dc4a4e"/>
+        <rect x="760" y="234" width="195" height="34" rx="8" fill="#fdeceb" stroke="#dc4a4e"/>
+        <text x="105" y="256" text-anchor="middle" class="svgmono">'Jane Doe'</text>
+        <text x="290" y="256" text-anchor="middle" class="svgmono">20</text>
+        <text x="475" y="256" text-anchor="middle" class="svgmono">year=2017</text>
+        <text x="660" y="256" text-anchor="middle" class="svgmono">faculty='business'</text>
+        <text x="857" y="256" text-anchor="middle" class="svgmono">gender='F'</text>
+      </g>
+      <text x="20" y="300" class="svgsmall">关键字参数用「形参名=值」明确告诉 Python 这是谁：原顺序 gender → faculty → year 被换成 year → faculty → gender 依然合法</text>
+      <line x1="20" y1="312" x2="960" y2="312" stroke="#e3e9f4"/>
+
+      <text x="20" y="338" class="svgtitle" fill="#dc4a4e">③ 铁律：位置参数必须全部出现在关键字参数之前</text>
+      <rect x="20" y="350" width="430" height="32" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+      <rect x="450" y="350" width="510" height="32" rx="8" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="235" y="371" text-anchor="middle" class="svgmono" fill="#0f9d76">positional … positional</text>
+      <text x="705" y="371" text-anchor="middle" class="svgmono" fill="#dc4a4e">keyword … keyword（此后不可回头）</text>
+      <line x1="450" y1="340" x2="450" y2="392" stroke="#dc4a4e" stroke-width="3" stroke-dasharray="5 3"/>
+    </svg>
+    <div class="cap">读图：绿色靠「位置」认领，红色靠「名字」认领；一旦开始用名字，后面就只能一直用名字。</div>
+  </div>
+
+  <div class="box box-red"><div class="h">红色框 = 严格规则（幻灯片里红色文本框代表 strict rule / warning）</div>
+    <b>All positional arguments must be specified before keyword argument.</b> 一旦出现关键字参数，就不能再切回位置参数；哪怕你填的位置「恰好是对的」，Python 仍报 <code>SyntaxError: positional argument follows keyword argument</code>。原因很直白：关键字允许打乱顺序，之后位置本身就失去意义了。</div>
+
+  <div class="box box-orange"><div class="h">橙色框 = 可选建议（recommendation）</div>
+    写关键字参数时，等号前后<strong>不留空格</strong>更紧凑易读：<code>year=2017, faculty='business'</code>；注意与变量赋值 <code>student = student_info(...)</code> 的习惯（等号两侧留空格）不同。</div>
+
+  <div class="grid2">
+    <div class="mini"><div class="t">为什么需要关键字参数</div>
+      <p>函数定义在别的脚本/模块里时，你未必记得 <code>name</code> 后面是 <code>age</code> 还是 <code>gender</code>。全用位置参数虽然简单，但要求严格顺序和一对一映射。</p>
+      <p>全位置、全关键字都合法；混用时才需要校验规则。</p>
+    </div>
+    <div class="mini"><div class="t">上周遗留的坑</div>
+      <p>若曾执行 <code>print = 1</code>，<code>print</code> 就变成整数、内置函数被覆盖（LGB 规则下局部变量遮蔽 built-in），此后的 <code>print()</code> 全部失效——需要 <strong>重启 kernel</strong>。本周 notebook 别再跑那一段。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="card" id="s2">
+  <h2><span class="num">02</span>默认值、help() 与那道 MCQ</h2>
+
+  <h3>默认值 default value</h3>
+  <p>每次都要填满 5 个参数太啰嗦。定义时可给部分形参默认值，让它们变成<strong>可选参数</strong>：用户不填就用默认值，用户填了则以用户输入<strong>覆盖</strong>默认。</p>
+  <pre><code><span class="k">def</span> student_info(name, age, gender, faculty=<span class="s">'business'</span>, year=<span class="s">'2017'</span>):
+    ...
+student_info(<span class="s">'Jane Doe'</span>, 20, <span class="s">'F'</span>)                <span class="c"># 两个可选参数走默认值</span>
+student_info(<span class="s">'Jane Doe'</span>, 20, <span class="s">'F'</span>, <span class="s">'engineering'</span>)     <span class="c"># 位置参数覆盖 faculty</span>
+student_info(<span class="s">'Jane Doe'</span>, 20, <span class="s">'F'</span>, faculty=<span class="s">'engineering'</span>, year=2027)  <span class="c"># 推荐写法</span></code></pre>
+  <div class="box box-orange">幻灯片默认 <code>faculty='business', year=2017</code>；课堂 notebook 演示时把 year 默认值改成了 <strong>2026</strong>。修改定义后<strong>必须重新执行该 cell</strong>（橙色下标提示已改动），改动才生效。覆盖默认值时优先用关键字，避免位置搞混；但「位置参数先于关键字参数」的规则依然严格适用。</div>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 230" role="img"><title>默认值的覆盖与 help 函数能查到的三件信息</title>
+      <text x="20" y="24" class="svgtitle">默认值被覆盖的流程</text>
+      <rect x="20" y="38" width="250" height="58" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+      <text x="145" y="61" text-anchor="middle" class="svgmono">faculty='business'</text>
+      <text x="145" y="81" text-anchor="middle" class="svgsmall">定义时给的缺省值</text>
+      <line x1="270" y1="67" x2="360" y2="67" stroke="#2f6df6" stroke-width="2" marker-end="url(#arB)"/>
+      <defs><marker id="arB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2f6df6"/></marker></defs>
+      <rect x="362" y="38" width="250" height="58" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+      <text x="487" y="61" text-anchor="middle" class="svgmono">faculty='engineering'</text>
+      <text x="487" y="81" text-anchor="middle" class="svgsmall">用户显式指定 → 优先级最高</text>
+      <line x1="612" y1="67" x2="700" y2="67" stroke="#e8891c" stroke-width="2" marker-end="url(#arO)"/>
+      <defs><marker id="arO" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#e8891c"/></marker></defs>
+      <rect x="702" y="38" width="258" height="58" rx="10" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="831" y="61" text-anchor="middle" class="svgmono">返回字典中 faculty 为新值</text>
+      <text x="831" y="81" text-anchor="middle" class="svgsmall">未指定的参数仍取默认值</text>
+
+      <line x1="20" y1="112" x2="960" y2="112" stroke="#e3e9f4"/>
+      <text x="20" y="138" class="svgtitle">忘了参数顺序 / 名字 / 默认值？用 help(student_info)</text>
+      <g>
+        <rect x="20" y="150" width="300" height="62" rx="10" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="170" y="176" text-anchor="middle" class="svgtext" font-weight="700">① 输入参数的顺序</text>
+        <text x="170" y="196" text-anchor="middle" class="svgsmall">name, age, gender, faculty, year</text>
+        <rect x="335" y="150" width="300" height="62" rx="10" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="485" y="176" text-anchor="middle" class="svgtext" font-weight="700">② 关键字名字</text>
+        <text x="485" y="196" text-anchor="middle" class="svgsmall">决定调用时能写什么 =</text>
+        <rect x="650" y="150" width="310" height="62" rx="10" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="805" y="176" text-anchor="middle" class="svgtext" font-weight="700">③ 默认值</text>
+        <text x="805" y="196" text-anchor="middle" class="svgsmall">faculty, year 各是多少</text>
+      </g>
+      <text x="20" y="224" class="svgsmall">help() 还会显示 docstring：函数定义下方三引号里的那行简短描述（上周已介绍）</text>
+    </svg>
+    <div class="cap">读图：默认值不是「不可改」，而是「你不说就按它来」；help 是考场上（纸质讲义里）查函数签名的思路来源。</div>
+  </div>
+
+  <div class="grid3">
+    <div class="mini"><div class="t">Excel 类比：VLOOKUP</div><p>4 个参数，日常只填前 3 个；第 4 个 lookup type 有默认值，是可选参数。</p>
+      <p class="svgsmall">注：课堂口述为「0=近似、1=精确」；Excel 实际约定为 0/FALSE=精确、1/TRUE=近似，考试以课件表述为准。</p></div>
+    <div class="mini"><div class="t">Pandas 类比：inplace</div><p><code>fillna()</code> / <code>dropna()</code> 的 <code>inplace</code> 默认 <code>False</code>：不改动原 DataFrame，返回新副本，需赋值给新对象。</p><p>改成 <code>inplace=True</code> 才直接修改原数据。</p></div>
+    <div class="mini"><div class="t">为什么平时看不到长参数表</div><p>多数 Python 函数文档里参数很多，但大部分都有默认值；基础用法不必改动，所以看起来「不用传参」。</p></div>
+  </div>
+
+  <h3>课堂 MCQ：plt.bar 的参数调用</h3>
+  <p>题目给出 <code>bar(x, height, width=0.8, bottom=None, align='center', data=None, ...)</code> 一类正式文档（比两节课前只讲 x、y、bar width 丰富得多；多出来的 bottom / align / data 等都有默认值，可以完全不填），要求画 x、y 都是 1–4 的柱状图，宽度 0.8、对齐 center。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 300" role="img"><title>MCQ 四选项排除法判定树</title>
+      <rect x="20" y="20" width="940" height="40" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+      <text x="490" y="46" text-anchor="middle" class="svgtitle">先问：关键字参数之后，是否还出现「没有关键字」的位置参数？</text>
+      <line x1="490" y1="60" x2="490" y2="86" stroke="#2f6df6" stroke-width="2"/>
+      <line x1="160" y1="86" x2="820" y2="86" stroke="#2f6df6" stroke-width="2"/>
+      <line x1="160" y1="86" x2="160" y2="108" stroke="#2f6df6" stroke-width="2"/>
+      <line x1="820" y1="86" x2="820" y2="108" stroke="#2f6df6" stroke-width="2"/>
+      <rect x="40" y="110" width="240" height="86" rx="10" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="160" y="136" text-anchor="middle" class="svgtext" font-weight="700" fill="#dc4a4e">是 → A、B 淘汰</text>
+      <text x="160" y="158" text-anchor="middle" class="svgsmall">height=... 之后又跟了 0.8</text>
+      <text x="160" y="178" text-anchor="middle" class="svgsmall">违反「positional 先于 keyword」</text>
+      <rect x="700" y="110" width="240" height="86" rx="10" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="820" y="136" text-anchor="middle" class="svgtext" font-weight="700" fill="#0f9d76">否 → 留下 C、D</text>
+      <text x="820" y="158" text-anchor="middle" class="svgsmall">再问：位置是否与形参一一对应</text>
+      <text x="820" y="178" text-anchor="middle" class="svgsmall">（顺序不能凭「看起来对」）</text>
+      <line x1="820" y1="196" x2="820" y2="216" stroke="#0f9d76" stroke-width="2"/>
+      <line x1="490" y1="216" x2="820" y2="216" stroke="#0f9d76" stroke-width="2"/>
+      <line x1="490" y1="216" x2="490" y2="236" stroke="#0f9d76" stroke-width="2"/>
+      <rect x="300" y="238" width="380" height="50" rx="10" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="490" y="260" text-anchor="middle" class="svgtext" font-weight="700" fill="#dc4a4e">D 淘汰：'center' 落在 bottom 的位置</text>
+      <text x="490" y="279" text-anchor="middle" class="svgsmall">本意是 align='center'，位置参数却对错了形参</text>
+      <rect x="720" y="238" width="240" height="50" rx="10" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="840" y="260" text-anchor="middle" class="svgtext" font-weight="700" fill="#0f9d76">C 正确 ✓</text>
+      <text x="840" y="279" text-anchor="middle" class="svgsmall">全位置参数；0.8 恰好是第 3 个 width</text>
+      <text x="20" y="292" class="svgsmall">讲师提示：期末 MCQ 会多加一个 "none of the above" 选项，因此排除法要更谨慎</text>
+    </svg>
+    <div class="cap">读图：先查「顺序铁律」，再查「位置对齐」，两层筛选就能定位唯一正确项。</div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="card" id="s3">
+  <h2><span class="num">03</span>模块与包：四种导入语法</h2>
+  <p>把多个自定义函数放进一个 <code>.py</code> 文件就是 <strong>module</strong>；把多个模块文件（可能还有数据文件）放进同一文件夹就是 <strong>package</strong>。用模块是为了<strong>复用与共享代码、组织更清晰、命名空间（scoping）更干净</strong>。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 210" role="img"><title>module 与 package 的层级关系</title>
+      <text x="20" y="24" class="svgtitle">package = 比 module 高一级</text>
+      <rect x="20" y="38" width="410" height="156" rx="12" fill="#f0ecff" stroke="#7757e6"/>
+      <text x="40" y="62" class="svgmono" fill="#7757e6">my_package/  ← 一个文件夹（package）</text>
+      <rect x="42" y="74" width="365" height="34" rx="7" fill="#fff" stroke="#c9bdf5"/>
+      <text x="58" y="96" class="svgmono">stats_tools.py</text>
+      <text x="345" y="96" text-anchor="end" class="svgsmall">module ①</text>
+      <rect x="42" y="114" width="365" height="34" rx="7" fill="#fff" stroke="#c9bdf5"/>
+      <text x="58" y="136" class="svgmono">plot_tools.py</text>
+      <text x="345" y="136" text-anchor="end" class="svgsmall">module ②</text>
+      <rect x="42" y="154" width="365" height="30" rx="7" fill="#fff" stroke="#c9bdf5"/>
+      <text x="58" y="174" class="svgmono">data.csv</text><text x="345" y="174" text-anchor="end" class="svgsmall">数据文件</text>
+
+      <rect x="460" y="38" width="500" height="156" rx="12" fill="#eaf1ff" stroke="#2f6df6"/>
+      <text x="480" y="62" class="svgmono" fill="#24407c">stats_tools.py  ← 单个 .py 文件（module）</text>
+      <rect x="482" y="74" width="220" height="34" rx="7" fill="#fff" stroke="#b9cdf8"/>
+      <text x="498" y="96" class="svgmono">def mean(...)</text>
+      <rect x="716" y="74" width="220" height="34" rx="7" fill="#fff" stroke="#b9cdf8"/>
+      <text x="732" y="96" class="svgmono">def stdev(...)</text>
+      <rect x="482" y="118" width="454" height="30" rx="7" fill="#fff" stroke="#b9cdf8"/>
+      <text x="498" y="138" class="svgmono">PI = 3.14159   ← 模块里也可能有变量</text>
+      <text x="480" y="176" class="svgsmall">课堂范围里 module 与 package 同义处理；实际层级上 package 更高一级</text>
+    </svg>
+    <div class="cap">读图：模块里不只有函数，还可能有预定义变量——这正是 <code>import *</code> 风险的来源。</div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:31%">语法</th><th style="width:27%">调用方式</th><th>课堂评价</th></tr></thead>
+    <tbody>
+      <tr><td><code>import statistics</code></td><td><code>statistics.mean(a)</code></td><td>最基础写法；模块名太长、易打错</td></tr>
+      <tr><td><code>import statistics as st</code></td><td><code>st.mean(a)</code></td><td><span class="tag t-green">最熟悉</span>课程常用：<code>numpy as np</code>、<code>pandas as pd</code>、<code>matplotlib.pyplot as plt</code></td></tr>
+      <tr><td><code>from statistics import *</code></td><td><code>mean(a)</code></td><td><span class="tag t-red">不推荐</span>把全部函数/变量塞进 built-in 空间，可能同名冲突或覆盖已有定义</td></tr>
+      <tr><td><code>from statistics import mean as mn, stdev as sd</code></td><td><code>mn(a)</code> / <code>sd(a)</code></td><td><span class="tag t-green">推荐</span>只导入需要的函数，并可起专属短名避免冲突（但换模块时仍要用不同短名）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 250" role="img"><title>import star 导致命名冲突与变量覆盖</title>
+      <text x="20" y="24" class="svgtitle">风险一：两个模块都叫 mean → 不知道调用的是谁</text>
+      <rect x="30" y="38" width="180" height="44" rx="9" fill="#eaf1ff" stroke="#2f6df6"/>
+      <text x="120" y="65" text-anchor="middle" class="svgmono">statistics.mean</text>
+      <rect x="30" y="92" width="180" height="44" rx="9" fill="#f0ecff" stroke="#7757e6"/>
+      <text x="120" y="119" text-anchor="middle" class="svgmono">numpy.mean?</text>
+      <line x1="210" y1="60" x2="360" y2="80" stroke="#2f6df6" stroke-width="2" marker-end="url(#arB2)"/>
+      <line x1="210" y1="114" x2="360" y2="94" stroke="#7757e6" stroke-width="2" marker-end="url(#arP2)"/>
+      <defs><marker id="arB2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2f6df6"/></marker>
+      <marker id="arP2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#7757e6"/></marker></defs>
+      <rect x="362" y="60" width="190" height="54" rx="9" fill="#fff" stroke="#cbd7ee"/>
+      <text x="457" y="83" text-anchor="middle" class="svgmono">import * 两次</text>
+      <text x="457" y="102" text-anchor="middle" class="svgsmall">汇入同一个名字空间</text>
+      <line x1="552" y1="87" x2="650" y2="87" stroke="#dc4a4e" stroke-width="2" marker-end="url(#arR2)"/>
+      <defs><marker id="arR2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#dc4a4e"/></marker></defs>
+      <rect x="652" y="60" width="300" height="54" rx="9" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="802" y="83" text-anchor="middle" class="svgmono" fill="#dc4a4e">mean(a) 到底来自哪个模块？</text>
+      <text x="802" y="102" text-anchor="middle" class="svgsmall">同名函数互相冲突 / 后者覆盖前者</text>
+
+      <line x1="20" y1="146" x2="960" y2="146" stroke="#e3e9f4"/>
+      <text x="20" y="172" class="svgtitle">风险二：课堂现场演示的 pi 被覆盖</text>
+      <rect x="30" y="184" width="250" height="48" rx="9" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="155" y="205" text-anchor="middle" class="svgmono">pi = 'apple pie'</text>
+      <text x="155" y="224" text-anchor="middle" class="svgsmall">自己定义的字符串（一种食物）</text>
+      <line x1="280" y1="208" x2="400" y2="208" stroke="#0f9d76" stroke-width="2" marker-end="url(#arG2)"/>
+      <defs><marker id="arG2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0f9d76"/></marker></defs>
+      <rect x="402" y="184" width="230" height="48" rx="9" fill="#fff2e2" stroke="#e8891c"/>
+      <text x="517" y="205" text-anchor="middle" class="svgmono">from math import *</text>
+      <text x="517" y="224" text-anchor="middle" class="svgsmall">math 里也定义了 pi</text>
+      <line x1="632" y1="208" x2="720" y2="208" stroke="#e8891c" stroke-width="2" marker-end="url(#arO2)"/>
+      <defs><marker id="arO2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#e8891c"/></marker></defs>
+      <rect x="722" y="184" width="230" height="48" rx="9" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="837" y="205" text-anchor="middle" class="svgmono" fill="#dc4a4e">pi → 3.14…</text>
+      <text x="837" y="224" text-anchor="middle" class="svgsmall">原有定义被静默覆盖</text>
+    </svg>
+    <div class="cap">读图：写全 <code>模块名.函数名</code> 永远知道来源；<code>import *</code> 把来源信息抹掉了。</div>
+  </div>
+
+  <div class="box box-blue"><div class="h">导入的良好实践（橙色建议类）</div>
+    不同模块分行导入；所有 import 放在 notebook 顶部或小节开头；推荐绝对导入；<strong>避免 <code>*</code></strong>。若环境里没有该模块，需先安装：CTU 桌面（Windows）可在 notebook 用 <code>conda install</code> / <code>pip install</code>；自己的笔记本用终端命令行；在线 / Pyodide 环境要加百分号写成 <code>%pip install emoji</code>。</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="card" id="s4">
+  <h2><span class="num">04</span>综合练习：石头剪刀布 RPS game</h2>
+  <p class="lead">把「自定义函数 + 外部模块 + if 语句 + while 循环」串起来的压轴练习。规则：R 胜 S、S 胜 P、P 胜 R；玩家用 <code>input()</code> 输入，电脑随机出，多轮进行直到玩家结束。</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 352" role="img"><title>三个挑战对应三个函数，最后汇入主循环</title>
+      <defs><marker id="arMain" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f6df6"/></marker>
+      <marker id="arGray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8b9bc0"/></marker></defs>
+      <text x="20" y="22" class="svgtitle">三个挑战 → 三个自定义函数</text>
+      <g>
+        <rect x="20" y="34" width="290" height="60" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+        <text x="165" y="57" text-anchor="middle" class="svgtext" font-weight="700">挑战 1 · 电脑如何随机选 R/P/S</text>
+        <text x="165" y="78" text-anchor="middle" class="svgsmall">课堂没讲过随机 → 需外部模块</text>
+        <rect x="345" y="34" width="290" height="60" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="490" y="57" text-anchor="middle" class="svgmono">random_rps()</text>
+        <text x="490" y="78" text-anchor="middle" class="svgsmall">rd.randint(3) → 'RPS'[i]</text>
+        <text x="335" y="68" text-anchor="middle" class="svgsmall" fill="#2f6df6">➜</text>
+      </g>
+      <g>
+        <rect x="20" y="104" width="290" height="60" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+        <text x="165" y="127" text-anchor="middle" class="svgtext" font-weight="700">挑战 2 · 用 emoji 显示选项</text>
+        <text x="165" y="148" text-anchor="middle" class="svgsmall">需要 emoji 模块（可选美化）</text>
+        <rect x="345" y="104" width="290" height="60" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="490" y="127" text-anchor="middle" class="svgmono">emoji_dict()</text>
+        <text x="490" y="148" text-anchor="middle" class="svgsmall">返回 R/P/S → 拳头/手掌/剪刀手势 的字典</text>
+        <text x="335" y="138" text-anchor="middle" class="svgsmall" fill="#2f6df6">➜</text>
+      </g>
+      <g>
+        <rect x="20" y="174" width="290" height="60" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+        <text x="165" y="197" text-anchor="middle" class="svgtext" font-weight="700">挑战 3 · 判定谁赢（已学 if）</text>
+        <text x="165" y="218" text-anchor="middle" class="svgsmall">输入 computer, player 两个参数</text>
+        <rect x="345" y="174" width="290" height="60" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="490" y="197" text-anchor="middle" class="svgmono">check_win(computer, player)</text>
+        <text x="490" y="218" text-anchor="middle" class="svgsmall">返回 'tie' / 'lose' / 'win'</text>
+        <text x="335" y="208" text-anchor="middle" class="svgsmall" fill="#2f6df6">➜</text>
+      </g>
+      <rect x="680" y="90" width="280" height="130" rx="12" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="820" y="118" text-anchor="middle" class="svgmono" font-size="15" fill="#0f9d76">rps()</text>
+      <text x="820" y="141" text-anchor="middle" class="svgsmall">while True 主循环</text>
+      <text x="820" y="160" text-anchor="middle" class="svgsmall">input() 取玩家输入 → 非法则 break</text>
+      <text x="820" y="179" text-anchor="middle" class="svgsmall">打印 emoji → check_win → 打印结果</text>
+      <text x="820" y="203" text-anchor="middle" class="svgsmall">合法输入则继续下一轮 ↺</text>
+      <path d="M635 64 C 660 64, 660 110, 680 120" fill="none" stroke="#8b9bc0" stroke-width="2" marker-end="url(#arGray)"/>
+      <path d="M635 134 L680 150" fill="none" stroke="#8b9bc0" stroke-width="2" marker-end="url(#arGray)"/>
+      <path d="M635 204 C 660 204, 660 190, 680 190" fill="none" stroke="#8b9bc0" stroke-width="2" marker-end="url(#arGray)"/>
+      <line x1="20" y1="254" x2="960" y2="254" stroke="#e3e9f4"/>
+      <text x="20" y="278" class="svgtitle">导入准备（按建议放在 notebook 顶部）</text>
+      <rect x="20" y="288" width="460" height="38" rx="8" fill="#f0ecff" stroke="#7757e6"/>
+      <text x="250" y="313" text-anchor="middle" class="svgmono">from emoji import emojize</text>
+      <rect x="500" y="288" width="460" height="38" rx="8" fill="#f0ecff" stroke="#7757e6"/>
+      <text x="730" y="313" text-anchor="middle" class="svgmono">import numpy.random as rd</text>
+      <text x="20" y="346" class="svgsmall">遇新函数先 help(rd.randint)：randint(3) 生成 0/1/2（不含 3），各 1/3 概率，用作索引从 'RPS' 取一个字母</text>
+    </svg>
+    <div class="cap">读图：模块化写法不是必须，也可以写成一个大函数；这里是为了演示「函数内部可以调用其他函数」。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="figure" style="margin:0">
+      <svg viewBox="0 0 460 290" role="img"><title>winning_dict 的三角克制环</title>
+        <text x="20" y="22" class="svgtitle">winning_dict = {'R':'S', 'P':'R', 'S':'P'}</text>
+        <text x="20" y="42" class="svgsmall">查某个键 → 得到「被它打败」的那个</text>
+        <circle cx="230" cy="160" r="96" fill="none" stroke="#e3e9f4" stroke-width="2" stroke-dasharray="5 5"/>
+        <g>
+          <rect x="188" y="52" width="84" height="38" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+          <text x="230" y="77" text-anchor="middle" class="svgmono" font-size="14">R ✊</text>
+          <rect x="72" y="212" width="84" height="38" rx="10" fill="#e6f7f1" stroke="#0f9d76"/>
+          <text x="114" y="237" text-anchor="middle" class="svgmono" font-size="14">P ✋</text>
+          <rect x="304" y="212" width="84" height="38" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+          <text x="346" y="237" text-anchor="middle" class="svgmono" font-size="14">S ✌</text>
+        </g>
+        <defs><marker id="arRing" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#dc4a4e"/></marker></defs>
+        <path d="M196 88 C 150 120, 130 170, 120 210" fill="none" stroke="#dc4a4e" stroke-width="2.4" marker-end="url(#arRing)"/>
+        <path d="M158 230 C 210 250, 270 250, 302 230" fill="none" stroke="#dc4a4e" stroke-width="2.4" marker-end="url(#arRing)"/>
+        <path d="M340 212 C 320 160, 290 120, 264 88" fill="none" stroke="#dc4a4e" stroke-width="2.4" marker-end="url(#arRing)"/>
+        <text x="124" y="150" class="svgsmall" fill="#dc4a4e">P 胜 R</text>
+        <text x="212" y="270" class="svgsmall" fill="#dc4a4e">S 胜 P</text>
+        <text x="318" y="150" class="svgsmall" fill="#dc4a4e">R 胜 S</text>
+      </svg>
+      <div class="cap">check_win 逻辑：相等 → tie；否则查 <code>winning_dict[computer] == player</code> 成立则 lose（玩家视角），否则 win。9 种组合里 3 种平局、3 种输、3 种赢。</div>
+    </div>
+    <div class="mini" style="align-self:start">
+      <div class="t"><span class="tag t-purple">重要</span>已发现的 bug 与 AI 版本的对照</div>
+      <p><strong>课堂版本的漏洞：</strong>合法性判断写成 <code>if player == '' or player not in 'RPS': break</code>。因为 <code>'RPS'</code> 是字符串，<code>not in</code> 做的是<strong>子串判断</strong>：输入 <code>'RP'</code>、<code>'PS'</code>、<code>'RPS'</code> 都会被当成「合法」，游戏不结束，但后续又不是单字母 → 报错。</p>
+      <p><strong>Copilot 版本：</strong>把截图粘给 Copilot、只给一句 "give me…"，几秒生成；用 <code>random.choice(['R','P','S'])</code>、<code>if player not in choices</code>（列表成员判断）、大写转小写、并枚举「玩家获胜」的三种情形，其余判为输。同一截图同一提示，每次生成的代码略有不同。</p>
+      <p><strong>结论：</strong>AI 能写代码，但人必须能 <strong>audit（审计）</strong>生成结果是否符合预期——这是本课反复强调的责任。</p>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="t" style="font-weight:750;margin-bottom:8px">动手验证：<code>player not in 'RPS'</code> 到底放过了什么</div>
+    <input type="text" id="bugIn" value="RP" placeholder="输入玩家的选择">
+    <button class="btn" id="bugBtn">判定</button>
+    <div class="chips">
+      <span class="chip" onclick="setBug('R')">R</span><span class="chip" onclick="setBug('P')">P</span>
+      <span class="chip" onclick="setBug('RP')">RP</span><span class="chip" onclick="setBug('PS')">PS</span>
+      <span class="chip" onclick="setBug('RPS')">RPS</span><span class="chip" onclick="setBug('')">空输入</span>
+      <span class="chip" onclick="setBug('rock')">rock</span>
+    </div>
+    <div id="bugOut">输入一个值，看看课堂版判断会怎么走。</div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="card" id="s5">
+  <h2><span class="num">05</span>Lecture 11 开篇：传统语言模型</h2>
+  <p>大模型流行只是近十年事，但<strong>语言模型一直是「猜下一个词的机器」</strong>（word guessing machine）：输入法联想（"I will see you in the ___" → morning / afternoon）、搜索引擎补全（"what is ___" → a large language model / what is my IP / what is 67）都是例子，会参考你自己的历史输入及其他用户的记录。</p>
+
+  <div class="box box-red"><div class="h">最核心的一句话</div>
+    模型<strong>不懂语法、不懂语义、不懂事实、不是人</strong>；它只根据大量历史训练语料学出的<strong>条件概率分布</strong>，挑一个「可能的」下一个 token。所以同一 prompt 问同一模型，结果可能不同（每一步都是随机抽样）；也正因如此会有 <strong>hallucination（幻觉）</strong>——生成结果不保证事实正确，必须由人审核。</div>
+
+  <h3>三个必背概念</h3>
+  <div class="grid3">
+    <div class="mini"><div class="t">token</div><p>模型处理的单位：一个词、<strong>词片（word piece，词的一部分）</strong>或标点。人按整词读，模型按 token 读。<strong>本课程为简化，把整个词当作一个 token</strong>。</p></div>
+    <div class="mini"><div class="t">corpus（语料）</div><p>用来学习模型参数的文本＝历史数据 / 训练集。概率分布里的那些数字，全靠在 corpus 上训练（数频次）得来；真实语料规模极大。</p></div>
+    <div class="mini"><div class="t">context（上下文）</div><p>当前交互中<strong>提供或已生成</strong>的信息。已生成的 token 会成为下一步的 context；传统语言模型对 context 的利用效率较低。</p></div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 300" role="img"><title>逐词生成链：每一步按概率分布挑词，已生成部分成为下一步的上下文</title>
+      <text x="20" y="24" class="svgtitle">示例：从 the 开始，逐词生成直到标点</text>
+      <g>
+        <rect x="20" y="42" width="130" height="42" rx="9" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="85" y="69" text-anchor="middle" class="svgmono">the</text>
+        <rect x="175" y="42" width="140" height="42" rx="9" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="245" y="69" text-anchor="middle" class="svgmono">customer</text>
+        <rect x="340" y="42" width="160" height="42" rx="9" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="420" y="69" text-anchor="middle" class="svgmono">requested</text>
+        <rect x="525" y="42" width="90" height="42" rx="9" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="570" y="69" text-anchor="middle" class="svgmono">a</text>
+        <rect x="640" y="42" width="140" height="42" rx="9" fill="#e6f7f1" stroke="#0f9d76"/>
+        <text x="710" y="69" text-anchor="middle" class="svgmono">refund</text>
+        <rect x="805" y="42" width="70" height="42" rx="9" fill="#fff2e2" stroke="#e8891c"/>
+        <text x="840" y="69" text-anchor="middle" class="svgmono">.</text>
+        <g stroke="#2f6df6" stroke-width="2" marker-end="url(#arLM)">
+          <line x1="150" y1="63" x2="173" y2="63"/><line x1="315" y1="63" x2="338" y2="63"/>
+          <line x1="500" y1="63" x2="523" y2="63"/><line x1="615" y1="63" x2="638" y2="63"/>
+          <line x1="780" y1="63" x2="803" y2="63"/>
+        </g>
+        <defs><marker id="arLM" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2f6df6"/></marker></defs>
+      </g>
+      <g class="svgsmall">
+        <text x="85" y="102" text-anchor="middle">P(w₁)</text>
+        <text x="245" y="102" text-anchor="middle">P(w₂|w₁)</text>
+        <text x="420" y="102" text-anchor="middle">P(w₃|w₁w₂)</text>
+        <text x="570" y="102" text-anchor="middle">…</text>
+        <text x="710" y="102" text-anchor="middle">…</text>
+        <text x="840" y="102" text-anchor="middle">句末标点 → 停止</text>
+      </g>
+      <text x="20" y="136" class="svgtitle">「a」之后的候选：模型不是靠理解逻辑，而是按概率抽样</text>
+      <g>
+        <rect x="20" y="148" width="180" height="34" rx="8" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="110" y="170" text-anchor="middle" class="svgmono">booking</text>
+        <rect x="215" y="148" width="180" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+        <text x="305" y="170" text-anchor="middle" class="svgmono">refund ✓</text>
+        <rect x="410" y="148" width="180" height="34" rx="8" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="500" y="170" text-anchor="middle" class="svgmono">meeting</text>
+        <rect x="605" y="148" width="180" height="34" rx="8" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="695" y="170" text-anchor="middle" class="svgmono">call</text>
+        <text x="800" y="170" class="svgsmall">人类用逻辑想，模型按分布抽</text>
+      </g>
+      <line x1="20" y1="200" x2="960" y2="200" stroke="#e3e9f4"/>
+      <text x="20" y="224" class="svgtitle">context 逐步累积，并从任一早期节点分叉</text>
+      <rect x="20" y="236" width="300" height="46" rx="9" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="170" y="257" text-anchor="middle" class="svgmono">the customer requested</text>
+      <text x="170" y="275" text-anchor="middle" class="svgsmall">已生成 token 全部成为下一步 context</text>
+      <path d="M320 259 C 420 259, 420 226, 520 226" fill="none" stroke="#dc4a4e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arR3)"/>
+      <defs><marker id="arR3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#dc4a4e"/></marker></defs>
+      <rect x="522" y="236" width="438" height="46" rx="9" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="741" y="257" text-anchor="middle" class="svgmono">若某一步选成 "the customer left"</text>
+      <text x="741" y="275" text-anchor="middle" class="svgsmall">后续整条序列从此分叉，结果完全不同（依赖全部历史）</text>
+    </svg>
+    <div class="cap">读图：生成是「一步一步抽签 + 上下文不断变长」的过程；早期一个词不同，后面全变。</div>
+  </div>
+
+  <h3>链式法则 chain rule</h3>
+  <div class="figure">
+    <svg viewBox="0 0 980 190" role="img"><title>三个 token 序列概率的链式法则</title>
+      <text x="20" y="24" class="svgtitle">P(w₁, w₂, w₃) = P(w₁) · P(w₂ | w₁) · P(w₃ | w₁, w₂)</text>
+      <rect x="20" y="42" width="300" height="74" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+      <text x="170" y="70" text-anchor="middle" class="svgmono" font-size="15">P(w₁)</text>
+      <text x="170" y="94" text-anchor="middle" class="svgsmall">第一个词的概率</text>
+      <rect x="340" y="42" width="300" height="74" rx="10" fill="#f0ecff" stroke="#7757e6"/>
+      <text x="490" y="70" text-anchor="middle" class="svgmono" font-size="15">P(w₂ | w₁)</text>
+      <text x="490" y="94" text-anchor="middle" class="svgsmall">给定第一个词，第二个词的条件概率</text>
+      <rect x="660" y="42" width="300" height="74" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+      <text x="810" y="70" text-anchor="middle" class="svgmono" font-size="15">P(w₃ | w₁, w₂)</text>
+      <text x="810" y="94" text-anchor="middle" class="svgsmall">给定前两个词，第三个词的条件概率</text>
+      <text x="330" y="84" class="svgmono" fill="#5e6c8b">×</text><text x="650" y="84" class="svgmono" fill="#5e6c8b">×</text>
+      <line x1="20" y1="132" x2="960" y2="132" stroke="#e3e9f4"/>
+      <text x="20" y="158" class="svgtext">才 3 个 token 就要估计 3 个条件概率；序列一长，估计工作变得极难 → 于是引出核心问题：<tspan font-weight="750">每个条件概率到底怎么估？</tspan></text>
+      <text x="20" y="180" class="svgsmall">答案：先决定「要参考多长的历史」——这正是下一节 N-gram 的起点</text>
+    </svg>
+    <div class="cap">读图：链式法则把「整句概率」拆成一串条件概率的乘积，也解释了为什么长文本难以建模。</div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="card" id="s6">
+  <h2><span class="num">06</span>N-gram：用「看多长历史」来估概率</h2>
+  <p>两个极端：参考<strong>全部历史</strong>最精确但算不动；<strong>完全不看历史</strong>最笨但最容易。于是折中——只参考前面 <code>N−1</code> 个 token，这就是 <strong>N-gram 假设</strong>，也叫 <strong>Markov 假设</strong>（当前状态只依赖前若干个状态）。</p>
+
+  <h3>课堂语料：4 句 / 16 个 word tokens</h3>
+  <pre><code>my order is late
+my order is missing
+my refund is pending      <span class="c"># 这句出现两次（it appears twice）</span>
+my refund is pending</code></pre>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 265" role="img" id="ngramSvg"><title>N-gram 层级：历史长度与当前词</title>
+      <text x="20" y="22" class="svgtitle">点击任意一行查看对应假设（灰=忽略的历史，蓝=参考的历史，绿=当前要生成的词）</text>
+      <g class="ngram-row" data-key="uni">
+        <rect x="20" y="34" width="940" height="48" rx="10" fill="#eaf1ff" stroke="#2f6df6"/>
+        <text x="36" y="64" class="svgmono" font-size="14" font-weight="700">Unigram</text>
+        <rect x="170" y="44" width="90" height="28" rx="6" fill="#eef2fa" stroke="#cbd7ee"/><text x="215" y="63" text-anchor="middle" class="svgmono">w₋₂</text>
+        <rect x="270" y="44" width="90" height="28" rx="6" fill="#eef2fa" stroke="#cbd7ee"/><text x="315" y="63" text-anchor="middle" class="svgmono">w₋₁</text>
+        <rect x="370" y="44" width="110" height="28" rx="6" fill="#e6f7f1" stroke="#0f9d76"/><text x="425" y="63" text-anchor="middle" class="svgmono">当前词 w</text>
+        <text x="510" y="63" class="svgsmall">历史 0 个 → 各词独立，P(w₂|w₁) = P(w₂)，纯粹按语料词频抽签</text>
+      </g>
+      <g class="ngram-row" data-key="bi">
+        <rect x="20" y="90" width="940" height="48" rx="10" fill="#fbfcff" stroke="#e3e9f4"/>
+        <text x="36" y="120" class="svgmono" font-size="14" font-weight="700">Bigram</text>
+        <rect x="170" y="100" width="90" height="28" rx="6" fill="#eef2fa" stroke="#cbd7ee"/><text x="215" y="119" text-anchor="middle" class="svgmono">w₋₂</text>
+        <rect x="270" y="100" width="90" height="28" rx="6" fill="#dbe8ff" stroke="#2f6df6"/><text x="315" y="119" text-anchor="middle" class="svgmono">w₋₁</text>
+        <rect x="370" y="100" width="110" height="28" rx="6" fill="#e6f7f1" stroke="#0f9d76"/><text x="425" y="119" text-anchor="middle" class="svgmono">当前词 w</text>
+        <text x="510" y="119" class="svgsmall">历史 1 个 → 看前一个词，P(w | w₋₁)</text>
+      </g>
+      <g class="ngram-row" data-key="tri">
+        <rect x="20" y="146" width="940" height="48" rx="10" fill="#fbfcff" stroke="#e3e9f4"/>
+        <text x="36" y="176" class="svgmono" font-size="14" font-weight="700">Trigram</text>
+        <rect x="170" y="156" width="90" height="28" rx="6" fill="#dbe8ff" stroke="#2f6df6"/><text x="215" y="175" text-anchor="middle" class="svgmono">w₋₂</text>
+        <rect x="270" y="156" width="90" height="28" rx="6" fill="#dbe8ff" stroke="#2f6df6"/><text x="315" y="175" text-anchor="middle" class="svgmono">w₋₁</text>
+        <rect x="370" y="156" width="110" height="28" rx="6" fill="#e6f7f1" stroke="#0f9d76"/><text x="425" y="175" text-anchor="middle" class="svgmono">当前词 w</text>
+        <text x="510" y="175" class="svgsmall">历史 2 个 → 看前两个词，P(w | w₋₂, w₋₁)</text>
+      </g>
+      <g class="ngram-row" data-key="n">
+        <rect x="20" y="202" width="940" height="48" rx="10" fill="#f0ecff" stroke="#7757e6"/>
+        <text x="36" y="232" class="svgmono" font-size="14" font-weight="700">N-gram</text>
+        <rect x="170" y="212" width="290" height="28" rx="6" fill="#e2dcff" stroke="#7757e6"/>
+        <text x="315" y="231" text-anchor="middle" class="svgmono">前 N−1 个 token 作为 context</text>
+        <text x="510" y="231" class="svgsmall">一般化：新词概率只依赖前 N−1 个词（Markov assumption）</text>
+      </g>
+    </svg>
+    <div class="cap" id="ngramCap">读图：N 越大，参考的历史越长；当前词始终是「被预测」的那一个。</div>
+  </div>
+
+  <div class="demo" id="ngramPanel">
+    <div class="t" style="font-weight:750" id="ngTitle">Unigram · 完全不看历史</div>
+    <div id="ngBody" style="font-size:14px">每次生成都从语料的词频表里抽签，词越常出现越容易被生成；生成的词串不成有意义序列。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="figure" style="margin:0">
+      <svg viewBox="0 0 470 250" role="img"><title>Unigram 与 Bigram 的概率条形图</title>
+        <text x="16" y="22" class="svgtitle">Unigram：16 token 的词频 → 概率</text>
+        <g class="svgsmall">
+          <text x="16" y="48">my 4/16</text><rect x="100" y="36" width="300" height="16" rx="4" fill="#eef2fa"/><rect x="100" y="36" width="75" height="16" rx="4" fill="#2f6df6"/><text x="410" y="48">25%</text>
+          <text x="16" y="76">is 4/16</text><rect x="100" y="64" width="300" height="16" rx="4" fill="#eef2fa"/><rect x="100" y="64" width="75" height="16" rx="4" fill="#2f6df6"/><text x="410" y="76">25%</text>
+          <text x="16" y="104">order 2/16</text><rect x="100" y="92" width="300" height="16" rx="4" fill="#eef2fa"/><rect x="100" y="92" width="37.5" height="16" rx="4" fill="#2f6df6"/><text x="410" y="104">1/8</text>
+          <text x="16" y="132">其余词</text><rect x="100" y="120" width="300" height="16" rx="4" fill="#eef2fa"/><rect x="100" y="120" width="112" height="16" rx="4" fill="#a9c1f8"/><text x="410" y="132">按频次</text>
+        </g>
+        <line x1="16" y1="150" x2="454" y2="150" stroke="#e3e9f4"/>
+        <text x="16" y="174" class="svgtitle">Bigram：给定前一个词 is（语料中出现 4 次且都后接词）</text>
+        <g class="svgsmall">
+          <text x="16" y="200">late</text><rect x="100" y="188" width="300" height="16" rx="4" fill="#eef2fa"/><rect x="100" y="188" width="75" height="16" rx="4" fill="#0f9d76"/><text x="410" y="200">1/4</text>
+          <text x="16" y="224">missing</text><rect x="100" y="212" width="300" height="16" rx="4" fill="#eef2fa"/><rect x="100" y="212" width="75" height="16" rx="4" fill="#0f9d76"/><text x="410" y="224">1/4</text>
+          <text x="16" y="246">pending</text><rect x="100" y="234" width="300" height="12" rx="4" fill="#eef2fa"/><rect x="100" y="234" width="150" height="12" rx="4" fill="#0f9d76"/><text x="410" y="246">2/4</text>
+        </g>
+      </svg>
+      <div class="cap">读图：Bigram 用 <code>count(is, 候选词) / count(is 后接词)</code> 估条件概率，比 Unigram 更像话。</div>
+    </div>
+    <div class="mini" style="align-self:start">
+      <div class="t"><span class="tag t-purple">Trigram</span>更长的历史，也会给出零概率</div>
+      <p>前两词是 <code>refund is</code>：语料中出现 2 次，两次后都接 <code>pending</code> → 下一个词 100% 是 pending。</p>
+      <p>前两词是 <code>order is</code>：出现 2 次，一次接 late、一次接 missing → 各 50%。</p>
+      <p>但 <code>order is pending</code> 在语料里出现 0 次 → 条件概率为 0，模型<strong>根本生成不出来</strong>。讲师特意提醒：<strong>概率为 0 不代表这句话不合理/不正确，只代表它没在语料里出现过</strong>。这是理解幻觉与局限的关键。</p>
+      <p>真实语料远比 16 tokens 大，即便小语言模型也用海量 corpus。</p>
+    </div>
+  </div>
+
+  <h3>N 越大越好吗？Trade-off</h3>
+  <div class="figure">
+    <svg viewBox="0 0 980 260" role="img"><title>N 增大时的精度与语料可命中度权衡</title>
+      <line x1="80" y1="210" x2="920" y2="210" stroke="#8b9bc0" stroke-width="1.6"/>
+      <line x1="80" y1="210" x2="80" y2="30" stroke="#8b9bc0" stroke-width="1.6"/>
+      <text x="500" y="240" text-anchor="middle" class="svgsmall">N（参考的历史长度）→</text>
+      <text x="30" y="120" class="svgsmall" transform="rotate(-90 30 120)">相对表现</text>
+      <path d="M100 195 C 300 130, 520 55, 900 40" fill="none" stroke="#0f9d76" stroke-width="3"/>
+      <path d="M100 45 C 300 90, 560 175, 900 205" fill="none" stroke="#dc4a4e" stroke-width="3"/>
+      <rect x="580" y="42" width="280" height="34" rx="8" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="720" y="64" text-anchor="middle" class="svgsmall">上下文更精细 → 估计更准</text>
+      <rect x="580" y="166" width="290" height="34" rx="8" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="725" y="188" text-anchor="middle" class="svgsmall">该历史序列在语料中出现次数越来越少</text>
+      <rect x="330" y="112" width="230" height="46" rx="10" fill="#fff2e2" stroke="#e8891c"/>
+      <text x="445" y="132" text-anchor="middle" class="svgtext" font-weight="700">折中：选合适的 N</text>
+      <text x="445" y="150" text-anchor="middle" class="svgsmall">估计可靠性 vs 语境细节</text>
+      <text x="100" y="228" class="svgsmall">N 小：历史短、几乎总能查到</text>
+      <text x="900" y="228" text-anchor="end" class="svgsmall">N 大：序列可能压根不在 corpus 里</text>
+      <text x="20" y="256" class="svgsmall">例：4-gram 的上下文如 "order is missing" / "my refund is"，在一般语料里只出现一两次 → 估计不可靠</text>
+    </svg>
+    <div class="cap">读图：两条曲线一升一降，交叉区就是「最佳 N」；找不到上下文时，模型无法生成下一个词。</div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="card" id="s7">
+  <h2><span class="num">07</span>传统语言模型能做什么 &amp; 幻觉从哪来</h2>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:6px">四类「作用」（都不靠理解，只靠语料频率）</h3>
+      <table>
+        <thead><tr><th>作用</th><th>课堂对比例子</th></tr></thead>
+        <tbody>
+          <tr><td>语法判断</td><td><code>the boy runs</code> ≻ <code>the boy run</code>（前者在语料里更常见）</td></tr>
+          <tr><td>语义合理性</td><td><code>the woman spoke</code> ≻ <code>the sandwich spoke</code></td></tr>
+          <tr><td>会话连贯性</td><td>"Hello, how are you this evening? — Fine, thanks, how are you?" ≻ 突然冒出 "Has your house ever been burgled?"</td></tr>
+          <tr><td>复现训练中的事实</td><td>"Barack Obama was the 44 ___" → 最高概率是 <code>president</code>，只因该表达在语料里高频</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:6px">历史应用场景</h3>
+      <div class="mini"><p><strong>机器翻译：</strong>中文「大风」逐词可译成 large winds，但语料里 strong winds 更常见 → 偏好后者；不是逐词翻译，会看前后序列与频次。</p>
+      <p><strong>拼写纠错 / 自动更正：</strong>模型不懂什么是 typo，只是「这个词在语料里少见」，于是提示更常见的写法（Word、邮件里常见，偶尔令人烦）。</p>
+      <p><strong>语音识别：</strong>"I saw a van" 与 "I saw an …" 发音相同，模型选语料里权重更高的那个，并非懂语法。</p>
+      <p><strong>还有：</strong>摘要、问答、手写识别、OCR 等。</p></div>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 980 175" role="img"><title>概率生成到幻觉再到人工审计的闭环</title>
+      <defs><marker id="arFin" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#8b9bc0"/></marker></defs>
+      <rect x="20" y="42" width="210" height="62" rx="11" fill="#eaf1ff" stroke="#2f6df6"/>
+      <text x="125" y="68" text-anchor="middle" class="svgtext" font-weight="700">语料 corpus</text>
+      <text x="125" y="89" text-anchor="middle" class="svgsmall">数频次 → 学出概率分布</text>
+      <line x1="230" y1="73" x2="278" y2="73" stroke="#8b9bc0" stroke-width="2" marker-end="url(#arFin)"/>
+      <rect x="280" y="42" width="210" height="62" rx="11" fill="#f0ecff" stroke="#7757e6"/>
+      <text x="385" y="68" text-anchor="middle" class="svgtext" font-weight="700">按分布抽样生成</text>
+      <text x="385" y="89" text-anchor="middle" class="svgsmall">每步随机 → 同 prompt 可不同</text>
+      <line x1="490" y1="73" x2="538" y2="73" stroke="#8b9bc0" stroke-width="2" marker-end="url(#arFin)"/>
+      <rect x="540" y="42" width="210" height="62" rx="11" fill="#fdeceb" stroke="#dc4a4e"/>
+      <text x="645" y="68" text-anchor="middle" class="svgtext" font-weight="700" fill="#dc4a4e">可能事实错误 = 幻觉</text>
+      <text x="645" y="89" text-anchor="middle" class="svgsmall">概率高 ≠ 事实正确</text>
+      <line x1="750" y1="73" x2="798" y2="73" stroke="#8b9bc0" stroke-width="2" marker-end="url(#arFin)"/>
+      <rect x="800" y="42" width="160" height="62" rx="11" fill="#e6f7f1" stroke="#0f9d76"/>
+      <text x="880" y="68" text-anchor="middle" class="svgtext" font-weight="700" fill="#0f9d76">人类审计</text>
+      <text x="880" y="89" text-anchor="middle" class="svgsmall">verify / be responsible</text>
+      <text x="20" y="140" class="svgtext">这条链同时解释了三件事：AI 生成代码为什么需要人复核、为什么语料里没出现过的合理句子概率为 0、以及为什么大模型同样会一本正经地出错。</text>
+      <text x="20" y="162" class="svgsmall">下节课预告：LLM 的「大」除了训练数据量级高几个数量级，还有其他差异；同时完成 L11 最后一个练习并讲往年期末题。</text>
+    </svg>
+    <div class="cap">读图：从 corpus 到 audit 是一条链，缺了最后一环就会把概率输出当成事实。</div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="card" id="s8">
+  <h2><span class="num">08</span>考前速查清单</h2>
+  <p class="lead">按课堂强调程度整理，勾选自查（Python / 大模型部分只会出现在选择题里）。</p>
+  <ul class="checklist">
+    <li><input type="checkbox"><span><b>参数铁律：</b>所有位置参数必须在关键字参数之前；一旦开始用关键字，后面必须全是关键字，哪怕位置「看起来正确」也报 SyntaxError。</span></li>
+    <li><input type="checkbox"><span><b>两种参数：</b>positional 按位置一对一映射；keyword 用 <code>形参名=值</code> 可打乱顺序；全位置、全关键字都合法，混用才需校验规则。</span></li>
+    <li><input type="checkbox"><span><b>默认值：</b>有默认值的参数是可选的；用户指定则覆盖；覆盖时优先用关键字；修改函数定义后要重新执行 cell。</span></li>
+    <li><input type="checkbox"><span><b>help() 三件套：</b>参数顺序、关键字名字、默认值；外加 docstring（函数定义下方三引号里的描述）。</span></li>
+    <li><input type="checkbox"><span><b>幻灯片配色语义：</b>红框＝严格规则 / warning，橙框＝可选建议（如关键字参数等号两侧不留空格）。</span></li>
+    <li><input type="checkbox"><span><b>module / package：</b>一个 .py 文件＝module；含多个模块与数据文件的文件夹＝package；本课二者近似处理。</span></li>
+    <li><input type="checkbox"><span><b>四种导入：</b><code>import m</code> / <code>import m as st</code> / <code>from m import *</code>（不推荐，命名冲突、覆盖本地变量如 pi）/ <code>from m import f as mn</code>（推荐）。</span></li>
+    <li><input type="checkbox"><span><b>导入实践：</b>分行、置顶、绝对导入、避免 <code>*</code>；缺模块时 <code>conda install</code> / <code>pip install</code> / 在线环境 <code>%pip install</code>。</span></li>
+    <li><input type="checkbox"><span><b>LGB 规则：</b>Local → Global → Built-in 查找顺序；<code>print = 1</code> 会废掉内置 print，需重启 kernel。</span></li>
+    <li><input type="checkbox"><span><b>RPS 三函数：</b><code>random_rps()</code>（randint(3) 取 0/1/2 作索引）、<code>emoji_dict()</code>、<code>check_win()</code>（winning_dict 查表，玩家视角返回 tie/lose/win）。</span></li>
+    <li><input type="checkbox"><span><b>RPS bug：</b><code>player not in 'RPS'</code> 是子串判断，'RP' / 'PS' 会被放过；改为对列表 <code>choices</code> 做成员判断。</span></li>
+    <li><input type="checkbox"><span><b>语言模型本质：</b>word guessing machine；token / corpus / context 三个概念；不懂语法语义事实，只按条件概率分布抽样 → 幻觉 → 人工审计。</span></li>
+    <li><input type="checkbox"><span><b>chain rule：</b><code>P(w₁,w₂,w₃)=P(w₁)·P(w₂|w₁)·P(w₃|w₁,w₂)</code>；序列越长，条件概率估计越难。</span></li>
+    <li><input type="checkbox"><span><b>N-gram / Markov：</b>Unigram 历史 0、Bigram 1、Trigram 2、N-gram 为 N−1；概率为 0 只说明语料里没出现过，不代表不合理；N 越大越精细但语料命中越少，存在 trade-off。</span></li>
+    <li><input type="checkbox"><span><b>事务：</b>A4 明天发布、下周截止；小组项目复习周周五交报告+视频链接；12/16 三小时开卷考试（仅纸质、中途断网、开头与结尾各 10–15 分钟联网），占 30%，题型 MCQ + Excel。</span></li>
+  </ul>
+</section>
+
+</main>
+<footer>依据 week11 课堂录音转写整理 · 页面内全部示意图由 SVG 代码绘制 · 课堂口述与课件/软件实际约定如有出入，考试以课件为准</footer>
+
+<script>
+/* ---------- 导航高亮 ---------- */
+const links=[...document.querySelectorAll('nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    links.forEach(l=>l.classList.remove('active'));
+    const l=links.find(l=>l.getAttribute('href')==='#'+e.target.id); if(l)l.classList.add('active');
+  }});
+},{rootMargin:'-70px 0px -65% 0px',threshold:0});
+secs.forEach(s=>s&&obs.observe(s));
+
+/* ---------- RPS bug 演示 ---------- */
+const bugIn=document.getElementById('bugIn'),bugOut=document.getElementById('bugOut');
+function setBug(v){bugIn.value=v;runBug();}
+function runBug(){
+  const v=bugIn.value;
+  const pass = (v==='') ? false : (!'RPS'.includes(v)); // 是否通过课堂版合法性判断
+  const isSingle = ['R','P','S'].includes(v);
+  if(v===''){ bugOut.innerHTML='<b>空字符串</b> → 触发 <code>break</code>，游戏正常结束。'; bugOut.style.background='#e6f7f1'; return; }
+  if(pass){ bugOut.innerHTML='<b>触发 break</b>：<code>'+v.replace(/</g,'&lt;')+'</code> 不是 \'RPS\' 的子串 → 游戏正常结束。'; bugOut.style.background='#e6f7f1'; return; }
+  if(isSingle){ bugOut.innerHTML='<b>合法单字母</b>：<code>'+v+'</code> 是 \'RPS\' 的子串且为单个选项 → 继续游戏。'; bugOut.style.background='#eaf1ff'; return; }
+  bugOut.innerHTML='<b>⚠ 命中 bug</b>：<code>\''+v.replace(/</g,'&lt;')+'\' in \'RPS\'</code> 为 True，被误判为合法、不会 break；但它不是单个 R/P/S，后续字典/判定会报错。'+
+    '<br><span style="color:#5e6c8b;font-size:13px">修法：改成列表成员判断 <code>if player not in [\'R\',\'P\',\'S\']</code>（或先用 .lower() 统一大小写）。</span>';
+  bugOut.style.background='#fdeceb';
+}
+document.getElementById('bugBtn').addEventListener('click',runBug);
+bugIn.addEventListener('keydown',e=>{if(e.key==='Enter')runBug();});
+runBug();
+
+/* ---------- N-gram 行切换 ---------- */
+const NG={
+ uni:{t:'Unigram · 完全不看历史',b:'各词生成互相独立，<code>P(w₂|w₁)=P(w₂)</code>：直接从语料的词频表抽签。my 4/16=25%、is 4/16=25%、order 2/16=1/8。词频越高越容易被生成，但词串不成有意义序列 —— 笨，但容易算。'},
+ bi:{t:'Bigram · 看前 1 个词',b:'条件概率 <code>P(候选词 | is) = count(is, 候选词) / count(is 后接词)</code>。语料里 is 出现 4 次且每次都后接词，于是 late 1/4、missing 1/4、pending 2/4。终于开始关心「上一个词」，生成结果比 Unigram 合理得多。'},
+ tri:{t:'Trigram · 看前 2 个词',b:'给定 <code>refund is</code>，语料中 2 次都接 pending → 100% pending；给定 <code>order is</code>，late / missing 各 50%；而 <code>order is pending</code> 计数为 0 → 概率 0，无法生成。<b>概率为 0 不代表不合理，只代表语料里没出现过。</b>'},
+ n:{t:'N-gram / Markov 假设 · 看前 N−1 个词',b:'原理上，下一个词应依赖<strong>全部历史（context）</strong>，但无限长历史的概率分布无法计算，于是假设只依赖前 N−1 个词；这与 Markov 链「当前状态只依赖前若干状态」同源。N 越大语境越精细，但该 context 在语料中出现次数越少、估计越不可靠，甚至查不到 —— 这就是选 N 的 trade-off。'}
+};
+document.querySelectorAll('.ngram-row').forEach(g=>{
+  g.addEventListener('click',()=>{
+    document.querySelectorAll('.ngram-row rect:first-child').forEach(r=>{r.setAttribute('fill','#fbfcff');r.setAttribute('stroke','#e3e9f4');});
+    const box=g.querySelector('rect'); box.setAttribute('fill','#eaf1ff'); box.setAttribute('stroke','#2f6df6');
+    const d=NG[g.dataset.key];
+    document.getElementById('ngTitle').textContent=d.t;
+    document.getElementById('ngBody').innerHTML=d.b;
+    document.getElementById('ngramCap').textContent='读图：'+d.t.replace(/ · /,'：')+'。';
+  });
+});
+</script>
+</body>
+</html>

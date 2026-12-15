@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pandas Series 两种引用系统｜图文复习页</title>
+<style>
+  :root{
+    --green:#14855b; --green-soft:#e4f5ec; --green-line:#9ed7bb;
+    --pink:#c9407e;  --pink-soft:#fde9f1;  --pink-line:#f0aecd;
+    --red:#cf4438;   --ink:#22303c; --muted:#5d6b78;
+    --line:#e2e7e4; --paper:#ffffff; --bg:#f5f7f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"WenQuanYi Micro Hei","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;padding:30px 22px 70px}
+  .wrap > *{min-width:0}
+  nav{position:sticky;top:26px;align-self:start;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;padding:18px 16px;font-size:14px}
+  nav b{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+  nav a{display:block;color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:8px;border-left:3px solid transparent}
+  nav a:hover{background:#f2f6f3;color:var(--ink);border-left-color:var(--green)}
+  header.hero{grid-column:1/-1;background:linear-gradient(115deg,#0f2f26 0%,#173c37 48%,#4b2340 100%);
+    color:#fff;border-radius:18px;padding:34px 38px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(233,120,173,.35),transparent 70%)}
+  .hero h1{margin:0 0 8px;font-size:29px;letter-spacing:.02em}
+  .hero p{margin:0;color:#d7e6df;font-size:15px}
+  .hero .chips{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .chip{font-size:13px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+  .chip.g{background:rgba(88,214,158,.18);border-color:rgba(88,214,158,.5)}
+  .chip.p{background:rgba(246,140,186,.18);border-color:rgba(246,140,186,.5)}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin-bottom:22px;
+    box-shadow:0 2px 10px rgba(30,50,40,.035)}
+  h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2 .num{font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:7px;padding:3px 8px;letter-spacing:.05em}
+  h3{font-size:16px;margin:22px 0 8px}
+  .lead{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  p{margin:10px 0}
+  .callout{border-left:4px solid var(--green);background:#f1f8f4;border-radius:0 10px 10px 0;padding:13px 16px;margin:16px 0;font-size:14.5px}
+  .callout.warn{border-left-color:var(--red);background:#fdf3f1}
+  .callout.pink{border-left-color:var(--pink);background:#fdf3f8}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;background:#fcfdfc}
+  .card b{display:block;font-size:14px;margin-bottom:6px}
+  .card.g{border-color:var(--green-line);background:var(--green-soft)}
+  .card.p{border-color:var(--pink-line);background:var(--pink-soft)}
+  .svg-box{background:#fbfcfa;border:1px dashed #d8e2da;border-radius:12px;padding:10px 12px;margin:14px 0}
+  svg{width:100%;height:auto;display:block}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .seg button{font:inherit;font-size:13.5px;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);transition:.15s}
+  .seg button:hover{border-color:#9aab9f;color:var(--ink)}
+  .seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .seg.green button.on{background:var(--green);border-color:var(--green)}
+  .seg.pink button.on{background:var(--pink);border-color:var(--pink)}
+  code,.code-line{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+  code{background:#f1f4f2;border:1px solid #e4eae6;border-radius:5px;padding:1px 5px;font-size:13px}
+  .code-line{display:inline-block;max-width:100%;background:#1e2a31;color:#eaf6ee;border-radius:9px;padding:9px 14px;font-size:14px;margin:8px 0 2px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .explain{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:1.7em}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  th{background:#f3f6f4;font-weight:700}
+  td.g{background:#f4fbf7} td.p{background:#fef5f9}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mini{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+  .mini h4{margin:0 0 6px;font-size:15px}
+  ul{margin:10px 0;padding-left:22px} li{margin:6px 0}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fcfdfc}
+  summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  details p{font-size:14px;color:var(--muted);margin:8px 0 2px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  footer{grid-column:1/-1;font-size:13px;color:var(--muted);padding:0 8px}
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;padding:18px 14px 50px}
+    nav{position:static}
+    header.hero{order:1} nav{order:2} main{order:3}
+    .cards,.two{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:600px){
+    .cards,.two{grid-template-columns:1fr}section{padding:20px 18px}
+    .svg-box{overflow-x:auto}
+    .svg-box svg{min-width:600px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>熟悉两种引用系统 · 图文复习页</h1>
+  <p>Pandas Series 的索引与选取：绿色整数位置系统 vs 粉色标签名称系统，以及用 <code style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2)">loc / iloc</code> 明确区分两者的方法。</p>
+  <div class="chips">
+    <span class="chip g">绿色 · iloc · 位置 · stop 不含</span>
+    <span class="chip p">粉色 · loc · 标签 · stop 含</span>
+    <span class="chip">单层括号 → float｜切片／双层括号 → Series</span>
+  </div>
+</header>
+
+<nav>
+  <b>目录</b>
+  <a href="#s0">0. 三分钟抓重点</a>
+  <a href="#s1">1. Series 长什么样</a>
+  <a href="#s2">2. 绿色系统（整数位置）</a>
+  <a href="#s3">3. 粉色系统（标签名称）</a>
+  <a href="#s4">4. 最大差异：stop 含不含</a>
+  <a href="#s5">5. 用 loc / iloc 分辨</a>
+  <a href="#s6">6. 等价写法与易错点</a>
+  <a href="#s7">7. 自我测验</a>
+</nav>
+
+<main>
+
+<section id="s0">
+  <h2><span class="num">00</span>三分钟抓重点</h2>
+  <p class="lead">如果只记四件事，记这四件就够了。</p>
+  <div class="cards">
+    <div class="card"><b>① Series 是什么</b>一维数组：一串 <code>values</code> + 一串 <code>index</code>。没给名字时，index 默认就是 0、1、2、3、4、5；也可以自己取 mary、ann 这类标签。它就是数据集里的一“列”。</div>
+    <div class="card g"><b>② 绿色系统</b>用整数位置取数据，和字符串、range 的切片规则完全一样。<code>wage[2]</code> 是第 3 个元素；切片 <code>[:3]</code> 只取 0、1、2，<b>停止点不包含</b>。</div>
+    <div class="card p"><b>③ 粉色系统</b>改用名字取数据，逻辑几乎相同，<b>唯一最大差异：切片的停止点会被包含</b>。<code>['mary':'ann']</code> 会连 ann 一起选进来。</div>
+    <div class="card"><b>④ 返回类型</b>单层括号选单一元素 → 维度降一级，返回标量 float；切片或双层括号 → 选的是子集，<b>仍然是 Series</b>（连名字带值）。</div>
+  </div>
+  <div class="callout"><b>课堂结论：</b>不要让读代码的人猜你用的是哪一套。每次引用都明确写出 <code>.loc</code>（粉色、叫名字）或 <code>.iloc</code>（绿色、叫位置）。差一个字母，切出来的数据就差一笔。</div>
+</section>
+
+<section id="s1">
+  <h2><span class="num">01</span>Series 长什么样：值 + index</h2>
+  <p class="lead">同一个对象，可以只有默认整数索引，也可以换成用户自定义的名字。下图所有格子都由页面内的代码实时绘制。</p>
+
+  <div class="svg-box"><svg id="svg-structure" role="img" aria-label="wage 与 experience 两条 Series 的结构示意图"></svg></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--green-soft);border:1px solid var(--green)"></i>wage：未指定名字，index = 0…5</span>
+    <span><i class="dot" style="background:var(--pink-soft);border:1px solid var(--pink)"></i>experience：指定 <code>index=</code> 名称列表</span>
+    <span><i class="dot" style="background:#fff;border:1px solid #cfd8d2"></i>上半格 = index／标签，下半格 = 值</span>
+  </div>
+
+  <div class="two" style="margin-top:18px">
+    <div class="mini">
+      <h4>建立时的重点</h4>
+      <ul>
+        <li><code>pd.Series([...])</code>：只给值，index 自动是位置 0…5。</li>
+        <li><code>pd.Series(values, index=name_list)</code>：关键字 <code>index</code> 在左，名称列表在右。</li>
+        <li>赋值方向永远是<b>右边的值交给左边的关键字</b>；觉得 <code>index=index</code> 太混乱，就把变数改叫 <code>name_list</code>。</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h4>从单列到整张表</h4>
+      <p>一个 Series ≈ Excel 里的一列。把多个 Series 按“列”合并，就是完整的数据集；在 pandas 里这个二维对象叫 <b>DataFrame</b>（<code>pd.DataFrame(...)</code>）。</p>
+    </div>
+  </div>
+
+  <div class="svg-box" style="margin-top:12px"><svg id="svg-frame" role="img" aria-label="多个 Series 按列合并成 DataFrame 的示意图"></svg></div>
+
+  <div class="callout warn"><b>数据说明：</b>转写中可确认的数值是 <code>wage[2] = 3.0</code>、<code>ann = 22.0</code>、<code>john = 2.0</code>、<code>david = 44.0</code>；其余格子为便于理解的示意值。语音辨识把 <em>john</em> 听成“join”、<em>ann</em> 听成“n／anne”，本页依上下文统一为 mary、ann、john、david、frank、ben（顺序为位置 0…5）。</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>绿色系统：整数位置（iloc）</h2>
+  <p class="lead">点击下方按钮切换示例，看格子怎么被选中、以及返回的是标量还是 Series。</p>
+  <div class="seg green" id="seg-green">
+    <button data-key="single" class="on">wage[2] 单一元素</button>
+    <button data-key="slice">wage[:3] 切片</button>
+    <button data-key="neg">wage[-2:] 负索引</button>
+  </div>
+  <div class="code-line" id="green-code"></div>
+  <p class="explain" id="green-explain"></p>
+  <div class="svg-box"><svg id="svg-green" role="img" aria-label="绿色系统整数位置选取示意图"></svg></div>
+  <ul>
+    <li>切片最多三个参数：<code>start : stop : step</code>；省略时默认为 <b>起点 0、到结尾、步长 1</b>。<code>wage[:3]</code> 完整写法是 <code>wage[0:3:1]</code>。</li>
+    <li>负整数从后面数：<code>-2</code> 是倒数第二个（位置 4），<code>-1</code> 是最后一个（位置 5）；<code>wage[-2:]</code> 等于 <code>wage[4:6:1]</code>。</li>
+    <li><b>停止点不包含</b>：写 3 就只到 2 为止。这跟字符串、数组、<code>range</code> 的经验一致，所以绿色系统其实是旧知识。</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>粉色系统：标签名称（loc）</h2>
+  <p class="lead">逻辑和绿色几乎一模一样，只是把“位置数字”换成“名字”，而且停止点改成包含。</p>
+  <div class="seg pink" id="seg-pink">
+    <button data-key="single" class="on">experience['john'] 单一元素</button>
+    <button data-key="double">[['john','ann']] 双层括号</button>
+    <button data-key="stop">['mary':'ann'] 有 stop</button>
+    <button data-key="open">['john':] 省略 stop</button>
+  </div>
+  <div class="code-line" id="pink-code"></div>
+  <p class="explain" id="pink-explain"></p>
+  <div class="svg-box"><svg id="svg-pink" role="img" aria-label="粉色系统标签名称选取示意图"></svg></div>
+  <ul>
+    <li>名字要加引号。单层括号取单一元素 → 返回 <b>float</b>；双层括号等于“给我一份名字列表”，返回<b>只剩这几笔的 Series</b>，顺序照你写的列表，不是照原顺序。</li>
+    <li>即使双层括号里只有一个名字（例如 <code>[['ann']] → 22.0</code>），输出仍带著名字，类型仍是 Series。</li>
+    <li><code>['john':]</code> 省略 stop → 一路到最后，得到 john、david、frank、ben 共四笔。</li>
+  </ul>
+  <div class="callout pink"><b>怎么记 stop 要含？</b>既然已经不是用 0、1、2 这种“界线”在数，而是把名字亲口点出来了，点到的那一笔就该算进去；否则写 <code>['mary':'ann']</code> 却只得到 mary，反而很怪。</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>最大差异：同一个 stop，结果差一笔</h2>
+  <p class="lead">课堂用没有自定义名字的 <code>wage</code> 做对照：此时 index 既是位置也是名字，更能看出两套规则的分歧。</p>
+  <div class="svg-box"><svg id="svg-compare" role="img" aria-label="iloc[:2] 与 loc[:2] 停止点包含与否的对照图"></svg></div>
+  <div class="two">
+    <div class="mini" style="border-color:var(--green-line);background:var(--green-soft)">
+      <h4><code>wage.iloc[:2]</code> → 绿色</h4>
+      <p>stop = 2 <b>不含</b> → 只选 index 0、1，共 <b>2 笔</b>。完整写法 <code>[0:2:1]</code>。</p>
+    </div>
+    <div class="mini" style="border-color:var(--pink-line);background:var(--pink-soft)">
+      <h4><code>wage.loc[:2]</code> → 粉色</h4>
+      <p>stop = 2 <b>包含</b> → 选 index 0、1、2，共 <b>3 笔</b>。完整写法同样是 <code>[0:2:1]</code>。</p>
+    </div>
+  </div>
+  <div class="callout warn"><b>这就是为什么一定要写 loc / iloc。</b>只丢一个 <code>wage[:2]</code> 出来，Python 算得出来，但读的人（包括一周后的自己）得猜你用的是哪套规则。明确写出关键字，就把这份混乱消掉了。</div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>怎么分辨：loc 与 iloc</h2>
+  <p class="lead">两个关键字就是两套系统的“讯号灯”，看到它就知道该用名字还是位置。</p>
+  <table>
+    <thead><tr><th style="width:16%">关键字</th><th style="width:20%">系统</th><th>叫什么</th><th>切片 stop</th></tr></thead>
+    <tbody>
+      <tr><td class="p"><code>.loc</code></td><td class="p"><b>粉色</b>／label-based</td><td class="p">名字、标签（<code>loc</code> 想成 <b>loc</b>ation → 依“名称所在”去找）</td><td class="p"><b>包含</b></td></tr>
+      <tr><td class="g"><code>.iloc</code></td><td class="g"><b>绿色</b>／integer position</td><td class="g">整数位置 0、1、2…（多出来的小写 <b>i</b> 就是写 for 循环时最常拿来当索引的 <code>i</code>，也就是 <b>i</b>nteger）</td><td class="g"><b>不包含</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3>一个会犯错的反例</h3>
+  <p><code>experience</code> 一旦给了自定义标签，<b>名字就取代了原本 0、1、2… 的索引</b>，此时直接写 <code>experience[3]</code> 想拿第 4 笔（david, 44.0）会出错——“3”现在没有意义了。</p>
+  <table>
+    <thead><tr><th>想做的事</th><th class="g">绿色写法（iloc）</th><th class="p">粉色写法（loc）</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>取 david 那一笔</td><td class="g"><code>experience.iloc[3]</code></td><td class="p"><code>experience.loc['david']</code></td><td><code>44.0</code>（float）</td></tr>
+      <tr><td>取 ann 那一笔</td><td class="g"><code>experience.iloc[1]</code></td><td class="p"><code>experience.loc['ann']</code></td><td><code>22.0</code>（float）</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>记忆口诀：</b>看到 <code>loc</code> → 忘掉位置，只能叫名字；看到 <code>iloc</code> → 忘掉名字，只数第几个。课堂强烈建议（非强制，但请当成习惯）：在 Series 或 DataFrame 上做任何引用，都把这四个字母写出来。</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>四组等价写法 + 易错清单</h2>
+  <p class="lead">同一批数据、同一个结果，用两套系统各写一次。注意：只要 stop 用默认值，两套写法看起来会“一模一样”，差别只在有明确 stop 时才爆出来。</p>
+  <table>
+    <thead><tr><th style="width:22%">选取方式</th><th class="p">粉色（loc）</th><th class="g">绿色（iloc）</th><th>返回类型</th></tr></thead>
+    <tbody>
+      <tr><td>单一元素</td><td class="p"><code>loc['ann']</code></td><td class="g"><code>iloc[1]</code></td><td>float</td></tr>
+      <tr><td>切片到结尾</td><td class="p"><code>loc['frank':]</code></td><td class="g"><code>iloc[4:]</code></td><td>Series（frank、ben）</td></tr>
+      <tr><td>双层括号取子集</td><td class="p"><code>loc[['mary','john']]</code></td><td class="g"><code>iloc[[0,2]]</code></td><td>Series（依列表顺序）</td></tr>
+      <tr><td>步长 2 跳着选</td><td class="p"><code>loc[::2]</code></td><td class="g"><code>iloc[::2]</code></td><td>Series（mary、john、frank ／ 0、2、4）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>易错清单</h3>
+  <ul>
+    <li><b>忘记写 loc / iloc</b>：代码能跑，但规则不明，最容易在“stop 到底含不含”上出错。</li>
+    <li><b>单层 vs 双层括号</b>：<code>['ann']</code> 是 22.0（float），<code>[['ann']]</code> 是带名字的一笔 Series。不确定时直接 <code>print(type(...))</code> 最快。</li>
+    <li><b>把两套 stop 规则混用</b>：绿色不含、粉色含，这是两者“唯一但最大”的差异。</li>
+    <li><b>自定义标签后还用整数</b>：<code>experience[3]</code> 会错，请改 <code>iloc[3]</code> 或 <code>loc['david']</code>。</li>
+    <li><b>切片简写看不懂</b>：就把三个参数补齐（<code>[0:3:1]</code>）再化简；实际中看到的通常都是简化版，要习惯。</li>
+    <li><b>赋值方向</b>：<code>index = name_list</code> 是右边列表交给左边关键字，不是反过来。</li>
+    <li><b>打印结果尾端的 <code>\n</code></b>：只是换行符，不是数据内容；打印多个对象时用来分隔，非必要。</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>自我测验</h2>
+  <p class="lead">先想答案再展开，对完再回头看上面的图。</p>
+  <details><summary>1. <code>wage[:3]</code> 会选到哪些位置？返回什么类型？</summary>
+    <p>index 0、1、2 共三笔（stop = 3 不含）。因为是切片，返回的是 <b>Series 子集</b>，不是单一数字。</p></details>
+  <details><summary>2. <code>experience['mary':'ann']</code> 包含 ann 吗？为什么？</summary>
+    <p>包含，结果是 mary、ann 两笔。粉色／标签系统的切片停止点会被包含；若套用绿色规则就只剩 mary，反而与“明明点了名字”的直觉矛盾。</p></details>
+  <details><summary>3. <code>experience['john']</code> 和 <code>experience[['john']]</code> 差在哪？</summary>
+    <p>前者是单一元素 → <code>2.0</code>（float，维度降一级）；后者是“只有一笔的子集”→ 仍带着 index 名称 john，类型是 <b>Series</b>。</p></details>
+  <details><summary>4. 同一个 <code>[:2]</code>，<code>wage.loc[:2]</code> 和 <code>wage.iloc[:2]</code> 各得几笔？</summary>
+    <p><code>loc</code> 得 0、1、2 共 3 笔（stop 含）；<code>iloc</code> 得 0、1 共 2 笔（stop 不含）。就是这一笔之差。</p></details>
+  <details><summary>5. 想取 david（44.0），但 <code>experience[3]</code> 报错，该怎么改？</summary>
+    <p>自定义标签已取代整数索引，改用 <code>experience.iloc[3]</code>（位置）或 <code>experience.loc['david']</code>（名字），两者都对。</p></details>
+  <details><summary>6. <code>loc[::2]</code> 会选到哪几笔？</summary>
+    <p>起点、stop 都省略，只有 step = 2：mary、john、frank（对应位置 0、2、4）。<code>iloc[::2]</code> 结果相同，因为没有明确的 stop 需要判断含不含。</p></details>
+</section>
+
+<footer>
+  本页依课堂录音转写整理；所有示意图皆由页面内的 JavaScript 产生 SVG 绘制，无外部图片、可离线打开。转写为语音识别稿，部分标签拼写与数值已按上下文校正，标“示意”者仅为辅助理解。
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var GREEN = "#14855b", GREEN_SOFT = "#e4f5ec";
+  var PINK  = "#c9407e", PINK_SOFT  = "#fde9f1";
+  var RED   = "#cf4438", INK = "#22303c", MUTED = "#5d6b78", LINE = "#dbe3de";
+  var FONT = '"WenQuanYi Micro Hei","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  var MONO = '"SFMono-Regular",Consolas,"Liberation Mono",monospace';
+
+  function node(tag, attrs, text){
+    var n = document.createElementNS(NS, tag);
+    for(var k in attrs){ if(attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]); }
+    if(text !== undefined) n.textContent = text;
+    return n;
+  }
+  function txt(svg,x,y,s,size,color,anchor,weight,family){
+    var t = node("text",{x:x,y:y,"font-size":size,fill:color,"text-anchor":anchor||"middle",
+      "font-family":family||FONT,"font-weight":weight||400},s);
+    svg.appendChild(t); return t;
+  }
+  function rect(svg,x,y,w,h,fill,stroke,dash,r){
+    var a = {x:x,y:y,width:w,height:h,rx:r===undefined?9:r,fill:fill,stroke:stroke,"stroke-width":1.8};
+    if(dash) a["stroke-dasharray"]="5 4";
+    var q = node("rect",a); svg.appendChild(q); return q;
+  }
+  function line(svg,x1,y1,x2,y2,color,dash,w){
+    var a={x1:x1,y1:y1,x2:x2,y2:y2,stroke:color||LINE,"stroke-width":w||1.5};
+    if(dash) a["stroke-dasharray"]=dash;
+    svg.appendChild(node("line",a));
+  }
+  function clear(svg,w,h){ svg.innerHTML=""; svg.setAttribute("viewBox","0 0 "+w+" "+h); }
+
+  var WAGE_TAGS = ["0","1","2","3","4","5"];
+  var WAGE_VALS = ["1.0","2.0","3.0","4.0","5.0","6.0"];
+  var EXP_TAGS  = ["mary","ann","john","david","frank","ben"];
+  var EXP_VALS  = ["18.0","22.0","2.0","44.0","31.0","27.0"];
+
+  /* ---------- 图 A：两条 Series 的结构 ---------- */
+  function drawStructure(svg){
+    clear(svg,820,290);
+    txt(svg,20,26,"Series = values（值序列） + index（索引）",15,INK,"start",700);
+    txt(svg,430,26,"绿：0…5（默认）　｜　粉：自定义名称",12.5,MUTED,"start");
+    var X0=132, CW=96, G=10, H=68;
+    function row(y,tags,vals,name,tone,soft){
+      txt(svg,20,y+40,name,13.5,tone,"start",700,MONO);
+      rect(svg,X0-8,y-24,6*(CW+G)+6, H+34, "#f8faf9", "#eef2ef", null, 12);
+      for(var i=0;i<6;i++){
+        var x=X0+i*(CW+G);
+        rect(svg,x,y,CW,H,soft,tone,null,8);
+        line(svg,x+8,y+34,x+CW-8,y+34,tone,"3 3",1);
+        txt(svg,x+CW/2,y+23,tags[i],16,tone,"middle",700);
+        txt(svg,x+CW/2,y+56,vals[i],15,INK,"middle",400,MONO);
+      }
+    }
+    row(62, WAGE_TAGS, WAGE_VALS, "wage", GREEN, GREEN_SOFT);
+    row(170,EXP_TAGS, EXP_VALS, "experience", PINK, PINK_SOFT);
+    txt(svg,20,262,"上半格：index／标签　　下半格：值　　其余数值为示意值（wage[2]=3.0、ann=22.0、john=2.0、david=44.0 为转写明确提及）",12.5,MUTED,"start");
+  }
+
+  /* ---------- 图 A2：Series 合并成 DataFrame ---------- */
+  function drawFrame(svg){
+    clear(svg,820,190);
+    txt(svg,20,24,"多个一维 Series 按“列”合并 → 二维 DataFrame",15,INK,"start",700);
+    function col(x,name,tone,soft,vals){
+      txt(svg,x+32,52,name,13,tone,"start",700,MONO);
+      for(var i=0;i<4;i++){
+        rect(svg,x,60+i*26,64,22,soft,tone,null,4);
+        txt(svg,x+32,76+i*26,vals[i],11.5,INK,"middle",400,MONO);
+      }
+    }
+    col(40,"wage",GREEN,GREEN_SOFT,["1.0","2.0","3.0","4.0"]);
+    col(120,"experience",PINK,PINK_SOFT,["18.0","22.0","2.0","44.0"]);
+    txt(svg,225,122,"➜",30,MUTED,"middle",700);
+    var TX=290, TW=150;
+    rect(svg,TX,52,TW,26,"#eef3ef",GREEN,null,5);
+    txt(svg,TX+42,70,"wage",12.5,GREEN,"middle",700,MONO);
+    txt(svg,TX+112,70,"experience",12.5,PINK,"middle",700,MONO);
+    line(svg,TX+78,52,TX+78,158,LINE,"4 3",1);
+    for(var i=0;i<4;i++){
+      var y=78+i*26;
+      rect(svg,TX,y,TW,26,i%2?"#fbfdfb":"#f4f8f5",LINE,null,0);
+      line(svg,TX+78,y,TX+78,y+26,LINE,"4 3",1);
+      txt(svg,TX+39,y+18,["1.0","2.0","3.0","4.0"][i],12,INK,"middle",400,MONO);
+      txt(svg,TX+113,y+18,["18.0","22.0","2.0","44.0"][i],12,INK,"middle",400,MONO);
+    }
+    rect(svg,TX,156,TW,24,"#22303c","#22303c",null,5);
+    txt(svg,TX+TW/2,173,"pd.DataFrame(...)",12.5,"#ffffff","middle",700,MONO);
+    txt(svg,480,96,"一行 = 一笔观测值",13,MUTED,"start");
+    txt(svg,480,120,"一列 = 一个 Series",13,MUTED,"start");
+    txt(svg,480,144,"接下来就能对整张表做选取",13,MUTED,"start");
+  }
+
+  /* ---------- 通用：单一选取示意图 ---------- */
+  function drawSelect(svg,cfg){
+    clear(svg,820,272);
+    var tone = cfg.tone==="pink" ? PINK : GREEN;
+    var soft = cfg.tone==="pink" ? PINK_SOFT : GREEN_SOFT;
+    txt(svg,24,24,cfg.tagLabel,13.5,tone,"start",700);
+    var X0=68, CW=104, G=10, Y=72, H=80;
+    for(var i=0;i<6;i++){
+      var x=X0+i*(CW+G), on=cfg.highlight.indexOf(i)>=0, isStop=(cfg.stopIndex===i);
+      var fill=on?soft:"#ffffff", stroke=isStop?RED:(on?tone:LINE), dash=(isStop && !cfg.stopIncluded);
+      rect(svg,x,Y,CW,H,fill,stroke,dash? "5 4":null,9);
+      line(svg,x+9,Y+40,x+CW-9,Y+40,on?tone:LINE,"3 3",1);
+      txt(svg,x+CW/2,Y+27,cfg.tags[i],17,on?tone:MUTED,"middle",700);
+      txt(svg,x+CW/2,Y+64,cfg.values[i],16,on?INK:MUTED,"middle",on?700:400,MONO);
+      if(isStop){
+        var label = cfg.stopIncluded ? "stop = "+cfg.stopText+"　✓ 包含" : "stop = "+cfg.stopText+"　✗ 不含";
+        var bw = 168, bx = Math.max(10,Math.min(820-bw-10, x+CW/2-bw/2)), by=32;
+        rect(svg,bx,by,bw,26,cfg.stopIncluded?"#fdf0f5":"#fdf1ef",RED,null,13);
+        txt(svg,bx+bw/2,by+18,label,12.5,RED,"middle",700);
+        line(svg,bx+bw/2,by+26,x+CW/2,Y,RED,"4 3",1.4);
+        if(!cfg.stopIncluded){
+          txt(svg,x+CW-14,Y+22,"✗",14,RED,"middle",700);
+        }
+      }
+      if(on && !isStop){ txt(svg,x+13,Y+20,"✓",12,tone,"middle",700); }
+    }
+    /* 箭头与输出 */
+    var mid = X0 + (cfg.highlight[0]+cfg.highlight[cfg.highlight.length-1])*(CW+G)/2 + CW/2;
+    line(svg,mid,Y+H+8,410,196, tone, null, 1.8);
+    svg.appendChild(node("path",{d:"M 402 190 L 410 200 L 418 190 Z",fill:tone}));
+    rect(svg,140,202,540,48,"#f8faf9",LINE,null,12);
+    txt(svg,410,222,cfg.output.text,15.5,INK,"middle",700,MONO);
+    txt(svg,410,241,cfg.output.type,12.5,tone,"middle",700);
+    if(cfg.note) txt(svg,410,266,cfg.note,12,MUTED,"middle");
+  }
+
+  /* ---------- 图 D：loc / iloc 停止点对照 ---------- */
+  function drawCompare(svg){
+    clear(svg,820,300);
+    txt(svg,20,22,"同一个切片 [:2]，只差一个系统关键字",15,INK,"start",700);
+    var X0=150, CW=86, G=8, H=60;
+    function row(y,label,tone,soft,count,included){
+      txt(svg,16,y+36,label,12.5,tone,"start",700,MONO);
+      for(var i=0;i<6;i++){
+        var x=X0+i*(CW+G), on=i<count, isStop=(i===2);
+        rect(svg,x,y,CW,H,on?soft:"#ffffff",isStop?RED:(on?tone:LINE),null,8);
+        txt(svg,x+CW/2,y+25,String(i),16,on?tone:MUTED,"middle",700,MONO);
+        txt(svg,x+CW/2,y+47,WAGE_VALS[i],13,on?INK:MUTED,"middle",400,MONO);
+        if(isStop){
+          line(svg,x-5,y-12,x-5,y+H+12,RED,"4 3",1.4);
+          txt(svg,x+CW/2,y-18,included?"✓ 含":"✗ 不含",12,RED,"middle",700);
+        }
+      }
+      rect(svg,726,y+12,84,36,included?PINK_SOFT:GREEN_SOFT,tone,null,10);
+      txt(svg,768,y+36,count+" 笔",15,tone,"middle",700);
+    }
+    row(70, "wage.iloc[:2]", GREEN, GREEN_SOFT, 2, false);
+    row(190,"wage.loc[:2]",  PINK,  PINK_SOFT,  3, true);
+    txt(svg,20,282,"红色虚线标出 stop = 2：绿色把它挡在门外，粉色把它请进来。",13,MUTED,"start");
+  }
+
+  /* ---------- 互动示例数据 ---------- */
+  var greenCases = {
+    single:{
+      code:"wage[2]   # 或 wage.iloc[2]",
+      explain:"取位置 2（第 3 个元素）。单一元素 → 维度降一级，只返回一个浮点数 3.0。",
+      cfg:{tags:WAGE_TAGS,values:WAGE_VALS,tagLabel:"index（整数位置）／绿色系统",tone:"green",
+        highlight:[2],stopIndex:null,output:{text:"3.0",type:"float（numpy floating）· 单一值"},
+        note:"没有切片、没有双层括号 → 不是子集"}
+    },
+    slice:{
+      code:"wage[:3]   # 完整写法 wage[0:3:1]",
+      explain:"起点省略＝0，stop＝3 不包含，step 省略＝1 → 选 0、1、2。切片 → 返回 Series 子集。",
+      cfg:{tags:WAGE_TAGS,values:WAGE_VALS,tagLabel:"index（整数位置）／绿色系统",tone:"green",
+        highlight:[0,1,2],stopIndex:3,stopIncluded:false,stopText:"3",
+        output:{text:"Series [ 0, 1, 2 ]",type:"Series · 子集，类型不变"},
+        note:"stop 3 用虚线框＋✗ 标示：不包含"}
+    },
+    neg:{
+      code:"wage[-2:]   # 等于 wage[4:6:1]",
+      explain:"负整数从后面数：-2 是位置 4（倒数第二个），-1 是位置 5。省略 stop 一路到最后 → 最后两笔。",
+      cfg:{tags:WAGE_TAGS,values:WAGE_VALS,tagLabel:"index（整数位置）／绿色系统",tone:"green",
+        highlight:[4,5],stopIndex:null,
+        output:{text:"Series [ 4, 5 ]",type:"Series · 子集，类型不变"},
+        note:"-2 → 位置 4　　-1 → 位置 5"}
+    }
+  };
+  var pinkCases = {
+    single:{
+      code:"experience['john']   # 或 experience.loc['john']",
+      explain:"叫名字取单一观察值 → 2.0，返回 float。标签必须加引号。",
+      cfg:{tags:EXP_TAGS,values:EXP_VALS,tagLabel:"index（用户自定义标签）／粉色系统",tone:"pink",
+        highlight:[2],stopIndex:null,output:{text:"2.0",type:"float · 单一值"},
+        note:"单层括号 → 只有数字，没有名字"}
+    },
+    double:{
+      code:"experience[['john','ann']]   # 内层是名字列表",
+      explain:"双层括号＝“给我一份列表所指定的子集”，顺序照列表：john 在前、ann 在后。即使只放一个名字也仍是 Series。",
+      cfg:{tags:EXP_TAGS,values:EXP_VALS,tagLabel:"index（用户自定义标签）／粉色系统",tone:"pink",
+        highlight:[1,2],stopIndex:null,
+        output:{text:"Series [ john, ann ]",type:"Series · 两笔，连名字一起返回"},
+        note:"输出顺序 = 你写的顺序，不是原数据顺序"}
+    },
+    stop:{
+      code:"experience['mary':'ann']   # 有明确 stop",
+      explain:"起点省略＝mary，stop 写了 ann。粉色规则：停止点包含 → mary 与 ann 两笔都选到。",
+      cfg:{tags:EXP_TAGS,values:EXP_VALS,tagLabel:"index（用户自定义标签）／粉色系统",tone:"pink",
+        highlight:[0,1],stopIndex:1,stopIncluded:true,stopText:"'ann'",
+        output:{text:"Series [ mary, ann ]",type:"Series · stop 被算进来"},
+        note:"若误用绿色规则，只会得到 mary —— 这就是最大的坑"}
+    },
+    open:{
+      code:"experience['john':]   # 省略 stop",
+      explain:"stop 用默认值 → 一路到最后一笔，得到 john、david、frank、ben 共四笔。",
+      cfg:{tags:EXP_TAGS,values:EXP_VALS,tagLabel:"index（用户自定义标签）／粉色系统",tone:"pink",
+        highlight:[2,3,4,5],stopIndex:null,
+        output:{text:"Series [ john, david, frank, ben ]",type:"Series · 最后四笔"},
+        note:"起点 john 本身也要算进来"}
+    }
+  };
+
+  function setupGroup(segId,cases,svgId,codeId,explainId){
+    var seg=document.getElementById(segId), svg=document.getElementById(svgId);
+    var codeEl=document.getElementById(codeId), expEl=document.getElementById(explainId);
+    function show(key){
+      var c=cases[key]; if(!c) return;
+      Array.prototype.forEach.call(seg.querySelectorAll("button"),function(b){
+        b.classList.toggle("on", b.getAttribute("data-key")===key);
+      });
+      codeEl.textContent=c.code; expEl.textContent=c.explain;
+      drawSelect(svg,c.cfg);
+    }
+    seg.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(b) show(b.getAttribute("data-key"));
+    });
+    show("single");
+  }
+
+  drawStructure(document.getElementById("svg-structure"));
+  drawFrame(document.getElementById("svg-frame"));
+  drawCompare(document.getElementById("svg-compare"));
+  setupGroup("seg-green",greenCases,"svg-green","green-code","green-explain");
+  setupGroup("seg-pink", pinkCases, "svg-pink", "pink-code", "pink-explain");
+})();
+</script>
+</body>
+</html>

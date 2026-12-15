@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第八讲复习页 · NumPy 数组运算与可视化</title>
+<style>
+:root{
+  --blue:#2E6FEA; --blue-d:#1E4FB0; --orange:#F28E2B; --green:#3AA76D;
+  --red:#D64550; --ink:#1F2D3D; --grey:#6B7785; --line:#E4E9F0;
+  --bg:#F5F7FA; --card:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;font-size:16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+
+/* header */
+header{background:linear-gradient(120deg,#1E4FB0,#2E6FEA 55%,#4A8BFB);color:#fff;padding:44px 20px 52px}
+.hero{max-width:1000px;margin:0 auto}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.14em;background:rgba(255,255,255,.18);
+  padding:4px 12px;border-radius:99px}
+h1{font-size:34px;margin:14px 0 8px;letter-spacing:-.5px}
+.sub{font-size:15px;opacity:.92;margin:0}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.meta span{background:rgba(255,255,255,.16);font-size:13px;padding:5px 12px;border-radius:8px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin-bottom:32px}
+nav .inner{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav a{font-size:14px;color:var(--grey);text-decoration:none;padding:14px 12px;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+
+h2{font-size:23px;margin:52px 0 6px;padding-left:13px;border-left:5px solid var(--blue);letter-spacing:-.3px}
+h2 em{font-style:normal;font-size:14px;color:var(--grey);font-weight:400;margin-left:10px}
+h3{font-size:17px;margin:26px 0 10px;color:var(--blue-d)}
+p{margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0;
+  box-shadow:0 1px 3px rgba(31,45,61,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+figure{margin:18px 0;text-align:center}
+figure img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{font-size:13px;color:var(--grey);margin-top:8px}
+
+/* code */
+pre{background:#0F1B2D;border-radius:12px;padding:16px 18px;overflow-x:auto;margin:14px 0}
+code{font-family:"SF Mono",Consolas,Monaco,monospace;font-size:13.5px;color:#E6EDF3}
+pre .c{color:#7B8BA3}
+code.in{background:#EEF3FB;color:var(--blue-d);padding:1.5px 7px;border-radius:5px;font-size:13.5px;
+  font-family:"SF Mono",Consolas,monospace}
+p code.in,li code.in{font-size:13px}
+
+/* blocks */
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;margin-right:8px;
+  vertical-align:2px}
+.t-key{background:#E4ECFB;color:var(--blue-d)}
+.t-warn{background:#FDECEA;color:var(--red)}
+.t-tip{background:#E4F6EC;color:var(--green)}
+.t-formula{background:#FFF4E5;color:#A85D00}
+.note{border-left:4px solid var(--orange);background:#FFFBF3;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left:4px solid var(--red);background:#FDF2F3;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.formula{background:#0F1B2D;color:#E6EDF3;font-family:"SF Mono",Consolas,monospace;font-size:15px;
+  padding:16px 20px;border-radius:12px;text-align:center;margin:16px 0;letter-spacing:.5px}
+
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+.kv{font-weight:600;color:var(--blue-d)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:center}
+th{background:#EEF3FB;color:var(--blue-d)}
+td:first-child{background:#FAFBFD;font-weight:600}
+.dist{font-family:"SF Mono",monospace;font-size:13.5px}
+
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:18px 0;font-size:14px}
+.flow .box{background:#EEF3FB;border:1px solid #CFDC F4;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--blue-d)}
+.flow .arw{color:var(--grey);margin:0 8px;font-size:18px}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin:12px 0;overflow:hidden}
+details summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"展开答案";font-size:12px;color:var(--blue);font-weight:400;background:#EEF3FB;padding:4px 10px;border-radius:99px}
+details[open] summary::after{content:"收起"}
+details .ans{padding:0 18px 16px;border-top:1px solid var(--line);margin-top:0;padding-top:12px}
+
+footer{text-align:center;color:var(--grey);font-size:13px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <span class="kicker">LECTURE 08 · 复习页</span>
+    <h1>NumPy 数组运算与可视化</h1>
+    <p class="sub">从改值、逐元素运算到广播与 axis，再用卖报纸案例算期望和标准差，最后落到 matplotlib 画图与 Pandas 起步。</p>
+    <div class="meta"><span>6 个代码绘图</span><span>4 个自测题</span><span>可点击跳转各节</span></div>
+  </div>
+</header>
+
+<nav><div class="inner">
+  <a href="#s1">① 改值</a>
+  <a href="#s2">② 逐元素运算</a>
+  <a href="#s3">③ 广播</a>
+  <a href="#s4">④ 常用函数与 axis</a>
+  <a href="#s5">⑤ 报纸案例</a>
+  <a href="#s6">⑥ 可视化</a>
+  <a href="#s7">⑦ Pandas</a>
+  <a href="#s8">⑧ 自测</a>
+</div></nav>
+
+<div class="wrap">
+
+<h2 id="s1">① 修改数组里的值 <em>改值靠引用</em></h2>
+<p>只要能写出正确的索引或切片，赋值就很简单：左手边定位到位置，右手边给新值。一维数组像字符串，二维数组行、列两个维度用逗号分开。</p>
+<div class="grid2">
+<div class="card">
+  <h3>一维数组</h3>
+  <pre><code><span class="c"># 把第 3 个数 71 改成 74（索引 2）</span>
+a = np.array([60, 65, 71, 80])
+a[2] = 74
+<span class="c"># 切片赋值：a[1:3] = [10, 20]</span></code></pre>
+</div>
+<div class="card">
+  <h3>二维数组</h3>
+  <pre><code><span class="c"># 6×3 数组，把第 3 行改成三个新值</span>
+a[2, :] = np.array([25, 28, 21])
+<span class="c"># 第二维写 ":" 或留空都表示「整列」</span>
+a[2] = np.array([25, 28, 21])</code></pre>
+  <figure>
+    <img src="fig_slice.png" alt="二维数组切片示意">
+    <figcaption>蓝色格是被选中的 <code class="in">a[0, 2:4]</code>，返回一维数组 <code class="in">array([3, 4])</code>。</figcaption>
+  </figure>
+</div>
+</div>
+<div class="note"><span class="tag t-tip">判断标准</span>选出来的整体是几维，右边就给几维。<strong>选单行</strong> → 结果是一维数组 → 右边用一维数组赋值。</div>
+
+<h2 id="s2">② 逐元素算术运算 <em>Element-wise</em></h2>
+<p>两个基础情形都很好理解，它们的共同点是<strong>只动同一个位置上的两个数</strong>：</p>
+<div class="grid2">
+<div class="card">
+  <h3>情形一：数组 ±×÷ 标量</h3>
+  <pre><code>a = np.array([1, 2, 3.5, 5, 6.5])
+a + 3     <span class="c"># [4,5,6.5,8,9.5]</span>
+a * 2     <span class="c"># [2,4,7,10,13]</span></code></pre>
+  <p class="note" style="margin-bottom:0">那个标量会被作用到数组<strong>每个元素</strong>上，等价于写了一个遍历每个元素的 for 循环——但更短、更易读、跑得更快。</p>
+</div>
+<div class="card">
+  <h3>情形二：两个同形状数组</h3>
+  <pre><code>A = [[1,2],[3,4],[5,6]]
+B = [[1,1],[1,1],[1,1]]
+A + B     <span class="c"># 对应位置相加</span>
+A * B     <span class="c"># [1,2],[3,4],[5,6]</span></code></pre>
+  <p class="note" style="margin-bottom:0">前提：形状完全一致（都是 3 行 2 列），结果形状不变。</p>
+</div>
+</div>
+<div class="warn"><span class="tag t-warn">别混淆</span>这是<strong>逐元素</strong>运算。线性代数里的矩阵乘法是另一回事：<code class="in">2×2</code> 矩阵相乘时位置之间会有交叉作用，而这里只有<strong>同位置两两算</strong>。</div>
+
+<h2 id="s3">③ 广播 Broadcasting <em>形状不一致时怎么办</em></h2>
+<p>两个数组形状不一样，NumPy 会自动把小的那个<strong>隐式复制</strong>成能匹配的形状，再逐元素运算。它省掉了显式写循环，但写之前要想清楚「复制之后是不是你要的形状」。</p>
+<figure>
+  <img src="fig_broadcast1.png" alt="3x3 与 1x3 广播">
+  <figcaption><strong>广播①：</strong><code class="in">3×3 + 1×3</code>，B 的行被复制 3 次铺满 A 的行，结果仍是 <code class="in">3×3</code>。</figcaption>
+</figure>
+<figure>
+  <img src="fig_broadcast2.png" alt="3x1 与 1x3 广播">
+  <figcaption><strong>广播②：</strong><code class="in">3×1 + 1×3</code>，两边都要扩展，先补列再补行，最终得到 <code class="in">3×3</code>。</figcaption>
+</figure>
+<div class="card">
+  <h3>reshape 的硬约束</h3>
+  <pre><code>b = np.array([1, 2, 3])
+b.reshape(3, 1)    <span class="c"># OK：3×1，元素总数 3 → 3，没问题</span>
+b.reshape(4, 1)    <span class="c"># ValueError：3 个元素塞不进 4 个位置</span></code></pre>
+  <p class="warn" style="margin:0">重塑前后<strong>元素总数必须相等</strong>。<code class="in">2×5</code> 的数组求和之后会被压成一维，若想继续跟 <code class="in">2×5</code> 广播，得先 <code class="in">reshape(2,1)</code> 把维度补齐。</p>
+</div>
+
+<h2 id="s4">④ 常用函数与 axis <em>聚合方向</em></h2>
+<p>NumPy 里的函数可以直接作用在数组上，比如 <code class="in">np.sum</code>、<code class="in">np.log</code>、<code class="in">np.sqrt</code>、<code class="in">np.exp</code>、<code class="in">np.power</code>。其中 <code class="in">axis</code> 是整门课最容易记反的参数。</p>
+<figure>
+  <img src="fig_axis.png" alt="axis 方向示意">
+  <figcaption><strong>axis 是被压缩掉的那一维。</strong>不写参数 → 整个数组聚合成一个数；<code class="in">axis=0</code> 沿行方向、对每列求和 → <code class="in">[12,15,18]</code>；<code class="in">axis=1</code> 沿列方向、对每行求和。</figcaption>
+</figure>
+<div class="warn"><span class="tag t-warn">对数底数</span><code class="in">np.log(10)</code> 默认以 e 为底，约 <strong>2.3</strong>，对应 Excel 的 <code class="in">LN</code>；想要常用对数要写 <code class="in">np.log10</code>，而 Excel 的 <code class="in">LOG</code> 默认才是底 10。两边混用最容易出错。</div>
+
+<h2 id="s5">⑤ 卖报纸案例 <em>期望与标准差</em></h2>
+<p>和报童模型类似：卖两种报纸，明天天气不定，每种天气下有各自的需求。<strong>第一行是天气概率，第二、三行是两种报纸的需求</strong>，五种天气，所以是 <code class="in">3×5</code> 的二维数组。</p>
+<table>
+  <tr><th></th><th>晴</th><th>多云</th><th>阴</th><th>雨</th><th>雷</th></tr>
+  <tr><td>概率</td><td>0.3</td><td>0.2</td><td>0.2</td><td>0.2</td><td>0.1</td></tr>
+  <tr><td>报纸一</td><td>400</td><td>450</td><td>480</td><td>500</td><td>600</td></tr>
+  <tr><td>报纸二</td><td>300</td><td>380</td><td>420</td><td>450</td><td>500</td></tr>
+</table>
+<p>注意第一行五个概率<strong>加起来是 1</strong>（晴天约 30%、含一处讲课时口误的 31.5%，以数组数值为准）。</p>
+
+<h3>期望：概率行 × 需求行，再求和</h3>
+<figure>
+  <img src="fig_expected.png" alt="期望需求柱状图">
+  <figcaption>虚线是把每种天气下的需求按概率加权平均后得到的期望值；需求高的天气出现概率越大，期望就越被它拉动。</figcaption>
+</figure>
+<pre><code>dist     = np.array([[0.3,0.2,0.2,0.2,0.1],
+                     [400,450,480,500,600],
+                     [300,380,420,450,500]])
+prob     = dist[0]            <span class="c"># 第 1 行，天气概率</span>
+demand1  = dist[1]            <span class="c"># 第 2 行</span>
+expected = np.sum(prob * demand1)   <span class="c"># 逐元素相乘 → 再求和</span></code></pre>
+<p>拆开看：<code class="in">prob * dist[1]</code> 是一次逐元素乘法，得到 <code class="in">1×5</code> 的一维数组，再用 <code class="in">np.sum</code> 加总成一个标量，就是报纸一的期望需求。</p>
+
+<h3>方差与标准差：先算偏差，再平方、加权、求和</h3>
+<figure>
+  <img src="fig_variance.png" alt="各情景偏离期望">
+  <figcaption>绿色代表高于期望、红色代表低于期望；把每次偏差平方后乘概率再加总，就是方差，开方即得标准差。</figcaption>
+</figure>
+<div class="formula">
+  期望 E[d] = Σ pᵢ · dᵢ<br>
+  方差 Var = Σ pᵢ · (dᵢ − E[d])²<br>
+  标准差 σ = √Var = Var<sup>0.5</sup>
+</div>
+<pre><code>dev  = demand1 - expected      <span class="c"># 偏差，仍是逐元素</span>
+var  = np.sum(prob * dev**2)   <span class="c"># 平方用 **2，也是逐元素</span>
+std  = var**0.5                <span class="c"># 或 np.sqrt(var)</span></code></pre>
+<div class="note"><span class="tag t-tip">课程原话</span>公式不用死记，但完全不知道会看不懂代码。这里本质是「加权平均」：期望是概率加权的结果，方差是概率加权的<strong>平方偏差</strong>。</div>
+<div class="card">
+  <h3>用广播一次算两种报纸</h3>
+  <p>把二三两行一起拿出来（<code class="in">2×5</code>），概率行是 <code class="in">1×5</code>，直接相乘就能一次得到两种报纸的期望：</p>
+  <pre><code>demand  = dist[1:3]                    <span class="c"># 2×5</span>
+expected= np.sum(demand * dist[0], axis=1)  <span class="c"># 沿行方向压缩 → 2 个值</span>
+dev     = demand - expected.reshape(2,1)    <span class="c"># 必须 reshape，否则形状对不上</span>
+var     = np.sum(dist[0] * dev**2, axis=1)
+std     = var**0.5</code></pre>
+</div>
+
+<h2 id="s6">⑥ 可视化 <em>matplotlib</em></h2>
+
+<h3>步长决定曲线顺不顺</h3>
+<figure>
+  <img src="fig_arange.png" alt="arange 步长对比">
+  <figcaption>同样的 <code class="in">exp(t)</code>，步长 1 只有 6 个折线点，步长 0.01 约 500 个点才像连续曲线。</figcaption>
+</figure>
+<pre><code>t1 = np.arange(0, 6)        <span class="c"># 6 个点，折线</span>
+t2 = np.arange(0, 6, 0.01)  <span class="c"># 约 500 个点，平滑</span>
+plt.plot(t2, np.exp(t2))
+plt.plot(t1, np.exp(t1), 'o-')</code></pre>
+<div class="warn"><span class="tag t-warn">边界</span><code class="in">arange</code> 的终止值<strong>不含端点</strong>。想要画到 6，就写「终点 + 步长」，比如画到 6.01。</div>
+
+<h3>并排柱状图靠偏移</h3>
+<figure>
+  <img src="fig_bar.png" alt="柱状图偏移对比">
+  <figcaption>左：两组都用同一组 x，柱子叠在一起；右：一组 <code class="in">x−0.5w</code>、一组 <code class="in">x+0.5w</code>，再用 <code class="in">xticks</code> 把数字换成天气名。</figcaption>
+</figure>
+<pre><code>w = 0.3
+x = np.arange(5)
+plt.bar(x - w/2, demand[0], w, label='报纸一')
+plt.bar(x + w/2, demand[1], w, label='报纸二')
+plt.xticks(x, ['晴','多云','阴','雨','雷'])
+plt.legend()</code></pre>
+
+<h2 id="s7">⑦ Pandas 起步 <em>数组的下一步</em></h2>
+<p>NumPy 数组是「纯数值、同类型」的容器；Pandas 有两处关键不同，也是它更适合装表格数据的原因：</p>
+<div class="grid2">
+<div class="card">
+  <h3>1. 列与列可以不同类型</h3>
+  <p>数值、分类、布尔值……不同列可以各自存各自的，而数组要求元素类型统一。</p>
+</div>
+<div class="card">
+  <h3>2. 行列可以起名字</h3>
+  <p>除了按位置，还能按名字取数：「第二列」和「education 列」指同一处。名字换一列，位置不受影响。</p>
+</div>
+</div>
+<div class="card">
+  <h3>Series：长得像一维数组，但多了索引</h3>
+  <pre><code>import pandas as pd
+s = pd.Series([85, 90, 78], index=['Alice','Bob','Cara'])
+s['Bob']        <span class="c"># 按名字取</span>
+s[1]            <span class="c"># 按位置取，结果一样</span></code></pre>
+  <div class="warn" style="margin:0"><span class="tag t-warn">命名别撞车</span>不要把自己的变量起名叫 <code class="in">index</code>（那是关键字），改成 <code class="in">name_list</code> 之类更稳。<code class="in">loc</code> 与 <code class="in">iloc</code> 的差别留到下一周。</div>
+</div>
+
+<h2 id="s8">⑧ 自测 <em>做完再对答案</em></h2>
+
+<details><summary>1. <code class="in">a[2, :] = [25, 28, 21]</code> 和 <code class="in">a[2] = [25, 28, 21]</code> 效果一样吗？</summary>
+<div class="ans"><strong>一样。</strong>二维数组第二维写 <code class="in">:</code> 或留空都表示「整列」。但前提是左边选出来的整体必须是一维（单行），右边才能给一维数组。</div></details>
+
+<details><summary>2. 数组 <code class="in">3×3</code> 加 <code class="in">1×3</code>，结果是什么形状？</summary>
+<div class="ans"><strong><code class="in">3×3</code>。</strong><code class="in">1×3</code> 那一行会被复制 3 次铺满 <code class="in">3×3</code> 的行，然后逐元素相加。若反过来是 <code class="in">3×1 + 1×3</code>，两边都要扩展，结果也是 <code class="in">3×3</code>。</div></details>
+
+<details><summary>3. <code class="in">np.log(10)</code> 等于多少？和 Excel 的 LOG、LN 怎么对应？</summary>
+<div class="ans">约 <strong>2.3</strong>，因为 <code class="in">np.log</code> 默认以 e 为底，对应 Excel 的 <code class="in">LN</code>。要常用对数得写 <code class="in">np.log10</code>；而 Excel 的 <code class="in">LOG</code> 默认是底 10，这是两边最容易混的一点。</div></details>
+
+<details><summary>4. 方差的公式是？为什么算完还要开 0.5 次方？</summary>
+<div class="ans">方差 = Σ 概率 × (需求量 − 期望)²。平方会把单位变成「需求的平方」，量纲不对，所以开方回到原来的单位，得到<strong>标准差</strong>，也就是 <code class="in">var**0.5</code> 或 <code class="in">np.sqrt(var)</code>。</div></details>
+
+<footer>
+  第八讲 · NumPy 数组运算与可视化 ｜ 配图均由代码绘制（matplotlib），数据取自课程例题<br>
+  复习页仅保留要点与直觉，细节以课堂 notebook 为准
+</footer>
+
+</div>
+</body>
+</html>

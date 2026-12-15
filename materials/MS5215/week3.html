@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 3 · Excel 公式纠错与结构化引用｜课堂复习页</title>
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#1b2733; --ink-2:#435466; --ink-3:#75859a;
+  --line:#dfe5e3; --line-2:#cbd6d2;
+  --teal:#0e7c74; --teal-soft:#e4f3f0; --teal-deep:#095b55;
+  --amber:#b8791b; --amber-soft:#fdf1dd;
+  --red:#b4463c; --red-soft:#fbeceb;
+  --blue:#2c5d94; --blue-soft:#e9f0f9;
+  --purple:#6b4f9e; --purple-soft:#f0eaf9;
+  --code-bg:#182430; --code-ink:#e6eef3;
+  --shadow:0 1px 2px rgba(20,40,50,.05),0 8px 28px rgba(20,40,50,.06);
+  --sans:"WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+code,kbd,.mono{font-family:var(--mono)}
+kbd{display:inline-block;padding:1px 7px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;background:#fff;font-size:.85em;color:var(--ink);line-height:1.6;white-space:nowrap}
+code.inl{background:#eef2f0;padding:1px 6px;border-radius:4px;font-size:.88em;color:var(--teal-deep)}
+
+/* layout */
+.wrap{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:238px minmax(0,1fr);gap:36px;padding:0 32px}
+aside{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:34px 0 40px;border-right:1px solid var(--line)}
+aside .brand{font-size:11px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;margin:0 0 14px}
+aside .toc-title{font-weight:700;font-size:14px;margin:0 0 10px}
+aside nav a{display:block;padding:5px 12px 5px 11px;margin:1px 0;font-size:13.2px;color:var(--ink-2);border-left:2px solid transparent;border-radius:0 5px 5px 0;transition:.16s}
+aside nav a:hover{background:#eef2ef;text-decoration:none;color:var(--ink)}
+aside nav a.on{background:var(--teal-soft);border-left-color:var(--teal);color:var(--teal-deep);font-weight:600}
+aside nav a span{color:var(--ink-3);font-family:var(--mono);font-size:11px;margin-right:7px}
+aside .aside-foot{margin-top:22px;padding:12px;border:1px dashed var(--line-2);border-radius:8px;font-size:12px;color:var(--ink-3);line-height:1.7}
+main{padding:0 0 100px;min-width:0}
+
+/* hero */
+header.hero{padding:52px 0 34px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--teal);font-weight:700;text-transform:uppercase}
+h1{font-size:34px;line-height:1.35;margin:12px 0 10px;letter-spacing:-.01em}
+h1 small{display:block;font-size:16px;font-weight:400;color:var(--ink-3);letter-spacing:0;margin-top:8px}
+.hero p.lead{font-size:16px;color:var(--ink-2);max-width:820px;margin:14px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:4px 11px;border-radius:20px;background:#fff;border:1px solid var(--line-2);color:var(--ink-2)}
+.chip.t{background:var(--teal-soft);border-color:#bfe2dc;color:var(--teal-deep)}
+.chip.a{background:var(--amber-soft);border-color:#edd9b4;color:#8a5a11}
+.chip.b{background:var(--blue-soft);border-color:#c9d9ef;color:var(--blue)}
+
+/* sections */
+section{margin:0 0 54px;scroll-margin-top:24px}
+h2{font-size:23px;margin:0 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+h2 .num{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.05em;font-weight:600}
+h3{font-size:16.5px;margin:28px 0 10px;color:var(--ink);display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:3px;height:15px;background:var(--teal);border-radius:2px}
+.sec-desc{color:var(--ink-3);font-size:13.5px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px dashed var(--line-2)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+strong{font-weight:700;color:var(--ink)}
+.hl{background:linear-gradient(transparent 62%,#ffeab8 62%);font-weight:600}
+.stamp{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);background:#eef2f0;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
+.card.tight{padding:14px 18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1080px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:0 18px}aside{display:none}.grid2,.grid3{grid-template-columns:1fr}h1{font-size:27px}}
+
+/* figure */
+figure{margin:20px 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);background:#fbfcfa}
+figcaption b{color:var(--ink-2)}
+.svg-t{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+.svg-ts{font-family:var(--sans);font-size:11px;fill:var(--ink-2)}
+.svg-tss{font-family:var(--sans);font-size:10px;fill:var(--ink-3)}
+.svg-m{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+.svg-ms{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2)}
+.svg-h{font-family:var(--sans);font-size:13.5px;font-weight:700;fill:var(--ink)}
+.svg-lbl{font-family:var(--sans);font-size:10px;letter-spacing:.08em;fill:var(--ink-3)}
+
+/* callouts */
+.callout{border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 9px 9px 0;padding:12px 16px;margin:14px 0;font-size:14px}
+.callout.warn{border-color:var(--red);background:var(--red-soft)}
+.callout.tip{border-color:var(--amber);background:var(--amber-soft)}
+.callout.info{border-color:var(--blue);background:var(--blue-soft)}
+.callout .ttl{font-weight:700;font-size:12.5px;letter-spacing:.04em;display:block;margin-bottom:3px}
+.callout p:last-child{margin-bottom:0}
+
+/* code */
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:12.7px;line-height:1.9;margin:12px 0;position:relative}
+pre .cm{color:#7f9aa8}
+pre .fn{color:#7fd6c2}
+pre .str{color:#f2c879}
+pre .bad{color:#ff9b8e;text-decoration:underline wavy #ff9b8e}
+pre .good{color:#8fe0a8}
+.formula-bar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line-2);border-radius:8px;padding:9px 12px;font-family:var(--mono);font-size:12.5px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.formula-bar .fx{font-family:var(--sans);font-weight:700;color:var(--teal);font-size:12px;border-right:1px solid var(--line);padding-right:10px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f0f4f1;font-weight:700;font-size:12.5px;color:var(--ink-2)}
+tbody tr:nth-child(even){background:#fbfcfa}
+td code{font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--teal-soft);color:var(--teal-deep)}
+.tag.no{background:var(--red-soft);color:var(--red)}
+.tag.mid{background:var(--amber-soft);color:#8a5a11}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:18px 0}
+.tl{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:8px;padding:11px 13px}
+.tl.b{border-top-color:var(--blue)}.tl.a{border-top-color:var(--amber)}.tl.p{border-top-color:var(--purple)}
+.tl .tm{font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:600}
+.tl.b .tm{color:var(--blue)}.tl.a .tm{color:var(--amber)}.tl.p .tm{color:var(--purple)}
+.tl .tx{font-size:12.8px;line-height:1.55;margin-top:4px;color:var(--ink-2)}
+
+/* interactive F4 demo */
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.btn{cursor:pointer;border:1px solid var(--line-2);background:#fff;border-radius:7px;padding:6px 14px;font-family:var(--sans);font-size:13px;color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--teal);color:var(--teal-deep);background:var(--teal-soft)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.btn.primary:hover{background:var(--teal-deep);color:#fff}
+.demo-out{font-family:var(--mono);font-size:13px;background:var(--teal-soft);color:var(--teal-deep);border-radius:7px;padding:6px 14px;min-width:220px}
+
+.checklist{list-style:none;padding:0}
+.checklist li{padding-left:26px;position:relative;margin:7px 0}
+.checklist li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--teal);font-weight:700}
+.checklist.x li::before{content:"✕";color:var(--red)}
+.mini{font-size:12.5px;color:var(--ink-3)}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--ink-3);font-size:12.5px}
+#top{position:fixed;right:26px;bottom:26px;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transition:.2s}
+#top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <p class="brand">Yuanbao · Study Note</p>
+  <p class="toc-title">目录 / Contents</p>
+  <nav id="toc">
+    <a href="#s0"><span>00</span>课程地图与时间轴</a>
+    <a href="#s1"><span>01</span>数据的四个维度</a>
+    <a href="#s2"><span>02</span>工作表分组 Grouping</a>
+    <a href="#s3"><span>03</span>引用语法解剖</a>
+    <a href="#s4"><span>04</span>跨工作簿引用与断链</a>
+    <a href="#s5"><span>05</span>Consolidate 合并计算</a>
+    <a href="#s6"><span>06</span>美元符号与 F4 四态</a>
+    <a href="#s7"><span>07</span>公式纠错：薪资案例</a>
+    <a href="#s8"><span>08</span>逻辑表达式与 TRUE/FALSE</a>
+    <a href="#s9"><span>09</span>自定义名称与作用域</a>
+    <a href="#s10"><span>10</span>Excel Table 对比</a>
+    <a href="#s11"><span>11</span>AI 辅助纠错</a>
+    <a href="#s12"><span>12</span>速查表与课后事项</a>
+  </nav>
+  <div class="aside-foot">本页所有示意图均由 HTML 内联 SVG / CSS 代码绘制，不依赖外部图片或脚本。素材来源：Week 3 课堂录音转写（约 2h37m）。</div>
+</aside>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Lecture 3 · Review Sheet</div>
+  <h1>Excel 公式纠错与结构化引用
+    <small>从 Grouping、Intra/Inter 引用、Consolidate，到 $ 冻结、IF 逻辑与 Excel Table</small>
+  </h1>
+  <p class="lead">这节课的两条主线：前半段把数据集从二维抬高到「多个工作表（三维）／多个工作簿（四维）」，学会引用与合并；后半段进入抽象但通用的逻辑表达式，并用一个薪资公式把「复制粘贴后引用跑偏」这个高频错误彻底讲透。</p>
+  <div class="chips">
+    <span class="chip t">约 2h37m 课堂</span>
+    <span class="chip">Referencing 主工作簿</span>
+    <span class="chip">Logical functions 主工作簿</span>
+    <span class="chip a">New Mexico / Colorado / Utah 主题乐园</span>
+    <span class="chip b">下周：AND / OR / 嵌套 IF</span>
+  </div>
+</header>
+
+<!-- 00 -->
+<section id="s0">
+  <h2><span class="num">00</span>课程地图与时间轴</h2>
+  <p class="sec-desc">按录音时间戳还原课堂推进顺序，可对照回看录像定位。</p>
+  <div class="timeline">
+    <div class="tl"><div class="tm">00:00–03:33</div><div class="tx">下载课件与工作簿；Canvas 自主分组（下周截止）</div></div>
+    <div class="tl"><div class="tm">03:54</div><div class="tx">Recap：条件格式 / 排序 / 筛选、数据可视化</div></div>
+    <div class="tl"><div class="tm">04:52</div><div class="tx">今日两大模块：referencing ＋ logical functions</div></div>
+    <div class="tl b"><div class="tm">06:43–08:58</div><div class="tx">二维 → 三维工作表 → 四维工作簿</div></div>
+    <div class="tl b"><div class="tm">08:58–23:08</div><div class="tx">Grouping、列名清洗、分组求和、F9 刷新</div></div>
+    <div class="tl b"><div class="tm">23:58–31:12</div><div class="tx">Intra workbook referencing：安全的行为</div></div>
+    <div class="tl a"><div class="tm">31:12–45:49</div><div class="tx">Consolidate：公式法 vs 合并计算法</div></div>
+    <div class="tl a"><div class="tm">45:49–1:02:13</div><div class="tx">Inter workbook referencing、Workbook Links</div></div>
+    <div class="tl a"><div class="tm">1:02:13–1:07:31</div><div class="tx">$ 冻结引用、F4 循环、跨簿自动加 $</div></div>
+    <div class="tl p"><div class="tm">1:40:18 起</div><div class="tx">关系运算符、TRUE/FALSE、两个等号</div></div>
+    <div class="tl p"><div class="tm">1:42:28–2:05</div><div class="tx">IF 薪资公式：写错 → 报错 → 修复</div></div>
+    <div class="tl p"><div class="tm">2:05–2:16</div><div class="tx">User-defined names 与 scope</div></div>
+    <div class="tl p"><div class="tm">2:16:02–2:27</div><div class="tx">Excel Table vs Structured Range</div></div>
+    <div class="tl"><div class="tm">2:27:43–2:33</div><div class="tx">Copilot 公式纠错小实验、下周安排</div></div>
+  </div>
+  <div class="callout info"><span class="ttl">上节回顾</span><p>条件格式、排序、筛选三者都不改动数据记录本身，只改变<strong>外观、显示顺序、可见性</strong>；数据可视化则是从业务问题出发选择合适的图表类型。</p></div>
+</section>
+
+<!-- 01 -->
+<section id="s1">
+  <h2><span class="num">01</span>数据的四个维度：从表格到工作簿 <span class="stamp">06:43–08:58</span></h2>
+  <p class="sec-desc">理解 intra / inter 的前提：先把「数据集」想象成带维度的立方结构。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 300" role="img" aria-label="二维表格、三维工作表、四维工作簿的维度阶梯示意图">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e7c74"/></marker>
+        <marker id="arg" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#a9b7b3"/></marker>
+      </defs>
+      <text x="24" y="30" class="svg-lbl">DIMENSION LADDER</text>
+      <!-- 2D -->
+      <g>
+        <rect x="24" y="48" width="252" height="212" rx="10" fill="#f2f8f6" stroke="#cfe4df"/>
+        <text x="40" y="72" class="svg-h">2D · 单张工作表</text>
+        <text x="40" y="90" class="svg-tss">Matrix（矩阵）</text>
+        <g transform="translate(42,106)">
+          <rect x="0" y="0" width="196" height="126" fill="#fff" stroke="#cbd6d2"/>
+          <rect x="0" y="0" width="196" height="28" fill="#0e7c74"/>
+          <line x1="0" y1="28" x2="196" y2="28" stroke="#cbd6d2"/>
+          <line x1="0" y1="60" x2="196" y2="60" stroke="#e3e9e6"/>
+          <line x1="0" y1="93" x2="196" y2="93" stroke="#e3e9e6"/>
+          <line x1="65" y1="28" x2="65" y2="126" stroke="#e3e9e6"/>
+          <line x1="130" y1="28" x2="130" y2="126" stroke="#e3e9e6"/>
+          <text x="8" y="19" fill="#fff" class="svg-tss">A. Tickets</text>
+          <text x="73" y="19" fill="#fff" class="svg-tss">C. Tickets</text>
+          <text x="138" y="19" fill="#fff" class="svg-tss">A. Revenue</text>
+          <text x="8" y="48" class="svg-tss">Animal World</text>
+          <text x="8" y="81" class="svg-tss">…</text>
+          <text x="8" y="114" class="svg-tss">…</text>
+        </g>
+        <text x="42" y="250" class="svg-ts">行 = 每条记录/观测；列 = 每个特征</text>
+      </g>
+      <!-- arrow -->
+      <line x1="284" y1="154" x2="318" y2="154" stroke="#0e7c74" stroke-width="1.6" marker-end="url(#ar)"/>
+      <!-- 3D -->
+      <g>
+        <rect x="326" y="48" width="282" height="212" rx="10" fill="#f2f7fb" stroke="#d3e1ef"/>
+        <text x="342" y="72" class="svg-h">3D · 多个 worksheets</text>
+        <text x="342" y="90" class="svg-tss">Tensor（张量）· Intra workbook</text>
+        <g transform="translate(348,110)">
+          <rect x="38" y="8" width="180" height="112" fill="#fff" stroke="#b9cfe3"/>
+          <rect x="28" y="20" width="180" height="112" fill="#fff" stroke="#b9cfe3"/>
+          <rect x="18" y="32" width="180" height="112" fill="#fff" stroke="#b9cfe3"/>
+          <rect x="8" y="44" width="180" height="112" fill="#fff" stroke="#2c5d94"/>
+          <rect x="8" y="44" width="180" height="24" fill="#2c5d94"/>
+          <text x="16" y="60" fill="#fff" class="svg-tss">Quarter 1</text>
+          <line x1="8" y1="92" x2="188" y2="92" stroke="#e3e9e6"/>
+          <line x1="8" y1="124" x2="188" y2="124" stroke="#e3e9e6"/>
+          <text x="16" y="82" class="svg-tss">同一结构，仅数值不同</text>
+          <text x="150" y="18" class="svg-tss">Q4</text><text x="140" y="30" class="svg-tss">Q3</text><text x="130" y="42" class="svg-tss">Q2</text>
+        </g>
+      </g>
+      <line x1="616" y1="154" x2="650" y2="154" stroke="#0e7c74" stroke-width="1.6" marker-end="url(#ar)"/>
+      <!-- 4D -->
+      <g>
+        <rect x="658" y="48" width="278" height="212" rx="10" fill="#fdf7ee" stroke="#edd9b4"/>
+        <text x="674" y="72" class="svg-h">4D · 多个 workbooks</text>
+        <text x="674" y="90" class="svg-tss">Inter workbook / 外部引用</text>
+        <g transform="translate(678,108)">
+          <rect x="12" y="16" width="72" height="96" rx="6" fill="#fff" stroke="#d9c39c"/>
+          <rect x="92" y="16" width="72" height="96" rx="6" fill="#fff" stroke="#d9c39c"/>
+          <rect x="172" y="16" width="72" height="96" rx="6" fill="#fff" stroke="#d9c39c"/>
+          <rect x="12" y="16" width="72" height="20" rx="6" fill="#b8791b"/>
+          <rect x="92" y="16" width="72" height="20" rx="6" fill="#b8791b"/>
+          <rect x="172" y="16" width="72" height="20" rx="6" fill="#b8791b"/>
+          <text x="20" y="30" fill="#fff" class="svg-tss">New Mexico</text>
+          <text x="100" y="30" fill="#fff" class="svg-tss">Colorado</text>
+          <text x="180" y="30" fill="#fff" class="svg-tss">Utah</text>
+          <text x="24" y="60" class="svg-tss">Q1–Q4</text><text x="104" y="60" class="svg-tss">Q1–Q4</text><text x="184" y="60" class="svg-tss">Q1–Q4</text>
+          <text x="22" y="82" class="svg-tss">年度汇总</text><text x="102" y="82" class="svg-tss">年度汇总</text><text x="182" y="82" class="svg-tss">年度汇总</text>
+          <path d="M48,116 L48,132 M208,116 L208,132" fill="none" stroke="#b8791b" stroke-width="1.4"/>
+          <line x1="128" y1="118" x2="128" y2="135" stroke="#b8791b" stroke-width="1.4" marker-end="url(#arg)"/>
+          <rect x="98" y="136" width="60" height="20" rx="4" fill="#fdf1dd" stroke="#edd9b4"/>
+          <text x="106" y="150" class="svg-tss">Total 表</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>图 1｜维度阶梯。</b>左：一张二维表（行＝记录，列＝特征）；中：同格式的 Q1–Q4 叠成三维「同工作簿内多工作表」；右：New Mexico / Colorado / Utah 三个工作簿构成第四维，需要跨簿引用与 Consolidate 汇总。</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card tight"><strong>intra workbook</strong> = within，<strong>同一个 .xlsx 文件内</strong>跨不同工作表引用。课堂结论：行为很「nice」，移动、重命名、剪切粘贴都能被 Excel 自动追踪。 <span class="stamp">23:58</span></div>
+    <div class="card tight"><strong>inter workbook</strong> = across，<strong>跨不同 .xlsx 文件</strong>引用。要多操心文件是否打开、是否被改名／移动／删除，用 Workbook Links 管理。 <span class="stamp">45:49</span></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <h2><span class="num">02</span>工作表分组 Grouping <span class="stamp">08:58–23:08</span></h2>
+  <p class="sec-desc">四个季度表结构完全一致 → 把它们当作一个整体单元来操作。</p>
+
+  <h3>分组前必须先人工检查</h3>
+  <ul class="checklist">
+    <li>待分组的工作表<strong>数据结构、格式必须一致</strong>，因为分组后的任何操作都会施加到每一张表上。</li>
+    <li>本例只有数值不同；行名、列名完全相同（仅标题 Quarter 1/2/3/4 不同）。</li>
+    <li>合并单元格（第一行被合并）在数据分析里容易出问题，后续选表时忽略它。</li>
+    <li>把重复列名 <code class="inl">Adults / Adults / Children / Children</code> 改成 <code class="inl">Adult Tickets / Children Tickets / Adult Revenue / Children Revenue</code>，为 Consolidate 扫雷。</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 960 296" role="img" aria-label="Shift 连续选择与 Ctrl 非连续选择工作表及公式栏差异">
+      <text x="24" y="28" class="svg-lbl">SHIFT vs CTRL · WORKSHEET TABS</text>
+      <!-- shift row -->
+      <text x="24" y="62" class="svg-h">Shift — 连续（consecutive）✓ 公式可用</text>
+      <g transform="translate(24,74)">
+        <rect x="0" y="0" width="112" height="34" rx="5" fill="#0e7c74" stroke="#0e7c74"/>
+        <rect x="116" y="0" width="112" height="34" rx="5" fill="#e4f3f0" stroke="#0e7c74"/>
+        <rect x="232" y="0" width="112" height="34" rx="5" fill="#e4f3f0" stroke="#0e7c74"/>
+        <rect x="348" y="0" width="112" height="34" rx="5" fill="#0e7c74" stroke="#0e7c74"/>
+        <rect x="464" y="0" width="112" height="34" rx="5" fill="#fff" stroke="#cbd6d2"/>
+        <text x="14" y="22" fill="#fff" class="svg-tss">Quarter 1</text>
+        <text x="130" y="22" class="svg-tss">Quarter 2</text>
+        <text x="246" y="22" class="svg-tss">Quarter 3</text>
+        <text x="362" y="22" fill="#fff" class="svg-tss">Quarter 4</text>
+        <text x="478" y="22" class="svg-ts">Consolidate</text>
+        <path d="M56,40 L56,48 L406,48 L406,40" fill="none" stroke="#0e7c74" stroke-width="1.3"/>
+      </g>
+      <rect x="24" y="132" width="620" height="32" rx="6" fill="#f7faf8" stroke="#cbd6d2"/>
+      <text x="34" y="153" class="svg-m" fill="#0e7c74">=SUM(</text>
+      <text x="86" y="153" class="svg-m" fill="#0e7c74">'Quarter 1:Quarter 4'!B6</text>
+      <text x="310" y="153" class="svg-m">)</text>
+      <text x="660" y="153" class="svg-ts">冒号 = 一段连续范围 → 一次选中四个数</text>
+      <!-- ctrl row -->
+      <text x="24" y="200" class="svg-h">Ctrl / Command — 非连续 ✗ 公式不允许</text>
+      <g transform="translate(24,212)">
+        <rect x="0" y="0" width="112" height="34" rx="5" fill="#2c5d94" stroke="#2c5d94"/>
+        <rect x="116" y="0" width="112" height="34" rx="5" fill="#fff" stroke="#cbd6d2"/>
+        <rect x="232" y="0" width="112" height="34" rx="5" fill="#2c5d94" stroke="#2c5d94"/>
+        <rect x="348" y="0" width="112" height="34" rx="5" fill="#fff" stroke="#cbd6d2"/>
+        <rect x="464" y="0" width="112" height="34" rx="5" fill="#2c5d94" stroke="#2c5d94"/>
+        <text x="14" y="22" fill="#fff" class="svg-tss">Quarter 1</text>
+        <text x="130" y="22" class="svg-tss">Quarter 2</text>
+        <text x="246" y="22" fill="#fff" class="svg-tss">Quarter 3</text>
+        <text x="362" y="22" class="svg-tss">Quarter 4</text>
+        <text x="478" y="22" fill="#fff" class="svg-tss">Consolidate</text>
+      </g>
+      <rect x="24" y="258" width="620" height="30" rx="6" fill="#fbeceb" stroke="#e9c4c0"/>
+      <text x="34" y="278" class="svg-m" fill="#b4463c">无法写成单个连续范围（需逐个写表名，Excel 不接受）</text>
+      <text x="660" y="278" class="svg-ts">标题栏出现 [Group] 即表示分组中</text>
+    </svg>
+    <figcaption><b>图 2｜分组选择。</b>Windows 用 Shift / Ctrl，Mac 上 Ctrl 对应 Command。课堂现场发现的关键点：<b>分组求和只能用 Shift</b>，因为冒号 <code>'Quarter 1:Quarter 4'!</code> 表达的是连续工作表范围；用 Ctrl 逐张点选时公式无法把四张表写成一个范围。</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">分组的三个典型用途</h3>
+      <ol>
+        <li>在表外空白单元格输入任意内容 → 四张表同时出现；删除也同时删除。</li>
+        <li>统一改字体、颜色、合并单元格格式 → 四张表同步。</li>
+        <li>改列名、插入 <code class="inl">=SUM(...)</code> 求 Total 行 → 只需做一次，再横向拖动填充；最后一行留空用于填合计。</li>
+      </ol>
+      <p class="mini">取消分组：右键 → Ungroup Sheets，或直接点击任一未被分组的工作表标签。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">F9：别被「假数值」骗了</h3>
+      <p>复制粘贴公式后出现<strong>四个一模一样的数</strong>（收入合计明显偏小），不是公式错，而是计算没刷新。</p>
+      <p><kbd>F9</kbd> 或 Formulas → Calculate Now 重新计算；在涉及随机数 / 模拟的课程里，每按一次 F9 都会刷新随机种子。</p>
+      <div class="callout tip" style="margin-bottom:0"><span class="ttl">课堂提醒</span><p>Excel 通常会自动给最新值，但「sometimes we need to refresh」——做完批量公式后养成按 F9 核对的习惯。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <h2><span class="num">03</span>引用语法解剖：' 引号、! 叹号、[ ] 方括号 <span class="stamp">24:22–30:00 / 47:50</span></h2>
+  <p class="sec-desc">同一页引用只需「字母＋数字」，维度升高后公式会多出几层定位信息。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 400" role="img" aria-label="同一工作表、同一工作簿跨表、跨工作簿三种引用语法的逐段分解">
+      <text x="24" y="28" class="svg-lbl">REFERENCE SYNTAX · 逐段拆解</text>
+      <g transform="translate(24,40)">
+        <text x="0" y="16" class="svg-h">① 同一工作表</text>
+        <rect x="0" y="26" width="900" height="46" rx="8" fill="#f7faf8" stroke="#cbd6d2"/>
+        <text x="18" y="55" class="svg-m" font-size="16">= B6</text>
+        <text x="120" y="55" class="svg-ts">只需列字母 + 行号</text>
+        <rect x="18" y="76" width="30" height="3" fill="#0e7c74"/>
+      </g>
+      <g transform="translate(24,148)">
+        <text x="0" y="16" class="svg-h">② Intra workbook（同一文件，不同工作表）</text>
+        <rect x="0" y="26" width="900" height="46" rx="8" fill="#f2f7fb" stroke="#d3e1ef"/>
+        <text x="18" y="55" class="svg-m" font-size="16">= 'Another Sheet'! B6</text>
+        <rect x="30" y="76" width="128" height="3" fill="#2c5d94"/>
+        <rect x="160" y="76" width="16" height="3" fill="#2c5d94"/>
+        <rect x="178" y="76" width="26" height="3" fill="#2c5d94"/>
+        <text x="24" y="96" class="svg-tss" fill="#2c5d94">单引号：表名含空格时包成整体</text>
+        <text x="260" y="96" class="svg-tss" fill="#2c5d94">叹号：分隔表名与单元格区域</text>
+        <text x="500" y="96" class="svg-tss" fill="#2c5d94">改名成 Sheet2（无空格）后引号自动消失</text>
+      </g>
+      <g transform="translate(24,256)">
+        <text x="0" y="16" class="svg-h">③ Inter workbook（不同文件）</text>
+        <rect x="0" y="26" width="900" height="46" rx="8" fill="#fdf7ee" stroke="#edd9b4"/>
+        <text x="18" y="55" class="svg-m" font-size="15">= [Another workbook.xlsx]Sheet2! $E$8</text>
+        <rect x="30" y="76" width="214" height="3" fill="#b8791b"/>
+        <rect x="246" y="76" width="74" height="3" fill="#b8791b"/>
+        <rect x="330" y="76" width="56" height="3" fill="#b8791b"/>
+        <text x="24" y="96" class="svg-tss" fill="#a2680f">方括号：即使文件已打开也要写明来自哪个文件</text>
+        <text x="330" y="96" class="svg-tss" fill="#a2680f">$：跨簿引用会自动冻结单元格</text>
+      </g>
+    </svg>
+    <figcaption><b>图 3｜引用语法三层。</b>通常不必手写这些符号——用鼠标点选时 Excel 会自动补全；但要能读懂公式栏里每一段在定位什么。</figcaption>
+  </figure>
+
+  <h3>同一工作簿内：引用是「安全」的</h3>
+  <table>
+    <thead><tr><th style="width:26%">对源单元格做的操作</th><th style="width:16%">结果</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>拖动 / 移动位置（E10 → D8）</td><td><span class="tag ok">自动更新</span></td><td>Excel 自动改写公式中的引用位置</td></tr>
+      <tr><td>重命名工作表（Another Sheet → Sheet2）</td><td><span class="tag ok">自动更新</span></td><td>无空格后不再需要单引号</td></tr>
+      <tr><td>剪切粘贴到另一张表（Ctrl+X / Ctrl+V）</td><td><span class="tag ok">自动更新</span></td><td>链接不会丢失，仍能追踪</td></tr>
+      <tr><td>只修改数值</td><td><span class="tag ok">正常</span></td><td>必要时 F9 刷新</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><span class="ttl">课堂原话的落点</span><p>这个「两数相加」的小练习本身很简单，重点是结论：<strong>同一 workbook 内跨表引用通常不用担心</strong>；接着做跨 workbook 时，事情就没这么顺滑了。</p></div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <h2><span class="num">04</span>跨工作簿引用与断链 <span class="stamp">45:49–1:02:13</span></h2>
+  <p class="sec-desc">第四维带来的新变量：文件是否打开、路径、以及文件被改名／移动／删除。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 392" role="img" aria-label="跨工作簿链接从建立到断裂及处理的流程图">
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#75859a"/></marker>
+      <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b4463c"/></marker></defs>
+      <text x="24" y="28" class="svg-lbl">EXTERNAL LINK LIFECYCLE</text>
+      <!-- start -->
+      <rect x="24" y="48" width="188" height="60" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+      <text x="38" y="72" class="svg-h">两数相加</text>
+      <text x="38" y="92" class="svg-tss">本表一个数 + 另一工作簿一个数</text>
+      <line x1="212" y1="78" x2="250" y2="78" stroke="#75859a" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <!-- open/closed -->
+      <rect x="254" y="42" width="210" height="72" rx="9" fill="#fff" stroke="#cbd6d2"/>
+      <text x="268" y="63" class="svg-h">另一文件：打开 / 关闭</text>
+      <text x="268" y="82" class="svg-tss">打开：=[file.xlsx]Sheet!$E$8</text>
+      <text x="268" y="100" class="svg-tss">关闭：公式变长，含完整本地路径</text>
+      <line x1="464" y1="78" x2="502" y2="78" stroke="#75859a" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="506" y="42" width="206" height="72" rx="9" fill="#f2f7fb" stroke="#d3e1ef"/>
+      <text x="520" y="63" class="svg-h">两文件都打开时</text>
+      <text x="520" y="82" class="svg-tss">移动源单元格仍可正常跟踪</text>
+      <text x="520" y="100" class="svg-tss">即便公式里有 $ 也一样</text>
+      <rect x="722" y="42" width="214" height="72" rx="9" fill="#fdf7ee" stroke="#edd9b4"/>
+      <text x="736" y="63" class="svg-h">Workbook Links</text>
+      <text x="736" y="82" class="svg-tss">Data → Queries &amp; Connections</text>
+      <text x="736" y="100" class="svg-tss">汇总 / 管理全部外部引用</text>
+      <!-- change branch -->
+      <line x1="356" y1="114" x2="356" y2="150" stroke="#75859a" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <text x="370" y="140" class="svg-tss">改动源文件会发生什么？</text>
+      <rect x="24" y="160" width="292" height="52" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+      <text x="38" y="182" class="svg-h">只更新数值</text>
+      <text x="38" y="200" class="svg-tss">点 Refresh 刷新，计算仍正确</text>
+      <line x1="316" y1="186" x2="350" y2="186" stroke="#0e7c74" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="354" y="160" width="286" height="52" rx="9" fill="#fff" stroke="#cbd6d2"/>
+      <text x="368" y="182" class="svg-h">打开时提示「无法刷新」</text>
+      <text x="368" y="200" class="svg-tss">Couldn't get updated values from a linked workbook</text>
+      <rect x="660" y="148" width="276" height="76" rx="9" fill="#fbeceb" stroke="#e9c4c0"/>
+      <text x="674" y="170" class="svg-h" fill="#b4463c">重命名 / 移动 / 删除 → 链接丢失</text>
+      <text x="674" y="190" class="svg-tss">Excel 不知道文件被改了名</text>
+      <text x="674" y="208" class="svg-tss">三者都会导致公式中的引用失效</text>
+      <line x1="640" y1="186" x2="656" y2="186" stroke="#b4463c" stroke-width="1.5" marker-end="url(#arR)"/>
+      <!-- outcomes -->
+      <line x1="798" y1="224" x2="798" y2="254" stroke="#75859a" stroke-width="1.4" marker-end="url(#ar2)"/>
+      <rect x="500" y="258" width="212" height="56" rx="9" fill="#fff" stroke="#cbd6d2"/>
+      <text x="514" y="280" class="svg-h">保留上一次的数值</text>
+      <text x="514" y="298" class="svg-tss">不再依赖外部引用</text>
+      <rect x="726" y="258" width="210" height="56" rx="9" fill="#fdf1dd" stroke="#edd9b4"/>
+      <text x="740" y="280" class="svg-h">Break Links</text>
+      <text x="740" y="298" class="svg-tss">公式 → 纯数值，且不可撤销</text>
+      <text x="24" y="336" class="svg-ts">Takeaway：管理多个互相引用的工作簿时，改值、改名、删除都要谨慎；先用 Workbook Links 看清外部引用。</text>
+      <text x="24" y="358" class="svg-ts">同时打开多个 Excel 文件可能变慢甚至崩溃 → 频繁存盘；可用 View → Arrange All（2×2 平铺）辅助对照。</text>
+      <text x="24" y="380" class="svg-tss" fill="#b4463c">Mac 版差异：两周后的 Power Query Editor 在 Mac 版 Excel 中并不存在，校内 CPU 机房台式机可做更多练习。</text>
+    </svg>
+    <figcaption><b>图 4｜外部链接生命周期。</b>从「两数相加」这个最小实验出发，展示打开/关闭、刷新、断链与 Break Links 的分支；右侧红框是本节最需要记住的风险点。</figcaption>
+  </figure>
+
+  <div class="callout warn"><span class="ttl">第四维练习：三个主题乐园汇总</span><p>New Mexico / Colorado / Utah 各有 Q1–Q4 与<strong>同格式</strong>的年度汇总表（一个写 Total、一个写 Totals，用 Consolidate 时不影响）；在空的 <code class="inl">Total</code> 工作簿里把三张年度表加成总计。用公式法时逐个切换工作簿选数，复制粘贴后<strong>得到全相同的值、F9 也救不回来</strong>——因为跨簿引用被自动加上了 <code class="inl">$</code>，这正是引出美元符号的契机。</p></div>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <h2><span class="num">05</span>Consolidate 合并计算 <span class="stamp">31:12–45:49 / 1:00:24</span></h2>
+  <p class="sec-desc">位置：Data → Data Tools → Consolidate（图标像两个单元格合并成一个）；作用：summarize data from separate ranges。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 330" role="img" aria-label="四个季度表通过 Consolidate 汇总为年度表的流程与选项">
+      <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b8791b"/></marker></defs>
+      <text x="24" y="26" class="svg-lbl">Q1–Q4 → YEARLY TABLE</text>
+      <g transform="translate(24,44)">
+        <g fill="#fff" stroke="#edd9b4">
+          <rect x="0" y="0" width="104" height="76" rx="6"/>
+          <rect x="112" y="0" width="104" height="76" rx="6"/>
+          <rect x="0" y="86" width="104" height="76" rx="6"/>
+          <rect x="112" y="86" width="104" height="76" rx="6"/>
+        </g>
+        <g fill="#b8791b">
+          <rect x="0" y="0" width="104" height="18" rx="6"/><rect x="112" y="0" width="104" height="18" rx="6"/>
+          <rect x="0" y="86" width="104" height="18" rx="6"/><rect x="112" y="86" width="104" height="18" rx="6"/>
+        </g>
+        <g class="svg-tss" fill="#fff"><text x="10" y="13">Quarter 1</text><text x="122" y="13">Quarter 2</text><text x="10" y="99">Quarter 3</text><text x="122" y="99">Quarter 4</text></g>
+        <g class="svg-tss"><text x="10" y="40">Adult Tickets</text><text x="10" y="60">Animal World …</text><text x="132" y="40">Adult Tickets</text><text x="10" y="126">Adult Tickets</text><text x="132" y="126">Adult Tickets</text></g>
+        <text x="0" y="184" class="svg-ts">四张表：同布局、同行名列名</text>
+      </g>
+      <line x1="246" y1="124" x2="292" y2="124" stroke="#b8791b" stroke-width="1.6" marker-end="url(#ar3)"/>
+      <g transform="translate(300,54)">
+        <rect x="0" y="0" width="238" height="166" rx="9" fill="#fdf7ee" stroke="#edd9b4"/>
+        <text x="14" y="24" class="svg-h">Consolidate 对话框</text>
+        <text x="14" y="46" class="svg-ts">Function: <tspan class="svg-m">Sum</tspan>（也可 Count/Average/Max/Min…）</text>
+        <text x="14" y="70" class="svg-ts">Reference: Add 四个区域（顺序无所谓）</text>
+        <rect x="14" y="82" width="210" height="24" rx="4" fill="#fff" stroke="#e0d3bd"/>
+        <text x="22" y="98" class="svg-tss">☑ Top row（列标签）</text>
+        <rect x="14" y="110" width="210" height="24" rx="4" fill="#fff" stroke="#e0d3bd"/>
+        <text x="22" y="126" class="svg-tss">☑ Left column（行标签）</text>
+        <text x="14" y="154" class="svg-tss">☐ Create links to source data</text>
+      </g>
+      <line x1="538" y1="124" x2="584" y2="124" stroke="#b8791b" stroke-width="1.6" marker-end="url(#ar3)"/>
+      <g transform="translate(592,44)">
+        <rect x="0" y="0" width="344" height="186" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+        <text x="14" y="24" class="svg-h">Consolidate 工作表（开始前须为空）</text>
+        <text x="14" y="46" class="svg-ts">先点选左上角的空白单元格再打开对话框</text>
+        <g transform="translate(14,58)">
+          <rect x="0" y="0" width="312" height="104" fill="#fff" stroke="#bfe2dc"/>
+          <rect x="0" y="0" width="312" height="24" fill="#0e7c74"/>
+          <line x1="0" y1="52" x2="312" y2="52" stroke="#dfeae7"/><line x1="0" y1="78" x2="312" y2="78" stroke="#dfeae7"/>
+          <line x1="94" y1="24" x2="94" y2="104" stroke="#dfeae7"/><line x1="198" y1="24" x2="198" y2="104" stroke="#dfeae7"/>
+          <g fill="#fff" class="svg-tss"><text x="8" y="16">Attraction</text><text x="102" y="16">Adult Tickets</text><text x="206" y="16">Adult Revenue</text></g>
+          <g class="svg-tss"><text x="8" y="44">Animal Habitat</text><text x="8" y="70">…</text><text x="8" y="96">Total</text>
+          <text x="102" y="44">Q1+Q2+Q3+Q4</text><text x="206" y="44">Q1+Q2+Q3+Q4</text></g>
+        </g>
+      </g>
+      <text x="24" y="266" class="svg-h">两条等价路径</text>
+      <text x="24" y="288" class="svg-ts">A 公式法：分组 Q1:Q4 → =SUM('Quarter 1:Quarter 4'!B6) → 拖动填充 → 表内保留公式</text>
+      <text x="24" y="310" class="svg-ts">B Consolidate：Excel 在后台算好 → 结果表内没有公式；勾 Create links to source data 则生成可折叠的分层表（含各季度原始数）</text>
+    </svg>
+    <figcaption><b>图 5｜合并计算。</b>左：四张同结构季度表；中：对话框的函数、引用区域与标签选项；右：生成的年度汇总表。若已预先粘贴好行名列名，则只选数值区并取消两个标签勾选。</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">使用前的前置条件</h3>
+      <ul class="checklist">
+        <li>每张数据集位于<strong>不同的工作表</strong>；结果表起始为空。</li>
+        <li>各表<strong>布局完全一致</strong>，行列名相同、最好顺序也相同。</li>
+        <li>行列名<strong>不可重复</strong>；不允许空白行 / 空白列。</li>
+        <li>选区含行列名 → 勾 Top row / Left column；只选数值区 → 都不勾。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">反例：重复列名会把数据算错</h3>
+      <p>若保留原始合并单元格下的两列 <code class="inl">Adults</code> 和两列 <code class="inl">Children</code>，Consolidate 会把<strong>列名当作识别的 key</strong>，把两个 Adults 列直接合并求和 → 数值变成「两张成人列 + 两张儿童列相加」，结果完全不是想要的。</p>
+      <div class="callout warn" style="margin-bottom:0"><span class="ttl">因此课上先做的清洗</span><p>忽略两行合并单元格，把列名改为 Adult Tickets / Children Tickets / Adult Revenue / Children Revenue；分组状态下改一次，四张季度表自动同步。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <h2><span class="num">06</span>美元符号：冻结引用与 F4 四态 <span class="stamp">1:02:13–1:07:31</span></h2>
+  <p class="sec-desc">把 $ 想成「冰块」：加在谁前面，谁就被冻住，复制公式时不会跟着移动。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 410" role="img" aria-label="四种引用形态在向右一列向下一行复制后的结果对照及F4循环">
+      <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e7c74"/></marker></defs>
+      <text x="24" y="28" class="svg-lbl">COPY B6 → 目标 C7（+1 列，+1 行）</text>
+      <!-- grid -->
+      <g transform="translate(24,48)">
+        <rect x="0" y="0" width="330" height="150" fill="#fff" stroke="#cbd6d2"/>
+        <rect x="0" y="0" width="330" height="30" fill="#f0f4f1"/>
+        <rect x="0" y="0" width="70" height="150" fill="#f0f4f1"/>
+        <g class="svg-ts" text-anchor="middle">
+          <text x="105" y="20">B</text><text x="200" y="20">C</text><text x="290" y="20">D</text>
+          <text x="35" y="62">6</text><text x="35" y="112">7</text>
+        </g>
+        <line x1="70" y1="30" x2="70" y2="150" stroke="#cbd6d2"/><line x1="165" y1="30" x2="165" y2="150" stroke="#e3e9e6"/><line x1="255" y1="30" x2="255" y2="150" stroke="#e3e9e6"/>
+        <line x1="0" y1="80" x2="330" y2="80" stroke="#e3e9e6"/>
+        <rect x="70" y="30" width="95" height="50" fill="#e4f3f0" stroke="#0e7c74" stroke-width="1.6"/>
+        <text x="117" y="60" text-anchor="middle" class="svg-m" fill="#0e7c74">B6</text>
+        <rect x="165" y="80" width="90" height="50" fill="#fdf1dd" stroke="#b8791b" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="210" y="110" text-anchor="middle" class="svg-m" fill="#b8791b">C7</text>
+        <path d="M150,55 L178,55 L178,95" fill="none" stroke="#0e7c74" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <text x="196" y="48" class="svg-tss">期望移动到这里</text>
+      </g>
+      <!-- matrix -->
+      <g transform="translate(382,48)">
+        <rect x="0" y="0" width="554" height="222" rx="9" fill="#fbfcfa" stroke="#dfe5e3"/>
+        <text x="16" y="24" class="svg-h">F4 循环的四种形态</text>
+        <line x1="16" y1="36" x2="538" y2="36" stroke="#dfe5e3"/>
+        <g class="svg-ts" fill="#75859a"><text x="22" y="56">写法</text><text x="190" y="56">冻结对象</text><text x="360" y="56">复制后变成</text></g>
+        <g class="svg-m" font-size="13">
+          <text x="22" y="88">B6</text><text x="190" y="88" class="svg-ts">都不冻</text><text x="360" y="88" fill="#0e7c74">C7 ✓</text>
+          <text x="22" y="126">$B$6</text><text x="190" y="126" class="svg-ts">行与列都冻</text><text x="360" y="126" fill="#b4463c">$B$6（不动）</text>
+          <text x="22" y="164">B$6</text><text x="190" y="164" class="svg-ts">只冻行 6</text><text x="360" y="164">C$6</text>
+          <text x="22" y="202">$B6</text><text x="190" y="202" class="svg-ts">只冻列 B</text><text x="360" y="202">$B7</text>
+        </g>
+      </g>
+      <g transform="translate(24,286)">
+        <rect x="0" y="0" width="912" height="112" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+        <text x="16" y="24" class="svg-h">为什么会在这里「正式引入」$</text>
+        <text x="16" y="48" class="svg-ts">跨工作簿引用会自动写成 $B$6 这样的绝对引用 → 复制粘贴到整片区域时每个格子都取同一个数，F9 刷新也无效。</text>
+        <text x="16" y="70" class="svg-ts">修复：选中引用按 <tspan class="svg-m">F4</tspan> 循环到「都不冻」，或手动删掉 $；删完后复制得到 C7 等正确对应位置。</text>
+        <text x="16" y="94" class="svg-tss">循环顺序：不冻 → 全冻 → 冻行 → 冻列（再按回到起点）。这是本课后续反复要用、也最常出错的地方。</text>
+      </g>
+    </svg>
+    <figcaption><b>图 6｜$ 与 F4。</b>左上为「从 B6 复制到 C7」的位移示意；右上为四种写法的冻结效果对照；下方说明跨簿汇总练习中「复制后数值全一样」的根因与修法。</figcaption>
+  </figure>
+
+  <div class="card tight">
+    <div class="demo">
+      <span class="mini">点一下模拟按 <kbd>F4</kbd> 切换：</span>
+      <button class="btn primary" id="f4btn">F4 → 切换形态</button>
+      <span class="demo-out" id="f4out">B6　→ 复制后 C7（都不冻）</span>
+    </div>
+    <p class="mini" style="margin:0">课堂上老师强调：这不是一次性技巧，后面所有「把公式复制到整个数据集」的练习都会遇到「该冻的没冻、不该冻的被冻」。</p>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <h2><span class="num">07</span>公式纠错实战：销售薪资公式 <span class="stamp">1:42:28–2:05</span></h2>
+  <p class="sec-desc">这节课的「公式纠错」核心。同一个薪资练习做了三遍：普通区域 + $、用户自定义名称、Excel Table 结构化引用。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">业务规则</h3>
+    <p><strong>底薪 1000 美元</strong>，加上<strong>超出 25000 美元部分的 5%</strong> 作为奖金（apply to achieved sales in excess of the bonus threshold）。销售员列只是 ID，第二列才是 achieved sales。</p>
+    <div class="formula-bar"><span class="fx">输入参数</span>Base Salary = 1000 ｜ Bonus Threshold = 25000 ｜ Bonus Rate = 5%</div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 960 320" role="img" aria-label="25000阈值数轴与IF函数三参数分支流程">
+      <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0e7c74"/></marker></defs>
+      <text x="24" y="26" class="svg-lbl">BOUNDARY &amp; IF BRANCHES</text>
+      <!-- number line -->
+      <text x="24" y="56" class="svg-h">边界点 25000：属于哪一边都无所谓（奖金 = 0）</text>
+      <g transform="translate(40,72)">
+        <line x1="0" y1="30" x2="820" y2="30" stroke="#75859a" stroke-width="1.5" marker-end="url(#ar5)"/>
+        <line x1="410" y1="16" x2="410" y2="44" stroke="#b8791b" stroke-width="2.5"/>
+        <circle cx="410" cy="30" r="6" fill="#b8791b"/>
+        <text x="378" y="12" class="svg-m" fill="#b8791b">25000</text>
+        <text x="60" y="62" class="svg-ts">≤ 25000：只有底薪 1000</text>
+        <text x="480" y="62" class="svg-ts">&gt; 25000：1000 + 5% × (销售额 − 25000)</text>
+        <text x="340" y="90" class="svg-tss">课堂举例：销售额 25101（恰好超出 1 美元）→ 1000 + 5% × 1 = 1000.05 美元</text>
+      </g>
+      <!-- if flow -->
+      <g transform="translate(24,176)">
+        <rect x="0" y="0" width="240" height="56" rx="9" fill="#f0eaf9" stroke="#d6c9ec"/>
+        <text x="14" y="24" class="svg-h">① logical_test</text>
+        <text x="14" y="44" class="svg-m" font-size="11.5">D19 &lt;= $D$13  → TRUE / FALSE</text>
+        <line x1="240" y1="28" x2="290" y2="28" stroke="#0e7c74" stroke-width="1.5" marker-end="url(#ar5)"/>
+        <rect x="294" y="0" width="160" height="56" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+        <text x="308" y="24" class="svg-h">② value_if_true</text>
+        <text x="308" y="44" class="svg-m">Base Salary</text>
+        <line x1="294" y1="28" x2="294" y2="90" stroke="#b4463c" stroke-width="1.5"/>
+        <line x1="294" y1="90" x2="470" y2="90" stroke="#b4463c" stroke-width="1.5" marker-end="url(#ar5)"/>
+        <text x="304" y="82" class="svg-tss" fill="#b4463c">FALSE → 跳过第二参数</text>
+        <rect x="474" y="62" width="462" height="56" rx="9" fill="#fdf1dd" stroke="#edd9b4"/>
+        <text x="488" y="86" class="svg-h">③ value_if_false</text>
+        <text x="488" y="106" class="svg-m" font-size="11.5">Base Salary + Bonus_Rate * (D19 − Bonus_Threshold)</text>
+      </g>
+    </svg>
+    <figcaption><b>图 7｜边界与 IF 三参数。</b>先用具体数值想清楚两个场景与分界点，再写公式；IF 只有两个出口，没有第三种结果（对应第 1 讲 female / married 那类二元变量）。超过两种情形需要多个 IF 嵌套，留到下周。</figcaption>
+  </figure>
+
+  <h3>错误公式 → 症状 → 修复</h3>
+  <div class="grid2">
+    <div>
+      <p class="mini" style="margin-bottom:4px">❌ 没加 $，直接往下复制粘贴</p>
+      <pre><span class="fn">=IF</span>(D19&lt;=D13, D12,
+    D12+D14*(D19-D13))
+<span class="cm">// 只有第一行 D19 是对的；
+// 下移时 D12/D13/D14 全部跟着跑</span></pre>
+    </div>
+    <div>
+      <p class="mini" style="margin-bottom:4px">✅ 除「当前销售额」外全部冻结</p>
+      <pre><span class="fn">=IF</span>(D19&lt;=<span class="good">$D$13</span>, <span class="good">$D$12</span>,
+    <span class="good">$D$12</span>+<span class="good">$D$14</span>*(D19-<span class="good">$D$13</span>))
+<span class="cm">// F4 一次冻结两个 $；蓝色 D19 随行移动</span></pre>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:20%">复制后的症状</th><th style="width:32%">原因</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>2 号销售员工资竟然高于其销售额</td><td>底薪/阈值/费率的引用整体下移</td><td>参数取到了错误行的数值，放大了结果</td></tr>
+      <tr><td>3、4 号工资为 0</td><td>参数跑到空白单元格</td><td>空白按 0 参与计算</td></tr>
+      <tr><td>5 号直接报错</td><td>引用越界或类型不对</td><td>错误在最后一行才暴露，最容易漏查</td></tr>
+      <tr><td><span class="tag ok">修复后</span> 2、4 号只有底薪</td><td>其销售额低于阈值</td><td>其余三人都拿到奖金，与规则一致</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn"><span class="ttl">老师说这是「最频繁的公式错误」</span><p>第一个单元格的引用往往是对的，错在<strong>把公式往下拖时所有引用一起下移</strong>。检查方法：挑第 4、第 5 个销售员手工核对引用位置。另外，「奖金会不会出现负数」不用怕——第三参数只在确定销售额高于阈值时才会执行，因此 <code class="inl">(销售额 − 阈值)</code> 恒为非负。数学好的人也可以不用 IF，直接用 MAX 之类函数算超出部分。</p></div>
+
+  <div class="callout info"><span class="ttl">同一道题的另外两种写法</span><p><strong>命名法：</strong>把三个固定参数命名为 <code class="inl">Base_Salary / Bonus_Threshold / Bonus_Rate</code>，公式可读性大幅提升（<code class="inl">=IF(D19&lt;=Bonus_Threshold, Base_Salary, Base_Salary+Bonus_Rate*(D19-Bonus_Threshold))</code>）。<strong>Excel Table 法：</strong>用列名 <code class="inl">[Achieved Sales]</code> 取代单元格，一次回车填完整列。老师评价：论易懂偏好后者，论省时间也许前者，不强制使用。</p></div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <h2><span class="num">08</span>逻辑表达式与关系运算符 <span class="stamp">1:40:18 起</span></h2>
+  <p class="sec-desc">本节是全程最抽象的部分，但老师强调：Python、R、数学里都会反复用到。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 258" role="img" aria-label="公式中两个等号的作用拆解及TRUE FALSE返回值">
+      <text x="24" y="26" class="svg-lbl">TWO EQUAL SIGNS</text>
+      <rect x="24" y="42" width="912" height="66" rx="9" fill="#f7faf8" stroke="#cbd6d2"/>
+      <text x="48" y="86" class="svg-m" font-size="22">= 3+5 = 8</text>
+      <line x1="48" y1="92" x2="66" y2="92" stroke="#0e7c74" stroke-width="3"/>
+      <line x1="126" y1="92" x2="144" y2="92" stroke="#b8791b" stroke-width="3"/>
+      <text x="180" y="76" class="svg-h" fill="#0e7c74">第一个 = ：公式起始标志</text>
+      <text x="180" y="96" class="svg-ts">不是数学相等；缺了它，输入内容就只是普通文本</text>
+      <text x="540" y="76" class="svg-h" fill="#b8791b">第二个 = ：数学上的相等判断</text>
+      <text x="540" y="96" class="svg-ts">构成一个陈述句，请 Excel 判断 TRUE 还是 FALSE</text>
+      <g transform="translate(24,124)">
+        <rect x="0" y="0" width="440" height="106" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+        <text x="16" y="26" class="svg-h">=3+5=8</text><text x="300" y="26" class="svg-m" fill="#0e7c74">TRUE</text>
+        <text x="16" y="50" class="svg-h">=3+5=7</text><text x="300" y="50" class="svg-m" fill="#b4463c">FALSE</text>
+        <text x="16" y="76" class="svg-h">=3+2&gt;5</text><text x="300" y="76" class="svg-m" fill="#b4463c">FALSE</text>
+        <text x="16" y="96" class="svg-tss">直接输入 3+5 而不加等号 → Excel 当作一句话（文本），不会计算</text>
+      </g>
+      <g transform="translate(480,124)">
+        <rect x="0" y="0" width="456" height="106" rx="9" fill="#fdf7ee" stroke="#edd9b4"/>
+        <text x="16" y="26" class="svg-h">关系运算符（比较值、状态、文本）</text>
+        <text x="16" y="52" class="svg-m">=　≠（&lt;&gt;）　&lt;　&gt;　≤（&lt;=）　≥（&gt;=）</text>
+        <text x="16" y="76" class="svg-ts">唯一容易混的：带不带等号 = 边界点是否包含</text>
+        <text x="16" y="96" class="svg-tss">5&lt;5 → FALSE；5&lt;=5 → TRUE。Excel 的「不等于」是 &lt;&gt;，R / 其他语言里常是 !=</text>
+      </g>
+    </svg>
+    <figcaption><b>图 8｜两个等号与 TRUE/FALSE。</b>关系运算符是逻辑表达式的积木：先做出一个可判真假的陈述句，再用它去驱动 IF、AND、OR 等函数。</figcaption>
+  </figure>
+
+  <div class="grid3">
+    <div class="card tight"><strong>常用逻辑函数</strong><p class="mini" style="margin:6px 0 0">IF、AND、OR 及嵌套组合是重点；FALSE / TRUE / NOT 太直白，多数情况可忽略。本周讲 IF，AND / OR / 嵌套留到下周用 employee 数据集继续。</p></div>
+    <div class="card tight"><strong>快速造数技巧</strong><p class="mini" style="margin:6px 0 0">输入 1 往下拖得到一列 1；输入 1、2 后选中再拖，Excel 会猜出 1–10 的递增序列，便于对整列快速套关系运算符做比较。</p></div>
+    <div class="card tight"><strong>为什么有用</strong><p class="mini" style="margin:6px 0 0">把单个比较式复制到数据集的不同行，就能得到逐行的 TRUE/FALSE；这是 IF 的第一参数，也是后续一切逻辑判断的入口。</p></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="s9">
+  <h2><span class="num">09</span>用户自定义名称与作用域 Scope <span class="stamp">2:05–2:16</span></h2>
+  <p class="sec-desc">把 <code class="inl">$D$13</code> 换成 <code class="inl">Bonus_Threshold</code>，公式立刻好读；但名字有「有效范围」。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 262" role="img" aria-label="名称框、名称管理器与工作簿级和工作表级作用域对比">
+      <text x="24" y="26" class="svg-lbl">NAME BOX / NAME MANAGER / SCOPE</text>
+      <g transform="translate(24,42)">
+        <rect x="0" y="0" width="430" height="88" rx="9" fill="#f7faf8" stroke="#cbd6d2"/>
+        <text x="16" y="24" class="svg-h">定义方式</text>
+        <rect x="16" y="34" width="88" height="26" rx="4" fill="#fff" stroke="#cbd6d2"/>
+        <text x="26" y="52" class="svg-m">Value_One</text>
+        <text x="116" y="52" class="svg-ts">← 名称框（公式栏左侧）输入后回车</text>
+        <text x="16" y="78" class="svg-tss">Formula Bar 左侧的 Name Box；管理用 Formulas → Name Manager（Ctrl+F3）</text>
+      </g>
+      <g transform="translate(470,42)">
+        <rect x="0" y="0" width="466" height="88" rx="9" fill="#f0eaf9" stroke="#d6c9ec"/>
+        <text x="16" y="24" class="svg-h">Name Manager 能做什么</text>
+        <text x="16" y="48" class="svg-ts">新建 / 删除名称、修改 scope；同一工作簿里不同工作表可以各自定义同名参数</text>
+        <text x="16" y="72" class="svg-tss">从名称框直接创建的名称，scope 默认整本工作簿，且不能手动改</text>
+      </g>
+      <g transform="translate(24,146)">
+        <rect x="0" y="0" width="440" height="96" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+        <text x="16" y="26" class="svg-h">Scope = Workbook（默认）</text>
+        <text x="16" y="50" class="svg-ts">任意工作表里调用 <tspan class="svg-m">Value_One</tspan> 都能取到 100</text>
+        <text x="16" y="76" class="svg-tss">改原值 → 所有引用同步更新；删除名称 → 引用失效</text>
+      </g>
+      <g transform="translate(480,146)">
+        <rect x="0" y="0" width="456" height="96" rx="9" fill="#fbeceb" stroke="#e9c4c0"/>
+        <text x="16" y="26" class="svg-h">Scope = 单个 Worksheet</text>
+        <text x="16" y="50" class="svg-ts">只能在 Name Manager 里创建；本表可用，跳到别的表调用报错</text>
+        <text x="16" y="76" class="svg-tss">好处：不同工作表可以有同名的 Value_Two，各自指向不同的值</text>
+      </g>
+    </svg>
+    <figcaption><b>图 9｜名称与作用域。</b>课上把已定义好的 Base_Salary / Bonus_Threshold / Bonus_Rate 用来重写 IF 公式；又用 Value_One / Value_Two / Value_Zero 演示了工作簿级与工作表级 scope 的差别。</figcaption>
+  </figure>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10</span>Excel Table vs Structured Range <span class="stamp">2:16:02–2:27</span></h2>
+  <p class="sec-desc">「普通区域」与「Excel 表」是两种对象；判断方法看上下文选项卡（contextual tab）。</p>
+
+  <figure>
+    <svg viewBox="0 0 960 300" role="img" aria-label="结构化区域与Excel表的区别、转换方式与自动扩展行为">
+      <defs><marker id="ar6" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6b4f9e"/></marker></defs>
+      <text x="24" y="26" class="svg-lbl">RANGE ↔ TABLE</text>
+      <g transform="translate(24,42)">
+        <rect x="0" y="0" width="410" height="140" rx="9" fill="#f7faf8" stroke="#cbd6d2"/>
+        <text x="16" y="26" class="svg-h">Structured Range（普通区域）</text>
+        <text x="16" y="48" class="svg-ts">逐个单元格定位：D19、$D$13、B6…</text>
+        <g transform="translate(16,60)">
+          <rect x="0" y="0" width="180" height="60" fill="#fff" stroke="#cbd6d2"/>
+          <rect x="0" y="0" width="180" height="18" fill="#eef2f0"/>
+          <line x1="0" y1="38" x2="180" y2="38" stroke="#e3e9e6"/><line x1="90" y1="18" x2="90" y2="60" stroke="#e3e9e6"/>
+          <rect x="0" y="18" width="90" height="20" fill="#e4f3f0" stroke="#0e7c74"/>
+          <text x="8" y="32" class="svg-tss">D19（单格）</text>
+        </g>
+        <text x="212" y="90" class="svg-tss">点击表格任意处</text>
+        <text x="212" y="108" class="svg-tss">不出现 Table Design</text>
+        <text x="16" y="134" class="svg-tss">新行 / 新列不会被自动纳入；公式需复制粘贴到整列</text>
+      </g>
+      <line x1="438" y1="112" x2="474" y2="112" stroke="#6b4f9e" stroke-width="1.6" marker-end="url(#ar6)"/>
+      <text x="446" y="100" class="svg-tss" fill="#6b4f9e">Ctrl+T</text>
+      <line x1="474" y1="140" x2="438" y2="140" stroke="#6b4f9e" stroke-width="1.6" marker-end="url(#ar6)"/>
+      <text x="438" y="160" class="svg-tss" fill="#6b4f9e">Convert to Range</text>
+      <g transform="translate(526,42)">
+        <rect x="0" y="0" width="410" height="140" rx="9" fill="#f0eaf9" stroke="#d6c9ec"/>
+        <text x="16" y="26" class="svg-h">Excel Table（更结构化的对象）</text>
+        <text x="16" y="48" class="svg-ts">把每一列当作一个整体：[Achieved Sales]</text>
+        <g transform="translate(16,60)">
+          <rect x="0" y="0" width="180" height="60" fill="#fff" stroke="#6b4f9e"/>
+          <rect x="0" y="0" width="180" height="18" fill="#6b4f9e"/>
+          <line x1="0" y1="38" x2="180" y2="38" stroke="#e3e9e6"/><line x1="90" y1="18" x2="90" y2="60" stroke="#e3e9e6"/>
+          <rect x="0" y="0" width="90" height="60" fill="#e8dff6" stroke="#6b4f9e"/>
+          <text x="8" y="32" fill="#fff" class="svg-tss">整列高亮</text>
+          <text x="98" y="32" class="svg-tss">Achieved Sales</text>
+        </g>
+        <text x="212" y="88" class="svg-tss">☑ 列名带筛选按钮、格式改变</text>
+        <text x="212" y="106" class="svg-tss">☑ 出现绿色上下文选项卡</text>
+        <text x="16" y="134" class="svg-tss">新行 / 新列自动吸收；回车一次即填满整列</text>
+      </g>
+      <g transform="translate(24,196)">
+        <rect x="0" y="0" width="912" height="86" rx="9" fill="#e4f3f0" stroke="#bfe2dc"/>
+        <text x="16" y="24" class="svg-h">第三遍重做薪资练习时发生了什么</text>
+        <text x="16" y="48" class="svg-ts">逻辑仍是 IF，但比较对象从 D26 变成整列 [Achieved Sales]；固定参数用命名；一次回车自动完成整列计算。</text>
+        <text x="16" y="72" class="svg-tss">公式里不再出现 B12、I19 之类单元格地址，只剩「命名参数 + 表列名」；方括号是结构化引用的标志。后续 Power Query 等操作只对 Excel Table 可用。</text>
+      </g>
+    </svg>
+    <figcaption><b>图 10｜两种数据对象。</b>左侧单元格视角、右侧整列视角。转换：Insert → Table（Ctrl+T，勾选 My table has headers）；反向：Table Design → Tools → Convert to Range（格式保留、筛选消失）。判断当前是哪种，最快的方法就是点一下表格看有没有 <code>Table Design</code> 上下文选项卡。</figcaption>
+  </figure>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="num">11</span>AI 辅助公式纠错：Copilot 小实验 <span class="stamp">2:27:43–2:33</span></h2>
+  <p class="sec-desc">课堂最后几分钟：故意给一条含多处错误的公式，让 AI 找错并改正。</p>
+  <div class="grid3">
+    <div class="card tight"><span class="tag ok">备课写 slides</span><p class="mini" style="margin:8px 0 0">Copilot 完美指出错误，还把每一处解释清楚。</p></div>
+    <div class="card tight"><span class="tag no">周一课堂</span><p class="mini" style="margin:8px 0 0">失败得很彻底，反复多轮对话仍在犯错。</p></div>
+    <div class="card tight"><span class="tag ok">周三课堂</span><p class="mini" style="margin:8px 0 0">又成功了——结论：AI 的表现可能相当不确定。</p></div>
+  </div>
+  <div class="callout tip"><span class="ttl">怎样把 prompt 写对</span><p>交待<strong>背景故事与业务规则</strong>（如「金额超出阈值部分才给奖金」），再把公式贴进对话问「请帮我找出错误并改正」；PDF 里不能复制文字就截图。老师自评信息给得不够（没说清 amount above），导致 AI 判断受限；<strong>如果把工作簿数据一起给 AI，基本能做对</strong>。AI 给出的正确版本与课堂版本等价，只是把判断条件从 <code class="inl">&lt;=</code> 换成 <code class="inl">&gt;</code>、第二三参数对调，冻结语句也正确，还会附上临界值特例。课后可用 AI 复查课堂练习。</p></div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2><span class="num">12</span>速查表、易错清单与课后事项</h2>
+  <p class="sec-desc">考前 / 做作业前扫一眼这一屏就够。</p>
+
+  <h3>快捷键与入口</h3>
+  <table>
+    <thead><tr><th style="width:28%">操作</th><th style="width:26%">快捷键 / 位置</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>连续 / 非连续选择</td><td><kbd>Shift</kbd> / <kbd>Ctrl</kbd>（Mac 用 <kbd>Command</kbd>）</td><td>选文件、选工作表分组；分组求和只能用 Shift</td></tr>
+      <tr><td>重新计算</td><td><kbd>F9</kbd> / Formulas → Calculate Now</td><td>刷新公式结果、刷新随机数</td></tr>
+      <tr><td>切换引用形态</td><td><kbd>F4</kbd></td><td>不冻 → 全冻 → 冻行 → 冻列</td></tr>
+      <tr><td>转为 Excel Table</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd> / Insert → Table</td><td>勾选 My table has headers</td></tr>
+      <tr><td>名称管理器</td><td><kbd>Ctrl</kbd>+<kbd>F3</kbd> / Formulas → Name Manager</td><td>新建、删除名称、改 scope</td></tr>
+      <tr><td>合并计算</td><td>Data → Data Tools → Consolidate</td><td>Sum / Count / Average / Max / Min…</td></tr>
+      <tr><td>外部链接管理</td><td>Data → Queries &amp; Connections → Workbook Links</td><td>查看、刷新、Break Links</td></tr>
+      <tr><td>平铺多工作簿窗口</td><td>View → Arrange All（2×2）</td><td>跨簿选数时对照更方便</td></tr>
+      <tr><td>剪切粘贴</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>同工作簿内引用不丢失</td></tr>
+    </tbody>
+  </table>
+
+  <h3>易错清单</h3>
+  <div class="grid2">
+    <div class="card tight"><span class="tag no">坑 1</span> 复制公式后数值全一样 → 先想 <kbd>F9</kbd>，再想是不是被自动加了 <code class="inl">$</code>。</div>
+    <div class="card tight"><span class="tag no">坑 2</span> 该冻的没冻：固定参数（底薪、阈值、费率）必须 <code class="inl">$D$12</code> 这类绝对引用。</div>
+    <div class="card tight"><span class="tag no">坑 3</span> Consolidate 遇重复列名会把同名列合并求和；合并单元格、空白行列也是隐患。</div>
+    <div class="card tight"><span class="tag no">坑 4</span> 外部文件改名 / 移动 / 删除 → 断链；Break Links 会把公式变成数值且不可撤销。</div>
+    <div class="card tight"><span class="tag mid">坑 5</span> <code class="inl">&lt;</code> 与 <code class="inl">&lt;=</code> 只差边界点；写 IF 前用具体数字（含临界值）验证分支。</div>
+    <div class="card tight"><span class="tag mid">坑 6</span> 名称的 scope 窄于整本工作簿时，跨表调用会报错；从名称框创建的名称无法改 scope。</div>
+  </div>
+
+  <h3>课后 / 下周</h3>
+  <ul>
+    <li><strong>Canvas 分组：</strong>截止下周末，TA 会敲定 project groups；务必属于且仅属于一个组，遇到无法退出组 / 邀请成员等系统限制直接邮件联系老师（当时已有 80+ 组）。</li>
+    <li><strong>下周内容：</strong>用 employee 数据集继续 AND / OR / 嵌套 IF，约需 40 分钟到 1 小时；本节课第二部分未讲完的部分顺延。</li>
+    <li><strong>两周后：</strong>可能遇公共假期不上课，改放录播，或安排 Zoom 加场；有疑问邮件联系。</li>
+    <li><strong>Mac 用户：</strong>Power Query Editor 在 Mac 版 Excel 中不存在，可到校内 CPU 机房台式机练习；多开 Excel 文件记得频繁保存。</li>
+    <li><strong>核心工作簿：</strong><code class="inl">Referencing</code> 与 <code class="inl">Logical functions</code>；其余为 data 文件夹里的辅助文件（含三个主题乐园与 Total 表）。</li>
+  </ul>
+
+  <footer>依据 Week 3 课堂录音转写整理 · 图 1–10 均由内联 SVG 代码绘制 · 时间戳用于对照录像定位，公式中的单元格地址为课堂示例，练习时以本人文件为准。</footer>
+</section>
+</main>
+</div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  // 目录高亮
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var ob=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)});
+        }
+      });
+    },{rootMargin:'-10% 0px -78% 0px',threshold:0});
+    secs.forEach(function(s){ob.observe(s)});
+  }
+  // F4 四态演示
+  var states=[
+    ['B6','C7','都不冻'],
+    ['$B$6','$B$6','行与列都冻'],
+    ['B$6','C$6','只冻行 6'],
+    ['$B6','$B7','只冻列 B']
+  ],i=0;
+  var btn=document.getElementById('f4btn'),out=document.getElementById('f4out');
+  btn.addEventListener('click',function(){
+    i=(i+1)%4;var s=states[i];
+    out.textContent=s[0]+'　→ 复制后 '+s[1]+'（'+s[2]+'）';
+  });
+  // 回到顶部
+  var top=document.getElementById('top');
+  window.addEventListener('scroll',function(){top.classList.toggle('show',window.scrollY>420)});
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

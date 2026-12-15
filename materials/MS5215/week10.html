@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 缺失数据与函数 · 课堂复习页</title>
+<style>
+:root{
+  --ink:#17243a; --muted:#5d6d84; --line:#dce5f0; --bg:#f3f7fc; --card:#ffffff;
+  --blue:#1d4ed8; --cyan:#0e7490; --orange:#ea580c; --red:#dc2626; --green:#15803d;
+  --purple:#7c3aed; --pink:#db2777; --soft:#eef4fb;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","WenQuanYi Micro Hei","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(125deg,#122a4a 0%,#1d4ed8 58%,#0e7490 100%);color:#fff;padding:38px 6vw 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:10px}
+.hero h1{margin:0 0 10px;font-size:31px;line-height:1.3;font-weight:750;letter-spacing:.5px}
+.hero p{margin:0;opacity:.9;font-size:14.5px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 13px;font-size:12.5px}
+.hero .notice{background:rgba(255,255,255,.13);border-left:3px solid #ffd27d;border-radius:8px;padding:10px 14px;margin-top:16px;font-size:13px;max-width:820px}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:26px;max-width:1220px;margin:0 auto;padding:26px 24px 60px}
+.toc{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;max-height:calc(100vh - 36px);overflow:auto;box-shadow:0 2px 12px rgba(20,50,90,.05)}
+.toc h3{margin:2px 0 12px;font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.toc a{display:block;padding:5px 9px;border-radius:7px;font-size:13.2px;color:#3b4c63;border-left:3px solid transparent}
+.toc a:hover{background:var(--soft);text-decoration:none}
+.toc a.active{background:#e8f0ff;border-left-color:var(--blue);color:var(--blue);font-weight:650}
+.toc a small{color:#9aa9bd;margin-right:7px;font-family:var(--mono);font-size:11px}
+
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:20px;box-shadow:0 2px 14px rgba(20,50,90,.045);scroll-margin-top:16px}
+section>h2{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:11px;line-height:1.4}
+.num{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-family:var(--mono);flex:none}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 18px;padding-left:40px}
+h3{font-size:16px;margin:26px 0 10px;padding-left:11px;border-left:4px solid var(--cyan)}
+h3:first-of-type{margin-top:16px}
+p{margin:9px 0}
+ul,ol{padding-left:22px;margin:9px 0}
+li{margin:5px 0}
+code:not(pre code){font-family:var(--mono);font-size:.9em;background:#eef2f8;border:1px solid #e0e8f2;border-radius:5px;padding:1px 5px;color:#0b4a8f}
+strong{color:#0f2b52}
+mark{background:#fff1c9;color:#7a4b00;padding:1px 4px;border-radius:4px}
+
+/* ---------- Figure ---------- */
+.fig{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0 8px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:100%;font-family:var(--sans)}
+.fig text{font-family:var(--sans);white-space:pre}
+.fig .mono{font-family:var(--mono)}
+.cap{font-size:12.5px;color:var(--muted);text-align:center;margin:2px 0 16px;line-height:1.6}
+.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0 2px}
+.controls .lbl{font-size:12.5px;color:var(--muted);margin-right:4px}
+button.tab{font-family:var(--sans);font-size:12.8px;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#40536c;cursor:pointer;transition:.15s}
+button.tab:hover{border-color:var(--blue);color:var(--blue)}
+button.tab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.25)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.3px;color:var(--muted);margin:8px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- Code ---------- */
+.codewrap{position:relative;margin:12px 0}
+pre{margin:0;background:#0f1b2d;color:#e6eefb;border-radius:11px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:13.2px;line-height:1.72;border:1px solid #1e2f49}
+pre code{font-family:var(--mono);background:none;border:none;padding:0;color:inherit}
+.kw{color:#c792ea;font-weight:600}.fn{color:#82aaff}.s{color:#ecc48d}.c{color:#7d9bb5;font-style:italic}.nu{color:#f78c6c}.op{color:#89ddff}
+.copy{position:absolute;right:9px;top:9px;font-size:11.5px;padding:3px 9px;border-radius:6px;border:1px solid #3a4c66;background:#1b2b42;color:#cfe0f5;cursor:pointer;font-family:var(--sans)}
+.copy:hover{background:#27405e}
+
+/* ---------- Callouts ---------- */
+.box{border-radius:11px;padding:13px 16px;margin:14px 0;font-size:14px;border:1px solid}
+.box .t{font-weight:700;margin-bottom:4px;display:block;font-size:13.5px}
+.box.key{background:#eef4ff;border-color:#c9dbff}.box.key .t{color:var(--blue)}
+.box.warn{background:#fff5ed;border-color:#ffd7b8}.box.warn .t{color:var(--orange)}
+.box.danger{background:#fef2f2;border-color:#fecaca}.box.danger .t{color:var(--red)}
+.box.tip{background:#eefaf3;border-color:#c5ecd7}.box.tip .t{color:var(--green)}
+.box pre{background:#132339;margin-top:9px}
+
+/* ---------- Table ---------- */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.8px}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#eef4fb;font-weight:700;color:#26456e}
+tbody tr:nth-child(even){background:#fafcff}
+td code{font-size:12.8px}
+
+/* ---------- Cards & misc ---------- */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin:14px 0}
+.mini{background:#fbfdff;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.mini h4{margin:0 0 6px;font-size:14.5px;color:#1c3d68}
+.mini p{font-size:13.3px;margin:4px 0;color:#3f526b}
+details{background:#f8fbff;border:1px solid var(--line);border-radius:10px;padding:11px 15px;margin:10px 0}
+summary{cursor:pointer;font-weight:650;color:var(--blue);font-size:14px}
+details[open] summary{margin-bottom:8px}
+.quiz{background:#fbfdff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.quiz .q{font-weight:650;margin-bottom:9px;font-size:14.5px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz button.opt{font-family:var(--sans);font-size:13px;padding:6px 13px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#33465e;cursor:pointer;text-align:left}
+.quiz button.opt:hover{border-color:var(--blue)}
+.quiz button.opt.right{background:#e5f7ec;border-color:#7fd6a2;color:#12683a;font-weight:650}
+.quiz button.opt.wrong{background:#fdeaea;border-color:#f3a6a6;color:#a02020}
+.quiz .exp{display:none;margin-top:10px;font-size:13.2px;background:#eef4ff;border-left:3px solid var(--blue);padding:9px 12px;border-radius:6px;color:#33465e}
+.quiz .exp.show{display:block}
+.pill{display:inline-block;font-size:11.5px;font-family:var(--mono);background:#e8f0ff;color:var(--blue);border-radius:999px;padding:2px 9px;margin-right:6px}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;padding:6px 20px 34px;line-height:1.9}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding:16px 12px 40px}
+  .toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:2px}
+  .toc h3{width:100%}
+  section{padding:19px 16px}
+  .hero{padding:28px 20px 24px}.hero h1{font-size:24px}
+}
+@media print{
+  .toc,.controls,.copy{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  section{box-shadow:none;break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+  .hero{background:#1d4ed8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Lecture 9 · 收尾 ／ Lecture 10 · 前半</div>
+  <h1>Python 缺失数据与函数 · 复习页</h1>
+  <p>从 <code style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)">Gdp.csv</code> 里的 NaN，到自己写第一个 <code style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)">def</code> —— 一节课把「检测 → 清理 → 复用」串起来。</p>
+  <div class="meta">
+    <span>录音时间 2026/11/12</span><span>时长 2:38:21</span><span>数据集 266 行 × 64 列</span><span>图示 15 张 · 均由页面代码绘制</span>
+  </div>
+  <div class="notice">本页依据课堂录音转写整理，已过滤口语重复与无关杂音；示例票价、成绩换算等数值按课堂逻辑示意，具体以课程 notebook 为准。所有示意图由页面内 JavaScript + SVG 实时绘制，不依赖任何外部图片。</div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h3>目录</h3>
+  <a href="#s0"><small>00</small>上课前：环境与提醒</a>
+  <a href="#s1"><small>01</small>GDP 数据长什么样</a>
+  <a href="#s2"><small>02</small>检测：isnull / notnull</a>
+  <a href="#s3"><small>03</small>loc 与 iloc 的切片差异</a>
+  <a href="#s4"><small>04</small>布尔筛选：拆一行代码</a>
+  <a href="#s5"><small>05</small>dropna：删掉缺失行</a>
+  <a href="#s6"><small>06</small>inplace：最容易踩的坑</a>
+  <a href="#s7"><small>07</small>fillna：填什么很重要</a>
+  <a href="#s8"><small>08</small>为什么需要函数</a>
+  <a href="#s9"><small>09</small>函数、方法与返回值</a>
+  <a href="#s10"><small>10</small>def 语法逐块解剖</a>
+  <a href="#s11"><small>11</small>形参与调用时序</a>
+  <a href="#s12"><small>12</small>return 的三条规则</a>
+  <a href="#s13"><small>13</small>多输入、多输出与 tuple</a>
+  <a href="#s14"><small>14</small>LGB 作用域与命名</a>
+  <a href="#s15"><small>15</small>速查表</a>
+  <a href="#s16"><small>16</small>自测 7 题</a>
+</aside>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="num">00</span>上课前：环境与提醒</h2>
+  <p class="sub">把环境跑通，才谈得上处理数据。</p>
+  <div class="grid2">
+    <div class="mini"><h4>本节要用的文件</h4>
+      <p>Lecture 9：slides + notebook <code>descriptive</code> + <code>Gdp.csv</code></p>
+      <p>Lecture 10：slides + 1 个 notebook（讲函数时暂时不需要 import 外部模块）</p></div>
+    <div class="mini"><h4>三种运行环境</h4>
+      <p>在线 Jupyter：<strong>记得同时上传 CSV</strong>，否则报 <code>FileNotFoundError</code></p>
+      <p>Conda：pandas / matplotlib 已预装，可直接 <code>import</code></p>
+      <p>本地离线版：需手动安装依赖</p></div>
+    <div class="mini"><h4>路径最省事的写法</h4>
+      <p>把 notebook 和 CSV 放同一个文件夹，就能只写文件名，不必写完整路径。</p>
+      <p>单元格左侧出现 <code>*</code> 表示仍在运行，等它跑完再往下走。</p></div>
+    <div class="mini"><h4>小组项目提醒（非知识点）</h4>
+      <p>提交窗口已开放，约三周后截止；需交<strong>书面报告 + 展示录像</strong>。</p>
+      <p>录像格式不限（Zoom 录屏即可），不强制全员出镜/露脸，但老师强烈建议；格式细节下周统一答疑。</p></div>
+  </div>
+  <div class="codewrap"><pre><code class="py">import pandas as pd
+import matplotlib.pyplot as plt   # 本节课其实只需要 pandas
+
+gdp = pd.read_csv("Gdp.csv")      # 与 notebook 同目录时，文件名即可
+gdp.head()
+gdp.tail()</code></pre></div>
+  <div class="box key"><span class="t">常见报错速查</span>
+    <code>gdp not defined</code> → 上面导入/赋值的单元格没跑；<code>file not found</code> → CSV 没上传或路径不对；<code>function is not defined</code> → 模块/方法名没写全（例如查文档要写 <code>pd.DataFrame.dropna</code>）。</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">01</span>GDP 数据长什么样</h2>
+  <p class="sub">一张「宽表」：前两列是身份信息，后面每一列是一个年份。</p>
+  <ul>
+    <li><strong>266 行</strong>：每个国家或地区一行；<strong>64 列</strong> = <code>Country Name</code> + <code>Country Code</code> + <strong>1960–2021</strong> 共 62 个年份列。</li>
+    <li>缺失很自然：1960 年有些国家还不存在；2021 年数据可能尚未发布；例如 <strong>Aruba 的 1960–1985 年 GDP 全部缺失</strong>。</li>
+    <li>CSV 里是空单元格，读进 DataFrame 后显示为 <code>NaN</code>（Not a Number）。</li>
+    <li>回顾 Lecture 9：构造 DataFrame、<code>loc</code>/<code>iloc</code> 取数、<code>head()</code>/<code>tail()</code>、描述性统计；今天补上数据清洗的这一块。</li>
+  </ul>
+  <div class="fig" id="fig-wide"></div>
+  <div class="cap">图 1 · GDP 宽表结构（示意）：灰色 NaN 格就是后面所有方法要处理的对象。课堂强调「这里不讨论为什么缺，只讨论怎么用 Python 处理」。</div>
+  <div class="box tip"><span class="t">和 Excel 的对照</span>Excel 的 Power Query 编辑器里也做过「删除空行 / 替换空值」，Python 思路完全一致，只是换成 pandas 的对应方法。</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">02</span>检测：isnull / notnull</h2>
+  <p class="sub">两个方法，互为相反，返回一个<strong>同形状</strong>的布尔 DataFrame。</p>
+  <div class="codewrap"><pre><code class="py">sub = gdp.loc[:, "1960":"1961"]   # 所有行，1960 与 1961 两列
+sub.isnull()      # 缺失 → True
+sub.notnull()     # 缺失 → False（有值 → True）</code></pre></div>
+  <p>规律：<code>isnull()</code> 里「是空的」为真；<code>notnull()</code> 里「不是空的」为真。两者逐格相反，记住一个就够。别名 <code>isna()</code> / <code>notna()</code> 等价。</p>
+  <div class="controls" id="ctl-bool">
+    <span class="lbl">切换方法：</span>
+    <button class="tab on" data-m="isnull">sub.isnull()</button>
+    <button class="tab" data-m="notnull">sub.notnull()</button>
+  </div>
+  <div class="fig" id="fig-bool"></div>
+  <div class="legend"><span><i style="background:#dbe4ef"></i>原始值 / NaN</span><span><i style="background:#fee2e2"></i>True 格</span><span><i style="background:#dcfce7"></i>False 格</span><span><i style="background:#f1f5f9"></i>表头</span></div>
+  <div class="cap">图 2 · 点击按钮切换：原值矩阵逐格映射成布尔矩阵，行列数一点不变，只是内容变成 True / False。</div>
+  <div class="box key"><span class="t">为什么要布尔矩阵？</span>它本身不是终点，而是下一步<strong>筛选</strong>的「门票」：把 True/False 序列放进 <code>.loc[ ]</code> 的行位置，就只保留 True 对应的行。</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">03</span>loc 与 iloc 的切片差异</h2>
+  <p class="sub">上周最大的 takeaway，今天又考了一次：<strong>标签切片含端点，位置切片不含端点</strong>。</p>
+  <div class="codewrap"><pre><code class="py">gdp.loc[:, "1960":"1961"]   # 逗号前 : 表示所有行；逗号后按「列名」切片
+gdp.iloc[:, 2:4]            # 按位置：取第 2、3 列，不含 4
+
+gdp.loc[:, "1960"]          # 需要写全两个维度
+gdp["1960"]                 # 只取单列时的简写，结果相同
+</code></pre></div>
+  <ul>
+    <li><code>.loc[行, 列]</code>：<strong>逗号前是第一维（行），逗号后是第二维（列）</strong>；单独一个 <code>:</code> = 该维度全选。</li>
+    <li>用 <code>loc</code> 必须按<strong>名字/标签</strong>调用；用 <code>iloc</code> 按<strong>整数位置</strong>调用。</li>
+    <li>只取一列时可以直接 <code>gdp["1960"]</code>，省掉 <code>loc</code> 和行维度的 <code>:</code>。</li>
+  </ul>
+  <div class="fig" id="fig-slice"></div>
+  <div class="cap">图 3 · 同样的「从 A 到 B」写法，loc 把终点列一起选中，iloc 把终点排除。</div>
+  <div class="box warn"><span class="t">别混淆</span>年份列 <code>"1960"</code> 在文件里是<strong>字符串列名</strong>（老师用 Excel 打开时看起来像数字），所以 <code>loc</code> 里要写引号；<code>iloc</code> 里则写它排第几。</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">04</span>布尔筛选：把一行代码拆开看</h2>
+  <p class="sub">老师反复放慢语速的一段：粉色部分管行，蓝色部分管列。</p>
+  <div class="codewrap"><pre><code class="py">gdp_1960 = gdp.loc[ gdp["1960"].notnull() , ["Country Name", "1960"] ]</code></pre></div>
+  <div class="fig" id="fig-filter"></div>
+  <div class="cap">图 4 · 筛选流水线：单列 → notnull() → 布尔序列 → 作为行条件 → 再用列名列表收窄列，得到 133 行 × 2 列的子集。</div>
+  <ol>
+    <li><strong>行维度</strong>：<code>gdp["1960"].notnull()</code> 生成一列 True/False —— 1960 年有值就 True，缺失（如 Aruba）就 False。</li>
+    <li>把这串布尔值<strong>直接塞进 <code>.loc[ ]</code> 的行位置</strong>：只保留 True 行，等于删掉 1960 年缺失的所有国家。</li>
+    <li><strong>列维度</strong>：<code>["Country Name", "1960"]</code> 是列名列表，只留这两列。</li>
+    <li>结果 <code>gdp_1960</code>：<strong>133 行 × 2 列</strong>。若把 <code>notnull()</code> 改成 <code>isnull()</code>，得到恰好另外 <strong>133 行</strong>（含 Aruba）—— 266 行被对半切开。</li>
+  </ol>
+  <div class="codewrap"><pre><code class="py"># 两种等价写法：取单列做布尔判断
+gdp.loc[:, "1960"].notnull()
+gdp["1960"].notnull()
+
+# 想要「只有 1960 年缺失」的那些国家
+gdp.loc[gdp["1960"].isnull(), ["Country Name", "1960"]]</code></pre></div>
+  <div class="box key"><span class="t">通用套路</span>「<strong>想缩小数据框 = 行用布尔条件 + 列用列名列表</strong>」。上一周用 wage 数据筛 female / 高体重，用的就是同一个模式。</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">05</span>dropna：删掉缺失行</h2>
+  <p class="sub">检测之后是修改。第一组方法：<code>dropna()</code> 与 <code>fillna()</code>。</p>
+  <div class="codewrap"><pre><code class="py">help(pd.DataFrame.dropna)     # 查文档：方法属于 pandas 的 DataFrame，要写全名
+
+gdp_subset = gdp.copy()       # 先留一份原始副本，方便对比
+gdp_subset.dropna()           # 默认 how="any"、inplace=False</code></pre></div>
+  <p>课堂结果：<code>dropna()</code> 默认设置下得到 <strong>122 行 × 64 列</strong>（原表 266 行），因为只要某行<strong>有任意一个</strong> NaN，整行就被移除。</p>
+  <h3>how 参数：多严格才算「该删」</h3>
+  <div class="controls" id="ctl-drop">
+    <span class="lbl">切换 how：</span>
+    <button class="tab on" data-m="any">how="any"（默认）</button>
+    <button class="tab" data-m="all">how="all"</button>
+  </div>
+  <div class="fig" id="fig-dropna"></div>
+  <div class="cap">图 5 · 点击切换：红色斜线行 = 被删除。any 只要沾一个 NaN 就删；all 只有整行全空才删。</div>
+  <table>
+    <tr><th>参数</th><th>取值 / 默认</th><th>含义与取舍</th></tr>
+    <tr><td><code>how</code></td><td><code>"any"</code>（默认） / <code>"all"</code></td><td><code>any</code>：结果<strong>完全没有缺失值</strong>，但会丢掉大量仍有信息的行；<code>all</code>：不会丢有用信息，但结果里<strong>仍留有 NaN</strong>。相当于 OR 与 AND 的差别。</td></tr>
+    <tr><td><code>axis</code></td><td>默认按行</td><td>也可以改成删「含缺失的列」；本节课只聚焦删行。</td></tr>
+    <tr><td><code>inplace</code></td><td><code>False</code>（默认）</td><td>下一节重点展开。</td></tr>
+  </table>
+  <div class="box tip"><span class="t">顺带记住 help() 的写法</span>像 <code>dropna</code> 这类方法：① 只能作用在特定对象类型（DataFrame）上；② 不是 Python 自带函数，来自 pandas。所以查文档要写 <code>pd.DataFrame.dropna</code>，而不是光写 <code>dropna</code>。</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">06</span>inplace：最容易踩的坑</h2>
+  <p class="sub">老师花了一整段强调，还特意写了一句「错的代码」给大家看。</p>
+  <div class="controls" id="ctl-inplace">
+    <span class="lbl">看哪条分支：</span>
+    <button class="tab on" data-m="false">inplace=False（默认）</button>
+    <button class="tab" data-m="true">inplace=True</button>
+  </div>
+  <div class="fig" id="fig-inplace"></div>
+  <div class="cap">图 6 · 点击切换：False 走「副本 + 赋值」，True 走「原地改 + 返回 None」。</div>
+  <div class="grid2">
+    <div class="mini"><h4>inplace=False（默认，安全）</h4>
+      <p><strong>不改动</strong>原 DataFrame，返回一个<strong>新副本</strong>。</p>
+      <p>想留住结果<strong>必须赋值</strong>：<code>temp = gdp_subset.dropna()</code>。</p>
+      <p><code>temp</code> = 122 行无缺失；<code>gdp_subset</code> 仍是 266 行、缺失原封不动。</p></div>
+    <div class="mini"><h4>inplace=True（直接改）</h4>
+      <p><strong>直接更新</strong>原对象，方法<strong>返回 None</strong>。</p>
+      <p>正确写法：<code>gdp_subset.dropna(inplace=True)</code>，不写赋值。</p>
+      <p>错误写法：<code>temp = gdp_subset.dropna(inplace=True)</code> → <code>temp</code> 是 <code>None</code>。</p></div>
+  </div>
+  <div class="box danger"><span class="t">为什么默认 False</span>为了安全：保留原始数据，随时能重来。<code>inplace=True</code> 之后「原来的那份缺失数据就没了」，<strong>改动不可回退</strong>——所以课堂上演示 fillna 前，老师重新 <code>read_csv</code> 读了一次原始文件。</div>
+  <div class="box key"><span class="t">和 Lecture 10 的接口</span>「原地改、不返回东西」正是后面 <code>print()</code> / <code>list.append()</code> 的行为模式；老师说「Lecture 10 会知道，这类方法 no return」，两边是同一个概念。</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">07</span>fillna：填什么，比怎么填更重要</h2>
+  <p class="sub">用法与 dropna 几乎一样，区别只在「替换成什么」。</p>
+  <div class="codewrap"><pre><code class="py">temp = gdp_subset.fillna("Unknown")        # inplace=False：副本，原表不变
+temp = gdp_subset.fillna("Missing")
+temp = gdp_subset.fillna("No information")
+
+gdp_subset.fillna(0, inplace=True)         # 直接改原表，不赋值
+gdp_subset.fillna(-100, inplace=True)      # 老师个人常用的「哨兵值」</code></pre></div>
+  <div class="box warn"><span class="t">⚠ 数字有物理含义</span>填 <code>"Unknown"</code>，读者一眼知道「数据未知」；填 <code>0</code>，读者可能误以为「这个国家那些年 GDP 真的是零」。<strong>缺失 ≠ 零</strong>。若一定要用数值，需要能自圆其说；老师的做法之一是用不可能出现的负数（如 -100），计算均值时只统计非负观测，既能标记又不会被误读。</div>
+  <div class="grid2">
+    <div class="mini"><h4>课堂提到、但不展开的填充策略</h4><p>用平均值填；按趋势建模（例如 GDP 呈线性趋势时预测 / 回溯缺失值）。属于另一个话题，先知道有这条路即可。</p></div>
+    <div class="mini"><h4>记住对称关系</h4><p><code>dropna</code> = 删观测；<code>fillna</code> = 换值。两者都受 <code>inplace</code> 控制，写法完全平行。</p></div>
+  </div>
+  <div class="fig" id="fig-fill"></div>
+  <div class="cap">图 7 · 同一个缺失格，三种填法的语义完全不同：字符串标记 / 0（危险）/ 负数哨兵。</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">08</span>为什么需要函数</h2>
+  <p class="sub">从 32KB 的超级马里奥，讲到「同一段逻辑 + 不同输入」。</p>
+  <p>老师用 1985 年《Super Mario Bros.》举例：整款游戏只有 <strong>32KB</strong>，靠的是<strong>复用贴图</strong>——云和灌木其实是同一个形状，只换颜色和位置。函数的本质完全一样：<strong>写好一段代码，把可变的部分做成输入参数</strong>。</p>
+  <div class="fig" id="fig-mario"></div>
+  <div class="cap">图 8 · 复用示意：同一段「画形状」的代码，输入 (颜色, 位置) 不同 → 生成灌木或云。对应函数的 输入参数 → 函数体 → 返回值。</div>
+  <ul>
+    <li>模型：<strong>输入参数（input arguments） → 函数体（code body） → 返回值（return value / output）</strong>。</li>
+    <li>Excel 的 <code>VLOOKUP</code> 同理：查找值、查找区域、返回列号、匹配方式四个参数，逻辑固定、输出随输入变。</li>
+    <li>不写函数的代价：有多个顾客要算票价时，只能手动改一次输入跑一次，或者把同一段 if/else 复制粘贴四遍 —— 低效且难维护。</li>
+    <li>收益：代码复用、便于单独测试与 debug、可读性更高、notebook 更紧凑。</li>
+  </ul>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="num">09</span>函数、方法与返回值的三种类型</h2>
+  <p class="sub">先看 Python 自带的（built-in），不需要 import 任何模块。</p>
+  <div class="codewrap"><pre><code class="py">result = float(2)                 # 输入 int → 输出 2.0
+result = "abc".upper()            # method：对象写在点前面 → "ABC"
+result = sum([1, 2, 3])           # 输出 6
+
+result = print("What")            # 屏幕有输出，但返回值是 None / NoneType
+x = [1, 2, 3]
+result = x.append(4)             # x 变成 [1,2,3,4]；result 是 None
+
+x = [19, 25, 36, 104]
+result = x.pop(2)                # 特殊：既改原列表 → [19,25,104]，又返回 36</code></pre></div>
+  <div class="fig" id="fig-return-kinds"></div>
+  <div class="cap">图 9 · 三类函数/方法：① 只返回结果；② 只原地做事、返回 None；③ 两者都做（pop）。</div>
+  <table>
+    <tr><th>类型</th><th>例子</th><th>能否 <code>x = f(...)</code></th><th>类比</th></tr>
+    <tr><td>有返回值</td><td><code>float()</code>、<code>sum()</code>、<code>.upper()</code></td><td>✅ 能，赋到的是结果</td><td><code>inplace=False</code></td></tr>
+    <tr><td>无返回值</td><td><code>print()</code>、<code>.append()</code></td><td>❌ 得到 <code>None</code>，赋值无意义</td><td><code>inplace=True</code></td></tr>
+    <tr><td>既改对象又返回</td><td><code>.pop(i)</code></td><td>✅ 能，赋到的是<strong>被取出的那个元素</strong></td><td>混合型，特例</td></tr>
+  </table>
+  <ul>
+    <li><strong>方法（method）</strong>是特殊的函数：主对象放在点前面，写成 <code>对象.方法名(...)</code>；<code>upper()</code> 只能作用于字符串。Jupyter 里函数名常显绿色、方法名常显蓝色。</li>
+    <li>自带函数（<code>print</code>、<code>sum</code>、<code>float</code>）可直接用；<code>np.sum</code>、<code>pd.DataFrame.dropna</code> 这类必须先 import / 写全限定名。</li>
+    <li><code>pop(2)</code> 里的 2 是<strong>索引</strong>（从 0 数），取走的是第 3 个元素；老师特意把列表换成 <code>[19,25,36,104]</code> 来避免「2 到底是值还是下标」的混淆。</li>
+    <li><code>print()</code> 打印出来的文字<strong>不是返回值</strong>；打印动作发生在函数体内部，返回的是 <code>None</code>。</li>
+  </ul>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="num">10</span>def 语法逐块解剖</h2>
+  <p class="sub">课堂用「动物园/乐园票价」复用之前 if/else 的例子。</p>
+  <div class="codewrap"><pre><code class="py">def zoo_ticket(age):
+    """根据年龄返回票价（课堂示例）"""
+    if age &lt; 3:
+        ticket = 0
+    elif age &lt; 12:
+        ticket = 23
+    elif age &lt; 60:
+        ticket = 35
+    else:
+        ticket = 16
+    return ticket
+
+ticket1 = zoo_ticket(11)   # 23</code></pre></div>
+  <div class="fig" id="fig-def"></div>
+  <div class="cap">图 10 · 逐行编号标注：<code>def</code> → 函数名 → 括号里的形参 → 冒号 → 缩进函数体 → <code>return</code>，右侧卡片按编号对应。票价数值按课堂逻辑示意，以 notebook 为准。</div>
+  <ul>
+    <li><code>def</code> 是定义关键字；函数名多个单词用<strong>下划线</strong>连接，如 <code>zoo_ticket</code>。</li>
+    <li>括号内写<strong>形参名</strong>：多个用逗号分隔，不需要输入就留空；但<strong>括号和行尾冒号都不能少</strong>，漏掉冒号直接 <code>SyntaxError</code>。</li>
+    <li>和 if 语句一样，靠<strong>缩进</strong>界定哪些代码属于函数体。</li>
+    <li><strong>docstring</strong>：函数定义下方紧接的三引号字符串，不执行、可跨多行，类似注释但有两个优势 —— 可跨行、能被 <code>help(zoo_ticket)</code> 读出来，方便以后（或别人）快速看懂函数干什么。强烈建议写。</li>
+    <li><code>return</code> 不是必须的（<code>print</code> 就没有），但想把结果留下来就必须有。</li>
+  </ul>
+  <div class="codewrap"><pre><code class="py">help(zoo_ticket)
+# 显示：函数名、所需参数，以及你自己写的 docstring
+</code></pre></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2><span class="num">11</span>形参与调用时序：本课最难的一步</h2>
+  <p class="sub">「定义的时候 age 明明没值，为什么不报错？」</p>
+  <div class="box key"><span class="t">答案</span><strong>定义函数 ≠ 执行函数</strong>。运行 <code>def</code> 那个单元格，只是把函数「登记」好，函数体<strong>一行都没跑</strong>。所以里面就算写了乱七八糟的内容也不会报错；<strong>只有调用时</strong>才会真正执行、才可能抛错。调用那一刻，实参的值被赋给局部形参，<code>age</code> 才有值。</div>
+  <div class="codewrap"><pre><code class="py">age1, age2, age3, age4 = 11, 60, 35, 67   # 全局环境里的变量
+
+ticket1 = zoo_ticket(age1)   # 内部隐含一步：age = age1 → 11
+ticket2 = zoo_ticket(age2)
+ticket3 = zoo_ticket(age3)
+ticket4 = zoo_ticket(age4)   # 同一段逻辑跑 4 次，不必复制 4 遍</code></pre></div>
+  <div class="fig" id="fig-call"></div>
+  <div class="cap">图 11 · 四次调用彼此独立：每次都先把实参「搬进」本次调用的局部变量 age，走完函数体后 return 结果。函数内发生的事留在函数内。</div>
+  <ul>
+    <li><strong>局部环境 / 全局环境</strong>：函数内是 local，平时写代码的层面是 global，两者某种程度上是隔开的。</li>
+    <li>函数里定义的变量（包括形参）<strong>在外部访问不到</strong>；即使你在函数体内写 <code>age = 1</code>，函数外查 <code>age</code> 仍是 <code>not defined</code>。</li>
+    <li>一句话记牢：<mark>What happens within the function stays within the function.</mark></li>
+    <li>好处正在于此：不同输入 → 同一个局部变量名 → 同一段逻辑 → 不同结果，这就是函数「复用」能成立的原因。</li>
+  </ul>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2><span class="num">12</span>return 的三条规则</h2>
+  <p class="sub">含课堂最后那个「找 bug」练习。</p>
+  <h3>规则一：碰到 return，函数立刻结束</h3>
+  <p>因此可以用多个互斥的 <code>return</code> 取代 <code>elif/else</code>：每个分支一旦命中就直接返回，后面的代码根本不会执行。下面两个版本完全等价，挑自己看得懂的写。</p>
+  <div class="codewrap"><pre><code class="py"># 版本 B：多个 return，互斥，不再需要 elif / else
+def zoo_ticket(age):
+    if age &lt; 3:
+        return 0
+    if age &lt; 12:
+        return 23
+    if age &lt; 60:
+        return 35
+    return 16        # 前三个都没命中 ⇒ 必然 &gt; 60</code></pre></div>
+  <div class="fig" id="fig-return-stop"></div>
+  <div class="cap">图 12 · 命中任一 return 即亮起「停止」标记，其余分支不再执行；只删掉最后一个 return，>60 岁的人就会返回 None。</div>
+  <h3>规则二：忘写 return，结果就是 None</h3>
+  <p>函数里算出了 <code>ticket</code>，但没 <code>return</code>，值不会自己跑出来；<code>ticket1 = zoo_ticket(11)</code> 得到 <code>None</code>。这和 <code>print()</code> 的情形一模一样。</p>
+  <h3>规则三：print ≠ return（课堂练习的两个 bug）</h3>
+  <div class="codewrap"><pre><code class="py">def zoo_ticket(visitor_age):        # 形参叫 visitor_age
+    age = 11                        # BUG 1：函数体却在用 age，输入被完全忽略
+    if age &lt; 3:  price = 0
+    elif age &lt; 12: price = 23
+    elif age &lt; 60: price = 35
+    else: price = 16
+    print(price)                    # BUG 2：只打印，不返回
+
+A = zoo_ticket(11)                  # 屏幕上看到 23，但 A 是 None
+B = zoo_ticket(67)                  # 屏幕上仍是 23，且 B 是 None</code></pre></div>
+  <div class="fig" id="fig-bug"></div>
+  <div class="cap">图 13 · 两个 bug 的定位与修法：形参名与函数体变量名必须一致；要留结果就用 return 而不是 print。</div>
+  <div class="box danger"><span class="t">修法</span>① 把函数体里所有 <code>age</code> 改成 <code>visitor_age</code>（或反过来把形参改名），确保「接收输入的那个变量」真的被逻辑用到；② 把 <code>print(price)</code> 换成 <code>return price</code>。修完 11 岁 → 23、67 岁 → 16，且 A、B 能正常存下结果。</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2><span class="num">13</span>多输入、多输出与 tuple</h2>
+  <p class="sub">函数可以收多个参数，也能一次返回多个值。</p>
+  <div class="codewrap"><pre><code class="py">def calculate_grade(ca, exam):
+    """两个输入：平时分 ca、期末考试 exam；返回总分与等级"""
+    total = ca + 0.5 * exam          # 课堂示例逻辑
+    if total &gt;= 80:  letter = "A"
+    elif total &gt;= 70: letter = "B"
+    elif total &gt;= 60: letter = "C"
+    else:             letter = "D"
+    return total, letter             # 逗号分隔 ⇒ 打包成 tuple
+
+result = calculate_grade(40, 90)     # result 是一个 tuple
+result[0]                            # 数值总分
+result[1]                            # 字母等级
+
+total1, grade1 = calculate_grade(40, 90)   # 直接解包，更常用
+</code></pre></div>
+  <div class="fig" id="fig-tuple"></div>
+  <div class="cap">图 14 · 两个返回值先打包成 tuple，调用时可整体接住再用索引取，也可直接按位置解包到多个变量。</div>
+  <div class="box key"><span class="t">tuple 是什么</span>可以理解成「一个袋子」，里面能装不同类型的数据（这里是 float + str）。<code>return a, b</code> 就是返回一个 tuple；<code>x, y = f(...)</code> 叫<strong>解包</strong>，Python 会按顺序一一赋值。老师顺带澄清：课程本身的期末占比是 30%，示例里的换算只是演示，不是真实评分规则。</div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2><span class="num">14</span>LGB 作用域与命名</h2>
+  <p class="sub">课堂压轴的 tricky 例子：同名变量到底取哪一个。</p>
+  <p>名字查找有<strong>优先级顺序</strong>：<code>Local → Global → Built-in</code>，课堂简称 <strong>LGB</strong>。（完整规则常写作 <strong>LEGB</strong>，多一层 Enclosed 嵌套作用域，本节课未涉及。）</p>
+  <div class="fig" id="fig-lgb"></div>
+  <div class="cap">图 15 · 三层作用域与查找顺序；全局环境看不到局部名字，局部环境优先取本地值。</div>
+  <h3>课堂那个例子，逐格推一遍</h3>
+  <div class="codewrap"><pre><code class="py">def lgb_test(z):
+    x = "local x"
+    print("x inside", x)
+    print("y inside", y)
+    print("z inside", z)
+
+x, y, z = "global x", "global y", "global z"
+lgb_test(x)          # 注意：传进去的是全局的 x</code></pre></div>
+  <table>
+    <tr><th>变量</th><th>局部有吗？</th><th>按 LGB 取到</th><th>输出</th></tr>
+    <tr><td><code>x</code></td><td>有，<code>"local x"</code></td><td>Local 优先</td><td><code>x inside local x</code></td></tr>
+    <tr><td><code>y</code></td><td>没有</td><td>退回 Global</td><td><code>y inside global y</code></td></tr>
+    <tr><td><code>z</code></td><td>有！它是<strong>形参</strong>，调用时自动 <code>z = x</code>（全局 x）</td><td>Local 优先，<strong>不再看 global z</strong></td><td><code>z inside global x</code></td></tr>
+  </table>
+  <p>最容易错的就是 <code>z</code>：函数里没写 <code>z = ...</code>，但<strong>形参本身就是局部变量</strong>，调用那一刻已被赋成传进来的 <code>"global x"</code>，所以打印的是 <code>global x</code> 而不是 <code>global z</code>。</p>
+  <h3>两条实用建议</h3>
+  <ul>
+    <li><strong>不同作用域别用同名变量</strong>：全局用 <code>x1, y1, z1</code>、局部用 <code>x, y, z</code>，一眼就知道在跟哪个环境打交道。</li>
+    <li><strong>别拿内置名当变量名</strong>：<code>print = 1</code> 之后，L 和 G 都没定义 → 命中 Built-in 的机制被你覆盖，<code>print</code> 变成整数 1，之后 <code>print("hello")</code> 就再也用不了了。同理避开 <code>sum</code>、<code>list</code>、<code>float</code> 等。</li>
+  </ul>
+  <details><summary>展开：为什么「全局环境里查不到函数内的 x」</summary>
+    <p>因为查找顺序是<strong>从当前所在环境向外走</strong>，不会往里走。站在全局环境时，局部环境根本不在可见范围里，所以 <code>x</code> 只能取到 <code>"global x"</code>。反过来站在函数内部时，先看局部、再看全局、最后看内置。</p>
+  </details>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <h2><span class="num">15</span>一页速查表</h2>
+  <p class="sub">考前 / 做作业前扫一遍就够。</p>
+  <table>
+    <tr><th>写法</th><th>作用</th><th>最容易记错的点</th></tr>
+    <tr><td><code>pd.read_csv("Gdp.csv")</code></td><td>导入 CSV</td><td>在线 Jupyter 要先上传文件；同目录可只写文件名</td></tr>
+    <tr><td><code>df.isnull()</code> / <code>df.notnull()</code></td><td>逐格检测缺失</td><td>返回同形状布尔表；两者逐格相反</td></tr>
+    <tr><td><code>df.loc[:, "1960":"1961"]</code></td><td>按标签切片</td><td><strong>含终点</strong>；逗号前行、逗号后列</td></tr>
+    <tr><td><code>df.iloc[:, 2:4]</code></td><td>按位置切片</td><td><strong>不含终点</strong></td></tr>
+    <tr><td><code>df["1960"]</code></td><td>取单列</td><td>等价于 <code>df.loc[:, "1960"]</code></td></tr>
+    <tr><td><code>df.loc[bool_series, [cols]]</code></td><td>布尔筛选 + 收窄列</td><td>只留 True 行；<code>notnull()</code> 留非缺失，<code>isnull()</code> 留缺失</td></tr>
+    <tr><td><code>df.dropna()</code></td><td>删含缺失的行</td><td><code>how="any"</code> 默认；266 → 122 行</td></tr>
+    <tr><td><code>df.dropna(how="all")</code></td><td>只删整行全空</td><td>结果里仍有 NaN，但不丢信息</td></tr>
+    <tr><td><code>df.fillna("Unknown")</code></td><td>替换缺失值</td><td>填 0 有语义风险；数字要能解释</td></tr>
+    <tr><td><code>inplace=False</code></td><td>返副本，原表不变</td><td><strong>必须赋值</strong>才留得住</td></tr>
+    <tr><td><code>inplace=True</code></td><td>原地改，返回 None</td><td><strong>不要赋值</strong>；不可回退</td></tr>
+    <tr><td><code>help(pd.DataFrame.dropna)</code></td><td>查方法文档</td><td>方法要写全限定名</td></tr>
+    <tr><td><code>def f(a, b):</code> … <code>return x</code></td><td>自定义函数</td><td>冒号、缩进、docstring、return 四件套</td></tr>
+    <tr><td><code>print()</code> / <code>.append()</code></td><td>做事但不返回</td><td>赋值得 <code>None</code></td></tr>
+    <tr><td><code>.pop(i)</code></td><td>既改原列表又返回元素</td><td>参数是<strong>索引</strong>，返回被取出的值</td></tr>
+    <tr><td><code>return a, b</code></td><td>返回 tuple</td><td>可 <code>x, y = f()</code> 解包，或 <code>r[0]</code> / <code>r[1]</code></td></tr>
+    <tr><td>LGB</td><td>Local → Global → Built-in</td><td>形参也是局部变量；别覆盖内置名</td></tr>
+  </table>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16">
+  <h2><span class="num">16</span>自测 7 题</h2>
+  <p class="sub">点选项立刻看对错与解析，都是课堂原话改编。</p>
+  <div id="quiz"></div>
+  <details><summary>做完再看：三句话串起整节课</summary>
+    <p>① <strong>先检测</strong>：<code>isnull / notnull</code> 把缺失变成布尔值 → <strong>再处理</strong>：<code>loc</code> 布尔筛选、<code>dropna</code> 删、<code>fillna</code> 换，全程留意 <code>inplace</code>。</p>
+    <p>② <strong>函数 = 复用</strong>：定义时不执行，调用时实参赋给局部形参，<code>return</code> 一到就结束；没 return 就是 None。</p>
+    <p>③ <strong>名字有地盘</strong>：Local → Global → Built-in，重名和覆盖内置名都是给自己挖坑。</p>
+  </details>
+</section>
+
+</main>
+</div>
+
+<div class="foot">
+  依据 2026/11/12 课堂录音转写整理 · Lecture 9「Handling Missing Data」收尾 + Lecture 10「Functions」前半<br>
+  页面内 15 张示意图均由 JavaScript + SVG 代码实时绘制 · 单文件离线可用
+</div>
+
+<script>
+/* ============================================================
+   通用 SVG 绘制工具（本页所有图都由这部分代码生成）
+   ============================================================ */
+const NS = "http://www.w3.org/2000/svg";
+let markerSeq = 0;
+function mk(tag, a, kids){
+  const e = document.createElementNS(NS, tag);
+  a = a || {};
+  for(const k in a){
+    if(k === "text") e.textContent = a[k];
+    else e.setAttribute(k, a[k]);
+  }
+  (kids ? (Array.isArray(kids) ? kids : [kids]) : []).forEach(c=>{
+    if(c == null) return;
+    e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  });
+  return e;
+}
+function T(x,y,s,a){ a = a || {}; a.x=x; a.y=y; a.text=s; return mk("text",a); }
+function R(x,y,w,h,a){ a=a||{}; a.x=x;a.y=y;a.width=w;a.height=h;return mk("rect",a); }
+function LN(x1,y1,x2,y2,a){ a=a||{};a.x1=x1;a.y1=y1;a.x2=x2;a.y2=y2;return mk("line",a); }
+function P(d,a){ a=a||{};a.d=d;return mk("path",a); }
+function G(a,kids){ return mk("g",a||{},kids||[]); }
+function arrowDefs(svg,color){
+  const id = "ar"+(++markerSeq);
+  const m = mk("marker",{id:id,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"});
+  m.appendChild(P("M 0 0 L 10 5 L 0 10 z",{fill:color}));
+  svg.appendChild(mk("defs",{},[m]));
+  return "url(#"+id+")";
+}
+function svgRoot(w,h){
+  return mk("svg",{viewBox:"0 0 "+w+" "+h,preserveAspectRatio:"xMidYMid meet",role:"img"});
+}
+function label(x,y,s,opt){
+  opt = opt||{};
+  const a={x:x,y:y,text:s,fill:opt.fill||"#40536c","font-size":opt.size||12.5,"font-weight":opt.weight||400,"text-anchor":opt.anchor||"start"};
+  const cls=(opt.cls?opt.cls+" ":"")+(opt.mono?"mono":"");
+  if(cls) a.class=cls;
+  return mk("text",a);
+}
+function box(x,y,w,h,title,opt){
+  opt = opt||{};
+  const fill=opt.fill||"#f4f8ff", stroke=opt.stroke||"#c8d9f2", tc=opt.tc||"#1c3d68";
+  return G({},[
+    R(x,y,w,h,{rx:9,fill:fill,stroke:stroke,"stroke-width":1.4}),
+    label(x+w/2,y+h/2+5,title,{fill:tc,size:opt.size||13,weight:opt.weight||650,anchor:"middle",mono:opt.mono})
+  ]);
+}
+function arrow(svg,x1,y1,x2,y2,color,opt){
+  opt=opt||{};
+  const m=arrowDefs(svg,color);
+  svg.appendChild(LN(x1,y1,x2,y2,{stroke:color,"stroke-width":opt.w||1.8,"marker-end":m,"stroke-dasharray":opt.dash||"none"}));
+}
+function put(id,svg){ const el=document.getElementById(id); el.innerHTML=""; el.appendChild(svg); }
+
+/* 通用网格表 */
+function grid(svg,o){
+  // o: {x,y,cols:[{t,w}],rows:[{t,cells:[{t,fill,color,mono}]}],cw,ch,rowW,headH}
+  const x=o.x,y=o.y,rowW=o.rowW||96,cw=o.cw,ch=o.ch||30,headH=o.headH||32;
+  let cx=x;
+  svg.appendChild(R(x,y,rowW,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+  svg.appendChild(label(x+rowW/2,y+21,o.corner||"行 / 列",{size:11.5,anchor:"middle",fill:"#5d6d84"}));
+  o.cols.forEach(c=>{
+    svg.appendChild(R(cx+rowW,y,c.w||cw,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+    svg.appendChild(label(cx+rowW+(c.w||cw)/2,y+21,c.t,{size:11.8,anchor:"middle",fill:"#26456e",mono:true,weight:600}));
+    cx += (c.w||cw);
+  });
+  o.rows.forEach((r,ri)=>{
+    const ry=y+headH+ri*ch;
+    svg.appendChild(R(x,ry,rowW,ch,{fill:"#f8fbff",stroke:"#dce5f0"}));
+    svg.appendChild(label(x+8,ry+20,r.t,{size:11.5,fill:"#40536c",mono:true}));
+    let ccx=x+rowW;
+    r.cells.forEach(c=>{
+      const w=o.cols[r.cells.indexOf(c)] ? 1 : 1;
+      svg.appendChild(R(ccx,ry,cw,ch,{fill:c.fill||"#ffffff",stroke:"#dce5f0"}));
+      svg.appendChild(label(ccx+cw/2,ry+20,c.t,{size:c.size||11.8,anchor:"middle",fill:c.color||"#33465e",mono:true,weight:c.weight||400}));
+      ccx+=cw;
+    });
+  });
+}
+
+/* ============ 图 1：GDP 宽表 ============ */
+(function(){
+  const s=svgRoot(900,268);
+  const cols=[{t:"Country Name",w:120},{t:"Country Code",w:100},{t:"1960",w:70},{t:"1961",w:70},{t:"…",w:60},{t:"1985",w:70},{t:"1986",w:70},{t:"…",w:60},{t:"2021",w:70}];
+  const names=["Aruba","Andorra","Afghanistan","Albania","… 其余 262 行"];
+  const vals=[
+    ["Aruba","ABW","NaN","NaN","NaN","NaN","1.8e9","…","2.1e9"],
+    ["Andorra","AND","NaN","NaN","NaN","NaN","3.1e9","…","3.4e9"],
+    ["Afghanistan","AFG","5.4e8","5.6e8","…","NaN","1.4e10","…","1.5e10"],
+    ["Albania","ALB","NaN","NaN","NaN","NaN","1.1e10","…","1.7e10"]
+  ];
+  // 自定义绘制（列宽不等）
+  const x=18,y=26,rowW=128,ch=32,headH=34;
+  let widths=[128,112,72,72,54,72,72,54,72];
+  let cx=x;
+  for(let i=0;i<cols.length;i++){
+    const w=widths[i];
+    s.appendChild(R(cx,y,w,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+    s.appendChild(label(cx+w/2,y+22,cols[i].t,{size:11.3,anchor:"middle",fill:"#26456e",mono:true,weight:600}));
+    cx+=w;
+  }
+  vals.forEach((row,ri)=>{
+    const ry=y+headH+ri*ch; cx=x;
+    row.forEach((v,ci)=>{
+      const w=widths[ci];
+      const isNaN=(v==="NaN");
+      const isName=(ci<2);
+      s.appendChild(R(cx,ry,w,ch,{fill:isNaN?"#e6ebf2":(isName?"#f8fbff":"#ffffff"),stroke:"#dce5f0"}));
+      s.appendChild(label(cx+w/2,ry+21,v,{size:11.3,anchor:"middle",mono:true,fill:isNaN?"#9aa9bd":(isName?"#33465e":"#1d4ed8"),weight:isNaN?600:400}));
+      cx+=w;
+    });
+  });
+  const last=y+headH+4*ch;
+  s.appendChild(R(x,last,cx-x,ch,{fill:"#f8fbff",stroke:"#dce5f0"}));
+  s.appendChild(label(x+(cx-x)/2,last+21,"⋯  共 266 行 × 64 列  ⋯",{size:12.5,anchor:"middle",fill:"#5d6d84"}));
+  // 标注
+  const bx=x+2*128+72+72+54+72*0+0;
+  s.appendChild(P("M "+(x+128+112+36)+" "+(y+headH+16)+" L "+(x+128+112+36)+" "+(y-6)+" L "+(x+128+112+36+150)+" "+(y-6),{fill:"none",stroke:"#dc2626","stroke-width":1.4}));
+  s.appendChild(label(x+128+112+36+156,y-2,"Aruba 1960–1985 全为 NaN",{size:11.5,fill:"#dc2626",weight:600}));
+  s.appendChild(P("M "+(x+128+112+72*5+54)+" "+(y+headH+4*ch+10)+" L "+(x+128+112+72*5+54)+" "+(last+ch+22),{fill:"none",stroke:"#0e7490","stroke-width":1.3}));
+  s.appendChild(label(x+128+112+72*5+54-6,last+ch+38,"年份列 1960 → 2021",{size:11.5,fill:"#0e7490",anchor:"end"}));
+  put("fig-wide",s);
+})();
+
+/* ============ 图 2：布尔矩阵（可切换） ============ */
+const boolData=[
+  ["Aruba",["NaN","NaN","NaN"]],
+  ["Afghanistan",["5.4e8","5.6e8","NaN"]],
+  ["Albania",["NaN","1.2e9","1.3e9"]],
+  ["Andorra",["1.1e8","1.2e8","1.4e8"]]
+];
+function drawBool(mode){
+  const s=svgRoot(900,236);
+  const cols=["1960","1961","1962"],cw=88,ch=32,headH=34,rowW=132;
+  function table(ox,title,render){
+    s.appendChild(label(ox+(rowW+cols.length*cw)/2,18,title,{size:13,anchor:"middle",weight:700,fill:"#1c3d68"}));
+    s.appendChild(R(ox,30,rowW,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+    s.appendChild(label(ox+rowW/2,52,"Country",{size:11.5,anchor:"middle",mono:true,fill:"#26456e"}));
+    cols.forEach((c,i)=>{
+      const gx=ox+rowW+i*cw;
+      s.appendChild(R(gx,30,cw,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+      s.appendChild(label(gx+cw/2,52,c,{size:11.8,anchor:"middle",mono:true,fill:"#26456e",weight:600}));
+    });
+    boolData.forEach((r,ri)=>{
+      const ry=30+headH+ri*ch;
+      s.appendChild(R(ox,ry,rowW,ch,{fill:"#f8fbff",stroke:"#dce5f0"}));
+      s.appendChild(label(ox+9,ry+21,r[0],{size:11.3,mono:true,fill:"#40536c"}));
+      r[1].forEach((v,ci)=>{
+        const o=render(v),gx=ox+rowW+ci*cw;
+        s.appendChild(R(gx,ry,cw,ch,{fill:o.fill,stroke:"#dce5f0"}));
+        s.appendChild(label(gx+cw/2,ry+21,o.t,{size:11.5,anchor:"middle",mono:true,fill:o.color,weight:o.w||400}));
+      });
+    });
+  }
+  table(10,"① 原始值（含 NaN）",v=>({t:v,fill:v==="NaN"?"#e6ebf2":"#ffffff",color:v==="NaN"?"#94a3b8":"#1d4ed8"}));
+  table(444,mode==="isnull"?"② sub.isnull()":"② sub.notnull()",v=>{
+    const t=(mode==="isnull")?(v==="NaN"):(v!=="NaN");
+    return {t:t?"True":"False",fill:t?"#fee2e2":"#dcfce7",color:t?"#b91c1c":"#15803d",w:600};
+  });
+  const m=arrowDefs(s,"#0e7490");
+  s.appendChild(LN(410,116,438,116,{stroke:"#0e7490","stroke-width":2,"marker-end":m}));
+  s.appendChild(label(424,106,"逐格",{size:11,anchor:"middle",fill:"#0e7490"}));
+  s.appendChild(R(10,206,872,24,{rx:6,fill:"#f1f5f9",stroke:"#dce5f0"}));
+  s.appendChild(label(20,223,"同形状：4 行 × 3 列 → 4 行 × 3 列，只把内容换成 True / False；两个方法的结果逐格相反。",{size:11.8,fill:"#5d6d84"}));
+  put("fig-bool",s);
+}
+drawBool("isnull");
+document.querySelectorAll("#ctl-bool .tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#ctl-bool .tab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); drawBool(b.dataset.m);
+}));
+
+/* ============ 图 3：loc / iloc 切片 ============ */
+(function(){
+  const s=svgRoot(860,244);
+  function lane(y,title,labels,hi,code,note,color){
+    s.appendChild(label(16,y-14,title,{size:13.5,weight:700,fill:"#1c3d68"}));
+    s.appendChild(label(16,y+8,code,{size:12.5,mono:true,fill:color}));
+    const x0=250,w=112,h=42;
+    labels.forEach((L,i)=>{
+      const X=x0+i*w;
+      const on=hi.indexOf(i)>=0;
+      s.appendChild(R(X,y-22,w,h,{rx:8,fill:on?color:"#f1f5f9",stroke:on?color:"#cbd5e1","stroke-width":1.4}));
+      s.appendChild(label(X+w/2,y+4,L,{size:13,anchor:"middle",mono:true,weight:650,fill:on?"#ffffff":"#64748b"}));
+    });
+    // 起止标记
+    s.appendChild(P("M "+(x0+hi[0]*w+w/2)+" "+(y+h+14)+" L "+(x0+hi[hi.length-1]*w+w/2)+" "+(y+h+14),{stroke:color,"stroke-width":1.6}));
+    s.appendChild(label(x0+(hi[0]+hi[hi.length-1])*w/2+w/2,y+h+32,note,{size:11.8,anchor:"middle",fill:color,weight:600}));
+  }
+  lane(46,"① loc：按【标签/名字】",["1960","1961","1962","1963"],
+       [0,1],'gdp.loc[:, "1960":"1961"]','起点 ✓  终点也 ✓  → 选中 2 列',"#1d4ed8");
+  lane(158,"② iloc：按【整数位置】",["2","3","4","5"],[0,1],
+       'gdp.iloc[:, 2:4]','起点 ✓  终点 ✗  → 选中 2 列（不含位置 4）',"#ea580c");
+  s.appendChild(LN(16,110,844,110,{stroke:"#e2e8f0","stroke-width":1,"stroke-dasharray":"5 5"}));
+  s.appendChild(label(16,232,"共同点：逗号前 : = 所有行；逗号后才是在挑列。单独一个 : 表示该维度全选。",{size:12,fill:"#5d6d84"}));
+  put("fig-slice",s);
+})();
+
+/* ============ 图 4：布尔筛选流水线 ============ */
+(function(){
+  const s=svgRoot(900,262);
+  const steps=[
+    {x:14,w:150,t:"① 取一列",c:'gdp["1960"]',sub:"266 个值，含 NaN",color:"#1d4ed8"},
+    {x:196,w:158,t:"② 加方法",c:".notnull()",sub:"逐格 → True / False",color:"#0e7490"},
+    {x:386,w:160,t:"③ 布尔序列",c:"[F, T, T, F, …]",sub:"作为「行」条件",color:"#db2777"},
+    {x:578,w:150,t:"④ 收窄列",c:'["Country Name",\n "1960"]',sub:"作为「列」条件",color:"#7c3aed"},
+    {x:760,w:126,t:"⑤ 结果",c:"133 行 × 2 列",sub:"gdp_1960",color:"#15803d"}
+  ];
+  steps.forEach((st,i)=>{
+    s.appendChild(R(st.x,46,st.w,84,{rx:11,fill:"#f8fbff",stroke:st.color,"stroke-width":1.6}));
+    s.appendChild(label(st.x+st.w/2,68,st.t,{size:12.5,anchor:"middle",weight:700,fill:st.color}));
+    const lines=st.c.split("\n");
+    lines.forEach((l,li)=>s.appendChild(label(st.x+st.w/2,92+li*16,l,{size:11.5,anchor:"middle",mono:true,fill:"#33465e"})));
+    s.appendChild(label(st.x+st.w/2,123,st.sub,{size:10.8,anchor:"middle",fill:"#7b8ba1"}));
+    if(i<steps.length-1) arrow(s,st.x+st.w+4,88,steps[i+1].x-6,88,"#94a3b8",{w:1.6});
+  });
+  // 迷你布尔列
+  const bx=390,by=152;
+  ["Aruba","Afghan.","Albania","Andorra","…"].forEach((n,i)=>{
+    const v=i===0||i===2?"False":"True";
+    const col=v==="True"?"#dcfce7":"#fee2e2";
+    s.appendChild(R(bx,by+i*19,74,18,{fill:"#f8fbff",stroke:"#dce5f0"}));
+    s.appendChild(label(bx+6,by+i*19+13,n,{size:10.5,mono:true,fill:"#40536c"}));
+    s.appendChild(R(bx+74,by+i*19,74,18,{fill:col,stroke:"#dce5f0"}));
+    s.appendChild(label(bx+111,by+i*19+13,v,{size:10.5,mono:true,anchor:"middle",fill:v==="True"?"#15803d":"#b91c1c"}));
+  });
+  s.appendChild(label(14,158,"布尔序列长这样：",{size:11.8,fill:"#5d6d84",weight:600}));
+  s.appendChild(R(14,176,300,64,{rx:9,fill:"#fff5fb",stroke:"#f3c2dc"}));
+  s.appendChild(label(26,198,"gdp.loc[  ←粉色：行条件（布尔）",{size:12,mono:true,fill:"#9d2f6b"}));
+  s.appendChild(label(26,222,"           ←蓝色：列条件（列名列表） ]",{size:12,mono:true,fill:"#1d4ed8"}));
+  s.appendChild(label(590,180,"改成 .isnull()：",{size:12,fill:"#5d6d84"}));
+  s.appendChild(label(590,202,"得到另外 133 行（含 Aruba）",{size:12.5,fill:"#dc2626",weight:600}));
+  s.appendChild(label(590,224,"266 行恰好被对半切开",{size:11.8,fill:"#5d6d84"}));
+  put("fig-filter",s);
+})();
+
+/* ============ 图 5：dropna how 切换 ============ */
+const dropRows=[
+  ["Aruba",["NaN","NaN","NaN","NaN","NaN","NaN"]],
+  ["Afghanistan",["5.4e8","5.6e8","NaN","NaN","1.4e10","1.5e10"]],
+  ["Albania",["NaN","1.2e9","1.3e9","NaN","1.6e10","NaN"]],
+  ["Andorra",["1.1e8","1.2e8","1.4e8","2.2e9","3.1e9","3.4e9"]],
+  ["Angola",["NaN","NaN","NaN","NaN","NaN","NaN"]],
+  ["Argentina",["2.0e10","2.3e10","NaN","5.1e11","5.4e11","5.6e11"]]
+];
+function drawDrop(mode){
+  const s=svgRoot(820,344);
+  const cols=["1960","1980","2000","2010","2020","2021"],cw=86,ch=30,headH=32,rowW=132,x=14,y=36;
+  s.appendChild(R(x,y,rowW,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+  s.appendChild(label(x+rowW/2,y+21,"Country",{size:11.5,anchor:"middle",fill:"#26456e"}));
+  cols.forEach((c,i)=>{
+    s.appendChild(R(x+rowW+i*cw,y,cw,headH,{fill:"#e9f1fb",stroke:"#c8d9f2"}));
+    s.appendChild(label(x+rowW+i*cw+cw/2,y+21,c,{size:11.5,anchor:"middle",mono:true,fill:"#26456e"}));
+  });
+  let kept=0;
+  dropRows.forEach((r,ri)=>{
+    const ry=y+headH+ri*ch, naCount=r[1].filter(v=>v==="NaN").length;
+    const drop = mode==="any" ? naCount>0 : naCount===r[1].length;
+    if(!drop) kept++;
+    s.appendChild(R(x,ry,rowW,ch,{fill:drop?"#fff1f1":"#f8fbff",stroke:"#dce5f0"}));
+    s.appendChild(label(x+9,ry+20,r[0],{size:11.3,mono:true,fill:drop?"#b91c1c":"#40536c"}));
+    r[1].forEach((v,ci)=>{
+      const gx=x+rowW+ci*cw;
+      s.appendChild(R(gx,ry,cw,ch,{fill:v==="NaN"?"#e6ebf2":"#ffffff",stroke:"#dce5f0","fill-opacity":drop?0.55:1}));
+      s.appendChild(label(gx+cw/2,ry+20,v,{size:10.8,anchor:"middle",mono:true,fill:v==="NaN"?"#94a3b8":"#1d4ed8"}));
+    });
+    if(drop){
+      const ex=x+rowW+cols.length*cw;
+      s.appendChild(LN(x+4,ry+ch/2,ex-4,ry+ch/2,{stroke:"#dc2626","stroke-width":1.6,"stroke-opacity":.75}));
+      s.appendChild(label(ex+8,ry+20,"删",{size:11,fill:"#dc2626",weight:700}));
+    }
+  });
+  s.appendChild(label(x,16,mode==="any"?'how="any"：只要出现任意一个 NaN，整行删除':'how="all"：只有整行全是 NaN，才删除',{size:13,weight:700,fill:mode==="any"?"#dc2626":"#0e7490"}));
+  const noteY=y+headH+dropRows.length*ch+16;
+  s.appendChild(R(x,noteY,660,40,{rx:9,fill:mode==="any"?"#fff5ed":"#eefaf3",stroke:mode==="any"?"#ffd7b8":"#c5ecd7"}));
+  s.appendChild(label(x+14,noteY+25,mode==="any"
+    ? "结果：完全没有 NaN ✅  但丢掉大量仍有数据的行 ⚠（课堂：266 → 122 行）"
+    : "结果：不丢任何有用信息 ✅  但表里仍残留 NaN ⚠",{size:12.3,fill:mode==="any"?"#9a4a12":"#12683a",weight:600}));
+  s.appendChild(label(x,noteY+60,"示意数据保留 "+kept+" / "+dropRows.length+" 行（仅为帮助理解，非课堂真实行数）",{size:11,fill:"#7b8ba1"}));
+  put("fig-dropna",s);
+}
+drawDrop("any");
+document.querySelectorAll("#ctl-drop .tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#ctl-drop .tab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); drawDrop(b.dataset.m);
+}));
+
+/* ============ 图 6：inplace 对比 ============ */
+function drawInplace(mode){
+  const s=svgRoot(860,272);
+  const on = mode==="true";
+  const color = on?"#dc2626":"#1d4ed8";
+  s.appendChild(R(14,20,832,36,{rx:9,fill:on?"#fef2f2":"#eef4ff",stroke:on?"#fecaca":"#c9dbff"}));
+  s.appendChild(label(30,44,on?'gdp_subset.dropna(inplace=True)':'temp = gdp_subset.dropna()   # inplace=False（默认）',{size:14,mono:true,weight:700,fill:color}));
+  // 原对象
+  s.appendChild(box(40,86,190,64,"gdp_subset",{fill:"#f8fbff",stroke:"#c8d9f2"}));
+  s.appendChild(label(135,166,"原对象（266 行，含 NaN）",{size:11.5,anchor:"middle",fill:"#5d6d84"}));
+  if(!on){
+    s.appendChild(box(330,86,190,64,"返回新副本",{fill:"#eef4ff",stroke:"#9dbcf5"}));
+    s.appendChild(label(425,166,"122 行，无缺失",{size:11.5,anchor:"middle",fill:"#1d4ed8"}));
+    s.appendChild(box(620,86,190,64,"temp = …（赋值保存）",{fill:"#e5f7ec",stroke:"#7fd6a2",tc:"#12683a",size:12.3}));
+    s.appendChild(label(715,166,"✅ 必须赋值，否则白做",{size:11.5,anchor:"middle",fill:"#12683a"}));
+    arrow(s,232,118,324,118,"#1d4ed8"); arrow(s,522,118,614,118,"#15803d");
+    s.appendChild(label(278,108,"原表不变",{size:11,anchor:"middle",fill:"#1d4ed8"}));
+    s.appendChild(label(568,108,"赋值",{size:11,anchor:"middle",fill:"#15803d"}));
+    s.appendChild(R(40,196,770,52,{rx:9,fill:"#f1f5f9",stroke:"#dce5f0"}));
+    s.appendChild(label(56,220,"检查 gdp_subset：仍是 266 行、缺失都在。检查 temp：122 行、干净。",{size:12.5,fill:"#33465e"}));
+    s.appendChild(label(56,240,"返回值：一个新的 DataFrame（有东西可以赋给变量）",{size:12,fill:"#1d4ed8",weight:600}));
+  }else{
+    s.appendChild(box(330,86,190,64,"原地直接修改",{fill:"#fff1f1",stroke:"#f3a6a6",tc:"#a02020"}));
+    s.appendChild(label(425,166,"gdp_subset 变 122 行",{size:11.5,anchor:"middle",fill:"#a02020"}));
+    s.appendChild(box(620,86,190,64,"返回 None",{fill:"#f1f5f9",stroke:"#cbd5e1",tc:"#475569",size:13}));
+    s.appendChild(label(715,166,"❌ 不要赋值",{size:11.5,anchor:"middle",fill:"#a02020"}));
+    arrow(s,232,118,324,118,"#dc2626"); arrow(s,522,118,614,118,"#94a3b8");
+    s.appendChild(label(278,108,"直接改",{size:11,anchor:"middle",fill:"#dc2626"}));
+    s.appendChild(label(568,108,"返回",{size:11,anchor:"middle",fill:"#64748b"}));
+    s.appendChild(R(40,196,770,52,{rx:9,fill:"#fef2f2",stroke:"#fecaca"}));
+    s.appendChild(label(56,220,'temp = gdp_subset.dropna(inplace=True)  →  temp 是 None（老师特意演示的「错写法」）',{size:12.2,mono:true,fill:"#a02020"}));
+    s.appendChild(label(56,240,"改动不可回退：想重来只能重新 read_csv 读一次原始文件",{size:12,fill:"#a02020",weight:600}));
+  }
+  put("fig-inplace",s);
+}
+drawInplace("false");
+document.querySelectorAll("#ctl-inplace .tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#ctl-inplace .tab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); drawInplace(b.dataset.m);
+}));
+
+/* ============ 图 7：fillna 三种填法 ============ */
+(function(){
+  const s=svgRoot(860,214);
+  s.appendChild(label(16,22,"同一个缺失格，语义完全不同",{size:13.5,weight:700,fill:"#1c3d68"}));
+  const items=[
+    {x:14,c:"#15803d",bg:"#e5f7ec",t:'fillna("Unknown")',v:"Unknown",d:"读者知道「数据未知」，不会误读",ok:"✅ 推荐"},
+    {x:296,c:"#dc2626",bg:"#fef2f2",t:"fillna(0)",v:"0",d:"可能被当成「当年 GDP 真的是零」",ok:"⚠ 需论证"},
+    {x:578,c:"#ea580c",bg:"#fff5ed",t:"fillna(-100)",v:"-100",d:"不可能出现的值 → 计算均值时只取非负",ok:"✅ 哨兵值"}
+  ];
+  items.forEach(it=>{
+    s.appendChild(R(it.x,40,268,146,{rx:11,fill:"#fbfdff",stroke:it.c,"stroke-width":1.4}));
+    s.appendChild(label(it.x+134,64,it.t,{size:13,anchor:"middle",mono:true,weight:700,fill:it.c}));
+    s.appendChild(R(it.x+94,78,80,38,{rx:7,fill:it.bg,stroke:it.c}));
+    s.appendChild(label(it.x+134,103,it.v,{size:15,anchor:"middle",mono:true,weight:700,fill:it.c}));
+    s.appendChild(label(it.x+134,138,it.d,{size:11.4,anchor:"middle",fill:"#40536c"}));
+    s.appendChild(label(it.x+134,164,it.ok,{size:12,anchor:"middle",fill:it.c,weight:700}));
+  });
+  s.appendChild(label(16,205,"核心原则：缺失 ≠ 零。数字自带物理含义，替换前先想清楚读者会怎么理解。",{size:12.3,fill:"#9a4a12",weight:600}));
+  put("fig-fill",s);
+})();
+
+/* ============ 图 8：马里奥复用 ============ */
+(function(){
+  const s=svgRoot(860,250);
+  s.appendChild(box(18,88,168,66,"同一段绘图代码",{fill:"#eef4ff",stroke:"#9dbcf5",tc:"#1d4ed8"}));
+  s.appendChild(label(345,64,"输入参数：color, location",{size:11.3,anchor:"middle",fill:"#5d6d84"}));
+  // 输入
+  s.appendChild(R(18,24,168,44,{rx:8,fill:"#fff5ed",stroke:"#ffd7b8"}));
+  s.appendChild(label(102,51,'("green", "bottom")',{size:12,anchor:"middle",mono:true,fill:"#9a4a12"}));
+  s.appendChild(R(18,192,168,44,{rx:8,fill:"#eef4ff",stroke:"#c9dbff"}));
+  s.appendChild(label(102,219,'("white", "top")',{size:12,anchor:"middle",mono:true,fill:"#1d4ed8"}));
+  arrow(s,102,70,102,84,"#ea580c"); arrow(s,102,190,102,158,"#1d4ed8");
+  // 中间函数盒
+  s.appendChild(R(238,74,214,94,{rx:14,fill:"#0f1b2d",stroke:"#1e2f49"}));
+  s.appendChild(label(345,108,"def draw(color, pos):",{size:12.5,anchor:"middle",mono:true,fill:"#82aaff"}));
+  s.appendChild(label(345,132,"    复用同一形状",{size:12,anchor:"middle",mono:true,fill:"#e6eefb"}));
+  s.appendChild(label(345,152,"    # 只换颜色 / 位置",{size:11.5,anchor:"middle",mono:true,fill:"#7d9bb5"}));
+  arrow(s,188,118,232,118,"#0e7490");
+  // 输出：灌木与云（同一形状不同颜色）
+  function shape(cx,cy,col,scale,edge){
+    const g=G({transform:"translate("+cx+","+cy+") scale("+scale+")"});
+    const st=edge?{stroke:edge,"stroke-width":1.3}:{};
+    g.appendChild(mk("circle",Object.assign({cx:-22,cy:0,r:20,fill:col},st)));
+    g.appendChild(mk("circle",Object.assign({cx:0,cy:-12,r:24,fill:col},st)));
+    g.appendChild(mk("circle",Object.assign({cx:22,cy:0,r:20,fill:col},st)));
+    g.appendChild(R(-32,-2,64,16,Object.assign({rx:6,fill:col},st)));
+    return g;
+  }
+  s.appendChild(R(510,34,150,86,{rx:10,fill:"#eefaf3",stroke:"#c5ecd7"}));
+  s.appendChild(shape(585,84,"#3fae6a",0.86));
+  s.appendChild(label(585,138,"灌木 · bush",{size:12,anchor:"middle",weight:650,fill:"#12683a"}));
+  s.appendChild(R(690,34,150,86,{rx:10,fill:"#dfe9f6",stroke:"#c6d5e8"}));
+  s.appendChild(shape(765,84,"#ffffff",0.86,"#b9c9dc"));
+  s.appendChild(label(765,138,"云 · cloud",{size:12,anchor:"middle",weight:650,fill:"#40536c"}));
+  arrow(s,454,104,504,84,"#15803d");
+  const dm=arrowDefs(s,"#64748b");
+  s.appendChild(P("M 454 152 L 674 152 L 674 122",{fill:"none",stroke:"#64748b","stroke-width":1.7,"stroke-dasharray":"5 4","marker-end":dm}));
+  s.appendChild(label(238,196,"1985 年《Super Mario Bros.》仅 32KB：云与灌木共用同一形状，只换颜色和位置 → 复用。",{size:11.2,fill:"#5d6d84"}));
+  s.appendChild(label(238,218,"输入参数 → 函数体 → 返回值；与 Excel 的 VLOOKUP(查找值, 区域, 列号, 匹配方式) 同理。",{size:11.2,fill:"#5d6d84"}));
+  s.appendChild(label(238,240,"课堂类比：不用函数 = 复制粘贴同一段 if/else 四遍；用函数 = 写一次，调用四次。",{size:11.2,fill:"#7b8ba1"}));
+  put("fig-mario",s);
+})();
+
+/* ============ 图 9：返回值三分类 ============ */
+(function(){
+  const s=svgRoot(860,236);
+  const items=[
+    {x:12,c:"#1d4ed8",bg:"#eef4ff",t:"① 有返回值",code:"float(2) / sum([1,2,3])\nabc.upper()",r:"返回 2.0 / 6 / ABC",a:"可赋值 ✅",d:"原对象不变"},
+    {x:294,c:"#7c3aed",bg:"#f5f0ff",t:"② 无返回值",code:"print(\"What\")\nx.append(4)",r:"返回 None",a:"赋值没意义 ❌",d:"动作发生在函数体内"},
+    {x:576,c:"#ea580c",bg:"#fff5ed",t:"③ 两者都有",code:"x = [19,25,36,104]\nx.pop(2)",r:"返回 36",a:"可赋值 ✅",d:"同时 x → [19,25,104]"}
+  ];
+  items.forEach(it=>{
+    s.appendChild(R(it.x,22,272,178,{rx:12,fill:"#fbfdff",stroke:it.c,"stroke-width":1.5}));
+    s.appendChild(label(it.x+136,46,it.t,{size:13.5,anchor:"middle",weight:700,fill:it.c}));
+    s.appendChild(R(it.x+16,58,240,52,{rx:8,fill:"#0f1b2d"}));
+    it.code.split("\n").forEach((l,i)=>s.appendChild(label(it.x+26,76+i*19,l,{size:11.5,mono:true,fill:it.c==="#7c3aed"?"#c792ea":"#82aaff"})));
+    s.appendChild(R(it.x+16,120,240,30,{rx:7,fill:it.bg,stroke:it.c}));
+    s.appendChild(label(it.x+136,140,it.r,{size:12.3,anchor:"middle",mono:true,weight:650,fill:it.c}));
+    s.appendChild(label(it.x+136,170,it.a,{size:12.5,anchor:"middle",weight:700,fill:it.c}));
+    s.appendChild(label(it.x+136,190,it.d,{size:11,anchor:"middle",fill:"#5d6d84"}));
+  });
+  s.appendChild(label(12,224,"与 Lecture 9 对照：① 像 inplace=False（给副本）；② 像 inplace=True（原地改、返回 None）；③ 是特例。",{size:12,fill:"#5d6d84"}));
+  put("fig-return-kinds",s);
+})();
+
+/* ============ 图 10：def 语法解剖 ============ */
+(function(){
+  const s=svgRoot(880,312);
+  s.appendChild(R(24,20,414,272,{rx:11,fill:"#0f1b2d",stroke:"#1e2f49"}));
+  const codeLines=[
+    {t:"def zoo_ticket(age):",c:"#c792ea",n:"①"},
+    {t:'    """根据年龄返回票价"""',c:"#ecc48d",n:"②"},
+    {t:"    if age < 3:",c:"#e6eefb",n:"③"},
+    {t:"        ticket = 0",c:"#e6eefb",n:""},
+    {t:"    elif age < 12:",c:"#e6eefb",n:""},
+    {t:"        ticket = 23",c:"#e6eefb",n:""},
+    {t:"    elif age < 60:",c:"#e6eefb",n:""},
+    {t:"        ticket = 35",c:"#e6eefb",n:""},
+    {t:"    else:",c:"#e6eefb",n:""},
+    {t:"        ticket = 16",c:"#e6eefb",n:""},
+    {t:"    return ticket",c:"#f78c6c",n:"④"}
+  ];
+  codeLines.forEach((ln,i)=>{
+    const y=48+i*22;
+    const t=mk("text",{x:40,y:y,"xml:space":"preserve",class:"mono",fill:ln.c,"font-size":12.8});
+    t.textContent=ln.t;
+    s.appendChild(t);
+    if(ln.n){
+      s.appendChild(mk("circle",{cx:416,cy:y-4,r:9,fill:ln.c}));
+      s.appendChild(label(416,y,ln.n,{size:10.5,anchor:"middle",fill:"#0f1b2d",weight:700}));
+    }
+  });
+  const cards=[
+    {y:16,c:"#9a4a12",bg:"#fff5ed",bd:"#ffd7b8",t:"① def · 函数名 · 形参 · 冒号",d:"多词用下划线；多参数逗号分隔；漏掉冒号 = SyntaxError"},
+    {y:74,c:"#12683a",bg:"#eefaf3",bd:"#c5ecd7",t:"② docstring（三引号）",d:"不执行、可跨行；help(zoo_ticket) 能读到，建议写"},
+    {y:132,c:"#1d4ed8",bg:"#eef4ff",bd:"#c9dbff",t:"③ 缩进界定函数体",d:"与 if 同理；形参定义时无值，调用时才被赋值"},
+    {y:190,c:"#9a4a12",bg:"#fff5ed",bd:"#ffd7b8",t:"④ return 把结果交出去",d:"执行到 return 即结束；不写 return 则得到 None"},
+    {y:248,c:"#6d28d9",bg:"#f5f0ff",bd:"#d6c4f5",t:"⑤ 定义 ≠ 执行",d:"def 单元格只是登记，错误只在调用时暴露"}
+  ];
+  cards.forEach(c=>{
+    s.appendChild(R(470,c.y,394,52,{rx:10,fill:c.bg,stroke:c.bd}));
+    s.appendChild(label(484,c.y+21,c.t,{size:12.5,weight:700,fill:c.c}));
+    s.appendChild(label(484,c.y+41,c.d,{size:11.2,fill:c.c}));
+  });
+  put("fig-def",s);
+})();
+
+/* ============ 图 11：调用时序 ============ */
+(function(){
+  const s=svgRoot(880,312);
+  s.appendChild(label(16,20,"全局环境（global）  →  调用  →  局部环境（local，每次调用独立）  →  return 结果回到全局",{size:12.2,weight:700,fill:"#40536c"}));
+  const calls=[{g:"age1 = 11",l:"age = 11",r:"ticket1 = 23"},{g:"age2 = 60",l:"age = 60",r:"ticket2 = 35"},{g:"age3 = 35",l:"age = 35",r:"ticket3 = 35"},{g:"age4 = 67",l:"age = 67",r:"ticket4 = 16"}];
+  calls.forEach((c,i)=>{
+    const x=24+i*212;
+    s.appendChild(R(x,32,186,44,{rx:9,fill:"#eef4ff",stroke:"#9dbcf5"}));
+    s.appendChild(label(x+93,59,c.g,{size:12.5,anchor:"middle",mono:true,fill:"#1d4ed8",weight:600}));
+    s.appendChild(label(x+93,96,"zoo_ticket("+["age1","age2","age3","age4"][i]+")",{size:11,anchor:"middle",mono:true,fill:"#5d6d84"}));
+    arrow(s,x+93,102,x+93,126,"#0e7490",{w:1.5});
+    s.appendChild(R(x,130,186,44,{rx:9,fill:"#e6f6fa",stroke:"#8fd0e0"}));
+    s.appendChild(label(x+93,157,c.l,{size:12.5,anchor:"middle",mono:true,fill:"#0e7490",weight:600}));
+    s.appendChild(label(x+93,190,"→ if/else → return",{size:10.8,anchor:"middle",mono:true,fill:"#5d6d84"}));
+    arrow(s,x+93,192,x+93,214,"#15803d",{w:1.5});
+    s.appendChild(R(x,218,186,44,{rx:9,fill:"#e5f7ec",stroke:"#7fd6a2"}));
+    s.appendChild(label(x+93,245,c.r,{size:12.5,anchor:"middle",mono:true,fill:"#12683a",weight:600}));
+  });
+  s.appendChild(R(24,270,832,12,{rx:6,fill:"#f1f5f9",stroke:"#dce5f0"}));
+  s.appendChild(label(24,302,"定义时不执行；每次调用先把实参赋给局部形参 age，四次调用互不影响。",{size:11.8,fill:"#5d6d84"}));
+  put("fig-call",s);
+})();
+
+/* ============ 图 12：return 即终止 ============ */
+(function(){
+  const s=svgRoot(860,238);
+  const branches=[
+    {y:28,c:"#1d4ed8",cond:"age < 3",ret:"return 0",hit:true},
+    {y:74,c:"#0e7490",cond:"age < 12",ret:"return 23",hit:true},
+    {y:120,c:"#7c3aed",cond:"age < 60",ret:"return 35",hit:true},
+    {y:166,c:"#ea580c",cond:"其余（> 60）",ret:"return 16",hit:true}
+  ];
+  s.appendChild(label(16,18,"一次调用只会命中一个分支；命中即停止",{size:13,weight:700,fill:"#1c3d68"}));
+  branches.forEach((b,i)=>{
+    s.appendChild(R(24,b.y,190,36,{rx:8,fill:"#f8fbff",stroke:b.c}));
+    s.appendChild(label(119,b.y+23,"if "+b.cond,{size:12.3,anchor:"middle",mono:true,fill:b.c}));
+    arrow(s,218,b.y+18,266,b.y+18,b.c,{w:1.6});
+    s.appendChild(R(270,b.y,168,36,{rx:8,fill:"#eef4ff",stroke:b.c}));
+    s.appendChild(label(354,b.y+23,b.ret,{size:12.3,anchor:"middle",mono:true,fill:b.c,weight:600}));
+    s.appendChild(R(452,b.y,120,36,{rx:8,fill:"#fef2f2",stroke:"#fecaca"}));
+    s.appendChild(label(512,b.y+23,"⏹ 函数结束",{size:11.8,anchor:"middle",fill:"#a02020",weight:600}));
+    arrow(s,442,b.y+18,448,b.y+18,"#dc2626",{w:1.4});
+  });
+  s.appendChild(R(600,28,244,174,{rx:11,fill:"#fff5ed",stroke:"#ffd7b8"}));
+  s.appendChild(label(616,52,"两个推论",{size:13,weight:700,fill:"#9a4a12"}));
+  s.appendChild(label(616,78,"① 多个 return 天然互斥，",{size:11.8,fill:"#9a4a12"}));
+  s.appendChild(label(616,98,"   可以不写 elif / else",{size:11.8,fill:"#9a4a12"}));
+  s.appendChild(label(616,128,"② 若删掉最后一个 return，",{size:11.8,fill:"#9a4a12"}));
+  s.appendChild(label(616,148,"   >60 岁会返回 None",{size:11.8,fill:"#9a4a12"}));
+  s.appendChild(label(616,180,"③ 完全不写 return ⇒ 全是 None",{size:11.8,fill:"#9a4a12",weight:600}));
+  s.appendChild(label(24,224,"课堂上两个版本（先算 ticket 再 return／每个分支直接 return）逻辑完全等价，选自己读得懂的。",{size:11.8,fill:"#5d6d84"}));
+  put("fig-return-stop",s);
+})();
+
+/* ============ 图 13：练习的两个 bug ============ */
+(function(){
+  const s=svgRoot(860,224);
+  s.appendChild(R(16,18,400,186,{rx:11,fill:"#fef2f2",stroke:"#fecaca"}));
+  s.appendChild(label(32,42,"BUG ①  形参名和函数体用的名字不一致",{size:12.8,weight:700,fill:"#a02020"}));
+  s.appendChild(label(32,70,"def zoo_ticket(visitor_age):   ← 接收输入的是它",{size:11.8,mono:true,fill:"#a02020"}));
+  s.appendChild(label(32,96,"    if age < 3:  ...             ← 逻辑却在用 age",{size:11.8,mono:true,fill:"#a02020"}));
+  s.appendChild(label(32,124,"结果：传 11 和 67 都算出 23，输入被完全忽略",{size:11.8,fill:"#a02020"}));
+  s.appendChild(R(32,140,368,48,{rx:8,fill:"#e5f7ec",stroke:"#7fd6a2"}));
+  s.appendChild(label(44,160,"✅ 修：把函数体里的 age 全部改成 visitor_age",{size:11.8,fill:"#12683a"}));
+  s.appendChild(label(44,180,"   （或反过来把形参改名为 age），名字必须一致",{size:11.5,fill:"#12683a"}));
+  s.appendChild(R(436,18,408,186,{rx:11,fill:"#fff5ed",stroke:"#ffd7b8"}));
+  s.appendChild(label(452,42,"BUG ②  用 print 代替 return",{size:12.8,weight:700,fill:"#9a4a12"}));
+  s.appendChild(label(452,70,"    print(price)     ← 屏幕上看得到 23",{size:11.8,mono:true,fill:"#9a4a12"}));
+  s.appendChild(label(452,96,"A = zoo_ticket(11)  ← 但 A 是 None",{size:11.8,mono:true,fill:"#9a4a12"}));
+  s.appendChild(label(452,124,"打印 ≠ 返回；结果没有被交出来、存不下来",{size:11.8,fill:"#9a4a12"}));
+  s.appendChild(R(452,140,376,48,{rx:8,fill:"#e5f7ec",stroke:"#7fd6a2"}));
+  s.appendChild(label(464,160,"✅ 修：改成 return price",{size:11.8,fill:"#12683a"}));
+  s.appendChild(label(464,180,"   修完 11 岁→23、67 岁→16，A / B 才有值",{size:11.5,fill:"#12683a"}));
+  s.appendChild(label(16,220,"课堂练习参考答案：两个问题要一起修，只修一个仍然拿不到正确结果。",{size:11.8,fill:"#5d6d84"}));
+  put("fig-bug",s);
+})();
+
+/* ============ 图 14：tuple 解包 ============ */
+(function(){
+  const s=svgRoot(860,232);
+  s.appendChild(R(16,26,210,58,{rx:10,fill:"#0f1b2d",stroke:"#1e2f49"}));
+  s.appendChild(label(121,52,"return total, letter",{size:13,anchor:"middle",mono:true,fill:"#82aaff"}));
+  s.appendChild(label(121,72,"两个输入 ca、exam",{size:11,anchor:"middle",mono:true,fill:"#7d9bb5"}));
+  arrow(s,230,55,276,55,"#0e7490");
+  s.appendChild(R(280,26,200,58,{rx:10,fill:"#eef4ff",stroke:"#9dbcf5"}));
+  s.appendChild(label(380,52,"tuple（袋子）",{size:13,anchor:"middle",weight:700,fill:"#1d4ed8"}));
+  s.appendChild(label(380,72,"( 总分 , 等级 )",{size:11.5,anchor:"middle",mono:true,fill:"#1d4ed8"}));
+  // 上分支：解包
+  arrow(s,484,44,536,44,"#15803d");
+  s.appendChild(R(540,18,300,52,{rx:10,fill:"#e5f7ec",stroke:"#7fd6a2"}));
+  s.appendChild(label(690,40,"total1, grade1 = calculate_grade(40, 90)",{size:11.8,anchor:"middle",mono:true,fill:"#12683a"}));
+  s.appendChild(label(690,60,"按位置一一赋值 → 直接拿到两个变量",{size:11,anchor:"middle",fill:"#12683a"}));
+  // 下分支：整体 + 索引
+  arrow(s,484,68,536,112,"#7c3aed");
+  s.appendChild(R(540,96,300,60,{rx:10,fill:"#f5f0ff",stroke:"#d6c4f5"}));
+  s.appendChild(label(690,118,"result = calculate_grade(40, 90)",{size:11.8,anchor:"middle",mono:true,fill:"#6d28d9"}));
+  s.appendChild(label(690,140,"result[0] → 总分      result[1] → 等级",{size:11.3,anchor:"middle",mono:true,fill:"#6d28d9"}));
+  s.appendChild(R(16,110,440,92,{rx:11,fill:"#fbfdff",stroke:"#dce5f0"}));
+  s.appendChild(label(32,134,"def calculate_grade(ca, exam):",{size:12.3,mono:true,fill:"#82aaff"}));
+  s.appendChild(label(32,156,"    total = ca + 0.5 * exam",{size:12.3,mono:true,fill:"#33465e"}));
+  s.appendChild(label(32,178,"    ... if / elif → letter",{size:12.3,mono:true,fill:"#33465e"}));
+  s.appendChild(label(32,196,"    return total, letter",{size:12.3,mono:true,fill:"#f78c6c",weight:600}));
+  s.appendChild(label(16,222,"tuple 可装不同类型（float + str）；示例换算仅演示逻辑，课堂明确说明不是本课程真实评分规则（期末占 30%）。",{size:11.5,fill:"#5d6d84"}));
+  put("fig-tuple",s);
+})();
+
+/* ============ 图 15：LGB 三层 ============ */
+(function(){
+  const s=svgRoot(860,290);
+  // 左：三层
+  const layers=[
+    {y:26,c:"#0e7490",bg:"#e6f6fa",t:"L · Local（函数内部）",d:"形参、函数内定义的变量"},
+    {y:100,c:"#1d4ed8",bg:"#eef4ff",t:"G · Global（平时写代码的地方）",d:"x / y / z 的全局值"},
+    {y:174,c:"#7c3aed",bg:"#f5f0ff",t:"B · Built-in（内置名）",d:"print、sum、float、list …"}
+  ];
+  layers.forEach((l,i)=>{
+    s.appendChild(R(16,l.y,388,58,{rx:10,fill:l.bg,stroke:l.c,"stroke-width":1.5}));
+    s.appendChild(label(32,l.y+24,l.t,{size:13,weight:700,fill:l.c}));
+    s.appendChild(label(32,l.y+45,l.d,{size:11.5,fill:"#40536c"}));
+    if(i<2){
+      const m=arrowDefs(s,"#94a3b8");
+      s.appendChild(LN(210,l.y+58,210,layers[i+1].y-4,{stroke:"#94a3b8","stroke-width":1.8,"marker-end":m}));
+      s.appendChild(label(222,l.y+78,"找不到才往下走",{size:10.8,fill:"#7b8ba1"}));
+    }
+  });
+  s.appendChild(label(16,254,"站在 Global 时看不到 Local：查找只从当前环境向外走，不会往里走。",{size:11.5,fill:"#5d6d84"}));
+  s.appendChild(label(16,274,"（完整规则常写 LEGB，多一层 Enclosed；本节课未涉及）",{size:11,fill:"#9aa9bd"}));
+  // 右：例子结果
+  s.appendChild(R(424,20,420,244,{rx:11,fill:"#0f1b2d",stroke:"#1e2f49"}));
+  s.appendChild(label(440,44,"def lgb_test(z):        # z 是形参 ⇒ 局部变量",{size:11.5,mono:true,fill:"#82aaff"}));
+  s.appendChild(label(440,66,"    x = \"local x\"",{size:11.5,mono:true,fill:"#e6eefb"}));
+  s.appendChild(label(440,88,"    print(\"x inside\", x)   # local x",{size:11.5,mono:true,fill:"#ecc48d"}));
+  s.appendChild(label(440,110,"    print(\"y inside\", y)   # global y",{size:11.5,mono:true,fill:"#ecc48d"}));
+  s.appendChild(label(440,132,"    print(\"z inside\", z)   # global x  ★",{size:11.5,mono:true,fill:"#f78c6c",weight:600}));
+  s.appendChild(LN(440,148,824,148,{stroke:"#3a4c66","stroke-width":1}));
+  s.appendChild(label(440,170,"x, y, z = \"global x\", \"global y\", \"global z\"",{size:11.3,mono:true,fill:"#c792ea"}));
+  s.appendChild(label(440,192,"lgb_test(x)    # 传进去的是【全局的 x】",{size:11.5,mono:true,fill:"#c792ea"}));
+  s.appendChild(label(440,222,"★ 关键：调用时自动 z = x（\"global x\"）",{size:11.8,fill:"#f78c6c",weight:600}));
+  s.appendChild(label(440,244,"     所以不再看 global z，打印 global x",{size:11.5,fill:"#f78c6c"}));
+  put("fig-lgb",s);
+})();
+
+/* ============================================================
+   代码高亮 + 复制按钮
+   ============================================================ */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function highlight(raw){
+  const stash=[];
+  function tag(n){ return String.fromCharCode(65+Math.floor(n/26),65+(n%26)); }
+  function untag(k){ return (k.charCodeAt(0)-65)*26+(k.charCodeAt(1)-65); }
+  function restore(s){ return s.replace(/\u0001([A-Z]{2})\u0001/g,(_,k)=>stash[untag(k)]||""); }
+  function keep(html){ const i=stash.length; stash.push(html); return "\u0001"+tag(i)+"\u0001"; }
+  let c = raw.replace(/"""[\s\S]*?"""/g, m=>keep('<span class="s">'+esc(m)+'</span>'));
+  c = c.split("\n").map(line=>{
+    let o = esc(line);
+    o = o.replace(/'[^']*'|"[^"]*"/g, m=>keep('<span class="s">'+m+'</span>'));
+    o = o.replace(/#.*$/g, m=>keep('<span class="c">'+restore(m)+'</span>'));
+    o = o.replace(/\b(def|return|if|elif|else|import|from|None|True|False|in|is|not|and|or|for|while|lambda|pass|class)\b/g,'<span class="kw">$1</span>');
+    o = o.replace(/(\.\w+)(\()/g,'<span class="fn">$1</span>$2');
+    o = o.replace(/\b(\d+\.?\d*)\b/g,'<span class="nu">$1</span>');
+    return o;
+  }).join("\n");
+  return restore(c);
+}
+document.querySelectorAll("pre code.py").forEach(code=>{
+  const raw=code.textContent;
+  code.innerHTML=highlight(raw);
+  const w=code.closest(".codewrap");
+  if(w && !w.querySelector(".copy")){
+    const b=document.createElement("button");
+    b.className="copy"; b.textContent="复制";
+    b.addEventListener("click",()=>{
+      navigator.clipboard && navigator.clipboard.writeText(raw).then(()=>{b.textContent="已复制";setTimeout(()=>b.textContent="复制",1400);});
+    });
+    w.appendChild(b);
+  }
+});
+
+/* ============================================================
+   自测题
+   ============================================================ */
+const QS=[
+  {q:"1. gdp.loc[:, \"1960\":\"1961\"] 会选中几列？",opts:["1 列（不含终点）","2 列（含终点）","3 列"],ans:1,
+   exp:"loc 按标签切片，终点包含在内，所以 1960 和 1961 都选中。若换成 iloc[:, 2:4]，才是「不含终点」，取位置 2、3 两列。"},
+  {q:"2. 把 gdp[\"1960\"].notnull() 放进 .loc[ ] 的行位置，保留下来的是？",opts:["1960 年缺失的行","1960 年有值的行","所有行"],ans:1,
+   exp:"notnull() 对有值返回 True、对缺失返回 False；布尔筛选只保留 True 行，得到 133 行 × 2 列。改成 isnull() 则得到另外 133 行（含 Aruba）。"},
+  {q:"3. temp = gdp_subset.dropna(inplace=True) 执行后，temp 是什么？",opts:["一个干净的 DataFrame","None","原表的副本"],ans:1,
+   exp:"inplace=True 直接修改原对象并返回 None，不能赋值。正确写法是单独一行 gdp_subset.dropna(inplace=True)；若要赋值就用默认的 inplace=False。"},
+  {q:"4. 把 GDP 的 NaN 填成 0，老师提醒的主要风险是什么？",opts:["pandas 会报错","读者会误以为当年 GDP 真的是 0","会让数据框变慢"],ans:1,
+   exp:"数字有物理含义：缺失只是「没有信息」，不等于零。可用 \"Unknown\" 之类的字符串，或用不可能出现的负数作哨兵值，计算时只统计非负观测。"},
+  {q:"5. 函数里只写 print(price) 不写 return，A = f(11) 得到的 A 是？",opts:["23","None","报错"],ans:1,
+   exp:"打印是函数体里的动作，不是返回值。print() 本身就返回 None（NoneType）；自定义函数不写 return 也一样，结果存不下来。"},
+  {q:"6. 课堂 LGB 例子里（形参为 z、传入全局 x），函数内打印 z 得到什么？",opts:["global z","global x","local z"],ans:1,
+   exp:"形参也是局部变量：调用那一刻自动做了 z = x，而全局 x 的值是 \"global x\"。按 Local 优先，不再去看 global z，所以打印 global x。"},
+  {q:"7. 关于 .append(4) 与 .pop(2)，下面哪项正确？",opts:["两者都返回新列表","append 只原地改、返回 None；pop 既改原列表又返回被取出的元素","两者都返回 None"],ans:1,
+   exp:"append 类似 inplace=True：原地更新、无返回值。pop 是课堂说的特例：x=[19,25,36,104] 执行 x.pop(2) 后 x 变 [19,25,104]，同时返回索引 2 上的 36。"}
+];
+(function(){
+  const host=document.getElementById("quiz");
+  QS.forEach((item,idx)=>{
+    const d=document.createElement("div"); d.className="quiz";
+    const q=document.createElement("div"); q.className="q"; q.textContent=item.q; d.appendChild(q);
+    const opts=document.createElement("div"); opts.className="opts";
+    const exp=document.createElement("div"); exp.className="exp"; exp.innerHTML="<strong>解析：</strong>"+item.exp;
+    item.opts.forEach((o,i)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=String.fromCharCode(65+i)+". "+o;
+      b.addEventListener("click",()=>{
+        [...opts.children].forEach(c=>{c.classList.remove("right","wrong");c.disabled=false;});
+        if(i===item.ans){ b.classList.add("right"); }
+        else { b.classList.add("wrong"); [...opts.children][item.ans].classList.add("right"); }
+        exp.classList.add("show");
+      });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts); d.appendChild(exp); host.appendChild(d);
+  });
+})();
+
+/* 目录高亮 */
+(function(){
+  const links=[...document.querySelectorAll(".toc a")];
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        const id="#"+e.target.id;
+        links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===id));
+      }
+    });
+  },{rootMargin:"-8% 0px -80% 0px",threshold:0});
+  secs.forEach(s=>obs.observe(s));
+})();
+</script>
+</body>
+</html>

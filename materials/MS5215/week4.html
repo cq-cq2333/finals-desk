@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 复习页｜Excel 逻辑函数 → 查找函数（XLOOKUP 详解）</title>
+<style>
+:root{
+  --blue:#2563eb; --blue-l:#dbeafe; --cyan:#0891b2; --cyan-l:#cffafe;
+  --orange:#ea580c; --orange-l:#ffedd5; --green:#059669; --green-l:#d1fae5;
+  --red:#dc2626; --red-l:#fee2e2; --ink:#0f172a; --muted:#64748b;
+  --line:#e2e8f0; --bg:#f5f7fb; --card:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:99;transition:width .1s}
+.hero{background:linear-gradient(120deg,#0f172a 0%,#1e3a8a 55%,#0e7490 100%);color:#fff;padding:54px 24px 46px}
+.hero-in{max-width:1180px;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.18em;color:#93c5fd;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:36px;line-height:1.3;margin:12px 0 10px;font-weight:800}
+.hero p{color:#cbd5e1;margin:0;max-width:820px;font-size:15px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:99px;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 24px 90px;display:grid;grid-template-columns:230px 1fr;gap:34px}
+.toc{position:sticky;top:24px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+.toc h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.toc a{display:block;padding:6px 10px;border-radius:8px;color:#475569;font-size:13.5px;border-left:3px solid transparent}
+.toc a:hover{background:#f1f5f9;color:var(--blue)}
+.toc a.active{background:var(--blue-l);color:var(--blue);border-left-color:var(--blue);font-weight:700}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 32px;margin-bottom:26px;box-shadow:0 6px 24px rgba(15,23,42,.045)}
+section>h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec-num{display:inline-block;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:8px;margin-right:10px;vertical-align:3px}
+.lead{color:var(--muted);margin:0 0 22px;font-size:14.5px}
+h3{font-size:17.5px;margin:30px 0 10px;font-weight:800;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:5px;height:18px;background:var(--cyan);border-radius:3px}
+p{margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card b{display:block;margin-bottom:6px;font-size:15px}
+.card p{font-size:13.5px;color:#475569;margin:4px 0}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:6px;letter-spacing:.03em}
+.t-blue{background:var(--blue-l);color:var(--blue)} .t-cyan{background:var(--cyan-l);color:var(--cyan)}
+.t-orange{background:var(--orange-l);color:var(--orange)} .t-green{background:var(--green-l);color:var(--green)}
+.t-red{background:var(--red-l);color:var(--red)}
+.note,.warn,.tip{border-left:4px solid var(--blue);background:#eff6ff;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:14px}
+.warn{border-color:var(--orange);background:#fff7ed}
+.tip{border-color:var(--green);background:#ecfdf5}
+.note b,.warn b,.tip b{color:var(--ink)}
+.formula{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 18px;overflow-x:auto;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:13.5px;line-height:1.9;margin:12px 0;white-space:pre}
+.fn{color:#7dd3fc;font-weight:700} .str{color:#fdba74} .num{color:#86efac} .cm{color:#94a3b8} .op{color:#f0abfc}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:800;color:#334155}
+td code,.inlinecode{background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px}
+figure{margin:20px 0 6px}
+.figbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.figcap{text-align:center;color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:13.5px}
+button.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+button.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+button.btn:hover{filter:brightness(1.08)}
+input[type=range]{accent-color:var(--blue);width:220px}
+input[type=number]{width:82px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-family:inherit}
+.switch{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+ul,ol{padding-left:22px} li{margin:6px 0;font-size:14px}
+.footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.toc{display:none}.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:27px}section{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">Excel · Week 4 · Lecture 3 Recap + Lecture 4 Lookup</div>
+    <h1>从 IF / AND / OR 到 XLOOKUP：一份能「看懂结构」的复习页</h1>
+    <p>依据课堂录音转写整理。逻辑函数负责「判断」，查找函数负责「按表取值」；本页所有示意图均由代码（SVG）绘制，配合可交互动图理解机制，而非死记语法。</p>
+    <div class="chips">
+      <span class="chip">AND / OR / NOT / IFERROR</span>
+      <span class="chip">嵌套 IF 与 SWITCH</span>
+      <span class="chip">精确匹配 vs 区间匹配</span>
+      <span class="chip">VLOOKUP / HLOOKUP / XLOOKUP</span>
+      <span class="chip">下周：Pivot Tables（录播）</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <h4>目录 CONTENTS</h4>
+  <a href="#s0">00 今日路线与行政事项</a>
+  <a href="#s1">01 逻辑函数：IF / AND / OR</a>
+  <a href="#s2">02 复合条件：IF 套 AND / OR</a>
+  <a href="#s3">03 三种以上结果：嵌套 IF 与 SWITCH</a>
+  <a href="#s4">04 查找的两大类型</a>
+  <a href="#s5">05 VLOOKUP 与 IFERROR</a>
+  <a href="#s6">06 区间匹配机制（重点）</a>
+  <a href="#s7">07 HLOOKUP：转置版</a>
+  <a href="#s8">08 XLOOKUP 详解（重点）</a>
+  <a href="#s9">09 易错清单与速查</a>
+</nav>
+
+<main>
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="sec-num">00</span>今日路线与行政事项</h2>
+  <p class="lead">先看清这节课在整门课里的位置，再进入细节。</p>
+  <figure><div class="figbox" id="fig-roadmap"></div><div class="figcap">图 1｜代码绘制：Lecture 3 收尾 → Lecture 4 查找函数 → 下周数据透视表</div></figure>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><b><span class="tag t-blue">分组项目</span></b><p>本周内必须在 Canvas → People → Self Register 完成分组登记；未分组的同学由 TA 随机分配。每组原则上 ≤ 5 人，2 人组可能被合并。周末上传项目说明，下周答疑录屏、提交方式、是否露脸等常见问题。</p></div>
+    <div class="card"><b><span class="tag t-cyan">个人作业 1</span></b><p>明天最后一次课后发布，共 4 次个人作业中的第 1 次；形式与课堂 Excel 练习相似，约 30 分钟内可完成。可以与同学讨论，但必须各自提交，一周后（下周五/周末）截止，务必按时。</p></div>
+    <div class="card"><b><span class="tag t-orange">下周停课</span></b><p>下周四为国庆假期，不面授也不线上直播；讲师会在周三前后发布一次 Zoom Cloud Recording（Canvas → Zoom → Cloud Recordings）。访问需用 CTU SSO 账号登录，有问题发邮件，问题多可约 Zoom 快速答疑。期末复习周会放出全部录播。</p></div>
+  </div>
+  <div class="note"><b>文件准备：</b>Lecture 3 用 <span class="inlinecode">Logical Function</span> 工作簿；Lecture 4 只需看 slides 里的 <b>lookup tables</b> 部分，pivot tables 是 Lecture 4 后半段，留到下周。</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="sec-num">01</span>逻辑函数：IF、AND、OR、NOT</h2>
+  <p class="lead">核心区别只有一句：AND / OR 把多个 TRUE/FALSE <b>压缩成一个</b> TRUE/FALSE；IF 拿这个 TRUE/FALSE 去<b>决定做什么</b>。</p>
+
+  <h3>IF 的三段式</h3>
+  <div class="formula"><span class="fn">IF</span>( <span class="cm">logical_test</span> , <span class="str">value_if_true</span> , <span class="str">value_if_false</span> )</div>
+  <figure><div class="figbox" id="fig-if-flow"></div><div class="figcap">图 2｜代码绘制：第一参数只能是返回 TRUE/FALSE 的逻辑测试；后两个参数是「动作」</div></figure>
+  <p>第 1 参数是蓝色部分的 logical test，只能回答是/否；随后分别指定 TRUE 做什么、FALSE 做什么。所以 <b>IF 的输出是结果/动作，不是 TRUE/FALSE</b>（对应转写约 09:59、19:53、20:49 三处讲解）。</p>
+
+  <h3>AND 严格、OR 宽松</h3>
+  <p>两者语法完全相同：<span class="inlinecode">AND(logical1, logical2, …)</span> / <span class="inlinecode">OR(logical1, logical2, …)</span>，可放 3 个及以上逻辑测试，用逗号分隔或整段区域一起选，<b>顺序不影响结果</b>。</p>
+  <div class="grid2">
+    <div class="card"><b><span class="tag t-red">AND · 很严格</span></b><p>只有<b>全部</b>为 TRUE 才返回 TRUE；只要出现一个 FALSE，整体就是 FALSE。像小组项目里「全员 pass 才算 pass」。</p></div>
+    <div class="card"><b><span class="tag t-green">OR · 很宽松</span></b><p>只要<b>至少一个</b>为 TRUE 就返回 TRUE；全 FALSE 才 FALSE。像「只要有人 pass 全组就 pass」。</p></div>
+  </div>
+  <div class="warn"><b>它们不看多数：</b>AND / OR 由极端情况决定，不是「超过半数」投票。TRUE / FALSE 也常与 <span class="inlinecode">1</span> / <span class="inlinecode">0</span> 互换使用（没有 2、3、4）。</div>
+  <figure><div class="figbox" id="fig-truth"></div><div class="figcap">图 3｜代码绘制：两个逻辑测试的 2×2 = 4 种情形，中间两行是 AND 与 OR 唯一分叉处</div></figure>
+
+  <h3>动手试：5 位组员的 pass / fail</h3>
+  <div class="controls">
+    <span>点击圆点切换每位组员的 TRUE(1) / FALSE(0)：</span>
+    <button class="btn ghost" id="five-reset">全部设为 TRUE</button>
+    <span id="five-sum" style="font-weight:700;color:var(--blue)"></span>
+  </div>
+  <figure><div class="figbox" id="fig-five"></div><figcaption class="figcap">图 4｜可交互代码绘制：AND 与 OR 对同一组 5 个逻辑值的不同压缩结果</figcaption></figure>
+
+  <figure><div class="figbox" id="fig-io"></div><div class="figcap">图 5｜代码绘制：AND/OR 是「逻辑进、逻辑出」，IF 是「逻辑进、动作出」，且 IF 的第 1 参数可以直接接 AND/OR 的输出</div></figure>
+  <div class="tip"><b>NOT：</b>取反，TRUE → FALSE、FALSE → TRUE，讲师戏称「30 秒讲完」的函数。<b>Excel Table 提醒：</b>表里每一列被当作整体变量；公式自动填充整列，不用操心复制粘贴与括号；表名（如 <span class="inlinecode">Sales Table</span>、<span class="inlinecode">employee</span>）在名称框中只对应<b>数据区</b>，不含列标签行；点击表会出现 Table Design 上下文选项卡。</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="sec-num">02</span>复合条件：IF 里套 AND / OR</h2>
+  <p class="lead">employee 数据集（约 100 条美国公司员工记录）的两条实战规则，正好一组用 AND、一组用 OR。</p>
+  <figure><div class="figbox" id="fig-composite"></div><div class="figcap">图 6｜代码绘制：IF 的 logical_test 由单个测试升级为 AND / OR 复合测试</div></figure>
+
+  <h3>例 A｜401(k) 退休金：AND（两个条件同时满足）</h3>
+  <p>规则：全职（Job Status = <span class="inlinecode">"Ft"</span>）<b>且</b> 司龄 ≥ 1 年 → 公司缴薪水的 3%，否则 0。司龄由 <span class="inlinecode">DATEDIF</span>（按 "Y" 计年）对比入职日期与固定单元格里的 2015 算出。</p>
+  <div class="formula"><span class="fn">IF</span>( <span class="fn">AND</span>(JobStatus=<span class="str">"Ft"</span>, YearsOfService&gt;=<span class="num">1</span>), <span class="num">0.03</span><span class="op">*</span>Salary, <span class="num">0</span> )</div>
+
+  <h3>例 B｜加薪幅度：OR（满足其一即可）</h3>
+  <p>规则：全职 <b>或</b> 居家办公（Location = <span class="inlinecode">"Home"</span>）→ 加薪 4%；两个都不满足 → 2.5%（人人都有加薪，只是少一点）。两个条件都满足仍是 4%。</p>
+  <div class="formula"><span class="fn">IF</span>( <span class="fn">OR</span>(JobStatus=<span class="str">"Ft"</span>, Location=<span class="str">"Home"</span>), <span class="num">0.04</span><span class="op">*</span>Salary, <span class="num">0.025</span><span class="op">*</span>Salary )</div>
+  <div class="warn"><b>文本必须加引号：</b>公式里出现 <span class="inlinecode">"Y"</span>、<span class="inlinecode">"Ft"</span>、<span class="inlinecode">"Home"</span> 这类文本要写 <span class="inlinecode">" "</span>；写成裸的 <span class="inlinecode">Y</span> 会被 Excel 当成名称，触发 <b>#NAME?</b>。数字（如 <span class="inlinecode">1</span>）不用引号。多层括号 Excel 会彩色配对，漏一个就出错；引用外部单元格用 <b>F4 / $</b> 冻结，公式下拉才不跑偏。</div>
+  <div class="note"><b>数据集阅读顺序（讲师强调）：</b>拿到新数据先理解每列含义 → 用单元格批注（右键 Insert Comment，红三角标记）当轻量数据字典：<span class="inlinecode">Ft</span> 全职、<span class="inlinecode">Pt</span> 兼职、<span class="inlinecode">Cn</span> 顾问；<span class="inlinecode">Add Life Ins</span> 附加人寿保险（Y/N 二值）；<span class="inlinecode">Pay Type</span> S 薪金 / H 时薪；<span class="inlinecode">HMO / PPO</span> 美国常见医保。最后一列是<b>计算列</b>（如附加寿险保费 = Y 时 0.1% × 年薪，否则 0），不是原始数字。</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="sec-num">03</span>三种以上结果：嵌套 IF、SWITCH 与查表</h2>
+  <p class="lead">一个 IF 只能回答「是/否」，即 2 个结果；出现 3 个结果就要升级结构 —— 这正是 Lecture 4 查找函数的动机。</p>
+  <p>奖金规则：Pay Grade 1 → 2500，2 → 5000（两倍），3 → 7500。以查表方式实现时，<span class="inlinecode">VLOOKUP(pay_grade, $table, 3, FALSE)</span> 返回第 3 列 bonus 并要求精确匹配。</p>
+  <p style="font-size:12.5px;color:var(--muted)">注：转写中金额被识别成 "20,500 / 5000 / 7000 500"、"70,500" 等含混形式，此处按「2 是 1 的两倍」这一明确表述整理为 2500 / 5000 / 7500；复习时以课程工作簿中的实际数值为准。同理，区间示例里 "4000 platinum" 应理解为「不超过 40500 的最大阈值」那一档，重点在机制而非数字本身。</p>
+
+  <h3>方案一：嵌套 IF（N 个结果 → 最多 N−1 个 IF）</h3>
+  <p>不能问「你的 pay grade 是几」，只能一层层问「是 1 吗？」「是 2 吗？」；最后一个类型不用再问，因为排除法已确定。讲师用 MBTI 16 型举例：最笨的写法要 15 层 IF。</p>
+  <div class="formula"><span class="fn">IF</span>(Grade=<span class="num">1</span>, <span class="num">$Y$6</span>, <span class="fn">IF</span>(Grade=<span class="num">2</span>, <span class="num">$Y$7</span>, <span class="num">$Y$8</span>))   <span class="cm">// $Y$6..$Y$8 用 F4 冻结</span></div>
+  <figure><div class="figbox" id="fig-nested"></div><div class="figcap">图 7｜代码绘制：两层 IF 分出三种奖金；红色虚线是讲师埋的「惊喜」——pay grade 4 会被误判为 3</div></figure>
+  <div class="warn"><b>那颗雷：</b>用筛选项检查 Pay Grade 才发现还有 <b>4</b>。嵌套 IF 只问了两次，「不是 1、不是 2」就默认 3，于是 grade 4 也拿到 7500，不报错。做嵌套 IF 前必须确认到底有几种可能取值，或显式检测异常值。</div>
+
+  <h3>方案二：SWITCH（枚举，结构更干净）</h3>
+  <div class="formula"><span class="fn">SWITCH</span>(Grade, <span class="num">1</span>, <span class="num">$Y$6</span>, <span class="num">2</span>, <span class="num">$Y$7</span>, <span class="num">3</span>, <span class="num">$Y$8</span>)</div>
+  <p>把「值 → 结果」逐对列出来，直接问「你是 1 / 2 / 3 吗」，逻辑与 IF 的「是否题」不同。因为没写 4，grade 4 会报错（不会静默误判）。讲师说它和 lookup 很像 —— <b>lookup 就是把这个映射表搬到单元格区域里</b>。</p>
+  <div class="tip"><b>三种思路对比：</b>嵌套 IF（公式长、易漏异常值）→ SWITCH（显式枚举、结构清晰）→ Lookup 函数（映射放进表，现实中最好用，也是 Lecture 4 的主题）。</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="sec-num">04</span>查找的两大类型：精确匹配 / 区间匹配</h2>
+  <p class="lead">用任何查找函数之前，都要先在公式里明确选哪一类 —— 这是本节课反复强调的分水岭。</p>
+  <figure><div class="figbox" id="fig-lookup-types"></div><div class="figcap">图 8｜代码绘制：电话簿式精确匹配 vs 分数→等级式区间（近似）匹配</div></figure>
+  <div class="grid2">
+    <div class="card"><b><span class="tag t-blue">Exact Match 精确匹配</span></b><p>查找值必须与表中值<b>完全一样</b>。经典例子：电话簿（姓名 → 号码）、产品码 16743 → 其他列信息。名字多一个字母（Jadel Sherry vs Jadele…）就找不到；产品码 14666 不在表里就报错。</p></div>
+    <div class="card"><b><span class="tag t-orange">Interval / Approximate 区间匹配</span></b><p>把连续数值按<b>所属区间</b>转换，如 55 分既不等于 50 也不等于 60，却应落在 50~60 这一档得到 C。第一列是各档的<b>最小分数（阈值）</b>。</p></div>
+  </div>
+  <div class="note"><b>为什么不用筛选/搜索？</b>只查一个产品，用 Filter / Sort / Find 都行；但现实中表可能有上百万行、上千列，且要为一长串名字/产品码批量查 —— 公式可复制粘贴自动完成，人工一个个找不现实，也不符合「理想表：每列一个变量、每行一条观测」的批量处理思路。</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="sec-num">05</span>VLOOKUP 与 IFERROR</h2>
+  <p class="lead">V = Vertical（垂直）。多数字查表是标准竖表：每列一个变量、每行一条观测，所以在<b>第一列沿竖直方向</b>找 lookup 值。</p>
+  <div class="formula"><span class="fn">VLOOKUP</span>( <span class="cm">lookup_value</span>, <span class="cm">table_array</span>, <span class="cm">col_index_num</span>, <span class="cm">range_lookup</span> )</div>
+  <figure><div class="figbox" id="fig-vtable"></div><div class="figcap">图 9｜代码绘制：四参数与表结构的对应；首列必须是 lookup 列，16743 命中第 3 行</div></figure>
+  <table>
+    <tr><th>参数</th><th>课堂取值</th><th>要点</th></tr>
+    <tr><td>lookup_value</td><td><span class="inlinecode">16743</span> / 朋友姓名</td><td>只有值、不知道在第几行，才需要 lookup（若已知行号就直接去读了）</td></tr>
+    <tr><td>table_array</td><td>整张表，<span class="inlinecode">$A$2:$D$6</span></td><td>要复制公式就用 <b>F4 / $</b> 冻结；务必让 lookup 值所在列成为选中区域的<b>第一列</b></td></tr>
+    <tr><td>col_index_num</td><td><span class="inlinecode">2</span> 号码 / <span class="inlinecode">3</span> 售价 / <span class="inlinecode">4</span> 描述</td><td>从 table_array 第一列起数第几列；描述 = 4，得到 <b>Morning Delight</b></td></tr>
+    <tr><td>range_lookup</td><td><span class="inlinecode">FALSE</span> 或 <span class="inlinecode">0</span></td><td>精确匹配。<b>不能留空</b>：留空 / TRUE / 1 = 近似匹配；精确匹配时无需排序，区间匹配才必须升序</td></tr>
+  </table>
+  <div class="warn"><b>重复命中只取第一条：</b>电话簿里有两个 Tressa Larry，VLOOKUP 从上往下找，只返回靠上的那个号码；想拿下面那个，得先排序，或者换 XLOOKUP。</div>
+
+  <h3>IFERROR：把错误换成给人看的提示</h3>
+  <p>若工作簿要交给同事/其他使用者，直接显示 <span class="inlinecode">#N/A</span> 不友好；且 VLOOKUP 报错往往不是公式写错，而是查找表里没有这条数据。</p>
+  <div class="formula"><span class="fn">IFERROR</span>( <span class="fn">VLOOKUP</span>(name, <span class="cm">$table</span>, <span class="num">2</span>, <span class="num">0</span>), <span class="str">"name not found"</span> )</div>
+  <figure><div class="figbox" id="fig-iferror"></div><div class="figcap">图 10｜代码绘制：先尝试显示第一参数；有错才显示第二参数 value_if_error（自定义文本要加引号）</div></figure>
+  <table>
+    <tr><th>错误</th><th>课堂含义</th></tr>
+    <tr><td><code>#N/A</code></td><td>查找时最常见：无匹配值 / Not Available</td></tr>
+    <tr><td><code>#REF!</code></td><td>选区不对、引用无效</td></tr>
+    <tr><td><code>#VALUE!</code></td><td>数据类型用错，例如把两个文本单元格当数字求和</td></tr>
+    <tr><td><code>#NAME?</code></td><td>函数名拼错（如 vlokup），或文本没加引号被当成名称</td></tr>
+    <tr><td>其他数学类错误</td><td>除以 0、无效数值计算等，后续练习可能遇到</td></tr>
+  </table>
+  <p style="font-size:13.5px;color:var(--muted)">小技巧：在公式栏输入函数名出现提示时按 <b>Tab</b> 自动补全；也可用 Insert Function 对话框学新函数（工作簿第 2 张表附旧版界面截图）。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="sec-num">06</span>区间匹配机制（考试与作业最易错）</h2>
+  <p class="lead">两条铁律：<b>① 查找值升序遍历；② 找「小于或等于输入值的最大阈值」，不是找最近的那个，也不四舍五入。</b></p>
+  <div class="formula"><span class="fn">VLOOKUP</span>(score, <span class="cm">$lookup_table</span>, <span class="num">2</span>, <span class="num">TRUE</span>)   <span class="cm">// TRUE / 1 / 留空 = 近似匹配</span></div>
+  <div class="controls">
+    <label>拖动分数：<input type="range" id="score-range" min="-10" max="110" value="67"></label>
+    <input type="number" id="score-num" value="67">
+    <label class="switch"><input type="checkbox" id="sentinel"> 加载加宽区间（-100 / 101 哨兵行）</label>
+    <span id="score-result" style="font-weight:800;color:var(--blue)"></span>
+  </div>
+  <figure><div class="figbox" id="fig-axis"></div><div class="figcap">图 11｜可交互代码绘制：输入值落在哪个阈值区间，就返回该阈值对应的等级</div></figure>
+  <div class="grid2">
+    <div class="card"><b>课堂手算对照</b><p><b>29</b> → 阈值 0 → F（不是"更接近 30"就进 30 档）<br><b>50</b> → 恰好等于阈值 → C<br><b>55 / 67</b> → 50 / 60 → C / B 档<br><b>85 / 100 / 105</b> → 84 → A<br><b>−5</b> → 没有任何阈值 ≤ −5 → 报错</p></div>
+    <div class="card"><b>加宽区间的工程做法</b><p>为避免 −5、105 这类异常输入，在表里补 <b>−100 → ???? </b> 和 <b>101 → ????</b> 两行。于是 −5 落到 −100、105 落到 101，都显示问号；但 −105 或 100.5 又会回到原问题。讲师结论：<b>查找表要尽量覆盖更宽的区间</b>。</p></div>
+  </div>
+  <div class="tip"><b>为什么一定要升序？</b>因为算法在排好序的阈值里找「不超过输入值的最大那个」。精确匹配时讲师明确说过：这一步不需要排序。</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="sec-num">07</span>HLOOKUP：把表转过来</h2>
+  <p class="lead">H = Horizontal。当每行是变量、每列是观测（横表）时使用，语义与 VLOOKUP 完全一样，只是「列变行」。</p>
+  <div class="formula"><span class="fn">HLOOKUP</span>( <span class="num">16743</span>, <span class="cm">horizontal_table</span>, <span class="num">4</span>, <span class="num">FALSE</span> )  <span class="cm">// 第 4 行 = Description → Morning Delight</span></div>
+  <figure><div class="figbox" id="fig-hlookup"></div><div class="figcap">图 12｜代码绘制：竖表转置成横表后，col_index_num 换成 row_index_num，首行必须是 lookup 行</div></figure>
+  <p>现实中横表很少见，讲师建议直接把表翻转成竖表再用 VLOOKUP；但理想数据形态仍是「每列一变量、每行一观测」。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="sec-num">08</span>XLOOKUP 详解：本课主角</h2>
+  <p class="lead">新函数、更灵活，讲师「强烈推荐」；作业和期末考试中使用完全没问题。核心变化：<b>查找区域与返回区域分开选</b>。</p>
+
+  <h3>它解决 VLOOKUP 的三个痛点</h3>
+  <figure><div class="figbox" id="fig-vs-x"></div><div class="figcap">图 13｜代码绘制：VLOOKUP 选整表 + 列号 vs XLOOKUP 选两个独立区域；右侧列出三点改进</div></figure>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><b>① 首列限制</b><p>VLOOKUP 要求 lookup 列在选区第一列，换一下表结构（如把 points 挪到中间）就失效；XLOOKUP 各选各的列，无所谓位置。</p></div>
+    <div class="card"><b>② 错误信息</b><p>VLOOKUP 要外挂 IFERROR 才能自定义提示；XLOOKUP 第 4 参数直接写 <span class="inlinecode">"name not found"</span>。</p></div>
+    <div class="card"><b>③ 搜索方向</b><p>VLOOKUP 只会从上往下，重复值取第一个；XLOOKUP 的 search_mode 可改成从下往上，或近似查找时用二分搜索。</p></div>
+  </div>
+
+  <h3>六个参数：前 3 必填，后 3 可选</h3>
+  <div class="formula"><span class="fn">XLOOKUP</span>( <span class="cm">lookup_value</span>, <span class="cm">lookup_array</span>, <span class="cm">return_array</span>, [<span class="str">if_not_found</span>], [<span class="num">match_mode</span>], [<span class="num">search_mode</span>] )</div>
+  <figure><div class="figbox" id="fig-xparams"></div><div class="figcap">图 14｜代码绘制：参数结构与 match_mode / search_mode 常用取值（蓝色必填、橙色可选）</div></figure>
+  <table>
+    <tr><th>可选参数</th><th>取值</th><th>含义 / 课堂用例</th></tr>
+    <tr><td>if_not_found</td><td><span class="inlinecode">"name not found"</span></td><td>找不到时直接显示自定义消息，不必再套 IFERROR；不填就仍显示错误</td></tr>
+    <tr><td>match_mode</td><td><span class="inlinecode">0</span> 默认 / <span class="inlinecode">-1</span></td><td><b>0 = 精确匹配</b>（默认，不用纠结）；<b>−1 = 精确或下一个较小项</b>，即区间查找。40500 命中「下一个较小项」那一档 → <b>Aaa Platinum and D</b></td></tr>
+    <tr><td>search_mode</td><td><span class="inlinecode">1</span> 默认 / <span class="inlinecode">-1</span></td><td><b>1 = first to last</b>（从上到下）；<b>−1 = last to first</b>（从下到上）。近似查找还可用二分搜索，课堂不展开</td></tr>
+  </table>
+
+  <h3>两个完整例子</h3>
+  <p><b>例 1｜区间查等级/Level</b>（Points 表，首列升序）：40500 应落在 4000 那档，返回 Level 列与 Grade 列。</p>
+  <div class="formula"><span class="fn">XLOOKUP</span>(<span class="num">40500</span>, points_array, level_array, <span class="str">"not found"</span>, <span class="num">-1</span>, <span class="num">1</span>)
+<span class="fn">XLOOKUP</span>(<span class="num">40500</span>, points_array, grade_array, , <span class="num">-1</span>)   <span class="cm">// 不需要提示就打逗号留空</span></div>
+  <p><b>例 2｜电话簿精确匹配 + 反向搜索</b>：把两个 Tressa Larry 中<b>下面</b>那条号码取出来。</p>
+  <div class="formula"><span class="fn">XLOOKUP</span>(name, <span class="cm">$name_column</span>, <span class="cm">$phone_column</span>, <span class="str">"name not found"</span>, <span class="num">0</span>, <span class="num">-1</span>)</div>
+  <figure><div class="figbox" id="fig-search-order"></div><div class="figcap">图 15｜代码绘制：同一 lookup 值有两个匹配，search_mode 决定返回哪一个号码</div></figure>
+  <div class="tip"><b>讲师原话总结：</b>XLOOKUP 是「optional（可选学）但更先进、更好用、更灵活的版本」，解决了首列限制、搜索顺序、以及自定义错误信息三件事；即便大家还在大量使用 VLOOKUP，也建议都学会它。</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="sec-num">09</span>易错清单与一页速查</h2>
+  <div class="grid2">
+    <div class="card"><b><span class="tag t-red">高频踩坑</span></b>
+      <ul>
+        <li>文本条件忘加引号 → <code>#NAME?</code></li>
+        <li>精确匹配把第 4 参数留空 → 悄悄变成近似匹配</li>
+        <li>区间匹配没升序排序 → 结果不可信</li>
+        <li>把「最大不超过的阈值」误当成「最近的阈值」或四舍五入</li>
+        <li>VLOOKUP 的 lookup 列不在选区首列 → 直接失效</li>
+        <li>复制公式没用 F4 / $ 冻结选区 → 引用跑偏</li>
+        <li>嵌套 IF 没查清取值种类 → pay grade 4 被当成 3</li>
+        <li>多层括号不配对；外部单元格引用未冻结</li>
+        <li>录播打不开 → 需登录 CTU SSO 账号</li>
+      </ul>
+    </div>
+    <div class="card"><b><span class="tag t-green">一句话选型</span></b>
+      <ul>
+        <li>多个 TRUE/FALSE 压成一个 → <b>AND / OR</b></li>
+        <li>根据 TRUE/FALSE 做不同的事 → <b>IF</b></li>
+        <li>2 个以上结果且要显式枚举 → <b>SWITCH</b> 或查表</li>
+        <li>竖表、首列是查找列 → <b>VLOOKUP</b></li>
+        <li>横表 → <b>HLOOKUP</b>（或先转置）</li>
+        <li>要自定义报错 / 反向搜索 / 列位置任意 → <b>XLOOKUP</b></li>
+        <li>公式可能报错且要给他人看 → <b>IFERROR</b>（XLOOKUP 可用第 4 参数替代）</li>
+      </ul>
+    </div>
+  </div>
+  <table style="margin-top:18px">
+    <tr><th>函数</th><th>输入 → 输出</th><th>关键参数 / 默认值</th></tr>
+    <tr><td><code>AND / OR / NOT</code></td><td>逻辑值 → 单个逻辑值</td><td>多个 logical test，逗号分隔或选区域；顺序无关</td></tr>
+    <tr><td><code>IF / IFERROR</code></td><td>逻辑值（或值）→ 动作 / 结果</td><td>IFERROR(value, value_if_error)</td></tr>
+    <tr><td><code>VLOOKUP</code></td><td>值 → 同一行其他列的值</td><td>col_index_num；range_lookup 留空 = TRUE（近似）</td></tr>
+    <tr><td><code>HLOOKUP</code></td><td>值 → 同一列其他行的值</td><td>row_index_num；首行须为 lookup 行</td></tr>
+    <tr><td><code>XLOOKUP</code></td><td>值 → 对应 return_array 的值</td><td>match_mode 默认 0 精确；search_mode 默认 1 正向</td></tr>
+    <tr><td><code>SWITCH</code></td><td>表达式 → 首个匹配对应的结果</td><td>成对枚举 value, result</td></tr>
+  </table>
+  <div class="note"><b>下周预告：</b>周四无面授，讲师约在周三后发布一次录播，内容为 <b>Pivot Tables（数据透视表）</b> —— 「相对容易操作」，建议看录播，有问题邮件提问；两周后再见面。期末考前有 1–2 周复习期，届时放出全部录播。</div>
+  <p class="footer">本页依据课堂录音转写整理 · 所有示意图由页面内嵌 SVG 代码绘制 · 公式中的列/单元格名为结构示意，实际以课程工作簿为准</p>
+</section>
+</main>
+</div>
+
+<script>
+/* ===== 通用 SVG 绘制工具（全部图形由代码生成） ===== */
+const C={blue:'#2563eb',blueL:'#dbeafe',cyan:'#0891b2',cyanL:'#cffafe',orange:'#ea580c',orangeL:'#ffedd5',
+ green:'#059669',greenL:'#d1fae5',red:'#dc2626',redL:'#fee2e2',ink:'#0f172a',muted:'#64748b',line:'#cbd5e1',soft:'#f1f5f9'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function svg(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img">'+inner+'</svg>'}
+function R(x,y,w,h,fill,stroke,r,extra){
+  return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r===undefined?8:r)+'" fill="'+(fill||'#fff')+'" stroke="'+(stroke||C.line)+'" stroke-width="'+(stroke?1.6:1)+'" '+(extra||'')+'/>';
+}
+function T(x,y,s,size,fill,anchor,weight,extra){
+  return '<text x="'+x+'" y="'+y+'" font-size="'+(size||14)+'" fill="'+(fill||C.ink)+'" text-anchor="'+(anchor||'start')+'" font-weight="'+(weight||400)+'" '+(extra||'')+'>'+esc(s)+'</text>';
+}
+function L(x1,y1,x2,y2,stroke,dash,w){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(stroke||C.line)+'" stroke-width="'+(w||1.8)+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+}
+function arrow(x1,y1,x2,y2,color,dash){
+  const c=color||C.blue;
+  const mid=c===C.green?'ahg':(c===C.orange?'aho':(c===C.cyan?'ahc':(c===C.red?'ahr':'ah')));
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="2" '+(dash?'stroke-dasharray="'+dash+'"':'')+' marker-end="url(#'+mid+')"/>';
+}
+function DEFS(){return '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+C.blue+'"/></marker>'+
+ '<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+C.green+'"/></marker>'+
+ '<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+C.orange+'"/></marker>'+
+ '<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+C.cyan+'"/></marker>'+
+ '<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+C.red+'"/></marker></defs>'}
+function put(id,content){var e=document.getElementById(id);if(e)e.innerHTML=content}
+
+/* 图1 路线时间线 */
+(function(){
+  const nodes=[['Lecture 3','IF · AND · OR · NOT',C.blue],['收尾','嵌套 IF / SWITCH',C.cyan],['Lecture 4','精确 & 区间匹配','#7c3aed'],['核心','V / H / XLOOKUP',C.orange],['下周','Pivot Tables 录播',C.green]];
+  let s=DEFS(),x=95,gap=190,y=88;
+  s+=L(60,y,900,y,C.line,'6 6',2);
+  nodes.forEach((n,i)=>{
+    s+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+n[2]+'" opacity=".12"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="'+n[2]+'"/>';
+    s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff"/>';
+    s+=T(x,y-36,n[0],13,n[2],'middle',800);
+    s+=T(x,y+42,n[1],12.5,C.ink,'middle',700);
+    s+=T(x,y+60,i===4?'约两周后':'',11,C.muted,'middle');
+    if(i<nodes.length-1) s+='<line x1="'+(x+18)+'" y1="'+y+'" x2="'+(x+gap-18)+'" y2="'+y+'" stroke="'+n[2]+'" stroke-width="2" marker-end="url(#ah)"/>';
+    x+=gap;
+  });
+  s+=T(480,20,'先讲难的部分，再讲容易操作的数据透视表',13,C.muted,'middle',600);
+  put('fig-roadmap',svg(960,180,s));
+})();
+
+/* 图2 IF 流程 */
+(function(){
+  let s=DEFS();
+  s+=R(280,14,200,52,C.blueL,C.blue,10);
+  s+=T(380,34,'logical_test',15,C.blue,'middle',800)+T(380,53,'只能返回 TRUE / FALSE',11.5,C.muted,'middle');
+  s+=L(380,66,380,96,C.line);
+  s+='<path d="M380 96 L455 130 L380 164 L305 130 Z" fill="#fff" stroke="'+C.blue+'" stroke-width="1.8"/>';
+  s+=T(380,136,'TRUE ?',14,C.ink,'middle',800);
+  s+=L(305,130,170,130,C.blue); s+=T(238,120,'TRUE',12,C.green,'middle',800);
+  s+=L(455,130,590,130,C.blue); s+=T(522,120,'FALSE',12,C.red,'middle',800);
+  s+=arrow(170,130,170,186,C.green); s+=arrow(590,130,590,186,C.blue);
+  s+=R(60,190,220,58,C.greenL,C.green,10); s+=T(170,214,'value_if_true',14,C.green,'middle',800)+T(170,234,'做一件事（动作 / 结果）',11.5,C.muted,'middle');
+  s+=R(480,190,220,58,C.blueL,C.blue,10); s+=T(590,214,'value_if_false',14,C.blue,'middle',800)+T(590,234,'做另一件事（动作 / 结果）',11.5,C.muted,'middle');
+  s+=L(170,248,170,276,C.line);s+=L(590,248,590,276,C.line);s+=L(170,276,590,276,C.line);s+=arrow(380,276,380,296,C.blue);
+  s+=R(280,300,200,40,C.soft,C.line,10);s+=T(380,325,'返回一个结果，不是 TRUE/FALSE',12,C.ink,'middle',700);
+  put('fig-if-flow',svg(760,352,s));
+})();
+
+/* 图3 真值表 */
+(function(){
+  const cols=[90,250,410,570],ws=[160,160,160,160];
+  let s=DEFS()+T(380,26,'Test A 与 Test B：2 × 2 = 4 种情形',15,C.ink,'middle',800);
+  const heads=['Test A','Test B','AND（全真才真）','OR（一真即真）'];
+  heads.forEach((h,i)=>{s+=R(cols[i],44,ws[i],42,i>=2?(i===2?C.blueL:C.greenL):C.soft,C.line,8);s+=T(cols[i]+ws[i]/2,70,h,13,i>=2?(i===2?C.blue:C.green):C.ink,'middle',800)});
+  const rows=[['TRUE','TRUE','TRUE','TRUE'],['TRUE','FALSE','FALSE','TRUE'],['FALSE','TRUE','FALSE','TRUE'],['FALSE','FALSE','FALSE','FALSE']];
+  rows.forEach((r,ri)=>{
+    const y=90+ri*52;
+    r.forEach((v,ci)=>{
+      let f='#fff',fg=C.ink;
+      if(ci>=2){f=v==='TRUE'?(ci===2?C.greenL:C.greenL):C.redL;fg=v==='TRUE'?C.green:C.red}
+      else if(ci<2){f=v==='TRUE'?'#f0fdf4':'#fef2f2';fg=v==='TRUE'?C.green:C.red}
+      s+=R(cols[ci],y,ws[ci],48,f,C.line,7);
+      s+=T(cols[ci]+ws[ci]/2,y+30,v,14,fg,'middle',800);
+    });
+  });
+  s+=R(410,142,320,96,'none',C.orange,8,'stroke-dasharray="6 4"');
+  s+=T(380,320,'绿色 = TRUE（1）　红色 = FALSE（0）　｜　虚线框中的中间两行是 AND 与 OR 唯一分叉处',12.5,C.muted,'middle');
+  put('fig-truth',svg(760,340,s));
+})();
+
+/* 图4 交互：5 个逻辑值 */
+let five=[true,true,true,true,true];
+function renderFive(){
+  let s=DEFS(),startX=120,gap=115,y=64;
+  s+=T(380,26,'5 位组员的 pass(TRUE) / fail(FALSE)',14,C.ink,'middle',800);
+  five.forEach((v,i)=>{
+    const x=startX+i*gap;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="27" fill="'+(v?C.greenL:C.redL)+'" stroke="'+(v?C.green:C.red)+'" stroke-width="2" style="cursor:pointer" data-five="'+i+'"/>';
+    s+=T(x,y+6,v?'T':'F',18,v?C.green:C.red,'middle',800);
+    s+=T(x,y+48,'组员 '+(i+1),11.5,C.muted,'middle');
+  });
+  const andR=five.every(Boolean),orR=five.some(Boolean);
+  s+=R(60,148,300,56,andR?C.greenL:C.redL,andR?C.green:C.red,10);
+  s+=T(210,172,'AND  →  '+(andR?'TRUE / 全组 PASS':'FALSE / 全组 FAIL'),14,andR?C.green:C.red,'middle',800);
+  s+=T(210,192,'只要出现 1 个 FALSE 就翻车',11,C.muted,'middle');
+  s+=R(400,148,300,56,orR?C.greenL:C.redL,orR?C.green:C.red,10);
+  s+=T(550,172,'OR  →  '+(orR?'TRUE / 全组 PASS':'FALSE / 全组 FAIL'),14,orR?C.green:C.red,'middle',800);
+  s+=T(550,192,'只要有 1 个 TRUE 就成立',11,C.muted,'middle');
+  s+=T(380,232,'AND / OR 不看「多数」，只看极端情形；TRUE ≡ 1，FALSE ≡ 0',12,C.muted,'middle');
+  put('fig-five',svg(760,248,s));
+  document.querySelectorAll('[data-five]').forEach(el=>el.addEventListener('click',()=>{
+    const i=+el.getAttribute('data-five');five[i]=!five[i];renderFive();
+  }));
+  const n=five.filter(Boolean).length;
+  const sum=document.getElementById('five-sum');
+  if(sum)sum.textContent='当前：'+n+' 个 TRUE / '+(5-n)+' 个 FALSE';
+}
+renderFive();
+document.getElementById('five-reset').addEventListener('click',()=>{five=[true,true,true,true,true];renderFive()});
+
+/* 图5 输入输出类型 */
+(function(){
+  let s=DEFS();
+  s+=R(40,40,290,120,C.blueL,C.blue,12);s+=T(185,68,'AND / OR / NOT',16,C.blue,'middle',800);
+  s+=T(185,96,'TRUE/FALSE 进  →  TRUE/FALSE 出',13,C.ink,'middle',700);
+  s+=T(185,124,'把多个逻辑值压缩成一个',12,C.muted,'middle');
+  s+=R(430,40,290,120,C.greenL,C.green,12);s+=T(575,68,'IF / IFERROR',16,C.green,'middle',800);
+  s+=T(575,96,'TRUE/FALSE 进  →  动作 / 结果 出',13,C.ink,'middle',700);
+  s+=T(575,124,'决定「做什么」',12,C.muted,'middle');
+  s+=arrow(330,100,430,100,C.orange);
+  s+=T(380,88,'可嵌套',12,C.orange,'middle',800);
+  s+=R(210,190,340,52,C.orangeL,C.orange,10);
+  s+=T(380,222,'IF 的第 1 参数 = AND / OR 的输出（复合逻辑测试）',12.5,C.orange,'middle',800);
+  s+=L(185,160,185,178,C.line);s+=L(575,160,575,178,C.line);s+=L(185,178,575,178,C.line);s+=arrow(380,178,380,188,C.orange);
+  put('fig-io',svg(760,254,s));
+})();
+
+/* 图6 复合条件结构 */
+(function(){
+  let s=DEFS();
+  function block(y,title,fn,cond,yes,no,color,colorL){
+    let t='';
+    t+=R(30,y,830,104,'#fff',C.line,12);
+    t+=R(44,y+12,120,80,colorL,color,9);t+=T(104,y+46,title,14,color,'middle',800);t+=T(104,y+66,'两个结果',11,C.muted,'middle');
+    t+=R(180,y+18,330,68,C.soft,C.line,9);
+    t+=T(195,y+40,fn+' (',14,color,'start',800)+T(268,y+40,cond,12.5,C.ink,'start',600);
+    t+=T(195,y+64,'两个逻辑测试，顺序无关',11,C.muted,'start');
+    t+=arrow(516,y+52,560,y+52,color);
+    t+=R(566,y+16,130,34,C.greenL,C.green,8);t+=T(631,y+38,'TRUE → '+yes,12,C.green,'middle',800);
+    t+=R(566,y+58,130,34,C.redL,C.red,8);t+=T(631,y+80,'FALSE → '+no,12,C.red,'middle',800);
+    t+=R(710,y+18,136,68,C.blueL,C.blue,9);t+=T(778,y+42,'IF 负责动作',12.5,C.blue,'middle',800);t+=T(778,y+64,'AND/OR 负责判断',11,C.muted,'middle');
+    return t;
+  }
+  s+=T(440,24,'IF 的 logical_test 升级为「复合测试」',14,C.ink,'middle',800);
+  s+=block(40,'401(k)','AND','Job="Ft" 且 Years ≥ 1','3% × Salary','0',C.blue,C.blueL);
+  s+=block(160,'加薪','OR','Job="Ft" 或 Location="Home"','4% × Salary','2.5% × Salary',C.orange,C.orangeL);
+  s+=T(440,290,'文本条件加 " "，数字不加；外部引用用 F4 / $ 冻结；括号层层配对',12,C.muted,'middle');
+  put('fig-composite',svg(880,306,s));
+})();
+
+/* 图7 嵌套 IF */
+(function(){
+  let s=DEFS();
+  s+=R(30,30,180,50,C.blueL,C.blue,10);s+=T(120,60,'Pay Grade = 1 ?',13.5,C.blue,'middle',800);
+  s+=arrow(210,55,270,55,C.green);s+=T(240,44,'YES',11,C.green,'middle',800);
+  s+=R(274,30,150,50,C.greenL,C.green,10);s+=T(349,60,'奖金 2500',14,C.green,'middle',800);
+  s+=L(120,80,120,120,C.blue);s+=T(140,104,'NO',11,C.red,'start',800);s+=arrow(120,120,120,140,C.blue);
+  s+=R(30,144,180,50,C.cyanL,C.cyan,10);s+=T(120,174,'Pay Grade = 2 ?',13.5,C.cyan,'middle',800);
+  s+=arrow(210,169,270,169,C.green);s+=T(240,158,'YES',11,C.green,'middle',800);
+  s+=R(274,144,150,50,C.greenL,C.green,10);s+=T(349,174,'奖金 5000',14,C.green,'middle',800);
+  s+=L(120,194,120,228,C.cyan);s+=T(140,214,'NO',11,C.red,'start',800);s+=arrow(120,228,120,244,C.orange);
+  s+=R(30,248,220,58,C.orangeL,C.orange,10);s+=T(140,272,'剩余项一律当作 3',13,C.orange,'middle',800);s+=T(140,292,'奖金 7500（最后一个类型不必再问）',11,C.muted,'middle');
+  s+=R(470,110,390,150,'#fff',C.red,12,'stroke-dasharray="7 5"');
+  s+=T(665,140,'讲师埋的「惊喜」：Pay Grade = 4',15,C.red,'middle',800);
+  s+=T(665,168,'不是 1、不是 2 → 被默认归入 3',13,C.ink,'middle',600);
+  s+=T(665,194,'于是 4 也静默拿到 7500，不报错',13,C.ink,'middle',600);
+  s+=T(665,224,'N 种结果 → 最多 N−1 个 IF（MBTI 16 型 → 15 层）',12,C.muted,'middle');
+  s+=L(250,277,470,190,C.red,'6 5',2);
+  s+=T(440,338,'先确认有几种可能取值，或显式检测异常值',12.5,C.muted,'middle');
+  put('fig-nested',svg(880,356,s));
+})();
+
+/* 图8 两种匹配 */
+(function(){
+  let s=DEFS();
+  s+=R(20,20,420,250,C.blueL,C.blue,14);s+=T(230,50,'精确匹配 · 电话簿 / 产品码',15,C.blue,'middle',800);
+  const names=[['Jadel','111-001'],['Tressa Larry','222-002'],['Tressa Larry','333-003']];
+  names.forEach((n,i)=>{const y=76+i*42;s+=R(46,y,200,36,'#fff',C.line,7);s+=T(58,y+24,n[0],12.5,C.ink,'start',600);
+    s+=R(250,y,150,36,i===1?C.greenL:'#fff',i===1?C.green:C.line,7);s+=T(325,y+24,n[1],12.5,i===1?C.green:C.ink,'middle',700)});
+  s+=R(46,206,354,48,'#fff',C.blue,8);s+=T(60,226,'查找值 "Tressa Larry" → 完全一样才命中',12,C.ink,'start',700);
+  s+=T(60,244,'Jadel Sherry 多一个字母 → 不匹配 #N/A；重复值取靠上的',11,C.muted,'start');
+  s+=R(460,20,420,250,C.orangeL,C.orange,14);s+=T(670,50,'区间匹配 · 分数 → 等级',15,C.orange,'middle',800);
+  const bands=[[0,30,'F'],[30,50,'D'],[50,60,'C'],[60,84,'B'],[84,101,'A']];
+  bands.forEach((b,i)=>{const x=486+i*76;s+=R(x,76,72,52,i===2?C.greenL:'#fff',i===2?C.green:C.line,6);
+    s+=T(x+36,98,b[0]+'–'+b[1],11,C.ink,'middle',600);s+=T(x+36,118,b[2],15,i===2?C.green:C.orange,'middle',800)});
+  s+=R(486,150,380,40,'#fff',C.orange,8);s+=T(676,175,'55 不等于任何阈值 → 落在 50–60 档 → C',12.5,C.ink,'middle',700);
+  s+=R(486,204,380,48,'#fff',C.orange,8);s+=T(676,224,'机制：找「≤ 输入值的最大阈值」',12.5,C.orange,'middle',800);
+  s+=T(676,243,'不是最近邻、不是四舍五入；阈值列必须升序',11,C.muted,'middle');
+  s+=T(440,296,'用任何 lookup 函数前，先在公式里说明是精确还是区间',13,C.ink,'middle',700);
+  put('fig-lookup-types',svg(900,314,s));
+})();
+
+/* 图9 VLOOKUP 表结构 */
+(function(){
+  let s=DEFS();
+  const cx=[40,220,400,580],cw=[180,180,180,200],heads=['① Product Code','② Unit Cost','③ Selling Price','④ Description'];
+  s+=T(430,22,'VLOOKUP 的四个参数与表结构',14,C.ink,'middle',800);
+  heads.forEach((h,i)=>{s+=R(cx[i],40,cw[i],38,i===0?C.blueL:C.soft,i===0?C.blue:C.line,7);
+    s+=T(cx[i]+cw[i]/2,64,h,12.5,i===0?C.blue:C.ink,'middle',800);s+=T(cx[i]+cw[i]/2,94,'col '+ (i+1),11,C.muted,'middle')});
+  const rows=[['16002','1.20','2.50','Evening Calm'],['16551','0.90','1.99','Sunrise Blend'],['16743','1.45','3.20','Morning Delight'],['17008','2.10','4.40','Afternoon Tea']];
+  rows.forEach((r,ri)=>{const y=104+ri*42;
+    r.forEach((v,ci)=>{const hit=ri===2;s+=R(cx[ci],y,cw[ci],38,hit?(ci===0?C.blueL:C.greenL):'#fff',hit?(ci===3?C.green:C.line):C.line,6);
+      s+=T(cx[ci]+cw[ci]/2,y+24,v,12.5,hit?(ci===3?C.green:C.ink):C.ink,'middle',hit?800:500)});
+    s+=T(800,104+ri*42+24,'row '+(ri+1),11,C.muted,'middle');
+  });
+  s+=R(40,290,390,44,C.blueL,C.blue,9);s+=T(56,318,'lookup_value = 16743　→　命中第 3 行',12.5,C.blue,'start',800);
+  s+=R(446,290,414,44,C.greenL,C.green,9);s+=T(462,318,'col_index_num = 4　→　Morning Delight',12.5,C.green,'start',800);
+  s+=T(430,356,'table_array 要选整表并用 $ 冻结；range_lookup = FALSE / 0 表示精确匹配',12,C.muted,'middle');
+  s+=L(130,78,130,102,C.blue,'4 3',1.5);
+  put('fig-vtable',svg(880,372,s));
+})();
+
+/* 图10 IFERROR 流程 */
+(function(){
+  let s=DEFS();
+  s+=R(30,40,220,56,C.blueL,C.blue,10);s+=T(140,64,'VLOOKUP(...)',14,C.blue,'middle',800);s+=T(140,84,'第一参数 value',11.5,C.muted,'middle');
+  s+=arrow(250,68,306,68,C.blue);
+  s+='<path d="M390 30 L470 68 L390 106 L310 68 Z" fill="#fff" stroke="'+C.orange+'" stroke-width="1.8"/>';
+  s+=T(390,73,'有错误？',13,C.ink,'middle',800);
+  s+=L(470,68,540,68,C.line);s+=T(505,58,'NO',11,C.green,'middle',800);
+  s+=R(544,40,190,56,C.greenL,C.green,10);s+=T(639,64,'照常显示原值',13,C.green,'middle',800);s+=T(639,84,'（号码 / 描述）',11,C.muted,'middle');
+  s+=arrow(390,106,390,150,C.orange);s+=T(412,132,'YES',11,C.red,'start',800);
+  s+=R(280,154,220,58,C.orangeL,C.orange,10);s+=T(390,178,'显示 value_if_error',13,C.orange,'middle',800);s+=T(390,198,'"name not found"（文本要加引号）',11,C.muted,'middle');
+  s+=T(380,246,'报错常不是公式的错，而是查找表里没有这条数据；交给别人看的表更适合自定义提示',12,C.muted,'middle');
+  put('fig-iferror',svg(760,264,s));
+})();
+
+/* 图11 交互数轴 */
+const BASE=[[0,'F'],[30,'D'],[50,'C'],[60,'B'],[84,'A']];
+const EXT=[[-100,'????'],[0,'F'],[30,'D'],[50,'C'],[60,'B'],[84,'A'],[101,'????']];
+function drawAxis(){
+  const ext=document.getElementById('sentinel').checked;
+  const table=ext?EXT:BASE;
+  const v=parseFloat(document.getElementById('score-num').value)||0;
+  const range=document.getElementById('score-range');
+  const lo=-110,hi=120;
+  const X=t=>60+(t-lo)/(hi-lo)*790;
+  let s=DEFS();
+  s+=T(440,24,'区间匹配数轴：寻找「不超过输入值的最大阈值」',14,C.ink,'middle',800);
+  // 分段色带
+  const cols=['#fee2e2','#ffedd5','#d1fae5','#cffafe','#dbeafe','#ede9fe','#f1f5f9'];
+  table.forEach((b,i)=>{
+    const next=i+1<table.length?table[i+1][0]:hi;
+    const x1=X(b[0]),x2=Math.min(X(next),850);
+    s+=R(x1,64,Math.max(x2-x1,2),46,cols[i%cols.length],C.line,4);
+    if(x2-x1>34)s+=T((x1+x2)/2,92,b[1],13,i===0&&ext?C.red:C.ink,'middle',800);
+    s+=L(x1,58,x1,116,C.line);
+    s+=T(x1,132,b[0],11,C.muted,'middle',700);
+  });
+  s+=L(60,110,850,110,C.line,null,2);
+  s+=T(855,116,'分数',11,C.muted,'start');
+  // 输入标记
+  const mx=Math.max(62,Math.min(848,X(v)));
+  s+=L(mx,36,mx,116,C.blue,'3 3',2);
+  s+='<path d="M'+(mx-7)+' 30 L'+(mx+7)+' 30 L'+mx+' 44 Z" fill="'+C.blue+'"/>';
+  s+=T(Math.max(70,Math.min(790,mx)),26,'输入 '+v,12,C.blue,'middle',800);
+  // 结果
+  let hit=null;
+  for(const b of table){if(b[0]<=v)hit=b;else break}
+  const ans=hit?hit[1]:'错误（无阈值 ≤ 输入值）';
+  s+=R(60,158,790,54,hit?C.greenL:C.redL,hit?C.green:C.red,10);
+  s+=T(455,180,hit?('命中阈值 '+hit[0]+'  →  返回 '+ans):ans,15,hit?C.green:C.red,'middle',800);
+  s+=T(455,200,'不是找最近的阈值，也不做四舍五入；阈值列必须升序',11.5,C.muted,'middle');
+  s+=T(440,236,ext?'已加载 −100 / 101 哨兵行：−5→????、105→????，但 −105 仍越界':'原始表：−5 报错；105 / 100 → 84 → A',12,C.orange,'middle',700);
+  put('fig-axis',svg(900,250,s));
+  const out=document.getElementById('score-result');
+  if(out)out.textContent=hit?('结果：'+ans+'（阈值 '+hit[0]+'）'):'结果：报错 #N/A';
+  range.value=Math.max(-10,Math.min(110,v));
+}
+document.getElementById('score-range').addEventListener('input',e=>{document.getElementById('score-num').value=e.target.value;drawAxis()});
+document.getElementById('score-num').addEventListener('input',drawAxis);
+document.getElementById('sentinel').addEventListener('change',drawAxis);
+drawAxis();
+
+/* 图12 HLOOKUP 转置 */
+(function(){
+  let s=DEFS();
+  s+=T(150,24,'竖表（VLOOKUP）',13,C.blue,'middle',800);
+  const heads=['Code','Cost','Price','Description'];
+  heads.forEach((h,i)=>{s+=R(20,40+i*40,110,36,i===0?C.blueL:C.soft,i===0?C.blue:C.line,6);s+=T(75,63+i*40,h,12,i===0?C.blue:C.ink,'middle',700);
+    s+=R(134,40+i*40,150,36,'#fff',C.line,6);s+=T(209,63+i*40,['16743','1.45','3.20','Morning Delight'][i],12,C.ink,'middle',600)});
+  s+=arrow(310,120,410,120,C.orange);s+=T(360,106,'转置',12.5,C.orange,'middle',800);
+  s+=T(640,24,'横表（HLOOKUP）',13,C.orange,'middle',800);
+  heads.forEach((h,i)=>{s+=R(430+i*105,40,102,36,i===0?C.orangeL:C.soft,i===0?C.orange:C.line,6);s+=T(481+i*105,63,h,11.5,i===0?C.orange:C.ink,'middle',700)});
+  const vals=['16743','1.45','3.20','Morning Delight'];
+  vals.forEach((v,i)=>{s+=R(430+i*105,80,102,90,'#fff',i===3?C.green:C.line,6);
+    s+=T(481+i*105,130,v,11.5,i===3?C.green:C.ink,'middle',700)});
+  s+=T(430,196,'首行 = lookup 行（产品码）；row_index_num = 4 → 描述',11.5,C.muted,'start');
+  s+=R(20,220,780,42,C.blueL,C.blue,9);s+=T(410,246,'HLOOKUP 与 VLOOKUP 语义相同：所有「列」变成「行」，col_index_num → row_index_num',12.5,C.blue,'middle',700);
+  put('fig-hlookup',svg(820,272,s));
+})();
+
+/* 图13 VLOOKUP vs XLOOKUP */
+(function(){
+  let s=DEFS();
+  s+=R(20,20,410,190,'#fff',C.blue,13);s+=T(225,46,'VLOOKUP：选整表 + 列号',14,C.blue,'middle',800);
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    s+=R(48+c*90,64+r*30,86,26,c===0?C.blueL:'#fff',C.line,4);
+    if(r===0)s+=T(91+c*90,82,['Code','Cost','Price','Desc'][c],10.5,C.ink,'middle',700);
+  }
+  s+=T(225,196,'首列必须是 lookup 列，否则直接失效',11.5,C.red,'middle',700);
+  s+=R(470,20,410,190,'#fff',C.green,13);s+=T(675,46,'XLOOKUP：两块区域分开选',14,C.green,'middle',800);
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    const isL=c===1,isR=c===2;
+    s+=R(498+c*90,64+r*30,86,26,isL?C.orangeL:(isR?C.greenL:'#fff'),isL?C.orange:(isR?C.green:C.line),4);
+    if(r===0)s+=T(541+c*90,82,['Code','Points','Level','Grade'][c],10.5,C.ink,'middle',700);
+  }
+  s+=T(633,196,'lookup_array',11.5,C.orange,'middle',800);
+  s+=T(813,196,'return_array',11.5,C.green,'middle',800);
+  s+=T(450,116,'VS',13,C.muted,'middle',800);
+  const items=[['① 首列限制','各选各的列，位置任意'],['② #N/A 提示','第 4 参数直接自定义'],['③ 只能正序','search_mode 可反向']];
+  items.forEach((it,i)=>{s+=R(20+i*285,232,275,70,C.soft,C.line,10);
+    s+=T(36+i*285,256,'VLOOKUP '+it[0],12,C.red,'start',800);
+    s+=T(36+i*285,280,'XLOOKUP：'+it[1],12,C.green,'start',700)});
+  put('fig-vs-x',svg(900,316,s));
+})();
+
+/* 图14 XLOOKUP 参数 */
+(function(){
+  let s=DEFS();
+  const ps=[['lookup_value','40500 / name',true],['lookup_array','points / name 列',true],['return_array','level / phone 列',true],
+    ['if_not_found','"name not found"',false],['match_mode','0 精确 / -1 次小',false],['search_mode','1 正序 / -1 反序',false]];
+  s+=T(450,24,'前 3 个必填，后 3 个可选（与默认值不同时才需要写）',13.5,C.ink,'middle',800);
+  ps.forEach((p,i)=>{const x=20+i*148,w=140,col=p[2]?C.blue:C.orange,bg=p[2]?C.blueL:C.orangeL;
+    s+=R(x,44,w,90,bg,col,10);
+    s+=T(x+w/2,68,p[0],11.5,col,'middle',800);
+    s+=T(x+w/2,92,p[1],10.5,C.ink,'middle',600);
+    s+=T(x+w/2,120,p[2]?'必填':'可选',10.5,C.muted,'middle',700);
+    if(i<5)s+=L(x+w,89,x+148,89,col,'4 3',1.5);
+  });
+  s+=R(20,158,420,110,C.soft,C.line,10);
+  s+=T(38,184,'match_mode（匹配方式）',13,C.orange,'start',800);
+  s+=T(38,208,'0　精确匹配（默认）',12,C.ink,'start',600);
+  s+=T(38,232,'−1　精确匹配或下一个较小项 = 区间查找',12,C.ink,'start',600);
+  s+=T(38,254,'40500 → 命中「下一个较小项」档 → Aaa Platinum and D',11,C.muted,'start');
+  s+=R(460,158,420,110,C.soft,C.line,10);
+  s+=T(478,184,'search_mode（搜索方向）',13,C.orange,'start',800);
+  s+=T(478,208,'1　first to last（默认，从上往下）',12,C.ink,'start',600);
+  s+=T(478,232,'−1　last to first（从下往上，取第二个 Larry）',12,C.ink,'start',600);
+  s+=T(478,254,'近似查找还可用二分搜索，课堂不展开',11,C.muted,'start');
+  put('fig-xparams',svg(900,282,s));
+})();
+
+/* 图15 搜索方向 */
+(function(){
+  let s=DEFS();
+  s+=T(410,24,'同一个 "Tressa Larry" 有两个号码：search_mode 决定取哪一个',13.5,C.ink,'middle',800);
+  const rows=[['1','Tressa Larry','222-002'],['2','Tressa Larry','333-003']];
+  rows.forEach((r,i)=>{const y=54+i*60;
+    s+=R(60,y,60,44,C.soft,C.line,7);s+=T(90,y+28,'row '+r[0],11.5,C.muted,'middle',700);
+    s+=R(130,y,240,44,i===0?C.blueL:'#fff',i===0?C.blue:C.line,7);s+=T(250,y+28,r[1],13,C.ink,'middle',700);
+    s+=R(380,y,180,44,i===1?C.greenL:'#fff',i===1?C.green:C.line,7);s+=T(470,y+28,r[2],13,i===1?C.green:C.ink,'middle',800);
+  });
+  s+=L(590,76,590,134,C.blue,'4 3',1.5);
+  s+=R(600,64,200,36,C.blueL,C.blue,8);s+=T(700,87,'1 正序 → 222-002（上面）',11,C.blue,'middle',800);
+  s+=R(600,138,200,36,C.greenL,C.green,8);s+=T(700,161,'−1 反序 → 333-003（下面）',11,C.green,'middle',800);
+  s+=T(600,196,'search_mode 改变搜索方向，不必先排序',11,C.muted,'start');
+  s+=R(60,220,530,44,C.orangeL,C.orange,9);
+  s+=T(80,248,'XLOOKUP(name, $name_col, $phone_col, "name not found", 0, -1)',11.5,C.orange,'start',700);
+  s+=T(410,290,'VLOOKUP 若要达到同样效果，只能先把数据排序',12,C.muted,'middle');
+  put('fig-search-order',svg(820,306,s));
+})();
+
+/* ===== 页面交互：进度条 + 目录高亮 ===== */
+const links=[...document.querySelectorAll('.toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement;
+  const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+  let idx=0;
+  secs.forEach((s,i)=>{if(s && s.getBoundingClientRect().top<=140)idx=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===idx));
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

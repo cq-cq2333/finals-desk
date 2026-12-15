@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1 导论课 · 图文复习页</title>
+<style>
+:root{
+  --blue:#2563eb; --blue-l:#dbeafe; --blue-d:#1e40af;
+  --orange:#f59e0b; --orange-l:#fef3c7;
+  --green:#10b981; --green-l:#d1fae5;
+  --red:#ef4444; --red-l:#fee2e2;
+  --purple:#8b5cf6; --purple-l:#ede9fe;
+  --ink:#0f172a; --body:#334155; --muted:#64748b;
+  --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--body);
+  font-family:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.75; font-size:15px;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{color:var(--ink);line-height:1.35}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:.5px}
+h3{font-size:17px;margin:26px 0 10px}
+h4{font-size:15px;margin:0 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+code{background:#eef2f7;color:#0f172a;padding:1px 6px;border-radius:5px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+strong{color:var(--ink)}
+.hero{
+  background:linear-gradient(125deg,#1e3a8a 0%,#2563eb 55%,#0ea5e9 100%);
+  color:#fff;padding:38px 0 34px;
+}
+.hero .wrap{max-width:1280px;margin:auto;padding:0 28px}
+.hero h1{color:#fff;font-size:32px;margin:0 0 8px;letter-spacing:1px}
+.hero .sub{opacity:.92;font-size:15px;margin:0}
+.hero .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:3px 12px;border-radius:999px;font-size:12.5px}
+.layout{max-width:1280px;margin:26px auto 60px;padding:0 28px;display:grid;grid-template-columns:228px minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+aside .t{font-size:12px;color:var(--muted);letter-spacing:2px;padding:0 10px 8px}
+aside a{display:block;padding:7px 10px;border-radius:8px;color:var(--body);font-size:13.5px;border-left:3px solid transparent}
+aside a:hover{background:#f8fafc;text-decoration:none}
+aside a.on{background:var(--blue-l);color:var(--blue-d);border-left-color:var(--blue);font-weight:700}
+section{scroll-margin-top:18px;margin-bottom:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 4px 18px rgba(15,23,42,.045)}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.sec-head .num{font-size:13px;font-weight:800;color:#fff;background:var(--blue);border-radius:7px;padding:3px 9px;letter-spacing:1px}
+.sec-head .en{font-size:12.5px;color:var(--muted);letter-spacing:1px}
+.lead{background:#f8fafc;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 18px;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card.blue{background:#eff6ff;border-color:#bfdbfe}
+.card.orange{background:#fffbeb;border-color:#fde68a}
+.card.green{background:#ecfdf5;border-color:#a7f3d0}
+.card.red{background:#fef2f2;border-color:#fecaca}
+.card.purple{background:#f5f3ff;border-color:#ddd6fe}
+.kpi{text-align:center;padding:16px 8px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--blue-d);line-height:1.2}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.chart .cap{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+.chart svg{width:100%;height:auto;display:block}
+.chart canvas{width:100%;display:block}
+.note{font-size:13px;border-radius:10px;padding:10px 14px;margin:14px 0}
+.note.warn{background:var(--orange-l);border:1px solid #fcd34d;color:#92400e}
+.note.tip{background:var(--green-l);border:1px solid #6ee7b7;color:#065f46}
+.note.flag{background:var(--red-l);border:1px solid #fca5a5;color:#991b1b}
+.note b{color:inherit}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;color:var(--ink);font-weight:700}
+tr:nth-child(even) td{background:#fafbfd}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--blue-l);color:var(--blue-d);margin:2px 4px 2px 0}
+.pill.o{background:var(--orange-l);color:#92400e}
+.pill.g{background:var(--green-l);color:#065f46}
+.pill.r{background:var(--red-l);color:#991b1b}
+.pill.p{background:var(--purple-l);color:#5b21b6}
+.quote{font-style:italic;color:var(--ink);background:#f8fafc;border-left:3px solid var(--purple);padding:8px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+details{border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:8px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--blue-d);font-size:14px}
+details[open] summary{margin-bottom:8px}
+.toc-top{position:fixed;right:22px;bottom:22px;background:var(--blue);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(37,99,235,.4);font-size:18px;z-index:9}
+footer{max-width:1280px;margin:0 auto 40px;padding:0 28px;color:var(--muted);font-size:12.5px;text-align:center}
+@media(max-width:980px){.layout{grid-template-columns:1fr}aside{position:static}.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col,.grid2{grid-template-columns:1fr}}
+@media print{body{background:#fff}aside,.toc-top{display:none}.layout{display:block;margin:0;padding:0}section{box-shadow:none;break-inside:avoid;border:1px solid #ddd;margin-bottom:14px}.hero{background:#1e40af!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}*{ -webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Week 1 导论课 · 图文复习页</h1>
+    <p class="sub">考核与小组项目说明 + 全课转写整理 ｜ 图均由页内代码（SVG / Canvas）绘制，用于辅助理解</p>
+    <div class="tags">
+      <span>4 × 10% 个人作业</span><span>Gen-AI 商业案例研究</span><span>Excel / Python / AI</span>
+      <span>Business Analytics 三阶段</span><span>统计概念与 Excel 实操</span><span>AI 增强工作流</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+<aside>
+  <div class="t">目录 / CONTENTS</div>
+  <a href="#s1" class="on">1. 一页速览</a>
+  <a href="#s2">2. 考核与期末考试</a>
+  <a href="#s3">3. 小组项目与组队</a>
+  <a href="#s4">4. Canvas 与课程后勤</a>
+  <a href="#s5">5. 三件工具与学期节奏</a>
+  <a href="#s6">6. Business Analytics 框架</a>
+  <a href="#s7">7. 统计概念图解</a>
+  <a href="#s8">8. Excel 实操速查</a>
+  <a href="#s9">9. AI 增强工作流</a>
+  <a href="#s10">10. 课程理念与金句</a>
+  <a href="#s11">11. 待确认清单</a>
+</aside>
+
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>一页速览</h2><span class="en">Cheat Sheet</span></div>
+  <p class="lead">Week 1 不用急着想项目细节，<strong>唯一要开始做的事：组队</strong>（Week 4 末之前完成）。其余信息按"考核 / 项目 / 工具 / 理念"四条线记牢即可。</p>
+  <div class="grid4">
+    <div class="card kpi"><div class="v">4 × 10%</div><div class="l">个人作业，各占 10%，共 40%</div></div>
+    <div class="card kpi"><div class="v">≤ 15 页</div><div class="l">项目最终报告（Word，含图表与参考文献）</div></div>
+    <div class="card kpi"><div class="v">≤ 5 人</div><div class="l">每组 2–5 人，同 session 优先</div></div>
+    <div class="card kpi"><div class="v">Week 4</div><div class="l">组队截止，TA 正式确认分组</div></div>
+    <div class="card kpi"><div class="v">13 讲</div><div class="l">约 13 周，其中 2 次公众假期</div></div>
+    <div class="card kpi"><div class="v">约 15 min</div><div class="l">小组展示录像时长（口误处待确认）</div></div>
+    <div class="card kpi"><div class="v">Excel</div><div class="l">期末建模题主要载体</div></div>
+    <div class="card kpi"><div class="v">不写码</div><div class="l">期末不从零写 Python；项目不实现代码</div></div>
+  </div>
+  <div class="chart">
+    <div id="chart-overview"></div>
+    <div class="cap">图 1-1　整堂课的知识地图：五条主线由代码绘制</div>
+  </div>
+  <div class="note tip"><b>复习优先级：</b>考核规则（不迟交、个人提交）→ 组队与交付物 → BA 三阶段 → mean/median/quantile/box plot/histogram/correlation 的"含义与解释" → AI 工作流中"人必须验证"的部分。</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>考核与期末考试</h2><span class="en">Assessment &amp; Final Exam</span></div>
+  <div class="grid2">
+    <div class="card blue">
+      <h4>4 份个人作业（Individual Assignments）</h4>
+      <ul>
+        <li>每份 <strong>10%</strong>，合计 <strong>40%</strong>；老师原话"That's huge"。</li>
+        <li>相对简单，部分<strong>比课堂练习还容易</strong>。</li>
+        <li>可以用 AI、可以和朋友 / 组员讨论，但<strong>必须在 Canvas 以个人身份独立提交</strong>。</li>
+        <li><strong>务必准时</strong>：迟交扣分，甚至不被接受。</li>
+      </ul>
+    </div>
+    <div class="card orange">
+      <h4>期末考试形式</h4>
+      <ul>
+        <li>考场断网，AI / Python 相关内容不好实测 → <strong>Python 与 AI 只以概念性多选题出现</strong>。</li>
+        <li>其余建模题主要在 <strong>Excel</strong>（转写作 "except"，按语境为 Excel）。</li>
+        <li>不要求从零手写 Python 代码——"nowadays no one is doing that"，老师自己也是复制粘贴 / 用 AI。</li>
+        <li>期末前若有时间，会一起<strong>复习往年考题</strong>；更多细节后续公布。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chart">
+    <div id="chart-assess"></div>
+    <div class="cap">图 2-1　已知权重示意：只有"4 份个人作业 = 40%"是转写明确给出的</div>
+  </div>
+  <div class="chart">
+    <div id="chart-exam"></div>
+    <div class="cap">图 2-2　期末考题型分工：概念题 vs 建模题，以及被明确排除的题型</div>
+  </div>
+  <div class="note warn"><b>别自行脑补占比：</b>小组项目、期末考试的具体百分比在转写中<strong>没有给出</strong>，只说"更多细节稍后发布 / 见 syllabus"。图 2-1 的灰色部分仅表示"未公布的其余构成"，不是任何一项的确定权重。</div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>小组项目与组队</h2><span class="en">Group Project &amp; Team Formation</span></div>
+  <p class="lead">项目 = <strong>Gen AI / 大模型在真实商业场景中成功落地的商业案例研究</strong>（case study）。不是技术实现，<strong>不要求写代码</strong>；细节约 Week 3–4 发布书面说明文档。</p>
+
+  <div class="chart">
+    <div id="chart-deliverables"></div>
+    <div class="cap">图 3-1　两项交付物：报告 + 展示录像（不做课堂展示）</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>① 最终报告 Final Report</h4>
+      <p><span class="pill">Word 文档</span><span class="pill">不超过 15 页</span><span class="pill o">含 references / figures / tables</span></p>
+      <p>老师评价："that is really not a lot"——页数含参考文献、图、表，别把它当成 15 页正文。</p>
+    </div>
+    <div class="card">
+      <h4>② 小组展示 Group Presentation</h4>
+      <p><span class="pill g">提交录像链接</span><span class="pill g">不在课堂讲</span><span class="pill o">约 15 分钟</span></p>
+      <p>90 人 / 5 人一组 ≈ 20 组，3 小时课堂根本排不开；因此把课堂时间留给讲课与讲考题。<strong>老师认为这一项更重要</strong>。</p>
+    </div>
+  </div>
+  <div class="note flag"><b>转写含糊处：</b>时长原话为 "It should be around 50min. 15, 105, not 5015"，明显是边说边改口（50 → 15，不是 50）。此处按<strong>约 15 分钟</strong>整理，建议写邮件向老师确认；老师也明确说"有具体问题可以邮件 clarify"。</div>
+
+  <h3>组队时间线</h3>
+  <div class="chart">
+    <div id="chart-timeline"></div>
+    <div class="cap">图 3-2　Week 1 → 学期末关键节点</div>
+  </div>
+
+  <h3>组队规则与渠道</h3>
+  <div class="grid2">
+    <div class="card green">
+      <h4>规则</h4>
+      <ul>
+        <li>每组<strong>最多 5 人</strong>，2 / 3 / 4 / 5 人都行，不必凑满 5 人。</li>
+        <li>原则上<strong>先在本 session 内找</strong>（本班为 Thursday session），出于课程后勤考虑。</li>
+        <li>Week 4 末仍找不到 → 找老师 / TA <strong>随机分配</strong>，可能跨 section；想认识新朋友也可主动要求随机分配。</li>
+        <li>Week 4 末由 TA <strong>正式确认分组</strong>，确保每人只属于一个组（当前只是 student groups）。</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h4>渠道</h4>
+      <ul>
+        <li><strong>微信群</strong>：仅用于"找队友"的非正式群，<strong>不发通知、不布置作业</strong>；不必加其他 session 的群。</li>
+        <li><strong>Canvas → Discussion</strong>：发帖 "looking for teammate"（不用微信也可）。</li>
+        <li><strong>Canvas → People → Groups</strong>：建组、起个花哨组名、把成员加进去。</li>
+        <li>不用微信完全 OK；整整一个月时间，<strong>不用急</strong>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>Canvas 与课程后勤</h2><span class="en">Course Logistics</span></div>
+  <div class="two-col">
+    <div>
+      <div class="chart">
+        <div id="chart-canvas"></div>
+        <div class="cap">图 4-1　Canvas 常用版块示意（代码绘制的界面简图）</div>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th>版块</th><th>用途</th></tr>
+        <tr><td>Announcements</td><td>有消息 / 安排（如台风、恶劣天气、停课或改模式）时发布</td></tr>
+        <tr><td>Files</td><td>所有讲义材料、syllabus；syllabus 内容也已放进 slides</td></tr>
+        <tr><td>Assignments</td><td>作业提交（Week 1 时还没有）</td></tr>
+        <tr><td>People / Groups</td><td>查看成员、创建小组</td></tr>
+        <tr><td>Discussion</td><td>论坛式发帖找队友</td></tr>
+        <tr><td>Zoom</td><td>讲座录像：默认不放，仅在坏天气 / 公众假期等需要时发布</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>校历与假期</h3>
+  <ul>
+    <li>共 <strong>13 讲 / 约 13 周</strong>，其中<strong>两个公众假期</strong>（可查 CTU academic calendar 2026–2027）。</li>
+    <li><strong>Week 5 国庆（周四）</strong>：本 Thursday session 停课；最可能<strong>放其他 session 的录像给大家看</strong>，不鼓励去挤别班教室；有疑问直接找两位老师。老师并不能把那一周所有 session 都取消。</li>
+    <li>另一个假期落在 <strong>Monday session（重阳节次日）</strong>；中秋相关首个小假期在周六，不影响。</li>
+    <li>默认录播不放，是为了<strong>不鼓励远程参与</strong>。</li>
+  </ul>
+
+  <div class="card red">
+    <h4>CTU 桌面电脑（重要实操坑）</h4>
+    <ul>
+      <li>Excel 已预装，直接搜索打开；<strong>Python 没预装</strong>，课程后半段需手动安装 Jupyter Notebook / Python。</li>
+      <li><strong>关机即重置，一切丢失</strong>：课上做的 Excel 练习要带走，用 U 盘或云盘（Google Drive / OneDrive）。</li>
+      <li>CTU 也在准备供个人电脑使用的 Microsoft 全家桶（学生版，老师没亲自试过）； campus 开放空间还有很多 CTU 台式机可用。</li>
+      <li>桌面并非 100% 可靠：每年期末都有 Excel / PC 崩溃案例，<strong>每 5–10 分钟存一次盘</strong>；若期末真崩了会补时间。课上出问题直接找老师。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>三件工具与学期节奏</h2><span class="en">Excel · Python · AI</span></div>
+  <div class="chart">
+    <div id="chart-tools"></div>
+    <div class="cap">图 5-1　按去年实际经验绘制的学期节奏条（主题是 tentative，不保证讲完）</div>
+  </div>
+  <div class="grid3">
+    <div class="card blue">
+      <h4>Excel（前半学期）</h4>
+      <p>Microsoft Office 家族，名字来自 "excellence"；一个 <strong>workbook</strong>（.xlsx 文件）可含多个 <strong>worksheet</strong>（底部标签页）。</p>
+      <p>零基础可学；课堂上约一半以上同学用过。CTU 桌面已装。</p>
+    </div>
+    <div class="card green">
+      <h4>Python（后半学期）</h4>
+      <p>同样<strong>从零开始</strong>，不假设先验知识；但只从"数据相关商业分析"视角教，<strong>不是软件工程课</strong>。</p>
+      <p>近年用过 Python 的同学明显变多，是老师眼里最意外的背景变化；需自行装 Jupyter。</p>
+    </div>
+    <div class="card orange">
+      <h4>AI 工具（全程辅助）</h4>
+      <p>课上用 <strong>Copilot / Gemini / CTU 自家 chatbot 门户</strong>等替代方案；香港用 GPT 不便，且<strong>不鼓励 VPN</strong>，故课程不使用 GPT。</p>
+      <p>不讲机制、不教部署自己的模型；AIs 也不限于 chatbot（agentic AI 已出现，但超出范围）。课堂上以 chatbot 为主，因为易用。</p>
+    </div>
+  </div>
+  <div class="note tip"><b>关于 "Python in Excel / Copilot in Excel"：</b>Microsoft 一直在把编程语言和 AI 塞进 Excel；Copilot 或许有用，但老师个人认为 <strong>Python 与 Excel 用例差别很大，通常不需要一起用</strong>。</div>
+  <div class="note warn"><b>节奏是弹性的：</b>原计划 Excel 6 周 / Python 5 周 / 大模型应用 2 周；去年实际因大家背景不同变成 <strong>Excel 7 周、Python 5 周、AI 不到 1 讲</strong>（也不会考）。老师明说<strong>不必讲完所有列出的主题</strong>：觉得太快就直接打断，练习这周做不完下周接着做。</div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>Business Analytics 核心框架</h2><span class="en">The Core</span></div>
+  <p class="lead">"Business Analytics is the systematic use of data, quantitative methods and analytical models to generate insights and support better business decisions." 一句拆成链条：<strong>raw data → insights → better decisions</strong>；关键词永远是 <strong>data / insights / decisions</strong>。</p>
+
+  <div class="chart">
+    <div id="chart-chain"></div>
+    <div class="cap">图 6-1　BA 的价值链与"哲学三问"的对应关系</div>
+  </div>
+
+  <div class="chart">
+    <div id="chart-stages"></div>
+    <div class="cap">图 6-2　Descriptive → Predictive → Prescriptive 三阶段（含卖报经典例子）</div>
+  </div>
+
+  <div class="grid3">
+    <div class="card blue">
+      <h4>① Descriptive 描述性</h4>
+      <p><strong>What happened?</strong> 汇总、报告、理解数据：背景、生成方式、summary statistics、可视化、数据管理。不建模型。</p>
+      <p>对应"Where do we come from?"；卖报例子：<strong>历史上每天卖了多少份</strong>。</p>
+      <p class="pill">Excel 前半学期主要在这一层</p>
+    </div>
+    <div class="card purple">
+      <h4>② Predictive 预测性</h4>
+      <p><strong>What is likely to happen?</strong> 理解产生数据的 pattern / system，以便预测未来（foresight）。近 20–30 年最热：统计、计量、数据挖掘、forecasting、机器学习。</p>
+      <p>牛顿类比：看见苹果落地 → 问为什么 → 提出引力定律并预测别的苹果。</p>
+      <p>卖报例子：结合明日天气预报<strong>预测明天能卖多少</strong>。</p>
+    </div>
+    <div class="card green">
+      <h4>③ Prescriptive 处方性</h4>
+      <p><strong>What should we do?</strong> 在理解未来后更聪明地规划下一步行动：定价、订多少份报纸（news vendor model，OM 背景同学会反复见到）。</p>
+      <p>GPT 给过的其他应用领域：Marketing / Operations / Finance / Strategic Planning。</p>
+    </div>
+  </div>
+  <div class="note tip"><b>老师强调的"为什么"：</b>数据格式早已不只是数字（70–80 年前卖报只有数字），现在有文本、图片、视频，信息量远大于数值 → 需要计算机视觉、LLM 等新工具；而挑战变成<strong>数据太多</strong>：哪些是垃圾、哪些有意义，要先判断。引语："In God we trust; all others must bring data."（Deming）与福尔摩斯式"先有数据再 theorize"。</div>
+
+  <h3>课堂案例：经典 wage 数据集</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>问题起点</h4>
+      <p>"Why do wages differ?" → 差异多大、分布长什么样、哪些特征有贡献。有社会性 / 因果性的问题本课答不了，只用来做 Excel 入门练习（传统上叫 <strong>Return of Schooling</strong>）。</p>
+      <p>理想数据格式：<strong>每行一个观测，每列一个变量 / feature</strong>。本例 5 列：</p>
+      <p><span class="pill">wage 时薪（美元，很老的数据）</span><span class="pill">years of education</span><span class="pill">years of labor market experience</span><span class="pill o">female（0/1）</span><span class="pill o">married（0/1）</span></p>
+    </div>
+    <div class="card">
+      <h4>AI 能帮上的第一件事</h4>
+      <p>把数据 / 数据集名字交给 AI，可得到 <strong>data dictionary</strong> 与背景信息、变量类型、甚至 summary statistics 与 insights——<strong>只因为这份数据集很有名</strong>，不是 AI 知道所有数据集。</p>
+      <p>课堂上的态度：先理解 context，而不是先当统计学家解题；"We are business analyst."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>统计概念图解</h2><span class="en">Concepts, Drawn in Code</span></div>
+  <p class="lead">本课<strong>数学 / 统计理论几乎为零</strong>，不推公式、不考拼写，但要求<strong>会解释含义</strong>。以下 6 张图全部由页内代码生成，用于把口头讲解变成可看的画面。</p>
+
+  <h3>7.1 集中趋势与偏态分布：mode &lt; median &lt; mean</h3>
+  <div class="chart">
+    <canvas id="cv-skew" height="300"></canvas>
+    <div class="cap">图 7-1　右偏（long tail）工资分布示意：Canvas 按对数正态密度逐点绘制</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>Mean 均值</h4><p>求和 / 个数。<strong>容易被极端值拉走</strong>："我和 Elon Musk 算平均收入，数值很高，不代表我有钱。"</p></div>
+    <div class="card"><h4>Median 中位数</h4><p>排序后正中间，约 50% 更高、50% 更低；<strong>不太在乎极端值</strong>，马斯克再富也不影响它。</p></div>
+    <div class="card"><h4>Mode 众数</h4><p>出现最频繁的值。对称正态分布里三者重合；工资分布右偏 → mode 偏低（贫困线附近人更多）。</p></div>
+  </div>
+
+  <h3>7.2 Quantile / IQR / 盒须图</h3>
+  <div class="chart">
+    <div id="chart-boxplot"></div>
+    <div class="cap">图 7-2　盒须图结构示意（数值为教学示意，非原始数据）</div>
+  </div>
+  <ul>
+    <li>把数据从小到大四等分的三个断点叫 <strong>Q1 / Q2 / Q3</strong>；Q2 就是 median；"quant" 来自 quarter（四分之一）。</li>
+    <li><strong>IQR = Q1 到 Q3 的 middle 50%</strong>（Interquantile Range）；盒内中线是 median，小 × 常表示 mean。</li>
+    <li>常用 <code>Q1 − 1.5×IQR</code> 与 <code>Q3 + 1.5×IQR</code> 圈定"常规观测"，超出即 <strong>outlier</strong>；1.5 的统计来源不考。</li>
+    <li>工资分布：富人侧会有很多离群点（马斯克必然是），贫穷侧人多所以不算离群点。</li>
+    <li>另外还关心 <strong>max / min</strong>（最低工资是重要社会议题）与 <strong>standard deviation / variance</strong>（离散程度，太大意味着贫富差距的社会问题）。</li>
+  </ul>
+
+  <h3>7.3 直方图：把取值范围切成 bin</h3>
+  <div class="chart">
+    <div id="chart-hist"></div>
+    <div class="cap">图 7-3　直方图：每个小区间（bin）计数 → 柱高；示意频次由代码数组生成</div>
+  </div>
+  <p>把工资范围分成 2–4、4–6 … 等小区间，数每个 bin 里落了多少观测，用柱高表示频率 → 看到整体分布的相对频率，近似 PDF/PMF 的形状。Excel 里<strong>至少 4 种做法</strong>，都可得到同一张频率表（见第 8 节）。</p>
+
+  <h3>7.4 散点图与相关关系</h3>
+  <div class="chart">
+    <div id="chart-scatter"></div>
+    <div class="cap">图 7-4　两变量关系：wage ~ education 正相关；education ~ experience 负相关</div>
+  </div>
+  <div class="chart">
+    <div id="chart-corr"></div>
+    <div class="cap">图 7-5　correlation 取值 −1 ~ +1 的刻度示意</div>
+  </div>
+  <ul>
+    <li>两个变量可映射到 x / y 二维空间，<strong>每个点是一个观测</strong>（如"受教育 10 年"那一列上不同 wage 的所有人）。</li>
+    <li>相关衡量<strong>线性关系</strong>：越接近 +1 正向越强，越接近 −1 反向越强；<strong>不是因果</strong>（causation 超出本课范围，要小心）。</li>
+    <li>课堂结论：<strong>wage 与 education 强正相关</strong>（好消息）；experience 也正相关但没那么强；<strong>education 与 experience ≈ −0.3</strong>——平均而言读书越久，工作年限相对更短（个别年长者可能两者都长，不矛盾）。</li>
+    <li>AI 也能一次生成 <strong>correlation table</strong>；Excel 用 Data → Data Analysis → Correlation 可复现同一张表。</li>
+  </ul>
+
+  <h3>7.5 二元变量：平均值就是比例</h3>
+  <div class="chart">
+    <div id="chart-binary"></div>
+    <div class="cap">图 7-6　0/1 求平均 = 取值为 1 的占比</div>
+  </div>
+  <ul>
+    <li>二元变量只能取 0 / 1，相当于 yes-or-no 问题，天然信息量少； Female：1 = 是；Married：1 = 已婚（数据很旧，老师也提醒现实中性别不止两类）。</li>
+    <li><code>AVERAGE(female) ≈ 0.48</code> → 约 <strong>48% 为女性、男性略多</strong>；<code>AVERAGE(married) ≈ 0.61</code> → 约 <strong>61% 已婚</strong>。因为求和时 0 不贡献，只有 1 贡献。</li>
+    <li>老师点名 Chan Chan 同学给出了"更多男性"的正确解释，并顺带记名字。</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>Excel 实操速查</h2><span class="en">Hands-on Cheat Sheet</span></div>
+  <p class="lead">"Excel 很用户友好；同一个任务往往有多种正确做法，不是只有单一答案的数学题。" 公式以 <code>=</code> 开头，否则只是文本；多参数用逗号分隔，Excel 会用颜色对应选区。</p>
+
+  <div class="grid2">
+    <div>
+      <h3>函数速查（不必死记拼写，看名字能猜出用途即可）</h3>
+      <table>
+        <tr><th>函数</th><th>作用 / 课上结论</th></tr>
+        <tr><td><code>COUNT</code></td><td>只数选区里含数字的单元格；表头文本不会被计入，可放心选整列</td></tr>
+        <tr><td><code>AVERAGE</code></td><td>均值；本例平均时薪约 <strong>5.9 美元/小时</strong>（数据很老）</td></tr>
+        <tr><td><code>MEDIAN</code> / <code>MODE</code></td><td>中位数 / 众数</td></tr>
+        <tr><td><code>STDEV</code></td><td>standard deviation 缩写</td></tr>
+        <tr><td><code>PERCENTILE</code></td><td><strong>两个参数</strong>：选区 + 0~1 的分位参数（0.25→Q1，0.5→median/Q2，0.75→Q3）</td></tr>
+        <tr><td><code>MIN</code> / <code>MAX</code></td><td>最小 / 最大值</td></tr>
+        <tr><td><code>FREQUENCY</code></td><td>数组 / 组函数，配合 break points 出频率表（带 $ 的长公式，本课不深究）</td></tr>
+      </table>
+      <p class="pill g">Formulas → Insert Function 可搜索函数名并看简短文档</p>
+    </div>
+    <div>
+      <h3>界面与操作</h3>
+      <ul>
+        <li><strong>单元格</strong> = 列字母 + 行数字（如 C3）；<strong>公式栏 formula bar</strong> 显示当前内容。</li>
+        <li><code>Ctrl + Shift + 方向键</code>：从首个单元格选到该方向最后一个非空观测（可选，不唯一正确）。</li>
+        <li><strong>自动填充</strong>：拖单元格右下角的小白十字，把 COUNT / AVERAGE 等横向扩展到后面几列（Excel 会按列顺序推断）。也可手动逐列填，答案一样。</li>
+        <li>输函数名前几个字母后按 <code>Tab</code> 自动补全。</li>
+        <li>图表插入：选中数据 → Insert → Recommended Charts / All Charts → Box plot、Histogram、Scatter。</li>
+        <li><strong>Report 规范提醒</strong>：出图后要补 chart title、坐标轴等。</li>
+        <li><strong>频繁存盘</strong>（每 5–10 分钟），CTU 桌面关机即清空。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>四种生成直方图的方法（老师说"会 1–2 种就够"）</h3>
+  <div class="chart">
+    <div id="chart-hist4"></div>
+    <div class="cap">图 8-1　四种路径都指向同一张频率表 / 直方图</div>
+  </div>
+  <ol>
+    <li>选中数据 → Insert → <strong>Recommended Charts</strong>，指望 Excel 自己推荐 Histogram（老师试出来给了奇怪的折线 / 累积曲线）。</li>
+    <li>Insert → <strong>All Charts → Histogram</strong>，Excel 自动分段、生成频率表。</li>
+    <li>自己写 <code>COUNTIFS</code> 式的区间计数 / <code>FREQUENCY</code> 数组公式（带 $ 的长公式），再画柱形图。</li>
+    <li><strong>Data → Data Analysis</strong>（Analysis ToolPak）→ Histogram；同一菜单还有 <strong>Correlation、ANOVA、F-test</strong> 等。</li>
+  </ol>
+  <div class="note tip"><b>Summary statistics table：</b>拿到新数据集的标准动作——对全部数值变量列出 count、mean、median、mode、std dev、四分位、min/max 等。写学术论文时也要报这些；本课用 Excel 一步步做出来，AI 也能直接生成一张，但<strong>你必须看得懂、能验证</strong>。</div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <div class="sec-head"><span class="num">09</span><h2>AI 增强的分析工作流</h2><span class="en">AI-enhanced, Human-verified</span></div>
+  <p class="lead">"AI 从分析工作流的开始到结束、几乎每个阶段都能支持"——但<strong>它不替代数据、不替代方法，更不替代人的判断 / 审计 / 最后确认</strong>。</p>
+
+  <div class="chart">
+    <div id="chart-ai-flow"></div>
+    <div class="cap">图 9-1　上排 = AI 可承担的环节；下排 = 你必须承担的责任</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card blue">
+      <h4>AI 能做的（"AI enhanced" 清单）</h4>
+      <ul>
+        <li>帮助澄清业务问题、把问题<strong>翻译成分析任务</strong>。</li>
+        <li>建议合适的方法、公式或代码。</li>
+        <li>解释结果、发现可能的错误或缺失信息。</li>
+        <li>把分析发现<strong>总结并沟通</strong>（如写成 text box）。</li>
+        <li>让后半段分析更高效、更有洞察、更可靠——"insightful" 是关键词。</li>
+      </ul>
+    </div>
+    <div class="card orange">
+      <h4>你必须做的（用 AI 的注意事项）</h4>
+      <ul>
+        <li><strong>提供 context</strong>：在 prompt 里补数据背景与额外信息。</li>
+        <li><strong>verify the output</strong>：AI 结果并非都可靠；同一模型 / 不同模型答案可能随机不同。</li>
+        <li><strong>区分 evidence 与 explanation</strong>。</li>
+        <li><strong>保护信息</strong>：不要把公司私有数据随手上传给任意模型；所以很多公司自建 AI 系统。</li>
+        <li>最终<strong>由你负责</strong>：AI 给判断建议前，你得先有能力判断。</li>
+      </ul>
+    </div>
+  </div>
+
+  <details>
+    <summary>老师的两段亲身经历（帮助理解"为什么既要用又不能过度依赖"）</summary>
+    <ul>
+      <li>7–8 年前在 MIT 读博写论文，没有 GPT：花 <strong>1000+ 美元</strong>请 copy editor 改语法，还要等 <strong>三周</strong>；两年前再找，那家公司已倒闭——现在没人愿意花这钱等这么久。</li>
+      <li>连家里长辈决定吃什么都会刷 TikTok，"nowadays really one cannot live without certain AI"；但作为一名负责的老师，还是要说：<strong>不能过度依赖</strong>。</li>
+      <li>如果"AI 什么都能生成，为什么还要自己学一遍？"——答案：<strong>现在学的是"它怎么工作"，懂了以后才不必自己做，但底线是必须懂</strong>。</li>
+    </ul>
+  </details>
+
+  <div class="note warn"><b>工具可得性提醒：</b>CTU 自家 chatbot 门户版本略滞后（老师查到是 GPT-4 一代），但写邮件、做作业这类日常需求够用；Copilot  readily available；用个人 EID 登录、有免费额度。课堂不鼓励 VPN，也不显式使用 agentic AI / agents。</div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="sec-head"><span class="num">10</span><h2>课程理念与金句</h2><span class="en">What We Should Expect</span></div>
+  <div class="grid2">
+    <div class="card purple">
+      <h4>Analytical thinking &gt; 工具</h4>
+      <p>工具（Excel 公式名、函数名、Python）重要但不是最重要。十年后你们都会成为各领域领导者，Excel 可能不在了、Python 可能过时、AI 一定大不同；<strong>不会被替代的是：面对新数据如何理解它、提出什么有意义的业务问题</strong>。AI 可以辅助，但只有作为 decision maker 的你负责提出问题并回答。</p>
+      <p>这种思维不能直接教，只能靠<strong>真实数据练习</strong>攒经验。</p>
+    </div>
+    <div class="card green">
+      <h4>让人安心的承诺</h4>
+      <ul>
+        <li>数学 / 统计 / 理论成分<strong>几乎没有</strong>，主要是电脑操作练习（"minds are still greater"）。</li>
+        <li>三门工具<strong>都不假设先验知识</strong>，从零开始；已有基础的同学开头练习会偏简单，"that's good news for you"。</li>
+        <li><strong>随时打断提问</strong>：觉得太快就喊停；练习没做完下周续；"I just keep going and going" 没意义。</li>
+        <li>常来上课、跟着做大部分练习，就能 doing fine；期末若 PC 崩溃会给补时。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">"In God we trust; all others must bring data." — Edward Deming（现代运筹学奠基者之一）</div>
+  <div class="quote">"It is a capital mistake to theorize before one has data." — 借福尔摩斯 / 统计学式的提醒：先有数据，再谈理论</div>
+  <div class="quote">"We do not have to finish all the topics listed here." — 主题只是 tentative，理解优先于进度</div>
+  <div class="note tip"><b>课堂氛围：</b>老师用举手调查背景（Excel 略过半、Python 较少但增长快、AI 约 30–40% 从未用过），并以朋友身份建议：没用过任何 AI 工具的，至少去试一个版本；有问题可在课间、课后留 10 分钟或整学期随时问，"there's no rush"。每年还会用 AI 生成一张 word cloud，用来展示 AI 能力一年内的进步。</div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="sec-head"><span class="num">11</span><h2>待确认清单</h2><span class="en">Open Items</span></div>
+  <p class="lead">ASR 转写存在口误、断句与拼写噪声；以下条目建议对照 <strong>syllabus / Canvas Announcements / 后续书面说明</strong>，或直接邮件问老师。</p>
+  <table>
+    <tr><th>事项</th><th>转写状况</th><th>建议动作</th></tr>
+    <tr><td>展示录像时长</td><td>"around 50min. 15, 105, not 5015"，边说边改口</td><td>按约 15 分钟准备，邮件确认</td></tr>
+    <tr><td>Group project / Final exam 权重</td><td>未给具体百分比，只说后续发布细节</td><td>查 syllabus 与 Announcements</td></tr>
+    <tr><td>项目书面说明文档</td><td>约 Week 3–4 发布</td><td>留意 Canvas Files / Announcements</td></tr>
+    <tr><td>"modeling questions primarily in except"</td><td>疑为 Excel 的转写误差</td><td>按 Excel 复习，考前再确认</td></tr>
+    <tr><td>4 份作业具体截止日</td><td>只强调"准时、迟交有惩罚"</td><td>Canvas Assignments 日历</td></tr>
+    <tr><td>Week 5 补课方式</td><td>"most likely" 放其他 session 录像，会再 explore alternatives</td><td>看当周公告</td></tr>
+    <tr><td>可用 AI 与版本号</td><td>转写含 "GPT 4 / 5.6" 等疑似 ASR 噪声</td><td>以 CTU 门户 / Copilot 实际可用为准</td></tr>
+    <tr><td>CTU 校历</td><td>"Ctu calendar 202-026-2027" 断字</td><td>Google "CTU calendar 2026-2027"</td></tr>
+  </table>
+  <div class="note warn"><b>使用说明：</b>本页所有示意图均为教学示意（数值、点位由代码生成），<strong>不是原始 wage 数据集的真实统计结果</strong>；文中出现的 5.9、0.48、0.61、−0.3 等数值才是转写里老师明确说出的课堂结论。</div>
+</section>
+
+</main>
+</div>
+
+<a class="toc-top" href="#" title="回到顶部">↑</a>
+<footer>依据《week1课程考核与AI案例小组项目说明》与《录音转写》整理 · 图由页内 SVG / Canvas 代码绘制 · 单文件离线可用，支持打印</footer>
+
+<script>
+/* ============ 通用绘图工具 ============ */
+const NS='http://www.w3.org/2000/svg';
+const C={blue:'#2563eb',blueL:'#dbeafe',blueD:'#1e40af',orange:'#f59e0b',orangeL:'#fef3c7',green:'#10b981',greenL:'#d1fae5',red:'#ef4444',redL:'#fee2e2',purple:'#8b5cf6',purpleL:'#ede9fe',ink:'#0f172a',body:'#334155',muted:'#64748b',line:'#e2e8f0'};
+const F='"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",sans-serif';
+function txt(x,y,s,o={}){return `<text x="${x}" y="${y}" fill="${o.fill||C.body}" font-size="${o.size||12}" font-family="${F}" text-anchor="${o.anchor||'start'}" font-weight="${o.weight||400}" ${o.op?`opacity="${o.op}"`:''}>${s}</text>`;}
+function rect(x,y,w,h,fill,o={}){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx===undefined?8:o.rx}" fill="${fill}" stroke="${o.stroke||'none'}" stroke-width="${o.sw||1}" ${o.op?`opacity="${o.op}"`:''} ${o.dash?`stroke-dasharray="${o.dash}"`:''}/>`;}
+function line(x1,y1,x2,y2,stroke,o={}){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${o.sw||2}" ${o.dash?`stroke-dasharray="${o.dash}"`:''} ${o.marker?`marker-end="${o.marker}"`:''}/>`;}
+function circle(x,y,r,fill,o={}){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${o.stroke||'none'}" stroke-width="${o.sw||1}"/>`;}
+function arrow(x1,y1,x2,y2,color,sw){
+  return `<defs><marker id="ar${Math.random().toString(36).slice(2,8)}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="${color}"/></marker></defs>`;
+}
+/* 简单箭头：直接画三角 */
+function arr(x1,y1,x2,y2,color,sw){
+  const a=Math.atan2(y2-y1,x2-x1), L=9, W=4.5;
+  const bx=x2-L*Math.cos(a), by=y2-L*Math.sin(a);
+  return line(x1,y1,bx,by,color,{sw:sw||2})+
+   `<polygon points="${x2},${y2} ${bx-W*Math.sin(a)},${by+W*Math.cos(a)} ${bx+W*Math.sin(a)},${by-W*Math.cos(a)}" fill="${color}"/>`;
+}
+function svg(w,h,inner){return `<svg viewBox="0 0 ${w} ${h}" xmlns="${NS}" role="img">${inner}</svg>`;}
+function put(id,html){const e=document.getElementById(id);if(e)e.innerHTML=html;}
+function wrapLines(s,n){ // 中英混排按显示宽度折行，优先在空格处断
+  const out=[];let cur='',w=0,lastSpace=-1;
+  const cw=ch=>/[^\x00-\xff]/.test(ch)?1:0.56;
+  const reW=t=>[...t].reduce((a,c)=>a+cw(c),0);
+  for(const ch of s){
+    if(w+cw(ch)>n){
+      const cut=(lastSpace>0 && cur.length-lastSpace<14)?lastSpace:cur.length;
+      out.push(cur.slice(0,cut).trim());
+      cur=cur.slice(cut).trimStart()+ch;
+      w=reW(cur);lastSpace=-1;
+    }else{cur+=ch;w+=cw(ch);}
+    if(ch===' ')lastSpace=cur.length;
+  }
+  if(cur.trim())out.push(cur.trim());
+  return out;
+}
+function multiText(x,y,s,n,size,fill,gap){
+  return wrapLines(s,n).map((t,i)=>txt(x,y+i*(gap||(size+4)),t,{size:size||12,fill:fill||C.body})).join('');
+}
+
+/* ============ 图 1-1 知识地图 ============ */
+(function(){
+  const W=900,H=290;
+  const cols=[
+    {x:20,t:'考核 / 项目',c:C.blue,bg:C.blueL,items:['4×10% 个人作业','Word ≤15 页','展示录像 ≈15min','Week4 前组队 ≤5人']},
+    {x:196,t:'工具',c:C.green,bg:C.greenL,items:['Excel（已预装）','Python（后装）','AI（Copilot / Gemini）','CTU 桌面会重置']},
+    {x:372,t:'BA 框架',c:C.purple,bg:C.purpleL,items:['Descriptive','Predictive','Prescriptive','data→insights→decisions']},
+    {x:548,t:'统计 / Excel',c:C.orange,bg:C.orangeL,items:['mean/median/mode','Q1 Q2 Q3 / IQR','box plot / histogram','correlation ≠ 因果']},
+    {x:724,t:'AI 工作流',c:C.red,bg:C.redL,items:['澄清问题 → 任务','建议方法 / 公式','解释结果 / 查错','人来 verify & 负责']}
+  ];
+  let s=rect(360,20,180,44,C.ink,{rx:12})+txt(450,48,'WEEK 1 导论课',{fill:'#fff',size:16,anchor:'middle',weight:700});
+  cols.forEach((c,i)=>{
+    s+=line(450,64,c.x+78,104,C.muted,{sw:1.5,dash:'4 4'});
+    s+=rect(c.x,104,156,34,c.c,{rx:10})+txt(c.x+78,126,c.t,{fill:'#fff',size:13,anchor:'middle',weight:700});
+    s+=rect(c.x,144,156,128,c.bg,{rx:10,stroke:c.c,dash:'3 3'});
+    c.items.forEach((it,j)=>{s+=circle(c.x+16,166+j*26,3,c.c)+txt(c.x+26,170+j*26,it,{size:11.5,fill:C.ink});});
+  });
+  s+=txt(450,286,'五条主线相互支撑：工具服务于分析框架，框架服务于决策，AI 贯穿全程但由人把关',{size:11.5,anchor:'middle',fill:C.muted});
+  put('chart-overview',svg(W,H,s));
+})();
+
+/* ============ 图 2-1 权重条 ============ */
+(function(){
+  const W=900,H=150,x0=40,x1=860,bw=x1-x0,y=52,h=44;
+  let s=`<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f1f5f9"/><line x1="0" y1="0" x2="0" y2="10" stroke="#cbd5e1" stroke-width="4"/></pattern></defs>`;
+  s+=txt(x0,30,'已明确给出的权重',{size:12.5,weight:700,fill:C.ink});
+  for(let i=0;i<4;i++){
+    const w=bw*0.1;
+    s+=rect(x0+i*w,y,w,h,['#1e40af','#2563eb','#3b82f6','#60a5fa'][i],{rx:0});
+    s+=txt(x0+i*w+w/2,y+27,'10%',{fill:'#fff',size:12,anchor:'middle',weight:700});
+    s+=txt(x0+i*w+w/2,y+68,`作业 ${i+1}`,{size:11,anchor:'middle',fill:C.muted});
+  }
+  s+=rect(x0+bw*0.4,y,bw*0.6,h,'url(#hatch)',{rx:0,stroke:C.line});
+  s+=txt(x0+bw*0.7,y+27,'其余构成未在转写中给出具体比例',{size:13,anchor:'middle',fill:C.muted,weight:700});
+  s+=txt(x0+bw*0.7,y+68,'Group project / Final exam 等 · 详见 syllabus 与后续公告',{size:11,anchor:'middle',fill:C.muted});
+  s+=line(x0,y+h+16,x1,y+h+16,C.line,{sw:1});
+  s+=txt(x0,132,'0%',{size:11,fill:C.muted})+txt(x0+bw*0.4,132,'40%',{size:11,fill:C.blueD,anchor:'middle',weight:700})+txt(x1,132,'100%',{size:11,fill:C.muted,anchor:'end'});
+  put('chart-assess',svg(W,H,s));
+})();
+
+/* ============ 图 2-2 期末题型 ============ */
+(function(){
+  const W=900,H=190;
+  let s=rect(40,30,360,110,C.blueL,{stroke:C.blue})+txt(60,58,'选择题 · 概念',{size:15,weight:700,fill:C.blueD});
+  s+=multiText(60,82,'Python / AI 相关题目只以概念形式出现',30,12,C.body,20);
+  s+=txt(60,126,'原因：考场断网，无法实测 AI 与 Python',{size:11.5,fill:C.muted});
+  s+=rect(430,30,360,110,C.greenL,{stroke:C.green})+txt(450,58,'建模题 · 主要在 Excel',{size:15,weight:700,fill:'#065f46'});
+  s+=multiText(450,82,'Excel 操作与建模（转写作 "except"，按语境为 Excel）',30,12,C.body,20);
+  s+=txt(450,126,'期末若有时间会一起复习往年考题',{size:11.5,fill:C.muted});
+  s+=line(400,85,430,85,C.muted,{sw:2});
+  s+=rect(240,155,420,30,C.redL,{stroke:C.red,dash:'4 3'})+txt(450,175,'✕ 明确不做：从零手写 Python 代码（"no one is doing that"）',{size:12,anchor:'middle',fill:'#991b1b',weight:700});
+  put('chart-exam',svg(W,H,s));
+})();
+
+/* ============ 图 3-1 两项交付物 ============ */
+(function(){
+  const W=900,H=230;
+  let s=rect(330,18,240,44,C.ink,{rx:12})+txt(450,46,'小组项目 · 商业案例研究',{fill:'#fff',size:15,anchor:'middle',weight:700});
+  s+=txt(450,80,'某公司 / 商业实体成功把 Gen AI 或大模型用于真实业务场景',{size:12,anchor:'middle',fill:C.muted});
+  s+=arr(450,88,230,112,C.blue,2)+arr(450,88,670,112,C.green,2);
+  s+=rect(60,112,340,96,C.blueL,{stroke:C.blue})+txt(80,138,'① Final Report',{size:14,weight:700,fill:C.blueD});
+  s+=txt(80,162,'Word 文档 · 不超过 15 页（含 references / figures / tables）',{size:11.5});
+  s+=txt(80,184,'"that is really not a lot"',{size:11.5,fill:C.muted});
+  s+=rect(500,112,340,96,C.greenL,{stroke:C.green})+txt(520,138,'② Group Presentation（更重要）',{size:14,weight:700,fill:'#065f46'});
+  s+=txt(520,162,'提交录像链接 · 约 15 分钟 · 不在课堂展示',{size:11.5});
+  s+=txt(520,184,'90 人 ÷ 5 ≈ 20 组，3 小时排不开 → 课堂留给讲课',{size:11.5,fill:C.muted});
+  s+=txt(450,224,'不要求实现或写任何代码 · 细节约 Week 3–4 以书面文档发布',{size:11.5,anchor:'middle',fill:C.muted});
+  put('chart-deliverables',svg(W,H,s));
+})();
+
+/* ============ 图 3-2 时间线 ============ */
+(function(){
+  const W=900,H=210,y=100;
+  const nodes=[
+    {x:70,t:'Week 1',d:'开始想组队',sub:'整整一个月，不用急',c:C.blue,up:true},
+    {x:270,t:'Week 3–4',d:'发布项目书面说明',sub:'written document 解释细节',c:C.purple,up:false},
+    {x:470,t:'Week 4 末',d:'组队截止',sub:'TA 正式确认，每人只属一组',c:C.green,up:true},
+    {x:650,t:'Week 5',d:'国庆（周四）停课',sub:'大概率看其他 session 录像',c:C.orange,up:false},
+    {x:840,t:'学期末',d:'13 讲结束',sub:'若有时间复习往年考题',c:C.red,up:true}
+  ];
+  let s=line(40,y,870,y,C.line,{sw:4});
+  nodes.forEach(n=>{
+    s+=circle(n.x,y,9,n.c,{stroke:'#fff',sw:3});
+    const ty=n.up?y-22:y+36, ly=n.up?y-46:y+58, sy=n.up?y-64:y+76;
+    s+=txt(n.x,ty,n.t,{size:12,anchor:'middle',weight:700,fill:n.c});
+    s+=txt(n.x,ly,n.d,{size:12,anchor:'middle',weight:700,fill:C.ink});
+    s+=txt(n.x,sy,n.sub,{size:10.5,anchor:'middle',fill:C.muted});
+  });
+  s+=txt(450,196,'另：Monday session 的重阳节次日是本学期第二个公众假期',{size:11,anchor:'middle',fill:C.muted});
+  put('chart-timeline',svg(W,H,s));
+})();
+
+/* ============ 图 4-1 Canvas 版块示意 ============ */
+(function(){
+  const W=520,H=330;
+  let s=rect(10,10,500,310,'#f8fafc',{stroke:C.line});
+  s+=rect(10,10,110,310,C.blueD,{rx:0})+txt(65,36,'Canvas',{fill:'#fff',size:14,anchor:'middle',weight:700});
+  const items=['Courses','Announcements','Files','Assignments','People','Discussion','Zoom'];
+  const colors=[C.blue,C.orange,C.green,C.blue,C.purple,C.green,C.orange];
+  items.forEach((it,i)=>{
+    const yy=58+i*36;
+    s+=rect(20,yy,90,28,i===0?'rgba(255,255,255,.22)':'rgba(255,255,255,.08)',{rx:6});
+    s+=txt(65,yy+19,it,{fill:'#fff',size:11,anchor:'middle'});
+    s+=line(120,yy+14,140,yy+14,C.line,{sw:1});
+    s+=rect(140,yy,350,28,'#fff',{rx:6,stroke:C.line});
+    s+=circle(156,yy+14,4,colors[i]);
+    const desc={
+      'Courses':'左侧入口 → 进入本课程',
+      'Announcements':'台风 / 坏天气 / 停课 / 改模式通知',
+      'Files':'全部讲义材料 + syllabus',
+      'Assignments':'作业提交（Week 1 尚未开放）',
+      'People':'People → Groups 建组、加成员',
+      'Discussion':'论坛发帖 "looking for teammate"',
+      'Zoom':'讲座录像（默认不放，特殊情况才发布）'
+    }[it];
+    s+=txt(168,yy+19,desc,{size:11,fill:C.body});
+  });
+  s+=txt(260,324,'注：微信群只是"找队友"的非正式群，不发通知、不布置作业',{size:10.5,anchor:'middle',fill:C.muted});
+  put('chart-canvas',svg(W,H,s));
+})();
+
+/* ============ 图 5-1 学期节奏条 ============ */
+(function(){
+  const W=900,H=190,x0=40,bw=820,y=56,h=46;
+  let s=txt(x0,30,'去年实际节奏（13 讲 / 约 13 周，主题 tentative）',{size:12.5,weight:700,fill:C.ink});
+  const segs=[
+    {p:7/13,c:C.blue,t:'Excel ≈7 周'},
+    {p:5/13,c:C.green,t:'Python ≈5 周'},
+    {p:1/13,c:C.orange,t:'AI <1 讲'}
+  ];
+  let acc=0;
+  segs.forEach(g=>{
+    s+=rect(x0+acc*bw,y,g.p*bw,h,g.c,{rx:0});
+    s+=txt(x0+(acc+g.p/2)*bw,y+28,g.t,{fill:'#fff',size:12,anchor:'middle',weight:700});
+    acc+=g.p;
+  });
+  s+=txt(x0,y+70,'原计划：Excel 6 周 / Python 5 周 / 大模型应用 2 周；因背景差异 Excel 变慢',{size:11.5,fill:C.muted});
+  s+=txt(x0,y+92,'老师：不必讲完所有主题，觉得太快就直接打断',{size:11.5,fill:C.blueD,weight:700});
+  s+=line(x0,160,x0+bw,160,C.line,{sw:1});
+  ['Excel：前半学期 / CTU 已预装','Python：后半学期 / 需装 Jupyter','AI：全程辅助 / 不讲机制与部署'].forEach((t,i)=>{
+    s+=circle(x0+10+i*285,168,4,[C.blue,C.green,C.orange][i])+txt(x0+22+i*285,172,t,{size:11,fill:C.body});
+  });
+  put('chart-tools',svg(W,H,s));
+})();
+
+/* ============ 图 6-1 价值链 ============ */
+(function(){
+  const W=900,H=200;
+  const steps=[
+    {x:40,c:C.blueL,sc:C.blue,t:'RAW DATA',cn:'数据',q:'Where do we come from?'},
+    {x:340,c:C.purpleL,sc:C.purple,t:'INSIGHTS',cn:'洞察',q:'What are we?'},
+    {x:640,c:C.greenL,sc:C.green,t:'DECISIONS',cn:'更好的决策',q:'Where are we going?'}
+  ];
+  let s='';
+  steps.forEach((p,i)=>{
+    s+=rect(p.x,40,220,78,p.c,{stroke:p.sc});
+    s+=txt(p.x+110,68,p.t,{size:15,anchor:'middle',weight:700,fill:p.sc});
+    s+=txt(p.x+110,94,p.cn,{size:13,anchor:'middle',fill:C.ink});
+    s+=txt(p.x+110,140,p.q,{size:11.5,anchor:'middle',fill:C.muted});
+    if(i<2)s+=arr(p.x+224,79,p.x+296,79,p.sc,2.5);
+  });
+  s+=txt(450,176,'Business Analytics = systematic use of data + quantitative methods + analytical models',{size:12,anchor:'middle',fill:C.body});
+  s+=txt(450,194,'关键词：data · insights · decisions（三问只是类比，不是哲学家在上课）',{size:11,anchor:'middle',fill:C.muted});
+  put('chart-chain',svg(W,H,s));
+})();
+
+/* ============ 图 6-2 三阶段 ============ */
+(function(){
+  const W=900,H=290;
+  const cards=[
+    {x:20,c:C.blue,bg:C.blueL,n:'01',t:'Descriptive',q:'What happened?',d:'汇总 / 报告 / 理解数据：背景、summary statistics、可视化、数据管理；不建模型',ex:'卖报：历史上每天卖了多少份'},
+    {x:315,c:C.purple,bg:C.purpleL,n:'02',t:'Predictive',q:'What is likely to happen?',d:'理解产生数据的 pattern / system，预测未来；统计、计量、数据挖掘、forecasting、ML',ex:'卖报：结合天气预报预测明天销量'},
+    {x:610,c:C.green,bg:C.greenL,n:'03',t:'Prescriptive',q:'What should we do?',d:'规划下一步行动：定价、订多少份（news vendor model）；Marketing / OM / Finance / Strategy',ex:'卖报：定价格与订货量'}
+  ];
+  let s='';
+  cards.forEach((p,i)=>{
+    s+=rect(p.x,24,270,230,p.bg,{stroke:p.c});
+    s+=rect(p.x,24,270,38,p.c,{rx:10});
+    s+=txt(p.x+16,49,p.n+'  '+p.t,{size:14,fill:'#fff',weight:700});
+    s+=txt(p.x+16,84,p.q,{size:12.5,weight:700,fill:p.c});
+    s+=multiText(p.x+16,108,p.d,20,11.5,C.body,19).replace(/<text /g,'<text ');
+    s+=line(p.x+16,196,p.x+254,196,p.c,{sw:1,dash:'3 3'});
+    s+=multiText(p.x+16,216,p.ex,20,11,C.ink,17);
+    if(i<2)s+=arr(p.x+274,139,p.x+311,139,C.muted,2.5);
+  });
+  s+=txt(450,278,'牛顿类比：看见苹果落地（描述）→ 提出引力定律（预测）→ 下一步行动（处方）',{size:11.5,anchor:'middle',fill:C.muted});
+  put('chart-stages',svg(W,H,s));
+})();
+
+/* ============ 图 7-1 Canvas 右偏分布 ============ */
+(function(){
+  const cv=document.getElementById('cv-skew'); if(!cv)return;
+  const dpr=window.devicePixelRatio||1;
+  const cssW=cv.clientWidth||860, cssH=300;
+  cv.width=cssW*dpr;cv.height=cssH*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const W=cssW,H=cssH,L=54,R=W-30,T=24,B=H-40;
+  g.clearRect(0,0,W,H);
+  // 网格
+  g.strokeStyle='#e2e8f0';g.lineWidth=1;
+  for(let i=0;i<=4;i++){const yy=T+(B-T)*i/4;g.beginPath();g.moveTo(L,yy);g.lineTo(R,yy);g.stroke();}
+  g.strokeStyle='#94a3b8';g.beginPath();g.moveTo(L,B);g.lineTo(R,B);g.stroke();
+  // 对数正态密度（右偏长尾）
+  const mu=0, sig=0.72;
+  const f=t=> t<=0?0:Math.exp(-Math.pow(Math.log(t)-mu,2)/(2*sig*sig))/(t*sig*Math.sqrt(2*Math.PI));
+  const tmax=8, tmin=0.12, toX=t=>L+(t-tmin)/(tmax-tmin)*(R-L);
+  const fmax=f(1/Math.exp(sig*sig)*1)||0.62;
+  const pts=[];
+  for(let i=0;i<=400;i++){const t=tmin+(tmax-tmin)*i/400;pts.push([toX(t),B-(f(t)/fmax)*(B-T-20)]);}
+  g.beginPath();g.moveTo(pts[0][0],B);
+  pts.forEach(p=>g.lineTo(p[0],p[1]));
+  g.lineTo(pts[pts.length-1][0],B);g.closePath();
+  const grd=g.createLinearGradient(L,T,R,B);grd.addColorStop(0,'rgba(37,99,235,.38)');grd.addColorStop(1,'rgba(14,165,233,.06)');
+  g.fillStyle=grd;g.fill();
+  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+  g.strokeStyle=C.blue;g.lineWidth=2.6;g.stroke();
+  // 三条竖线
+  const marks=[
+    {t:Math.exp(mu-sig*sig),c:C.green,label:'Mode 众数',note:'最频繁 · 低工资侧人多'},
+    {t:Math.exp(mu),c:C.purple,label:'Median 中位数',note:'50% 分界 · 不怕极端值'},
+    {t:Math.exp(mu+sig*sig/2),c:C.red,label:'Mean 均值',note:'被右侧长尾拉高'}
+  ];
+  g.font='12px '+F;g.textAlign='center';
+  marks.forEach((m)=>{
+    const x=toX(m.t), yy=B-(f(m.t)/fmax)*(B-T-20);
+    g.strokeStyle=m.c;g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.moveTo(x,B);g.lineTo(x,yy);g.stroke();g.setLineDash([]);
+    g.fillStyle=m.c;g.beginPath();g.arc(x,yy,4,0,Math.PI*2);g.fill();
+    g.fillStyle=m.c;g.fillText(m.label.split(' ')[0],x,yy-10);
+  });
+  // 右上角图例（避开曲线峰值与竖线标签）
+  g.textAlign='left';g.font='11px '+F;
+  const legX=Math.max(L+30,R-310);
+  marks.forEach((m,i)=>{
+    g.fillStyle=m.c;g.fillRect(legX,T+8+i*18,10,10);
+    g.fillStyle='#334155';g.fillText(m.label+'：'+m.note,legX+16,T+17+i*18);
+  });
+  // 长尾标注
+  g.fillStyle=C.orange;g.font='bold 12px '+F;g.textAlign='right';g.fillText('long tail → 极少但极富（Elon Musk 会拉高 mean）',R-10,B-16);
+  g.textAlign='left';g.fillStyle='#64748b';g.font='11px '+F;g.fillText('wage（时薪）',L,B+20);g.fillText('→ 右偏 / skewed distribution，左右不对称：mode < median < mean',L+110,B+20);
+})();
+
+/* ============ 图 7-2 盒须图 ============ */
+(function(){
+  const W=900,H=230,L=70,R=830,cy=105;
+  const X=v=>L+v/100*(R-L);
+  let s='';
+  // 轴
+  s+=line(L,cy+58,R,cy+58,C.line,{sw:1});
+  for(let v=0;v<=100;v+=10)s+=line(X(v),cy+58,X(v),cy+63,C.muted,{sw:1})+txt(X(v),cy+76,String(v),{size:10,anchor:'middle',fill:C.muted});
+  // 须
+  const q1=38,med=50,q3=62,iqr=q3-q1,lo=q1-1.5*iqr,hi=q3+1.5*iqr;
+  s+=line(X(18),cy,X(q1),cy,C.ink,{sw:2})+line(X(q3),cy,X(79),cy,C.ink,{sw:2});
+  s+=line(X(18),cy-12,X(18),cy+12,C.ink,{sw:2})+line(X(79),cy-12,X(79),cy+12,C.ink,{sw:2});
+  // 箱体
+  s+=rect(X(q1),cy-26,X(q3)-X(q1),52,C.blueL,{rx:2,stroke:C.blue,sw:2});
+  s+=line(X(med),cy-26,X(med),cy+26,C.purple,{sw:3});
+  s+=`<text x="${X(med)+8}" y="${cy+4}" fill="${C.purple}" font-size="11" font-family="${F}">× mean</text>`;
+  // 离群点（富侧）
+  [83,86,89,92,96,99].forEach(v=>{s+=circle(X(v),cy,4.5,C.red,{stroke:'#fff',sw:1});});
+  // 标注
+  s+=txt(X(q1),cy-36,'Q1',{size:12,anchor:'middle',weight:700,fill:C.blueD});
+  s+=txt(X(med),cy-36,'Q2 = Median',{size:12,anchor:'middle',weight:700,fill:C.purple});
+  s+=txt(X(q3),cy-36,'Q3',{size:12,anchor:'middle',weight:700,fill:C.blueD});
+  s+=line(X(q1),cy+34,X(q3),cy+34,C.blue,{sw:1.5})+txt((X(q1)+X(q3))/2,cy+50,'IQR = middle 50%',{size:11,anchor:'middle',fill:C.blueD});
+  s+=txt(X(92),cy-24,'outliers（富侧）',{size:11,anchor:'middle',fill:C.red});
+  s+=arr(X(96),cy-30,X(88),cy-8,C.red,1.5);
+  s+=txt(X(18),cy+94,'下须端（示意）',{size:10.5,anchor:'middle',fill:C.muted});
+  s+=txt(X(79),cy+94,'上须端 ≈ Q3 + 1.5×IQR',{size:10.5,anchor:'middle',fill:C.muted});
+  s+=txt(450,216,'四等分的三个断点：Q1 / Q2 / Q3；工资分布左侧人多不算离群，右侧极富者才是',{size:11,anchor:'middle',fill:C.muted});
+  put('chart-boxplot',svg(W,H,s));
+})();
+
+/* ============ 图 7-3 直方图 ============ */
+(function(){
+  const W=900,H=250,L=70,B=190,T=30;
+  const bins=[2,6,14,23,19,12,7,4,2,1], max=23;
+  const bw=(W-110)/bins.length;
+  let s=line(L,B,W-40,B,C.line,{sw:1.5});
+  bins.forEach((v,i)=>{
+    const h=(v/max)*(B-T-20), x=L+i*bw+3, y=B-h;
+    s+=rect(x,y,bw-6,h,i<4?C.blue:C.blueL,{rx:3,stroke:C.blue,sw:1});
+    s+=txt(x+(bw-6)/2,y-6,String(v),{size:10.5,anchor:'middle',fill:C.blueD});
+    s+=txt(x+(bw-6)/2,B+16,`${2+i*2}–${4+i*2}`,{size:9.5,anchor:'middle',fill:C.muted});
+  });
+  s+=txt(L-8,B-10,'频次',{size:11,anchor:'end',fill:C.muted});
+  s+=txt(W/2,B+36,'wage 区间（bin）→ 每个区间数观测个数 → 柱高 = 频率',{size:11.5,anchor:'middle',fill:C.body});
+  s+=txt(W/2,232,'形状近似 PDF / PMF；与盒须图一样，用来可视化"单个变量的整体分布"',{size:11,anchor:'middle',fill:C.muted});
+  put('chart-hist',svg(W,H,s));
+})();
+
+/* ============ 图 7-4 散点图 ============ */
+(function(){
+  const W=900,H=280;
+  let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  function panel(ox,title,sub,slope,color){
+    const L=ox+45,R=ox+390,T=52,B=210;
+    let s=rect(ox,20,410,240,'#fff',{stroke:C.line});
+    s+=txt(ox+205,42,title,{size:13,anchor:'middle',weight:700,fill:color});
+    s+=line(L,B,R,B,C.line,{sw:1})+line(L,T,L,B,C.line,{sw:1});
+    for(let i=0;i<90;i++){
+      const u=rnd(), x=L+18+u*(R-L-36);
+      const base=T+18+(1-(x-L)/(R-L))*(B-T-50);
+      let y;
+      if(slope>0) y=B-18-((x-L)/(R-L))*(B-T-46)+(rnd()-.5)*70;
+      else y=T+18+((x-L)/(R-L))*(B-T-50)*0.55+(rnd()-.5)*70;
+      y=Math.max(T+8,Math.min(B-8,y));
+      s+=circle(x,y,2.6,color,{});
+    }
+    // 趋势线
+    const a=slope>0?[L+15,B-30]:[L+15,T+45], b=slope>0?[R-15,T+45]:[R-15,T+45+(B-T-50)*0.55];
+    s+=line(a[0],a[1],b[0],b[1],C.ink,{sw:2,dash:'6 5'});
+    s+=txt(ox+205,232,sub,{size:11,anchor:'middle',fill:C.muted});
+    return s;
+  }
+  let s=panel(10,'wage ~ education 强正相关','教育年限越长 → 平均时薪更高（相关 ≠ 因果）',1,C.blue);
+  s+=panel(470,'education ~ experience 负相关 ≈ −0.3','平均而言读书越久，工作年限相对更短',-1,C.orange);
+  s+=txt(450,272,'每个点 = 一个观测；两变量映射到 x / y 轴，先看关系再看解释',{size:11,anchor:'middle',fill:C.muted});
+  put('chart-scatter',svg(W,H,s));
+})();
+
+/* ============ 图 7-5 相关刻度 ============ */
+(function(){
+  const W=900,H=110,L=70,R=830,y=48;
+  let s=rect(L,y,R-L,18,'url(#none)',{rx:9,stroke:C.line});
+  const grd=`<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="0.5" stop-color="#e2e8f0"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>`;
+  s=grd+rect(L,y,R-L,18,'url(#cg)',{rx:9,stroke:C.line});
+  [-1,-0.5,0,0.5,1].forEach(v=>{
+    const x=L+(v+1)/2*(R-L);
+    s+=line(x,y+18,x,y+25,C.muted,{sw:1})+txt(x,y+38,String(v),{size:11,anchor:'middle',fill:C.muted});
+  });
+  s+=txt(L,y-12,'负向越强',{size:11.5,fill:C.red})+txt(R,y-12,'正向越强',{size:11.5,anchor:'end',fill:'#065f46'});
+  s+=txt(L+(1-0.3)/2*(R-L),y-14,'−0.3',{size:12,anchor:'middle',weight:700,fill:C.orange});
+  s+=txt(450,98,'correlation 衡量线性关系，取值 −1 ~ +1；不是 causation',{size:11.5,anchor:'middle',fill:C.body});
+  put('chart-corr',svg(W,H,s));
+})();
+
+/* ============ 图 7-6 二元变量 ============ */
+(function(){
+  const W=900,H=170;
+  let s='';
+  const vals=[1,0,1,1,0,0,1,0,1,0,1,1,0,1,0,0,1,0,1,0,1,0,1,1,0];
+  vals.forEach((v,i)=>{
+    const x=40+(i%25)*32, y=36;
+    s+=rect(x,y,26,26,v?C.blue:'#f1f5f9',{rx:5,stroke:v?C.blue:C.line});
+    s+=txt(x+13,y+18,String(v),{size:12,anchor:'middle',weight:700,fill:v?'#fff':C.muted});
+  });
+  s+=txt(40,82,'求和时 0 不贡献，只有 1 贡献 → AVERAGE(0/1 列) = 取值为 1 的比例',{size:11.5,fill:C.body});
+  s+=rect(40,98,390,54,C.blueL,{stroke:C.blue})+txt(58,122,'AVERAGE(female) ≈ 0.48',{size:13,weight:700,fill:C.blueD})+txt(58,142,'→ 约 48% 为女性，本数据集男性略多',{size:11.5,fill:C.body});
+  s+=rect(450,98,390,54,C.greenL,{stroke:C.green})+txt(468,122,'AVERAGE(married) ≈ 0.61',{size:13,weight:700,fill:'#065f46'})+txt(468,142,'→ 约 61% 的观测为已婚',{size:11.5,fill:C.body});
+  put('chart-binary',svg(W,H,s));
+})();
+
+/* ============ 图 8-1 四种直方图路径 ============ */
+(function(){
+  const W=900,H=210;
+  const ms=[
+    {x:20,c:C.blue,t:'① Recommended Charts',d:'选数据 → Insert，靠 Excel 猜'},
+    {x:240,c:C.purple,t:'② All Charts → Histogram',d:'Excel 自动分段与计数'},
+    {x:460,c:C.orange,t:'③ FREQUENCY / 区间计数',d:'带 $ 的数组公式，再画柱'},
+    {x:680,c:C.green,t:'④ Data → Data Analysis',d:'同菜单还有 Correlation / ANOVA'}
+  ];
+  let s='';
+  ms.forEach((m,i)=>{
+    s+=rect(m.x,24,200,86,'#fff',{stroke:m.c});
+    s+=txt(m.x+100,48,m.t,{size:11.5,anchor:'middle',weight:700,fill:m.c});
+    s+=multiText(m.x+14,70,m.d,15,10.8,C.body,17);
+    s+=arr(m.x+100,112,450,150,C.muted,1.6);
+  });
+  s+=rect(300,150,300,44,C.ink,{rx:10})+txt(450,178,'同一张频率表 → 同一张直方图',{size:13,anchor:'middle',fill:'#fff',weight:700});
+  s+=txt(450,204,'"通常会有不止一种正确做法，会 1–2 种就够"',{size:11,anchor:'middle',fill:C.muted});
+  put('chart-hist4',svg(W,H,s));
+})();
+
+/* ============ 图 9-1 AI 工作流 ============ */
+(function(){
+  const W=900,H=280;
+  const steps=[
+    {t:'澄清业务问题',d:'clarify questions'},
+    {t:'翻译成分析任务',d:'analytical tasks'},
+    {t:'建议方法/公式/代码',d:'methods & formulas'},
+    {t:'解释结果 / 查错',d:'interpret & errors'},
+    {t:'总结并沟通发现',d:'summarize & communicate'}
+  ];
+  let s=txt(20,26,'AI 可承担的环节',{size:12.5,weight:700,fill:C.blueD});
+  s+=txt(20,238,'你必须承担的责任',{size:12.5,weight:700,fill:'#92400e'});
+  steps.forEach((p,i)=>{
+    const x=20+i*176;
+    s+=rect(x,38,164,64,C.blueL,{stroke:C.blue});
+    s+=txt(x+82,62,p.t,{size:12,anchor:'middle',weight:700,fill:C.blueD});
+    s+=txt(x+82,84,p.d,{size:10.5,anchor:'middle',fill:C.muted});
+    if(i<4)s+=arr(x+166,70,x+176,70,C.blue,2);
+    s+=line(x+82,104,x+82,148,C.line,{sw:1.5,dash:'4 4'});
+    s+=circle(x+82,126,4,C.orange);
+    s+=rect(x,148,164,64,C.orangeL,{stroke:C.orange});
+    const duties=['先有判断能力','提供 context','verify the output','区分证据与解释','保护信息 · 你负责'];
+    s+=txt(x+82,174,duties[i],{size:12,anchor:'middle',weight:700,fill:'#92400e'});
+    s+=txt(x+82,196,'verify / judge / audit',{size:10.5,anchor:'middle',fill:C.muted});
+  });
+  s+=line(20,224,880,224,C.orange,{sw:1,dash:'6 5'});
+  s+=txt(450,268,'AI 从开始到结束几乎支持每个阶段，但不替代数据、方法与人的最终确认',{size:11.5,anchor:'middle',fill:C.body});
+  put('chart-ai-flow',svg(W,H,s));
+})();
+
+/* ============ 目录高亮 ============ */
+(function(){
+  const links=[...document.querySelectorAll('aside a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function upd(){
+    let idx=0;
+    secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=140)idx=i;});
+    links.forEach((a,i)=>a.classList.toggle('on',i===idx));
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

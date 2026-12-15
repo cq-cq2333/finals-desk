@@ -125,7 +125,44 @@ const courses = [
     "file": "materials/IS5413/week11.html"
   }
 ] },
-  { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", room: "4307", venue: "4307 Teaching Studio (Computer Lab)", building: "Li Dak Sum Yip Yio Chin A Bldg", seat: "0050", art: "analysis", lessons: [] },
+  { code: "MS5215", name: "AI 商业分析", english: "AI-Enhan BusAnal w/ Excel&Pytho", day: 16, time: "18:30–21:30", room: "4307", venue: "4307 Teaching Studio (Computer Lab)", building: "Li Dak Sum Yip Yio Chin A Bldg", seat: "0050", art: "analysis", lessons: [
+  {
+    "title": "Week 1　导论课",
+    "file": "materials/MS5215/week1.html"
+  },
+  {
+    "title": "Week 2　描述性分析",
+    "file": "materials/MS5215/week2.html"
+  },
+  {
+    "title": "Week 3　Excel 公式纠错与结构化引用",
+    "file": "materials/MS5215/week3.html"
+  },
+  {
+    "title": "Week 4　逻辑函数与查找函数",
+    "file": "materials/MS5215/week4.html"
+  },
+  {
+    "title": "Week 7　Python 控制流与 NumPy 数组",
+    "file": "materials/MS5215/week7.html"
+  },
+  {
+    "title": "Week 8　NumPy 数组运算与可视化",
+    "file": "materials/MS5215/week8.html"
+  },
+  {
+    "title": "Week 9　Pandas Series 两种引用系统",
+    "file": "materials/MS5215/week9.html"
+  },
+  {
+    "title": "Week 10　Python 缺失数据与函数",
+    "file": "materials/MS5215/week10.html"
+  },
+  {
+    "title": "Week 11　Python 函数与语言模型",
+    "file": "materials/MS5215/week11.html"
+  }
+] },
   { code: "EF5560", name: "金融科技与人工智能", english: "Fintech and AI in Finance", day: 17, time: "18:30–20:30", room: "LT-5", venue: "LT-5 Mr and Mrs Lau Tat Cheung Lecture Theatre (LT5)", building: "", seat: "0179", art: "finance", lessons: [
   {
     "title": "Week 1　AI in Finance · 第 1 讲",
